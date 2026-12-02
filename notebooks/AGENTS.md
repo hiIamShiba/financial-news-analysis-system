@@ -1,5 +1,7 @@
 # Research notebooks
 
+For the reproducible replacement evaluation, start with the [bilingual benchmark](../docs/BENCHMARKS.md). It documents the single-command run, dataset provenance, and measured scores.
+
 | Notebook | Experiment | Expected split files |
 | --- | --- | --- |
 | [Baseline](Baseline.ipynb) | English and Vietnamese TF-IDF with logistic regression | Both languages |

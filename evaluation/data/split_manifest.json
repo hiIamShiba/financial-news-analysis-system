@@ -1,0 +1,54 @@
+{
+  "revision": "7e1c64281eb867f817116a7db7b9363bce9e9425",
+  "seed": 42,
+  "data_origin": {
+    "dataset": "finance-sentiment/financial-phrase-sentiment",
+    "hub_url": "https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment",
+    "inputs": {
+      "en": {
+        "path": "raw/ndanh/eng_dataset.json",
+        "sha256": "ce4b07bb8abfa6970f5f2454535dbb955a3c21d339fa034e15b7eeb0c5df3cb4"
+      },
+      "vi": {
+        "path": "raw/ndanh/vie_dataset.json",
+        "sha256": "aec10489da8afdf9deb1d10824c562a69f43227b7c4a8f0924e7e0c5f230f9a1"
+      }
+    },
+    "paired_upload_revision": "73a320b8f2c05c4048138da2bbc172d56b3701c9",
+    "languages": {
+      "en": "Published English source text. Original text collection method is undocumented.",
+      "vi": "Published translations of the English source. Translation method for this subset is undocumented."
+    },
+    "pairing": "Same zero-based row position in the two files uploaded together. All labels agree and translation spot checks support alignment. The upstream files contain no pair IDs.",
+    "label_origin": "Sentiment strings published with each source row."
+  },
+  "method": {
+    "version": 1,
+    "pair_id": "ndanh- followed by the zero-padded zero-based source row index",
+    "duplicate_handling": "Connect pairs sharing NFKC-normalized, casefolded, whitespace-collapsed text in either language. Retain the first source pair in each same-label component and discard all pairs in mixed-label components.",
+    "partition": "Replacement split stratified by label. Rank each label by SHA-256 of seed:pair_id, then pair_id. Use the first floor(n/10) pairs for validation, the next floor(n/10) for test, and the rest for train. Validation and test each receive at least one pair per label."
+  },
+  "source_pair_count": 10038,
+  "discarded_pair_counts": {
+    "conflicting_pairs": 179,
+    "duplicate_pairs": 21
+  },
+  "split_counts": {
+    "train": {
+      "negative": 2636,
+      "neutral": 2616,
+      "positive": 2622
+    },
+    "validation": {
+      "negative": 329,
+      "neutral": 326,
+      "positive": 327
+    },
+    "test": {
+      "negative": 329,
+      "neutral": 326,
+      "positive": 327
+    }
+  },
+  "rows_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377"
+}
