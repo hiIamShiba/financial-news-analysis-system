@@ -1,74 +1,217 @@
+"""Repeatable ChromaDB ingestion for the processed financial-news snapshot."""
+
+from __future__ import annotations
+
+import argparse
 import json
-import os
-from langchain_core.documents import Document
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import (
-    HuggingFaceEmbeddings,
-)
+import re
+from pathlib import Path
+from typing import Any, Iterable, Sequence
 
-# Xác định đường dẫn thư mục gốc (root) của project
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-INPUT_JSON = os.path.join(BASE_DIR, "data", "processed", "news_with_sentiment.json")
-CHROMA_PERSIST_DIR = os.path.join(BASE_DIR, "data", "chroma_db")
+import chromadb
 
 
-def main():
-    with open(INPUT_JSON, "r", encoding="utf-8") as f:
-        data = json.load(f)
+BASE_DIR = Path(__file__).resolve().parents[2]
+INPUT_JSON = BASE_DIR / "data" / "processed" / "news_with_sentiment.json"
+CHROMA_PERSIST_DIR = BASE_DIR / "data" / "chroma_db"
+COLLECTION_NAME = "financial_news"
+DEFAULT_BATCH_SIZE = 5000
+DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
-    documents = []
-    for news_id, item in data.items():
-        # 1. Giải quyết vấn đề metadata: Chuyển list thành string
-        tickers_str = ", ".join(item.get("affected_tickers", []))
 
-        # 2. Xây dựng nội dung chính để vectorize (Searchable text)
-        page_content = f"{item['title']}\n{item['summary']}"
+def normalize_tickers(raw_tickers: Iterable[str] | str | None) -> list[str]:
+    """Normalize ticker strings into a deduplicated, order-preserving list."""
+    if raw_tickers is None:
+        return []
+    items = raw_tickers.split(",") if isinstance(raw_tickers, str) else raw_tickers
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for raw in items:
+        ticker = str(raw).strip().upper()
+        if ticker and ticker not in seen:
+            seen.add(ticker)
+            normalized.append(ticker)
+    return normalized
 
-        # 3. Tạo metadata dict (chỉ chứa các kiểu dữ liệu nguyên thủy)
-        metadata = {
-            "news_id": news_id,
-            "title": item["title"],
-            "pubDate": item["pubDate"],
-            "publisher": item["publisher"],
-            "link": item["link"],
-            "affected_tickers": tickers_str,
-            "sentiment": item["sentiment"],
-            "sentiment_score": item["sentiment_score"],
-        }
 
-        doc = Document(page_content=page_content, metadata=metadata)
-        documents.append(doc)
+def ticker_metadata_key(ticker: str) -> str:
+    """Return the exact-match boolean metadata key for a normalized ticker."""
+    normalized = ticker.strip().upper()
+    sanitized = re.sub(r"[^A-Z0-9]", "_", normalized)
+    return f"ticker_{sanitized}"
 
-    print(f"Đã chuẩn bị {len(documents)} documents. Khởi tạo embedding model...")
 
-    # Sử dụng model embedding chuyên dụng cho vector search
-    embeddings = HuggingFaceEmbeddings(
-        model_name="sentence-transformers/all-MiniLM-L6-v2",
-        model_kwargs={"device": "cuda"},
+def build_record(news_id: str, item: dict[str, Any]) -> tuple[str, str, dict[str, Any]]:
+    """Build a stable Chroma record tuple (id, document, metadata) for an article."""
+    doc_id = str(news_id)
+    title = str(item.get("title", ""))
+    summary = str(item.get("summary", ""))
+    document = f"{title}\n{summary}"
+
+    tickers = normalize_tickers(item.get("affected_tickers", []))
+    metadata: dict[str, Any] = {
+        "news_id": doc_id,
+        "title": title,
+        "pubDate": str(item.get("pubDate", "")),
+        "publisher": str(item.get("publisher", "")),
+        "link": str(item.get("link", "")),
+        "affected_tickers": ", ".join(tickers),
+        "sentiment": str(item.get("sentiment", "")),
+        "sentiment_score": float(item.get("sentiment_score", 0.0)),
+    }
+    for ticker in tickers:
+        metadata[ticker_metadata_key(ticker)] = True
+
+    return doc_id, document, metadata
+
+
+def resolve_device(device: str = "auto") -> str:
+    """Resolve the embedding inference device without forcing CUDA when unavailable."""
+    if device != "auto":
+        return device
+    try:
+        import torch
+
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    except ImportError:
+        return "cpu"
+
+
+def create_default_embedding_function(
+    model_name: str = DEFAULT_EMBEDDING_MODEL,
+    device: str = "auto",
+):
+    """Lazily instantiate the SentenceTransformer embedding function for ChromaDB."""
+    from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+
+    return SentenceTransformerEmbeddingFunction(
+        model_name=model_name,
+        device=resolve_device(device),
     )
 
-    print("Khởi tạo ChromaDB và bắt đầu ingest theo từng batch...")
 
-    # Khởi tạo đối tượng Chroma (chưa đưa dữ liệu vào vội)
-    vector_store = Chroma(
-        embedding_function=embeddings,
-        persist_directory=CHROMA_PERSIST_DIR,
-        collection_name="financial_news",
+def _embed_batch(embedding_function: Any, texts: Sequence[str]) -> list[list[float]]:
+    """Embed a batch of texts using either a LangChain-style or Chroma callable embedder."""
+    if hasattr(embedding_function, "embed_documents"):
+        vectors = embedding_function.embed_documents(list(texts))
+    else:
+        vectors = embedding_function(list(texts))
+    return [[float(value) for value in vector] for vector in vectors]
+
+
+def ingest_news(
+    input_path: str | Path = INPUT_JSON,
+    persist_directory: str | Path = CHROMA_PERSIST_DIR,
+    collection_name: str = COLLECTION_NAME,
+    embedding_function: Any = None,
+    batch_size: int = DEFAULT_BATCH_SIZE,
+    device: str = "auto",
+    reset: bool = False,
+) -> dict[str, Any]:
+    """Upsert processed news articles into ChromaDB using stable source article IDs."""
+    if batch_size <= 0:
+        raise ValueError("batch_size must be greater than zero.")
+
+    source_path = Path(input_path)
+    with source_path.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+
+    target_dir = Path(persist_directory)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    client = chromadb.PersistentClient(path=str(target_dir))
+
+    if reset:
+        existing_names = {col.name for col in client.list_collections()}
+        if collection_name in existing_names:
+            client.delete_collection(name=collection_name)
+
+    collection = client.get_or_create_collection(name=collection_name)
+
+    records = [
+        build_record(str(news_id), item)
+        for news_id, item in sorted(data.items(), key=lambda entry: str(entry[0]))
+    ]
+
+    if records:
+        embedder = (
+            embedding_function
+            if embedding_function is not None
+            else create_default_embedding_function(device=device)
+        )
+        for start in range(0, len(records), batch_size):
+            batch = records[start : start + batch_size]
+            batch_ids = [record[0] for record in batch]
+            batch_docs = [record[1] for record in batch]
+            batch_metas = [record[2] for record in batch]
+            embeddings = _embed_batch(embedder, batch_docs)
+            collection.upsert(
+                ids=batch_ids,
+                documents=batch_docs,
+                metadatas=batch_metas,
+                embeddings=embeddings,
+            )
+
+    return {
+        "processed": len(records),
+        "collection_count": collection.count(),
+        "persist_directory": str(target_dir),
+        "collection_name": collection_name,
+    }
+
+
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    """Parse CLI arguments for ChromaDB ingestion."""
+    parser = argparse.ArgumentParser(
+        description="Ingest processed financial news into ChromaDB with stable article IDs."
     )
+    parser.add_argument("--input", type=Path, default=INPUT_JSON, help="Processed JSON snapshot path.")
+    parser.add_argument(
+        "--persist-dir",
+        type=Path,
+        default=CHROMA_PERSIST_DIR,
+        help="Target ChromaDB persistence directory.",
+    )
+    parser.add_argument(
+        "--collection",
+        default=COLLECTION_NAME,
+        help="Target ChromaDB collection name.",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=DEFAULT_BATCH_SIZE,
+        help="Number of records per ChromaDB upsert batch.",
+    )
+    parser.add_argument(
+        "--device",
+        default="auto",
+        help="Embedding device ('auto', 'cpu', or 'cuda').",
+    )
+    parser.add_argument(
+        "--reset",
+        action="store_true",
+        help="Delete and recreate the target collection before ingesting (use for legacy generated-ID indexes).",
+    )
+    return parser.parse_args(argv)
 
-    # Cấu hình batch_size an toàn (nhỏ hơn 5461)
-    BATCH_SIZE = 5000
 
-    # Vòng lặp cắt danh sách documents và add dần vào DB
-    for i in range(0, len(documents), BATCH_SIZE):
-        batch = documents[i : i + BATCH_SIZE]
-        print(f"Đang đẩy batch từ {i} đến {i + len(batch)} / {len(documents)}...")
-        vector_store.add_documents(documents=batch)
-
-    # Lưu lại thay đổi xuống ổ cứng
-    vector_store.persist()
-    print("Ingestion hoàn tất.")
+def main(argv: Sequence[str] | None = None) -> dict[str, Any]:
+    """Run CLI ingestion and print a concise summary."""
+    args = parse_args(argv)
+    summary = ingest_news(
+        input_path=args.input,
+        persist_directory=args.persist_dir,
+        collection_name=args.collection,
+        batch_size=args.batch_size,
+        device=args.device,
+        reset=args.reset,
+    )
+    print(
+        f"Ingested {summary['processed']} articles into collection "
+        f"'{summary['collection_name']}' at {summary['persist_directory']} "
+        f"(total records: {summary['collection_count']})."
+    )
+    return summary
 
 
 if __name__ == "__main__":
