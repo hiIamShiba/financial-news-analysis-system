@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "revision": "7e1c64281eb867f817116a7db7b9363bce9e9425",
+    "seed": 42,
+    "data_origin": {
+      "dataset": "finance-sentiment/financial-phrase-sentiment",
+      "hub_url": "https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment",
+      "inputs": {
+        "en": {
+          "path": "raw/ndanh/eng_dataset.json",
+          "sha256": "ce4b07bb8abfa6970f5f2454535dbb955a3c21d339fa034e15b7eeb0c5df3cb4"
+        },
+        "vi": {
+          "path": "raw/ndanh/vie_dataset.json",
+          "sha256": "aec10489da8afdf9deb1d10824c562a69f43227b7c4a8f0924e7e0c5f230f9a1"
+        }
+      },
+      "paired_upload_revision": "73a320b8f2c05c4048138da2bbc172d56b3701c9",
+      "languages": {
+        "en": "Published English source text. Original text collection method is undocumented.",
+        "vi": "Published translations of the English source. Translation method for this subset is undocumented."
+      },
+      "pairing": "Same zero-based row position in the two files uploaded together. All labels agree and translation spot checks support alignment. The upstream files contain no pair IDs.",
+      "label_origin": "Sentiment strings published with each source row."
+    },
+    "method": {
+      "version": 1,
+      "pair_id": "ndanh- followed by the zero-padded zero-based source row index",
+      "duplicate_handling": "Connect pairs sharing NFKC-normalized, casefolded, whitespace-collapsed text in either language. Retain the first source pair in each same-label component and discard all pairs in mixed-label components.",
+      "partition": "Replacement split stratified by label. Rank each label by SHA-256 of seed:pair_id, then pair_id. Use the first floor(n/10) pairs for validation, the next floor(n/10) for test, and the rest for train. Validation and test each receive at least one pair per label."
+    },
+    "source_pair_count": 10038,
+    "discarded_pair_counts": {
+      "conflicting_pairs": 179,
+      "duplicate_pairs": 21
+    },
+    "split_counts": {
+      "train": {
+        "negative": 2636,
+        "neutral": 2616,
+        "positive": 2622
+      },
+      "validation": {
+        "negative": 329,
+        "neutral": 326,
+        "positive": 327
+      },
+      "test": {
+        "negative": 329,
+        "neutral": 326,
+        "positive": 327
+      }
+    },
+    "rows_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377"
+  },
+  "split": "test",
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "metric_definitions": {
+    "accuracy": "Fraction of test examples with the correct label.",
+    "per_class": "Precision is TP / (TP + FP), recall is TP / (TP + FN), and F1 is their harmonic mean. A zero denominator produces 0. Support is the gold count.",
+    "macro_f1": "Arithmetic mean of F1 over negative, neutral, and positive.",
+    "latency_ms": "Mean, median, and nearest-rank 95th percentile of the predictor's per-example times. See the timing method and batch size for each result.",
+    "representative_errors": "First misclassified example by pair ID for each observed gold-to-predicted label direction."
+  },
+  "test_samples": {
+    "en": {
+      "count": 982,
+      "label_counts": {
+        "negative": 329,
+        "neutral": 326,
+        "positive": 327
+      }
+    },
+    "vi": {
+      "count": 982,
+      "label_counts": {
+        "negative": 329,
+        "neutral": 326,
+        "positive": 327
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "finbert",
+      "language": "en",
+      "batch_size": 16,
+      "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
+      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "repository": "finance-sentiment/finetuned-FinBERT-sentiment-classification",
+      "revision": "fbadeaac35da2a89fea66785953bfeb84a7dc694",
+      "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
+      "device": "cpu",
+      "held_out_eligible": false,
+      "training_overlap_status": "unknown",
+      "eligibility_reason": "The checkpoint's original training and model-selection examples are unavailable, so overlap with the replacement test split is unverified.",
+      "id2label": {
+        "0": "positive",
+        "1": "negative",
+        "2": "neutral"
+      },
+      "max_length": 256,
+      "word_segmentation": null,
+      "runtime_versions": {
+        "torch": "2.8.0",
+        "transformers": "4.46.3"
+      },
+      "torch_num_threads": 6,
+      "prediction_sha256": "004fd7e333de5545b7c5e20dcac7ab5cbae54588198c2cce65e9c9250e72f3fe",
+      "result_type": "diagnostic",
+      "sample_count": 982,
+      "accuracy": 0.4195519348268839,
+      "macro_f1": 0.37409174686591545,
+      "per_class": {
+        "negative": {
+          "precision": 0.5679012345679012,
+          "recall": 0.1398176291793313,
+          "f1": 0.22439024390243903,
+          "support": 329,
+          "predicted_count": 81
+        },
+        "neutral": {
+          "precision": 0.4855769230769231,
+          "recall": 0.3098159509202454,
+          "f1": 0.3782771535580524,
+          "support": 326,
+          "predicted_count": 208
+        },
+        "positive": {
+          "precision": 0.3823953823953824,
+          "recall": 0.8103975535168195,
+          "f1": 0.5196078431372549,
+          "support": 327,
+          "predicted_count": 693
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 46,
+          "neutral": 56,
+          "positive": 227
+        },
+        "neutral": {
+          "negative": 24,
+          "neutral": 101,
+          "positive": 201
+        },
+        "positive": {
+          "negative": 11,
+          "neutral": 51,
+          "positive": 265
+        }
+      },
+      "latency_ms": {
+        "mean": 19.06159511201498,
+        "median": 12.736518749989045,
+        "p95": 39.35407500000565
+      },
+      "errors": [
+        {
+          "pair_id": "ndanh-00477",
+          "text": "Microsoft earnings - Bloomberg",
+          "gold_label": "negative",
+          "predicted_label": "neutral"
+        },
+        {
+          "pair_id": "ndanh-00488",
+          "text": "New York Stock Exchange (NYSE): Salesforce.com - earnings in December",
+          "gold_label": "negative",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-01416",
+          "text": "Irreversible correction in US stocks after rally, but a little less than expected",
+          "gold_label": "neutral",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00969",
+          "text": "Apple Inc. Earnings: Revenue up 95%",
+          "gold_label": "neutral",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-00215",
+          "text": "Apple's product plan may be a disaster.",
+          "gold_label": "positive",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00042",
+          "text": "AIG Earnings - Friday: Cisco Electronics earnings",
+          "gold_label": "positive",
+          "predicted_label": "neutral"
+        }
+      ]
+    },
+    {
+      "model": "roberta",
+      "language": "en",
+      "batch_size": 16,
+      "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
+      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "repository": "finance-sentiment/roberta-financial-sentiment",
+      "revision": "032ba68df2baa9f01120aa7457b790335847a317",
+      "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
+      "device": "cpu",
+      "held_out_eligible": false,
+      "training_overlap_status": "unknown",
+      "eligibility_reason": "The checkpoint's original training and model-selection examples are unavailable, so overlap with the replacement test split is unverified.",
+      "id2label": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "max_length": 256,
+      "word_segmentation": null,
+      "runtime_versions": {
+        "torch": "2.8.0",
+        "transformers": "4.46.3"
+      },
+      "torch_num_threads": 6,
+      "prediction_sha256": "1aa7da615c938efed56c2ddf06adeb24110f092b532d0d80982f2919cf13ec0a",
+      "result_type": "diagnostic",
+      "sample_count": 982,
+      "accuracy": 0.4134419551934827,
+      "macro_f1": 0.38365057910613204,
+      "per_class": {
+        "negative": {
+          "precision": 0.43478260869565216,
+          "recall": 0.3343465045592705,
+          "f1": 0.37800687285223367,
+          "support": 329,
+          "predicted_count": 253
+        },
+        "neutral": {
+          "precision": 0.5959595959595959,
+          "recall": 0.18098159509202455,
+          "f1": 0.2776470588235294,
+          "support": 326,
+          "predicted_count": 99
+        },
+        "positive": {
+          "precision": 0.3761904761904762,
+          "recall": 0.7247706422018348,
+          "f1": 0.4952978056426332,
+          "support": 327,
+          "predicted_count": 630
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 110,
+          "neutral": 20,
+          "positive": 199
+        },
+        "neutral": {
+          "negative": 73,
+          "neutral": 59,
+          "positive": 194
+        },
+        "positive": {
+          "negative": 70,
+          "neutral": 20,
+          "positive": 237
+        }
+      },
+      "latency_ms": {
+        "mean": 17.12411395112181,
+        "median": 9.502868749990512,
+        "p95": 41.132343750007294
+      },
+      "errors": [
+        {
+          "pair_id": "ndanh-00807",
+          "text": "IPO: Apple IPO in China",
+          "gold_label": "negative",
+          "predicted_label": "neutral"
+        },
+        {
+          "pair_id": "ndanh-00477",
+          "text": "Microsoft earnings - Bloomberg",
+          "gold_label": "negative",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-01222",
+          "text": "Apple announces a $10 billion layoff",
+          "gold_label": "neutral",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00969",
+          "text": "Apple Inc. Earnings: Revenue up 95%",
+          "gold_label": "neutral",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-00076",
+          "text": "Intel, Verizon, Intel to merge",
+          "gold_label": "positive",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00091",
+          "text": "The SEC's Intel Corp. is a part of a larger company - but with a lower stake in the company.",
+          "gold_label": "positive",
+          "predicted_label": "neutral"
+        }
+      ]
+    },
+    {
+      "model": "tfidf",
+      "language": "en",
+      "batch_size": 16,
+      "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
+      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "revision": "sha256:70ebc8662b8a42cf371871d118787b9c03f2d36f0d2a3fbf74714c48971fea4c",
+      "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
+      "device": "cpu",
+      "held_out_eligible": true,
+      "training_overlap_status": "excluded_by_design",
+      "eligibility_reason": "Fitted only to this language's designated training rows. Train/test pair IDs and normalized texts are disjoint.",
+      "training_count": 7874,
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "sublinear_tf": true
+      },
+      "classifier": {
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "runtime_versions": {
+        "scikit-learn": "1.7.2"
+      },
+      "prediction_sha256": "a2f7ac82c3cd4e094ff2fbdb1b6b9662dadf23e2f48fa5463ea28382ee33b03e",
+      "result_type": "held-out",
+      "sample_count": 982,
+      "accuracy": 0.3167006109979633,
+      "macro_f1": 0.3164683890433895,
+      "per_class": {
+        "negative": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3404255319148936,
+          "f1": 0.3368421052631579,
+          "support": 329,
+          "predicted_count": 336
+        },
+        "neutral": {
+          "precision": 0.2996845425867508,
+          "recall": 0.29141104294478526,
+          "f1": 0.2954898911353033,
+          "support": 326,
+          "predicted_count": 317
+        },
+        "positive": {
+          "precision": 0.3161094224924012,
+          "recall": 0.3180428134556575,
+          "f1": 0.3170731707317073,
+          "support": 327,
+          "predicted_count": 329
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 112,
+          "neutral": 117,
+          "positive": 100
+        },
+        "neutral": {
+          "negative": 106,
+          "neutral": 95,
+          "positive": 125
+        },
+        "positive": {
+          "negative": 118,
+          "neutral": 105,
+          "positive": 104
+        }
+      },
+      "latency_ms": {
+        "mean": 0.025418329940205004,
+        "median": 0.02490625001883018,
+        "p95": 0.02856250000604632
+      },
+      "errors": [
+        {
+          "pair_id": "ndanh-00477",
+          "text": "Microsoft earnings - Bloomberg",
+          "gold_label": "negative",
+          "predicted_label": "neutral"
+        },
+        {
+          "pair_id": "ndanh-00484",
+          "text": "The Nvidia Technology Group reported an annual net loss of $1.5 billion for the year.",
+          "gold_label": "negative",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-00969",
+          "text": "Apple Inc. Earnings: Revenue up 95%",
+          "gold_label": "neutral",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-01044",
+          "text": "Microsoft buys Microsoft for $420 billion",
+          "gold_label": "neutral",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-00039",
+          "text": "Cisco makes earnings and a huge jump in revenue.",
+          "gold_label": "positive",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00001",
+          "text": "Stocks: Microsoft, Facebook, Google, and Microsoft to earn double-digit earnings",
+          "gold_label": "positive",
+          "predicted_label": "neutral"
+        }
+      ]
+    },
+    {
+      "model": "phobert",
+      "language": "vi",
+      "batch_size": 16,
+      "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
+      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "repository": "finance-sentiment/phobert-vfa-sentiment",
+      "revision": "5568320ec9ab0417034efc0b9a9a467846ba80ac",
+      "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
+      "device": "cpu",
+      "held_out_eligible": false,
+      "training_overlap_status": "unknown",
+      "eligibility_reason": "The checkpoint's original training and model-selection examples are unavailable, so overlap with the replacement test split is unverified.",
+      "id2label": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "max_length": 256,
+      "word_segmentation": "pyvi.ViTokenizer.tokenize",
+      "runtime_versions": {
+        "torch": "2.8.0",
+        "transformers": "4.46.3",
+        "pyvi": "0.1.1"
+      },
+      "torch_num_threads": 6,
+      "prediction_sha256": "72e689951e3686e87141de8684d7dbea0336877ab916975fe448e6213e3fcb27",
+      "result_type": "diagnostic",
+      "sample_count": 982,
+      "accuracy": 0.5173116089613035,
+      "macro_f1": 0.509321937303803,
+      "per_class": {
+        "negative": {
+          "precision": 0.5370370370370371,
+          "recall": 0.5288753799392097,
+          "f1": 0.5329249617151608,
+          "support": 329,
+          "predicted_count": 324
+        },
+        "neutral": {
+          "precision": 0.6363636363636364,
+          "recall": 0.34355828220858897,
+          "f1": 0.44621513944223107,
+          "support": 326,
+          "predicted_count": 176
+        },
+        "positive": {
+          "precision": 0.4605809128630705,
+          "recall": 0.6788990825688074,
+          "f1": 0.5488257107540173,
+          "support": 327,
+          "predicted_count": 482
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 174,
+          "neutral": 36,
+          "positive": 119
+        },
+        "neutral": {
+          "negative": 73,
+          "neutral": 112,
+          "positive": 141
+        },
+        "positive": {
+          "negative": 77,
+          "neutral": 28,
+          "positive": 222
+        }
+      },
+      "latency_ms": {
+        "mean": 8.626882484723307,
+        "median": 7.923493750013222,
+        "p95": 12.333643749997236
+      },
+      "errors": [
+        {
+          "pair_id": "ndanh-00544",
+          "text": "Apple đang bỏ lỡ thỏa thuận mua lại Verizon và Amazon qua điện thoại.",
+          "gold_label": "negative",
+          "predicted_label": "neutral"
+        },
+        {
+          "pair_id": "ndanh-00477",
+          "text": "Thu nhập của Microsoft - Bloomberg",
+          "gold_label": "negative",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-01112",
+          "text": "Thị trường: Chỉ số Dow Jones tăng vọt sau khi FTSE 100 đóng cửa",
+          "gold_label": "neutral",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00969",
+          "text": "Thu nhập của Apple Inc.: Doanh thu tăng 95%",
+          "gold_label": "neutral",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-00014",
+          "text": "Lợi nhuận của Apple tăng vọt: Apple",
+          "gold_label": "positive",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00211",
+          "text": "Các sản phẩm của Apple tạo tiếng vang lớn tại Mỹ",
+          "gold_label": "positive",
+          "predicted_label": "neutral"
+        }
+      ]
+    },
+    {
+      "model": "tfidf",
+      "language": "vi",
+      "batch_size": 16,
+      "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
+      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "revision": "sha256:df10dc6477b3c605604bbff0aab162b95dc078c827496743163b235da354d89e",
+      "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
+      "device": "cpu",
+      "held_out_eligible": true,
+      "training_overlap_status": "excluded_by_design",
+      "eligibility_reason": "Fitted only to this language's designated training rows. Train/test pair IDs and normalized texts are disjoint.",
+      "training_count": 7874,
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "max_features": 10000,
+        "sublinear_tf": true
+      },
+      "classifier": {
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "runtime_versions": {
+        "scikit-learn": "1.7.2"
+      },
+      "prediction_sha256": "a2f7ac82c3cd4e094ff2fbdb1b6b9662dadf23e2f48fa5463ea28382ee33b03e",
+      "result_type": "held-out",
+      "sample_count": 982,
+      "accuracy": 0.34317718940936864,
+      "macro_f1": 0.34318624719866914,
+      "per_class": {
+        "negative": {
+          "precision": 0.34545454545454546,
+          "recall": 0.3465045592705167,
+          "f1": 0.34597875569044007,
+          "support": 329,
+          "predicted_count": 330
+        },
+        "neutral": {
+          "precision": 0.34796238244514105,
+          "recall": 0.34049079754601225,
+          "f1": 0.34418604651162793,
+          "support": 326,
+          "predicted_count": 319
+        },
+        "positive": {
+          "precision": 0.33633633633633636,
+          "recall": 0.3425076452599388,
+          "f1": 0.3393939393939394,
+          "support": 327,
+          "predicted_count": 333
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 114,
+          "neutral": 109,
+          "positive": 106
+        },
+        "neutral": {
+          "negative": 100,
+          "neutral": 111,
+          "positive": 115
+        },
+        "positive": {
+          "negative": 116,
+          "neutral": 99,
+          "positive": 112
+        }
+      },
+      "latency_ms": {
+        "mean": 0.031498472505505325,
+        "median": 0.03063750000364962,
+        "p95": 0.04023125001140215
+      },
+      "errors": [
+        {
+          "pair_id": "ndanh-00477",
+          "text": "Thu nhập của Microsoft - Bloomberg",
+          "gold_label": "negative",
+          "predicted_label": "neutral"
+        },
+        {
+          "pair_id": "ndanh-00498",
+          "text": "Chỉ số công nghiệp Dow Jones đóng cửa ở mức 4.708 điểm, với mức thấp nhất trong 52 tuần là 4.972.",
+          "gold_label": "negative",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-00969",
+          "text": "Thu nhập của Apple Inc.: Doanh thu tăng 95%",
+          "gold_label": "neutral",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-01012",
+          "text": "Fidelity Ventures tham gia cùng FB trong thương vụ sáp nhập",
+          "gold_label": "neutral",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ndanh-00042",
+          "text": "Lợi nhuận AIG - Thứ Sáu: Lợi nhuận của Cisco Electronics",
+          "gold_label": "positive",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ndanh-00076",
+          "text": "Intel, Verizon, Intel sáp nhập",
+          "gold_label": "positive",
+          "predicted_label": "neutral"
+        }
+      ]
+    }
+  ]
+}
