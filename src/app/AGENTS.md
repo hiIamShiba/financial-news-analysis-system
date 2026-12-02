@@ -8,7 +8,7 @@
 | Live sentiment | [sentiment_analyzer.py](sentiment_analyzer.py) calls the same selector with today's date, reclassifies the selected texts with [model_manager.py](model_manager.py), and returns a report string plus news rows. [retrieve_database.py](retrieve_database.py) is a standalone Chroma utility. |
 | Quote or chart | [get_stock_price.py](get_stock_price.py) supplies the Finnhub quote to the live agent. [get_stock_trend.py](get_stock_trend.py) supplies 45 days of Yahoo Finance history to [live_ui.py](live_ui.py). |
 | Report structure | The prompt and JSON parser live in [main_agent.py](main_agent.py). Success returns `agent_analysis` and `source_news`. The UI and CLI consume different fields from the same result. Check both when editing the schema. |
-| Language support | Live analysis uses English FinBERT. Historical replay displays the saved parallel predictions when the evaluation workstream supplies `evaluation/examples/parallel.json`. The file contract is in the [parallel plan](../../docs/PARALLEL_PLAN.md). |
+| Language support | Live analysis uses English FinBERT. Historical replay displays the saved parallel predictions from [the committed example](../../evaluation/examples/parallel.json). The file contract is in the [parallel plan](../../docs/PARALLEL_PLAN.md). |
 
 ## Retrieval checks
 

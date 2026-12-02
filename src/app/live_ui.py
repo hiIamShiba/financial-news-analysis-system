@@ -1,3 +1,5 @@
+import os
+
 import streamlit as st
 
 
@@ -14,8 +16,21 @@ def render_live_analysis(selected_ticker):
     if not st.sidebar.button("Run Strategic Analysis", type="primary"):
         return
 
-    import pandas as pd
-    from get_stock_trend import get_stock_historical_trend
+    try:
+        import pandas as pd
+        from get_stock_trend import get_stock_historical_trend
+        from dotenv import load_dotenv
+    except ModuleNotFoundError as exc:
+        st.warning(f"Live analysis requires the full app dependencies (missing {exc.name}). "
+                   "Install src/app/requirements.txt to enable this view.")
+        return
+
+    load_dotenv()
+    missing_keys = [key for key in ("FINNHUB_API_KEY", "GROQ_API_KEY") if not os.getenv(key)]
+    if missing_keys:
+        st.warning(f"Configure {', '.join(missing_keys)} to run live analysis.")
+        return
+
     from main_agent import run_financial_agent_analysis
 
     model_tool = get_model_tool()

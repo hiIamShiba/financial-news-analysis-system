@@ -2,7 +2,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -86,34 +85,21 @@ class ReplayUITests(unittest.TestCase):
             [element.value for element in self.app.info],
         )
 
-    def test_saved_parallel_predictions_are_rendered(self):
-        examples = [
-            {
-                "language": "en",
-                "text": "Apple reported higher earnings.",
-                "model": "Example FinBERT",
-                "revision": "example-en-revision",
-                "predicted_label": "positive",
-            },
-            {
-                "language": "vi",
-                "text": "Apple báo cáo lợi nhuận cao hơn.",
-                "model": "Example PhoBERT",
-                "revision": "example-vi-revision",
-                "predicted_label": "neutral",
-            },
-        ]
-        with tempfile.TemporaryDirectory() as directory:
-            example_path = Path(directory) / "parallel.json"
-            example_path.write_text(json.dumps(examples, ensure_ascii=False), encoding="utf-8")
-            with patch.object(sys.modules["replay_ui"], "EXAMPLE_PATH", example_path):
-                self.app.run()
-
+    def test_live_action_explains_required_dependencies_in_demo_install(self):
+        self.app.sidebar.radio[0].set_value("Live analysis").run()
+        self.app.sidebar.button[0].click().run()
         self.assertFalse(self.app.exception)
+        self.assertTrue(any("src/app/requirements.txt" in element.value for element in self.app.warning))
+
+    def test_saved_parallel_predictions_are_rendered(self):
+        example_path = APP_PATH.parents[2] / "evaluation" / "examples" / "parallel.json"
+        examples = json.loads(example_path.read_text(encoding="utf-8"))
+        self.assertEqual([row["language"] for row in examples], ["en", "vi"])
+        self.assertEqual([row["model"] for row in examples], ["finbert", "phobert"])
         example_section, = self.app.expander
         self.assertEqual(
             [element.value for element in example_section.markdown],
-            ["**EN · positive**", "**VI · neutral**"],
+            [f"**{row['language'].upper()} · {row['predicted_label']}**" for row in examples],
         )
         self.assertEqual(
             [element.value for element in example_section.text],

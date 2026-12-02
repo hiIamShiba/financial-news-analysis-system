@@ -143,6 +143,13 @@ def ingest_news(
             batch_ids = [record[0] for record in batch]
             batch_docs = [record[1] for record in batch]
             batch_metas = [record[2] for record in batch]
+            # Chroma upserts merge metadata. Explicitly clear memberships a revised story lost.
+            previous = collection.get(ids=batch_ids, include=["metadatas"])
+            old_metadata = dict(zip(previous["ids"], previous["metadatas"]))
+            for news_id, metadata in zip(batch_ids, batch_metas):
+                for key, value in (old_metadata.get(news_id) or {}).items():
+                    if key.startswith("ticker_") and value is True and key not in metadata:
+                        metadata[key] = False
             embeddings = _embed_batch(embedder, batch_docs)
             collection.upsert(
                 ids=batch_ids,

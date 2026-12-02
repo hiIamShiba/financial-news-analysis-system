@@ -31,7 +31,7 @@ jobs:
 
       - name: Parse Python sources and tests
         run: |
-          python -c "import ast, pathlib; files = sorted(list(pathlib.Path('src').rglob('*.py')) + list(pathlib.Path('tests').rglob('*.py'))); [ast.parse(p.read_text(encoding='utf-8-sig'), filename=str(p)) for p in files]; print('Parsed', len(files), 'modules')"
+          python -c "import ast, pathlib; files = sorted(p for folder in ('src', 'evaluation', 'tests') for p in pathlib.Path(folder).rglob('*.py')); [ast.parse(p.read_text(encoding='utf-8-sig'), filename=str(p)) for p in files]; print('Parsed', len(files), 'modules')"
 
       - name: Verify snapshot article ID parity
         run: |

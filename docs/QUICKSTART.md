@@ -42,7 +42,7 @@ Prerequisites: Python **3.10+** and `pip`.
    python -m streamlit run src/app/app.py
    ```
 
-> **Note:** The credential-free historical replay mode reads directly from `data/processed/news_with_sentiment.json` once the Historical Demo workstream (`A + C + D`) is merged onto your branch. On the standalone infrastructure branch before that merge, `src/app/app.py` still reflects the base live entrypoint.
+The default replay reads the tracked processed news snapshot. Open the English and Vietnamese example below the article cards to inspect the saved predictions from the [bilingual evaluation](BENCHMARKS.md).
 
 ## 2. Offline Verification & CI Checks
 
@@ -54,10 +54,10 @@ To run the full offline verification suite (matching `.github/workflows/ci.yml`)
    python -m pip install -r requirements-ci.txt
    ```
 
-2. Parse all Python modules under `src/` and `tests/`:
+2. Parse all Python modules under `src/`, `evaluation/`, and `tests/`:
 
    ```bash
-   python -c "import ast, pathlib; files = sorted(list(pathlib.Path('src').rglob('*.py')) + list(pathlib.Path('tests').rglob('*.py'))); [ast.parse(p.read_text(encoding='utf-8-sig'), filename=str(p)) for p in files]; print('Parsed', len(files), 'modules')"
+   python -c "import ast, pathlib; files = sorted(p for folder in ('src', 'evaluation', 'tests') for p in pathlib.Path(folder).rglob('*.py')); [ast.parse(p.read_text(encoding='utf-8-sig'), filename=str(p)) for p in files]; print('Parsed', len(files), 'modules')"
    ```
 
 3. Verify article ID consistency across the two tracked JSON snapshots:

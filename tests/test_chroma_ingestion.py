@@ -146,6 +146,7 @@ class ChromaIngestionTests(unittest.TestCase):
         self.assertEqual(set(collection.get()["ids"]), set(snapshot.keys()))
 
         # Removed ticker NVDA must no longer return 1001.
+        self.assertEqual(collection.get(where={"ticker_NVDA": True})["ids"], ["1002"])
         nvda_articles = retrieve_database.get_articles_for_ticker(
             "NVDA", persist_directory=self.chroma_dir
         )
