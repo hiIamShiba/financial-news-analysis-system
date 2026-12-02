@@ -1,5 +1,9 @@
-import chromadb
-from model_manager import SentimentModelManager
+from datetime import date
+
+if __package__:
+    from .news_store import get_news
+else:
+    from news_store import get_news
 
 TICKERS_LIST = [
     "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", 
@@ -7,7 +11,6 @@ TICKERS_LIST = [
     "JPM", "WMT", "JNJ", "MA", "PG"
 ]
 
-CHROMA_PATH = "./chroma_db"
 
 def run_sentiment_analysis_pipeline(
     ticker_input,
@@ -27,39 +30,12 @@ def run_sentiment_analysis_pipeline(
         return f"Ticker {ticker} is not in the supported list.", []
 
     try:
-        client = chromadb.PersistentClient(path=CHROMA_PATH)
-        collections = client.list_collections()
-
-        if not collections:
-            return "ChromaDB database is currently empty.", []
-
-        collection = client.get_collection(
-            name=collections[0].name
-        )
-
         print(f"--- Searching news for {ticker}... ---")
-
-        db_res = collection.get(
-            where={"ticker": ticker},
-            limit=10
-        )
-
-        docs = db_res.get('documents', [])
-
-        if not docs:
-            print(f"⚠️ No metadata 'ticker'={ticker} found. Trying Semantic Search...")
-            # Step 2: Semantic Search
-            query_res = collection.query(
-                query_texts=[
-                    f"Latest financial news and stock market updates for {ticker}"
-                ],
-                n_results=10
-            )
-            docs = query_res.get('documents', [[]])[0]
-
-        if not docs:
+        articles = get_news(ticker, date.today())
+        if not articles:
             return f"RESULT: No news found for {ticker} in the database.", []
 
+        docs = [f"{article['title']}\n{article['summary']}" for article in articles]
         print(f"✅ Found {len(docs)} articles. Analyzing sentiment...")
         sentiment_results = model_tool.get_sentiment(docs)
 
@@ -92,6 +68,11 @@ def run_sentiment_analysis_pipeline(
 
 
 if __name__ == "__main__":
+    if __package__:
+        from .model_manager import SentimentModelManager
+    else:
+        from model_manager import SentimentModelManager
+
     print(f"SUPPORTED TICKERS: {', '.join(TICKERS_LIST)}")
 
     ticker_choice = input("\nEnter Ticker to test: ").upper()

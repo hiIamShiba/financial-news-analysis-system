@@ -1,16 +1,15 @@
 # Application
 
-Both user-facing entry points call `run_financial_agent_analysis` in [main_agent.py](main_agent.py). [app.py](app.py) initializes a cached English model and renders the Streamlit UI. Running `main_agent.py` directly starts the interactive CLI. See the [root README](../../README.md) for launch commands.
+[app.py](app.py) opens the historical replay by default. From the repo root, run `python -m streamlit run src/app/app.py` in an environment with Streamlit 1.57.0 installed. The replay reads the tracked processed snapshot. It runs without provider credentials, a local Chroma index, or model downloads. The dashboard's live analysis action and the interactive CLI both call `run_financial_agent_analysis` in [main_agent.py](main_agent.py).
 
 | Change | Follow this path |
 | --- | --- |
-| News selection and sentiment | [sentiment_analyzer.py](sentiment_analyzer.py) retrieves Chroma documents, calls [model_manager.py](model_manager.py), and returns a report string plus news rows. [retrieve_database.py](retrieve_database.py) is a separate utility. |
-| Quote or chart | [get_stock_price.py](get_stock_price.py) supplies the Finnhub quote to the agent. [get_stock_trend.py](get_stock_trend.py) supplies Yahoo Finance history to the dashboard alone. The UI requests 45 days and labels the chart 30 days. |
+| Historical evidence | [news_store.py](news_store.py) selects snapshot articles by exact ticker membership and inclusive calendar day. [replay_summary.py](replay_summary.py) extracts up to three cited headlines. [replay_ui.py](replay_ui.py) links each citation to its article card and displays the stored sentiment. |
+| Live sentiment | [sentiment_analyzer.py](sentiment_analyzer.py) calls the same selector with today's date, reclassifies the selected texts with [model_manager.py](model_manager.py), and returns a report string plus news rows. [retrieve_database.py](retrieve_database.py) is a standalone Chroma utility. |
+| Quote or chart | [get_stock_price.py](get_stock_price.py) supplies the Finnhub quote to the live agent. [get_stock_trend.py](get_stock_trend.py) supplies 45 days of Yahoo Finance history to [live_ui.py](live_ui.py). |
 | Report structure | The prompt and JSON parser live in [main_agent.py](main_agent.py). Success returns `agent_analysis` and `source_news`. The UI and CLI consume different fields from the same result. Check both when editing the schema. |
-| Language support | Both entry points instantiate English FinBERT. The model manager can load PhoBERT for Vietnamese. Passing a language argument to retrieval does not switch the loaded model. |
+| Language support | Live analysis uses English FinBERT. Historical replay displays the saved parallel predictions when the evaluation workstream supplies `evaluation/examples/parallel.json`. The file contract is in the [parallel plan](../../docs/PARALLEL_PLAN.md). |
 
 ## Retrieval checks
 
-The reader opens `./chroma_db` relative to the process working directory and takes the first collection. Its exact filter uses `ticker`. The [indexer](../ingestion/chroma_ingestion.py) writes collection `financial_news` and stores `affected_tickers` as comma-separated text. The semantic fallback has no ticker restriction or publication-date ordering. Launching from the correct directory resolves only the path.
-
-For changes to “latest news”, derive expected articles from the processed JSON with exact membership in the ticker list, sorted by `pubDate` descending. Include a multi-ticker article and a no-coverage case. In the checked-in snapshot, AAPL has matches and BRK-B has none. Exercise the empty-news and provider-error paths too. The current agent can pass error text into the LLM and still produce a report.
+Run `python -m unittest discover -s tests -p "test_*.py" -v` from the repo root. The replay tests cover cutoff boundaries, string-ID tie ordering, multi-ticker stories, source links, and the BRK-B empty state. The UI checks exercise the date control with provider imports blocked. To verify manually, select AAPL on May 12, 2026, open a headline citation, then move the date back a day and check that May 12 stories disappear.
