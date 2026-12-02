@@ -94,74 +94,190 @@
       "batch_size": 16,
       "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
       "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
-      "repository": "finance-sentiment/finetuned-FinBERT-sentiment-classification",
-      "revision": "fbadeaac35da2a89fea66785953bfeb84a7dc694",
+      "repository": "PhongTuThe/finbert-financial-sentiment",
+      "revision": "5d87bdaec1c997dd8d8feb0750343191b06131af",
       "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
       "device": "cpu",
-      "held_out_eligible": false,
-      "training_overlap_status": "unknown",
-      "eligibility_reason": "The checkpoint's original training and model-selection examples are unavailable, so overlap with the replacement test split is unverified.",
+      "held_out_eligible": true,
+      "training_overlap_status": "excluded_by_design",
+      "eligibility_reason": "Verified via training_manifest.json: trained on train (3842) and selected on validation (479) for split 58db868b60f2; test split was never loaded during training.",
       "id2label": {
-        "0": "positive",
-        "1": "negative",
-        "2": "neutral"
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
       },
       "max_length": 256,
       "word_segmentation": null,
       "runtime_versions": {
-        "torch": "2.8.0",
+        "torch": "2.8.0+cu126",
         "transformers": "4.46.3"
       },
       "torch_num_threads": 6,
-      "prediction_sha256": "1ec06ec4af2ff95d678140074c80da6765314723db07c1054da98b5abe63d603",
-      "result_type": "diagnostic",
+      "base_model": "yiyanghkust/finbert-pretrain",
+      "prediction_sha256": "f7e169581aebf19219aad1783289e4cf82b71875464253c0d67c923eab95c692",
+      "result_type": "held-out",
       "sample_count": 479,
-      "accuracy": 0.9457202505219207,
-      "macro_f1": 0.9099227256761503,
+      "accuracy": 0.8413361169102297,
+      "macro_f1": 0.7839100411228358,
       "per_class": {
         "negative": {
-          "precision": 0.7692307692307693,
-          "recall": 0.8823529411764706,
-          "f1": 0.821917808219178,
+          "precision": 0.5178571428571429,
+          "recall": 0.8529411764705882,
+          "f1": 0.6444444444444445,
           "support": 34,
-          "predicted_count": 39
+          "predicted_count": 56
         },
         "neutral": {
-          "precision": 0.9653846153846154,
-          "recall": 0.9653846153846154,
-          "f1": 0.9653846153846154,
+          "precision": 0.9058823529411765,
+          "recall": 0.8884615384615384,
+          "f1": 0.8970873786407767,
           "support": 260,
-          "predicted_count": 260
+          "predicted_count": 255
         },
         "positive": {
-          "precision": 0.9555555555555556,
-          "recall": 0.9297297297297298,
-          "f1": 0.9424657534246575,
+          "precision": 0.8511904761904762,
+          "recall": 0.772972972972973,
+          "f1": 0.8101983002832861,
           "support": 185,
-          "predicted_count": 180
+          "predicted_count": 168
         }
       },
       "confusion": {
         "negative": {
-          "negative": 30,
-          "neutral": 2,
-          "positive": 2
+          "negative": 29,
+          "neutral": 1,
+          "positive": 4
         },
         "neutral": {
-          "negative": 3,
-          "neutral": 251,
-          "positive": 6
+          "negative": 8,
+          "neutral": 231,
+          "positive": 21
         },
         "positive": {
-          "negative": 6,
-          "neutral": 7,
-          "positive": 172
+          "negative": 19,
+          "neutral": 23,
+          "positive": 143
         }
       },
       "latency_ms": {
-        "mean": 35.04623757828754,
-        "median": 37.878800000044066,
-        "p95": 53.99760624999317
+        "mean": 15.473141127343094,
+        "median": 14.785581249952884,
+        "p95": 20.501262499919903
+      },
+      "errors": [
+        {
+          "pair_id": "ttphong-05314",
+          "text": "$AXDX I got bored, and took my proprietary profit exit. I didn't like the option liquidity and lousy spreads.",
+          "gold_label": "negative",
+          "predicted_label": "neutral"
+        },
+        {
+          "pair_id": "ttphong-03099",
+          "text": "AB InBev attacks SABMiller bid rebuffal",
+          "gold_label": "negative",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ttphong-00714",
+          "text": "$TRIP maintains Neutral rating at JP Morgan- PT cut $61 from $66",
+          "gold_label": "neutral",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ttphong-00097",
+          "text": "- Moody 's said it gave P A1 long-term senior unsecured and P P-1 short-term debt ratings to Finnish lender Aktia Bank 's EUR1bn USD1 .4 bn euro medium-term note EMTN program of 25 March 2011 .",
+          "gold_label": "neutral",
+          "predicted_label": "positive"
+        },
+        {
+          "pair_id": "ttphong-00361",
+          "text": "Barclays sells benchmark indices unit to Bloomberg",
+          "gold_label": "positive",
+          "predicted_label": "negative"
+        },
+        {
+          "pair_id": "ttphong-00198",
+          "text": "The company has established a 3G base station at about 17,000 feet at the foot of Mount Everest that will enable mountain climbers at the 29,035-foot summit to surf the Internet and even send videos of their exploits .",
+          "gold_label": "positive",
+          "predicted_label": "neutral"
+        }
+      ]
+    },
+    {
+      "model": "roberta",
+      "language": "en",
+      "batch_size": 16,
+      "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
+      "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
+      "repository": "PhongTuThe/roberta-financial-sentiment",
+      "revision": "9e2d5d97c89a0e4d3bd8aedfcef436f4dafbbcef",
+      "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
+      "device": "cpu",
+      "held_out_eligible": true,
+      "training_overlap_status": "excluded_by_design",
+      "eligibility_reason": "Verified via training_manifest.json: trained on train (3842) and selected on validation (479) for split 58db868b60f2; test split was never loaded during training.",
+      "id2label": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "max_length": 256,
+      "word_segmentation": null,
+      "runtime_versions": {
+        "torch": "2.8.0+cu126",
+        "transformers": "4.46.3"
+      },
+      "torch_num_threads": 6,
+      "base_model": "roberta-base",
+      "prediction_sha256": "1aa605a811f2ef33d2ee9fbd00968182099c90cfc442cfdb18110410b9eb9e24",
+      "result_type": "held-out",
+      "sample_count": 479,
+      "accuracy": 0.8538622129436325,
+      "macro_f1": 0.8129325413502659,
+      "per_class": {
+        "negative": {
+          "precision": 0.5849056603773585,
+          "recall": 0.9117647058823529,
+          "f1": 0.7126436781609196,
+          "support": 34,
+          "predicted_count": 53
+        },
+        "neutral": {
+          "precision": 0.9259259259259259,
+          "recall": 0.8653846153846154,
+          "f1": 0.8946322067594433,
+          "support": 260,
+          "predicted_count": 243
+        },
+        "positive": {
+          "precision": 0.8360655737704918,
+          "recall": 0.827027027027027,
+          "f1": 0.8315217391304348,
+          "support": 185,
+          "predicted_count": 183
+        }
+      },
+      "confusion": {
+        "negative": {
+          "negative": 31,
+          "neutral": 1,
+          "positive": 2
+        },
+        "neutral": {
+          "negative": 7,
+          "neutral": 225,
+          "positive": 28
+        },
+        "positive": {
+          "negative": 15,
+          "neutral": 17,
+          "positive": 153
+        }
+      },
+      "latency_ms": {
+        "mean": 16.744874530270565,
+        "median": 16.736231249979028,
+        "p95": 22.96870624991243
       },
       "errors": [
         {
@@ -183,122 +299,14 @@
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ttphong-00330",
-          "text": "MILAN ( AFX ) - The Italian shipping group Grimaldi has increased its stake in the Finnish company Finnlines to 35.4 pct from the 30.5 pct held in June , according to news agency ANSA .",
+          "pair_id": "ttphong-00072",
+          "text": "Atria chose the DeLight to attract consumers in the 25-45 age group to its Atria Fresh range of microwaveable meals .",
           "gold_label": "neutral",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ttphong-00550",
-          "text": "$AAPL Dips being bought up real quick. Higher lows fo sho",
-          "gold_label": "positive",
-          "predicted_label": "negative"
-        },
-        {
-          "pair_id": "ttphong-00198",
-          "text": "The company has established a 3G base station at about 17,000 feet at the foot of Mount Everest that will enable mountain climbers at the 29,035-foot summit to surf the Internet and even send videos of their exploits .",
-          "gold_label": "positive",
-          "predicted_label": "neutral"
-        }
-      ]
-    },
-    {
-      "model": "roberta",
-      "language": "en",
-      "batch_size": 16,
-      "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
-      "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
-      "repository": "finance-sentiment/roberta-financial-sentiment",
-      "revision": "032ba68df2baa9f01120aa7457b790335847a317",
-      "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
-      "device": "cpu",
-      "held_out_eligible": false,
-      "training_overlap_status": "unknown",
-      "eligibility_reason": "The checkpoint's original training and model-selection examples are unavailable, so overlap with the replacement test split is unverified.",
-      "id2label": {
-        "0": "negative",
-        "1": "neutral",
-        "2": "positive"
-      },
-      "max_length": 256,
-      "word_segmentation": null,
-      "runtime_versions": {
-        "torch": "2.8.0",
-        "transformers": "4.46.3"
-      },
-      "torch_num_threads": 6,
-      "prediction_sha256": "4329addfc5d90fbc94370513b1bc225981f8e082169bf2d18c29361a80e4a1cb",
-      "result_type": "diagnostic",
-      "sample_count": 479,
-      "accuracy": 0.9373695198329853,
-      "macro_f1": 0.915727783482516,
-      "per_class": {
-        "negative": {
-          "precision": 0.8,
-          "recall": 0.9411764705882353,
-          "f1": 0.8648648648648649,
-          "support": 34,
-          "predicted_count": 40
-        },
-        "neutral": {
-          "precision": 0.9368029739776952,
-          "recall": 0.9692307692307692,
-          "f1": 0.9527410207939508,
-          "support": 260,
-          "predicted_count": 269
-        },
-        "positive": {
-          "precision": 0.9705882352941176,
-          "recall": 0.8918918918918919,
-          "f1": 0.9295774647887324,
-          "support": 185,
-          "predicted_count": 170
-        }
-      },
-      "confusion": {
-        "negative": {
-          "negative": 32,
-          "neutral": 2,
-          "positive": 0
-        },
-        "neutral": {
-          "negative": 3,
-          "neutral": 252,
-          "positive": 5
-        },
-        "positive": {
-          "negative": 5,
-          "neutral": 15,
-          "positive": 165
-        }
-      },
-      "latency_ms": {
-        "mean": 18.888036325682727,
-        "median": 15.001918749987908,
-        "p95": 47.71091250000836
-      },
-      "errors": [
-        {
-          "pair_id": "ttphong-03171",
-          "text": "$SIGA Bid for Reargument Denied by Judge",
-          "gold_label": "negative",
-          "predicted_label": "neutral"
-        },
-        {
-          "pair_id": "ttphong-00714",
-          "text": "$TRIP maintains Neutral rating at JP Morgan- PT cut $61 from $66",
-          "gold_label": "neutral",
-          "predicted_label": "negative"
-        },
-        {
-          "pair_id": "ttphong-00330",
-          "text": "MILAN ( AFX ) - The Italian shipping group Grimaldi has increased its stake in the Finnish company Finnlines to 35.4 pct from the 30.5 pct held in June , according to news agency ANSA .",
-          "gold_label": "neutral",
-          "predicted_label": "positive"
-        },
-        {
-          "pair_id": "ttphong-01619",
-          "text": "$PLUG Closed short position. Small gain. Not interested in options expiring worthless",
+          "pair_id": "ttphong-00060",
+          "text": "$VIPS similar pattern like beginning of May. Did u sell? Same now..will go up much higher after this drop.",
           "gold_label": "positive",
           "predicted_label": "negative"
         },
@@ -339,7 +347,7 @@
       "runtime_versions": {
         "scikit-learn": "1.7.2"
       },
-      "prediction_sha256": "b6934a36c652886da39fd27edcfa9177ece88d41b93bd3072b3e15cebd4cc096",
+      "prediction_sha256": "58089c48c738d7d912b560291876307570df1c71e9514b5ff1092deada32e63e",
       "result_type": "held-out",
       "sample_count": 479,
       "accuracy": 0.7807933194154488,
@@ -385,9 +393,9 @@
         }
       },
       "latency_ms": {
-        "mean": 0.03216868475977441,
-        "median": 0.03208749996019833,
-        "p95": 0.03690625004537651
+        "mean": 0.0338924843250455,
+        "median": 0.03291874998012645,
+        "p95": 0.03934375001790613
       },
       "errors": [
         {
@@ -434,13 +442,13 @@
       "batch_size": 16,
       "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
       "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
-      "repository": "finance-sentiment/phobert-vfa-sentiment",
-      "revision": "5568320ec9ab0417034efc0b9a9a467846ba80ac",
+      "repository": "PhongTuThe/phobert-financial-sentiment",
+      "revision": "6b5b71c511d5e6de7ba9d9ca1b153b403ff46f8d",
       "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
       "device": "cpu",
-      "held_out_eligible": false,
-      "training_overlap_status": "unknown",
-      "eligibility_reason": "The checkpoint's original training and model-selection examples are unavailable, so overlap with the replacement test split is unverified.",
+      "held_out_eligible": true,
+      "training_overlap_status": "excluded_by_design",
+      "eligibility_reason": "Verified via training_manifest.json: trained on train (3842) and selected on validation (479) for split 58db868b60f2; test split was never loaded during training.",
       "id2label": {
         "0": "negative",
         "1": "neutral",
@@ -449,71 +457,66 @@
       "max_length": 256,
       "word_segmentation": "pyvi.ViTokenizer.tokenize",
       "runtime_versions": {
-        "torch": "2.8.0",
+        "torch": "2.8.0+cu126",
         "transformers": "4.46.3",
         "pyvi": "0.1.1"
       },
       "torch_num_threads": 6,
-      "prediction_sha256": "f3db6adf90133e459b4be73e72f50db579057d2fc2c8a1919a34603614d7cad3",
-      "result_type": "diagnostic",
+      "base_model": "vinai/phobert-base",
+      "prediction_sha256": "fe8c595c8f1da49c5f3e8c76dd50c7dda799524fae18167328a369ada132ec91",
+      "result_type": "held-out",
       "sample_count": 479,
-      "accuracy": 0.9582463465553236,
-      "macro_f1": 0.9452887623128995,
+      "accuracy": 0.8872651356993737,
+      "macro_f1": 0.8547540262794714,
       "per_class": {
         "negative": {
-          "precision": 0.8888888888888888,
-          "recall": 0.9411764705882353,
-          "f1": 0.9142857142857143,
+          "precision": 0.6976744186046512,
+          "recall": 0.8823529411764706,
+          "f1": 0.7792207792207793,
           "support": 34,
-          "predicted_count": 36
+          "predicted_count": 43
         },
         "neutral": {
-          "precision": 0.9548872180451128,
-          "recall": 0.9769230769230769,
-          "f1": 0.9657794676806084,
+          "precision": 0.9397590361445783,
+          "recall": 0.9,
+          "f1": 0.9194499017681729,
           "support": 260,
-          "predicted_count": 266
+          "predicted_count": 249
         },
         "positive": {
-          "precision": 0.9774011299435028,
-          "recall": 0.9351351351351351,
-          "f1": 0.9558011049723757,
+          "precision": 0.8609625668449198,
+          "recall": 0.8702702702702703,
+          "f1": 0.8655913978494624,
           "support": 185,
-          "predicted_count": 177
+          "predicted_count": 187
         }
       },
       "confusion": {
         "negative": {
-          "negative": 32,
-          "neutral": 1,
-          "positive": 1
+          "negative": 30,
+          "neutral": 0,
+          "positive": 4
         },
         "neutral": {
-          "negative": 3,
-          "neutral": 254,
-          "positive": 3
+          "negative": 4,
+          "neutral": 234,
+          "positive": 22
         },
         "positive": {
-          "negative": 1,
-          "neutral": 11,
-          "positive": 173
+          "negative": 9,
+          "neutral": 15,
+          "positive": 161
         }
       },
       "latency_ms": {
-        "mean": 20.074282672232627,
-        "median": 15.12791875001085,
-        "p95": 55.83719999998493
+        "mean": 15.973083507294836,
+        "median": 14.690918750034143,
+        "p95": 22.320343749925087
       },
       "errors": [
         {
-          "pair_id": "ttphong-03201",
-          "text": "CẬP NHẬT 5-Chủ tịch Barclays McFarlane sa thải CEO để đẩy nhanh thay đổi chiến lược",
-          "gold_label": "negative",
-          "predicted_label": "neutral"
-        },
-        {
-          "pair_id": "ttphong-04870",
-          "text": "$FB từ chối mức CAO có thể bán khống... tại 109",
+          "pair_id": "ttphong-01219",
+          "text": "$XLF http://stks.co/1KJ9 Đã bật tăng khỏi vùng mua mục tiêu, đã mua $skf để phòng ngừa rủi ro. Theo dõi độ dốc đường trung bình động 50 ngày (50ma).",
           "gold_label": "negative",
           "predicted_label": "positive"
         },
@@ -524,20 +527,20 @@
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ttphong-00842",
-          "text": "MarketsBP thăng chức cho giám đốc mảng thượng nguồn lên làm phó giám đốc điều hành",
+          "pair_id": "ttphong-00072",
+          "text": "Atria đã chọn DeLight để thu hút người tiêu dùng trong độ tuổi 25-45 đến với dòng sản phẩm bữa ăn dùng lò vi sóng Atria Fresh của mình.",
           "gold_label": "neutral",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ttphong-01619",
-          "text": "$PLUG Đã đóng vị thế bán khống. Lợi nhuận nhỏ. Không quan tâm đến các quyền chọn hết hạn mà không có giá trị.",
+          "pair_id": "ttphong-00361",
+          "text": "Barclays bán đơn vị chỉ số chuẩn cho Bloomberg",
           "gold_label": "positive",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ttphong-00681",
-          "text": "Các khoản nắm giữ hiện tại thông qua quyền chọn - Mua (Long): $AAPL $V $GS $AET & Bán (Short): $VXX",
+          "pair_id": "ttphong-00198",
+          "text": "Công ty đã thiết lập một trạm cơ sở 3G ở độ cao khoảng 17.000 feet dưới chân núi Everest, cho phép những người leo núi tại đỉnh cao 29.035 feet có thể lướt Internet và thậm chí gửi video về những thành tích của họ.",
           "gold_label": "positive",
           "predicted_label": "neutral"
         }
@@ -572,7 +575,7 @@
       "runtime_versions": {
         "scikit-learn": "1.7.2"
       },
-      "prediction_sha256": "b6934a36c652886da39fd27edcfa9177ece88d41b93bd3072b3e15cebd4cc096",
+      "prediction_sha256": "58089c48c738d7d912b560291876307570df1c71e9514b5ff1092deada32e63e",
       "result_type": "held-out",
       "sample_count": 479,
       "accuracy": 0.8204592901878914,
@@ -618,9 +621,9 @@
         }
       },
       "latency_ms": {
-        "mean": 0.04018747390517714,
-        "median": 0.03973125001266453,
-        "p95": 0.04684999998971762
+        "mean": 0.042932567854006266,
+        "median": 0.04139375005252077,
+        "p95": 0.053837500104236824
       },
       "errors": [
         {

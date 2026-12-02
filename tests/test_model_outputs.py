@@ -7,7 +7,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 from evaluation.models import MODEL_LANGUAGES, run_predictions, write_parallel_example
-from evaluation.models.runners import LABELS, _predict_test, _sentiment_labels, decode_jsonl
+from evaluation.models.runners import (
+    LABELS,
+    _held_out_eligibility,
+    _predict_test,
+    _sentiment_labels,
+    decode_jsonl,
+)
 
 
 def _write_jsonl(path, rows):
@@ -175,6 +181,31 @@ class ModelOutputTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "explicit three-class sentiment mapping"):
             _sentiment_labels({0: "LABEL_0", 1: "LABEL_1", 2: "LABEL_2"})
+
+    def test_training_manifest_verifies_held_out_eligibility_only_for_matching_split(self):
+        manifest = {
+            "model": "finbert",
+            "language": "en",
+            "base_model": "yiyanghkust/finbert-pretrain",
+            "split_sha256": "abc123def456",
+            "trained_splits": ["train"],
+            "selection_splits": ["validation"],
+            "held_out_splits": ["test"],
+            "train_count": 3842,
+            "validation_count": 479,
+        }
+        verified = _held_out_eligibility(manifest, "finbert", "en", "abc123def456")
+        self.assertTrue(verified["held_out_eligible"])
+        self.assertEqual(verified["training_overlap_status"], "excluded_by_design")
+        self.assertEqual(verified["base_model"], "yiyanghkust/finbert-pretrain")
+
+        mismatched = _held_out_eligibility(manifest, "finbert", "en", "different_hash")
+        self.assertFalse(mismatched["held_out_eligible"])
+        self.assertEqual(mismatched["training_overlap_status"], "unknown")
+
+        leaked = _held_out_eligibility({**manifest, "trained_splits": ["train", "test"]}, "finbert", "en", "abc123def456")
+        self.assertFalse(leaked["held_out_eligible"])
+        self.assertEqual(leaked["training_overlap_status"], "unknown")
 
 
 if __name__ == "__main__":

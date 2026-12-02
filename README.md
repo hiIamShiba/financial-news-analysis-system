@@ -32,26 +32,26 @@ For detailed module responsibilities, ChromaDB indexing, and GPU/live-mode setup
 
 The news dashboard classifies English articles with **FinBERT**. Separately, the benchmark below compares English classifiers against a Vietnamese **PhoBERT** track built to test whether LLM-translated data can train a Vietnamese financial sentiment model.
 
-Evaluation runs on **4,800 conflict-free English–Vietnamese sentence pairs** (`3,842` train / `479` validation / `479` test) from the aligned Financial Sentiment block (`raw/ttphong`). Each row reports metrics on 479 test sentences in the indicated language:
+All five models are evaluated strictly **held-out** on **4,800 conflict-free English–Vietnamese sentence pairs** (`3,842` train / `479` validation / `479` test) published at [PhongTuThe/bilingual-financial-sentiment](https://huggingface.co/datasets/PhongTuThe/bilingual-financial-sentiment). Each transformer was fine-tuned from scratch on `train`, selected on `validation` by macro-F1 (without touching `test`), and verified against the exact split SHA-256 via `training_manifest.json`. Each row reports metrics on 479 held-out test sentences in the indicated language:
 
-| Model | Test language | Evaluation | Macro-F1 | Accuracy | P95 ms (CPU) |
-| --- | --- | --- | ---: | ---: | ---: |
-| TF-IDF + logistic regression | English | Held-out | 0.7230 | 0.7808 | 0.037 |
-| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.7758 | 0.8205 | 0.047 |
-| FinBERT | English | Diagnostic | 0.9099 | 0.9457 | 53.998 |
-| RoBERTa | English | Diagnostic | 0.9157 | 0.9374 | 47.711 |
-| PhoBERT | Translated Vietnamese | Diagnostic | 0.9453 | 0.9582 | 55.837 |
+| Model | Base checkpoint | Test language | Evaluation | Macro-F1 | Accuracy | P95 ms (CPU) |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| TF-IDF + logistic regression | — | English | Held-out | 0.7230 | 0.7808 | 0.039 |
+| TF-IDF + logistic regression | — | Translated Vietnamese | Held-out | 0.7758 | 0.8205 | 0.054 |
+| FinBERT | `yiyanghkust/finbert-pretrain` | English | Held-out | 0.7839 | 0.8413 | 20.501 |
+| RoBERTa | `roberta-base` | English | Held-out | 0.8129 | 0.8539 | 22.969 |
+| PhoBERT | `vinai/phobert-base` | Translated Vietnamese | Held-out | 0.8548 | 0.8873 | 22.320 |
 
-Held-out TF-IDF scores confirm strong learnable sentiment signal in both English and translated Vietnamese. Because the original notebook train/test splits are absent from Git, the published transformer checkpoints likely saw rows from this replacement test split during training and are reported as **diagnostic** rather than held-out generalization. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for dataset audit findings, error analysis, and reproduction steps, or inspect [evaluation/reporting/results.json](evaluation/reporting/results.json).
+Every transformer outperforms its language's TF-IDF baseline by **+6.1 to +9.0 macro-F1 points**. Note that FinBERT is initialized from `yiyanghkust/finbert-pretrain` (financial-domain pretraining only, without prior Financial PhraseBank sentiment fine-tuning) so all three transformers are leak-free on this split. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for dataset audit findings, training hyperparameters, error analysis, and reproduction steps, or inspect [evaluation/reporting/results.json](evaluation/reporting/results.json).
 
 ### Published Models & Dataset
 
 | Resource | Role | Hugging Face |
 | --- | --- | --- |
-| Bilingual Financial Sentiment Dataset | Parallel EN–VI training & benchmark source | [finance-sentiment/financial-phrase-sentiment](https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment) |
-| FinBERT (English) | Deployed news sentiment classifier | [finance-sentiment/finetuned-FinBERT-sentiment-classification](https://huggingface.co/finance-sentiment/finetuned-FinBERT-sentiment-classification) |
-| RoBERTa (English) | English transformer comparison | [finance-sentiment/roberta-financial-sentiment](https://huggingface.co/finance-sentiment/roberta-financial-sentiment) |
-| PhoBERT (Vietnamese) | Translation-augmented Vietnamese experiment | [finance-sentiment/phobert-vfa-sentiment](https://huggingface.co/finance-sentiment/phobert-vfa-sentiment) |
+| Bilingual Financial Sentiment Splits | Leak-free EN–VI train/val/test splits (`seed=42`) | [PhongTuThe/bilingual-financial-sentiment](https://huggingface.co/datasets/PhongTuThe/bilingual-financial-sentiment) |
+| FinBERT (English) | Leak-free fine-tuned financial BERT | [PhongTuThe/finbert-financial-sentiment](https://huggingface.co/PhongTuThe/finbert-financial-sentiment) |
+| RoBERTa (English) | Highest-scoring English transformer | [PhongTuThe/roberta-financial-sentiment](https://huggingface.co/PhongTuThe/roberta-financial-sentiment) |
+| PhoBERT (Vietnamese) | Translation-augmented Vietnamese experiment | [PhongTuThe/phobert-financial-sentiment](https://huggingface.co/PhongTuThe/phobert-financial-sentiment) |
 
 ## Quickstart
 

@@ -55,7 +55,7 @@ Live analysis combines historical news retrieval with real-time market data and 
 ### 4. Translation Augmentation & Evaluation (`src/augmentation/`, `evaluation/`, `notebooks/`)
 
 - **`src/augmentation/translate.py`**: Translates English financial sentences (`source.json`) into Vietnamese via the Gemini API while preserving sentiment labels, saving periodic checkpoints.
-- **`evaluation/`**: Reproducible single-command benchmark (`python -m evaluation.run`) that downloads checksum-verified source files, constructs leak-free paired splits (`prepare.py`), trains held-out TF-IDF baselines and evaluates revision-pinned transformer checkpoints (`runners.py`), and exports full metrics, confusion matrices, per-batch timings, and representative errors (`reporting/`). See [BENCHMARKS.md](BENCHMARKS.md) and [evaluation/data/README.md](../evaluation/data/README.md).
+- **`evaluation/`**: Reproducible leak-free training (`python -m evaluation.train`) and single-command held-out benchmark (`python -m evaluation.run`) that downloads checksum-verified source files, constructs leak-free paired splits (`prepare.py`), trains held-out TF-IDF baselines and evaluates revision-pinned transformer checkpoints verified via `training_manifest.json` (`runners.py`), and exports full metrics, confusion matrices, per-batch timings, and representative errors (`reporting/`). See [BENCHMARKS.md](BENCHMARKS.md) and [evaluation/data/README.md](../evaluation/data/README.md).
 - **`notebooks/`**: Original Colab/Kaggle training notebooks for the TF-IDF baseline, FinBERT, RoBERTa, and PhoBERT checkpoints.
 
 ## Full & GPU Environment Setup

@@ -12,11 +12,11 @@ class SentimentModelManager:
         print(f"--- Đang khởi động Model trên thiết bị: {self.device} ---")
 
         if language == "vi":
-            # Model tiếng Việt: PhoBERT-VFA
-            self.model_name = "kytrungchauwork/phobert-vfa-sentiment"
+            # Model tiếng Việt: PhoBERT
+            self.model_name = "PhongTuThe/phobert-financial-sentiment"
         else:
             # Model tiếng Anh: FinBERT
-            self.model_name = "finance-sentiment/finetuned-FinBERT-sentiment-classification"
+            self.model_name = "PhongTuThe/finbert-financial-sentiment"
 
         self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
 

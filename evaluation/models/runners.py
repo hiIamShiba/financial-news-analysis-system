@@ -18,16 +18,16 @@ MODEL_LANGUAGES = {
 }
 CHECKPOINTS = {
     "finbert": (
-        "finance-sentiment/finetuned-FinBERT-sentiment-classification",
-        "fbadeaac35da2a89fea66785953bfeb84a7dc694",
+        "PhongTuThe/finbert-financial-sentiment",
+        "5d87bdaec1c997dd8d8feb0750343191b06131af",
     ),
     "roberta": (
-        "finance-sentiment/roberta-financial-sentiment",
-        "032ba68df2baa9f01120aa7457b790335847a317",
+        "PhongTuThe/roberta-financial-sentiment",
+        "9e2d5d97c89a0e4d3bd8aedfcef436f4dafbbcef",
     ),
     "phobert": (
-        "finance-sentiment/phobert-vfa-sentiment",
-        "5568320ec9ab0417034efc0b9a9a467846ba80ac",
+        "PhongTuThe/phobert-financial-sentiment",
+        "6b5b71c511d5e6de7ba9d9ca1b153b403ff46f8d",
     ),
 }
 LABELS = frozenset({"negative", "neutral", "positive"})
@@ -140,6 +140,62 @@ def _sentiment_labels(id2label: dict) -> dict:
     return labels
 
 
+def _load_training_manifest(
+    repository: str, revision: str, local_files_only: bool, path: Path | None
+) -> dict | None:
+    if path is not None:
+        manifest_file = path / "training_manifest.json"
+        if not manifest_file.is_file():
+            return None
+        return json.loads(manifest_file.read_text(encoding="utf-8"))
+    try:
+        from huggingface_hub import hf_hub_download
+
+        downloaded = hf_hub_download(
+            repo_id=repository,
+            filename="training_manifest.json",
+            revision=revision,
+            local_files_only=local_files_only,
+        )
+        return json.loads(Path(downloaded).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _held_out_eligibility(
+    manifest: dict | None, name: str, language: str, split_hash: str
+) -> dict:
+    if (
+        isinstance(manifest, dict)
+        and manifest.get("model") == name
+        and manifest.get("language") == language
+        and manifest.get("split_sha256") == split_hash
+        and manifest.get("trained_splits") == ["train"]
+        and manifest.get("selection_splits") == ["validation"]
+        and "test" in (manifest.get("held_out_splits") or [])
+    ):
+        result = {
+            "held_out_eligible": True,
+            "training_overlap_status": "excluded_by_design",
+            "eligibility_reason": (
+                f"Verified via training_manifest.json: trained on train ({manifest.get('train_count')}) "
+                f"and selected on validation ({manifest.get('validation_count')}) for split "
+                f"{split_hash[:12]}; test split was never loaded during training."
+            ),
+        }
+        if manifest.get("base_model"):
+            result["base_model"] = manifest["base_model"]
+        return result
+    return {
+        "held_out_eligible": False,
+        "training_overlap_status": "unknown",
+        "eligibility_reason": (
+            "The checkpoint's original training and model-selection examples are "
+            "unavailable, so overlap with the replacement test split is unverified."
+        ),
+    }
+
+
 def _load_transformer(name: str, device_name: str, local_files_only: bool, path: Path | None) -> tuple:
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -186,6 +242,7 @@ def _load_transformer(name: str, device_name: str, local_files_only: bool, path:
     runtime_versions = {package: version(package) for package in ("torch", "transformers")}
     if segment is not None:
         runtime_versions["pyvi"] = version("pyvi")
+    manifest = _load_training_manifest(repository, revision, local_files_only, path)
     details = {
         "repository": repository if path is None else None,
         "revision": revision,
@@ -197,6 +254,7 @@ def _load_transformer(name: str, device_name: str, local_files_only: bool, path:
             "The checkpoint's original training and model-selection examples are "
             "unavailable, so overlap with the replacement test split is unverified."
         ),
+        "_training_manifest": manifest,
         "id2label": labels,
         "max_length": MAX_LENGTH,
         "word_segmentation": "pyvi.ViTokenizer.tokenize" if segment is not None else None,
@@ -297,6 +355,10 @@ def run_predictions(
                 predict, details, synchronize = _load_transformer(
                     name, device, local_files_only, paths.get(name)
                 )
+                details = dict(details)
+                training_manifest = details.pop("_training_manifest", None)
+                if training_manifest is not None:
+                    details.update(_held_out_eligibility(training_manifest, name, language, split_hash))
             predictions.extend(_predict_test(name, test, batch_size, predict, synchronize))
             model_metadata.append({
                 "model": name,

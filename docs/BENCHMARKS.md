@@ -2,19 +2,21 @@
 
 ## Measured results
 
-Each row covers 479 test sentences in one language from the aligned `raw/ttphong` Financial Sentiment block. Two full CPU runs produced identical confusion matrices. The figures below use the second run. Times are amortized milliseconds per example within a batch of 16.
+Each row covers 479 held-out test sentences in one language from the aligned `raw/ttphong` Financial Sentiment block (published as leak-free splits at [PhongTuThe/bilingual-financial-sentiment](https://huggingface.co/datasets/PhongTuThe/bilingual-financial-sentiment)). Two full CPU runs produced identical confusion matrices. The figures below use the second run. Times are amortized milliseconds per example within a batch of 16.
 
-| Model | Language | Evidence | Macro-F1 | Accuracy | P95 ms |
-| --- | --- | --- | ---: | ---: | ---: |
-| TF-IDF + logistic regression | English | Held-out | 0.7230 | 0.7808 | 0.037 |
-| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.7758 | 0.8205 | 0.047 |
-| FinBERT | English | Diagnostic | 0.9099 | 0.9457 | 53.998 |
-| RoBERTa | English | Diagnostic | 0.9157 | 0.9374 | 47.711 |
-| PhoBERT | Translated Vietnamese | Diagnostic | 0.9453 | 0.9582 | 55.837 |
+| Model | Base checkpoint | Language | Evidence | Macro-F1 | Accuracy | P95 ms |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| TF-IDF + logistic regression | — | English | Held-out | 0.7230 | 0.7808 | 0.039 |
+| TF-IDF + logistic regression | — | Translated Vietnamese | Held-out | 0.7758 | 0.8205 | 0.054 |
+| FinBERT | `yiyanghkust/finbert-pretrain` | English | Held-out | 0.7839 | 0.8413 | 20.501 |
+| RoBERTa | `roberta-base` | English | Held-out | 0.8129 | 0.8539 | 22.969 |
+| PhoBERT | `vinai/phobert-base` | Translated Vietnamese | Held-out | 0.8548 | 0.8873 | 22.320 |
 
-Both held-out TF-IDF baselines confirm strong learnable sentiment signal in the aligned `raw/ttphong` pairs (0.7230 English and 0.7758 Translated Vietnamese macro-F1), showing that translation preserved sentiment polarity on this corpus. The three transformer checkpoints score 0.91–0.95 macro-F1 on this replacement test split, but because the original notebook train/test splits are unavailable in Git and `raw/ttphong` was part of the merged training corpus, those transformer scores are **diagnostic only** and likely inflated by training-set overlap. Representative disagreements highlight genuine financial-NLP ambiguities: on `ttphong-00714` (`$TRIP maintains Neutral rating at JP Morgan- PT cut $61 from $66`), the gold label is `neutral`, while FinBERT, RoBERTa, PhoBERT, and Vietnamese TF-IDF all predicted `negative` due to the price-target cut; on `ttphong-01619` (`$PLUG Closed short position. Small gain. Not interested in options expiring worthless`), RoBERTa and PhoBERT misread short-selling jargon as `negative`. [Full results](../evaluation/reporting/results.json)
+All five models qualify as **held-out**: each TF-IDF classifier is fitted strictly on the 3,842 training rows, and each transformer was fine-tuned via [evaluation/train.py](../evaluation/train.py) on `train` (3,842 rows) with early stopping and model selection strictly on `validation` (479 rows) using balanced class weights, never loading `test`. Every transformer checkpoint embeds a `training_manifest.json` recording the exact `split_sha256` (`58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a`), which [evaluation/models/runners.py](../evaluation/models/runners.py) verifies at evaluation time.
 
-FinBERT remains the deployed English classifier for the 33,178-article English news corpus. RoBERTa scored slightly higher on diagnostic macro-F1, while FinBERT had higher diagnostic accuracy; unknown checkpoint overlap prevents a generalization-based choice between them. The Vietnamese PhoBERT track is not used on the English news dashboard—it was designed specifically to test whether LLM-translated data can train a Vietnamese financial sentiment model. Evaluating PhoBERT on native Vietnamese reporting still requires a separately labeled native Vietnamese test set.
+Every transformer beats its language's TF-IDF baseline by +6.1 to +9.0 macro-F1 points. On English, RoBERTa leads FinBERT on held-out macro-F1 (0.8129 vs. 0.7839) and accuracy (0.8539 vs. 0.8413), largely due to stronger minority-class (`negative`) precision/recall (0.7126 vs. 0.6444 negative F1). Both translated-Vietnamese models score higher than their English counterparts (+0.0528 for TF-IDF; +0.0419 for PhoBERT vs. RoBERTa), likely because LLM translation normalized noisy English ticker/Twitter phrasing into more regular Vietnamese while keeping labels fixed. Representative errors capture genuine financial-NLP ambiguities: on `ttphong-00714` (`$TRIP maintains Neutral rating at JP Morgan- PT cut $61 from $66`), the gold label is `neutral`, while FinBERT, RoBERTa, PhoBERT, and Vietnamese TF-IDF all predicted `negative` due to the price-target cut; on `ttphong-00198` (a neutral-sounding press release about a 3G base station at Mount Everest labeled `positive`), every model predicted `neutral`. [Full results](../evaluation/reporting/results.json)
+
+FinBERT powers the offline historical snapshot and live English pipeline (`src/app/model_manager.py` now points to `PhongTuThe/finbert-financial-sentiment` and `PhongTuThe/phobert-financial-sentiment`), while RoBERTa is a strong drop-in English alternative based on the held-out scores above. The Vietnamese PhoBERT track tests whether LLM-translated data can train a Vietnamese financial sentiment model; deploying PhoBERT on native Vietnamese reporting still requires a separately labeled native Vietnamese test set.
 
 ## Reproduce
 
@@ -24,7 +26,15 @@ Run from the repository root with Python 3.10 or newer. Install the benchmark ru
 python -m pip install scikit-learn==1.7.2 torch==2.8.0 transformers==4.46.3 pyvi==0.1.1 sentencepiece==0.2.1
 ```
 
-One command prepares the split, fits TF-IDF/logistic regression for each language, runs FinBERT and RoBERTa on English and PhoBERT on Vietnamese, and writes the reports.
+To re-train all three leak-free checkpoints from scratch (requires `accelerate==1.1.1` and a CUDA GPU; ~10 minutes on an RTX 3060 12 GB):
+
+```sh
+python -m evaluation.train --output-dir build/train_run --source-dir evaluation/data/.source-cache
+```
+
+Add `--push-to-hub` (with a Hugging Face write token) to publish the dataset splits and checkpoints to your Hugging Face namespace.
+
+One command prepares the split, fits TF-IDF/logistic regression for each language, evaluates the revision-pinned `PhongTuThe/*` FinBERT, RoBERTa, and PhoBERT checkpoints, and writes the reports:
 
 ```sh
 python -m evaluation.run --example evaluation/examples/parallel.json
@@ -58,4 +68,4 @@ Macro-F1 gives equal weight to the F1 of each of the three classes. Per-class pr
 
 Timing begins after one warm-up batch and includes preprocessing, inference, and label decoding. Each prediction inherits the measured wall-clock time for its batch divided by the number of predictions in that batch. The report gives the mean, median, and nearest-rank 95th percentile of these per-row values. Loading, fitting, and writing outputs are outside the timing window. Batch averages characterize throughput at the measured batch size. For single-example timing, use `--batch-size 1`.
 
-TF-IDF is trained on the designated training split and qualifies for held-out claims. The published FinBERT, RoBERTa, and PhoBERT checkpoints have unresolved training and model-selection overlap with the replacement test split. The English checkpoint matches the app's FinBERT repository. The model manager also has a Vietnamese loader under a different repository ID from the evaluated PhoBERT checkpoint. [Model manager](../src/app/model_manager.py)
+TF-IDF is trained on the designated training split and qualifies for held-out claims. Transformer checkpoints qualify as `held-out` only when their `training_manifest.json` matches the active `split_sha256` and confirms training on `train`, model selection on `validation`, and exclusion of `test`; otherwise they are automatically downgraded to `diagnostic`. All three `PhongTuThe/*` checkpoints evaluated here pass this verification (`excluded_by_design`). The live app model manager points to `PhongTuThe/finbert-financial-sentiment` (English) and `PhongTuThe/phobert-financial-sentiment` (Vietnamese). [Model manager](../src/app/model_manager.py)
