@@ -66,13 +66,28 @@ class EvaluationSplitsTests(unittest.TestCase):
             self.assertEqual(provenance["rows_sha256"], hashlib.sha256(rows).hexdigest())
             self._assert_integrity(rows, provenance["split_counts"])
 
+    def test_extracts_aligned_ttphong_slices_and_rejects_wrong_lengths(self):
+        en_rows = [source_row(f"en-{i}") for i in range(prepare.INPUTS["en"]["source_count"])]
+        vi_rows = [source_row(f"vi-{i}") for i in range(prepare.INPUTS["vi"]["source_count"])]
+        en_aligned = prepare._extract_aligned_slice("en", en_rows, "en_dataset.json")
+        vi_aligned = prepare._extract_aligned_slice("vi", vi_rows, "vi_dataset.json")
+        self.assertEqual(len(en_aligned), prepare.PAIR_COUNT)
+        self.assertEqual(len(vi_aligned), prepare.PAIR_COUNT)
+        self.assertEqual(en_aligned[0]["Sentence"], "en-0")
+        self.assertEqual(en_aligned[prepare.EN_PREFIX_END - 1]["Sentence"], f"en-{prepare.EN_PREFIX_END - 1}")
+        self.assertEqual(en_aligned[prepare.EN_PREFIX_END]["Sentence"], f"en-{prepare.EN_SUFFIX_START}")
+        self.assertEqual(en_aligned[-1]["Sentence"], f"en-{prepare.INPUTS['en']['source_count'] - 1}")
+        self.assertEqual(vi_aligned[-1]["Sentence"], f"vi-{prepare.PAIR_COUNT - 1}")
+        with self.assertRaisesRegex(ValueError, "must contain exactly"):
+            prepare._extract_aligned_slice("en", en_rows[:-1], "en_dataset.json")
+
     def test_explicit_source_directory_never_downloads_and_checks_hash(self):
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
             with patch.object(prepare, "urlopen") as fetch:
                 with self.assertRaises(FileNotFoundError):
                     prepare.prepare_dataset(directory / "out", source_dir=directory)
-                (directory / "eng_dataset.json").write_text("[]", encoding="utf-8")
+                (directory / "en_dataset.json").write_text("[]", encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "does not match the pinned SHA-256"):
                     prepare.prepare_dataset(directory / "out", source_dir=directory)
                 fetch.assert_not_called()

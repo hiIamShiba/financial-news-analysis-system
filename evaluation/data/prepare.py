@@ -13,20 +13,28 @@ from urllib.request import urlopen
 
 DATASET = "finance-sentiment/financial-phrase-sentiment"
 REVISION = "7e1c64281eb867f817116a7db7b9363bce9e9425"
-UPLOAD_REVISION = "73a320b8f2c05c4048138da2bbc172d56b3701c9"
+UPLOAD_REVISION = "39cf6cdaa22a809caadb36fbcabdecbdd6a3402a"
 HUB_URL = f"https://huggingface.co/datasets/{DATASET}"
 DEFAULT_SOURCE_DIR = Path(__file__).resolve().parent / ".source-cache"
 INPUTS = {
     "en": {
-        "path": "raw/ndanh/eng_dataset.json",
-        "sha256": "ce4b07bb8abfa6970f5f2454535dbb955a3c21d339fa034e15b7eeb0c5df3cb4",
+        "path": "raw/ttphong/en_dataset.json",
+        "sha256": "dd042a9478ecaf69aaa37d7b4e2bd3f69840e24b2b0500a7bc0b33990a469832",
+        "source_count": 17_773,
     },
     "vi": {
-        "path": "raw/ndanh/vie_dataset.json",
-        "sha256": "aec10489da8afdf9deb1d10824c562a69f43227b7c4a8f0924e7e0c5f230f9a1",
+        "path": "raw/ttphong/vi_dataset.json",
+        "sha256": "aff242a29561959bc22a8a4cdba7bf2ad0fd132d1777d68b92405cf1caf509e6",
+        "source_count": 17_683,
     },
 }
-PAIR_COUNT = 10_038
+# raw/ttphong combines the 5,842-row Financial Sentiment block with an 11,931-row
+# Twitter block (src/augmentation/source.json). In the English file the Twitter
+# block sits at indices [4050:15981]; in the Vietnamese file it follows the full
+# 5,842-row Financial Sentiment block at [5842:] and has 90 dropped rows.
+EN_PREFIX_END = 4_050
+EN_SUFFIX_START = 15_981
+PAIR_COUNT = 5_842
 LABELS = ("negative", "neutral", "positive")
 SPLITS = ("train", "validation", "test")
 
@@ -40,12 +48,25 @@ class Pair:
 
     @property
     def pair_id(self) -> str:
-        return f"ndanh-{self.source_index:05d}"
+        return f"ttphong-{self.source_index:05d}"
 
 
 def _check_digest(data: bytes, expected: str, source: str) -> None:
     if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError(f"{source} does not match the pinned SHA-256")
+
+
+def _extract_aligned_slice(language: str, rows: list[dict], source: str) -> list[dict]:
+    expected_count = INPUTS[language]["source_count"]
+    if not isinstance(rows, list) or len(rows) != expected_count:
+        raise ValueError(f"{source} must contain exactly {expected_count} rows")
+    if language == "en":
+        aligned = rows[:EN_PREFIX_END] + rows[EN_SUFFIX_START:]
+    else:
+        aligned = rows[:PAIR_COUNT]
+    if len(aligned) != PAIR_COUNT:
+        raise ValueError(f"{source} aligned slice must contain exactly {PAIR_COUNT} rows")
+    return aligned
 
 
 def _load_source(source_dir: Path, language: str, *, download: bool) -> list[dict]:
@@ -68,9 +89,7 @@ def _load_source(source_dir: Path, language: str, *, download: bool) -> list[dic
             temporary_path.unlink(missing_ok=True)
     _check_digest(data, spec["sha256"], str(path))
     rows = json.loads(data.decode("utf-8-sig"))
-    if not isinstance(rows, list) or len(rows) != PAIR_COUNT:
-        raise ValueError(f"{path} must contain exactly {PAIR_COUNT} rows")
-    return rows
+    return _extract_aligned_slice(language, rows, str(path))
 
 
 def _parse_pairs(english: list[dict], vietnamese: list[dict]) -> list[Pair]:
@@ -199,19 +218,29 @@ def prepare_dataset(
             "inputs": INPUTS,
             "paired_upload_revision": UPLOAD_REVISION,
             "languages": {
-                "en": "Published English source text. Original text collection method is undocumented.",
-                "vi": "Published translations of the English source. Translation method for this subset is undocumented.",
+                "en": (
+                    "Published English financial sentences from the 5,842-row Financial Sentiment "
+                    "block in raw/ttphong (Financial PhraseBank and FiQA headlines)."
+                ),
+                "vi": (
+                    "LLM-translated Vietnamese sentences paired with the English source. "
+                    "Evaluates translation-augmented training rather than native Vietnamese reporting."
+                ),
             },
             "pairing": (
-                "Same zero-based row position in the two files uploaded together. "
-                "All labels agree and translation spot checks support alignment. "
-                "The upstream files contain no pair IDs."
+                "Exact positional alignment of the 5,842-row Financial Sentiment block inside "
+                "raw/ttphong: English indices [0:4050] + [15981:17773] paired with Vietnamese "
+                "indices [0:5842]. All 5,842 sentiment labels agree in order and spot checks "
+                "across the range confirm translation alignment. The separate 11,931-row Twitter "
+                "block (English [4050:15981], Vietnamese [5842:]) is excluded because 90 translated "
+                "rows were dropped during batch translation. raw/ndanh is excluded because its "
+                "labels are near-random across sentiment words."
             ),
             "label_origin": "Sentiment strings published with each source row.",
         },
         "method": {
-            "version": 1,
-            "pair_id": "ndanh- followed by the zero-padded zero-based source row index",
+            "version": 2,
+            "pair_id": "ttphong- followed by the zero-padded zero-based index in the aligned 5,842-row block",
             "duplicate_handling": (
                 "Connect pairs sharing NFKC-normalized, casefolded, whitespace-collapsed "
                 "text in either language. Retain the first source pair in each same-label "

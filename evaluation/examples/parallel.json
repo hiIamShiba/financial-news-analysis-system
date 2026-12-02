@@ -1,16 +1,16 @@
 [
   {
     "language": "en",
-    "text": "Stocks: Microsoft, Facebook, Google, and Microsoft to earn double-digit earnings",
+    "text": "HUHTAMAKI OYJ STOCK EXCHANGE RELEASE , 16.9.2008 AT 13.32 Huhtamaki 's Capital Markets Day for institutional investors and analysts is held in Espoo , September 16 , 2008 starting at 13.30 pm Finnish time .",
     "model": "finbert",
     "revision": "fbadeaac35da2a89fea66785953bfeb84a7dc694",
-    "predicted_label": "positive"
+    "predicted_label": "neutral"
   },
   {
     "language": "vi",
-    "text": "Cổ phiếu: Microsoft, Facebook, Google và Microsoft dự kiến đạt mức tăng trưởng lợi nhuận hai con số",
+    "text": "THÔNG CÁO GIAO DỊCH CHỨNG KHOÁN CỦA HUHTAMAKI OYJ, 16.9.2008 LÚC 13.32 Ngày Thị trường Vốn của Huhtamaki dành cho các nhà đầu tư tổ chức và chuyên gia phân tích được tổ chức tại Espoo, ngày 16 tháng 9 năm 2008, bắt đầu lúc 13:30 chiều theo giờ Phần Lan.",
     "model": "phobert",
     "revision": "5568320ec9ab0417034efc0b9a9a467846ba80ac",
-    "predicted_label": "positive"
+    "predicted_label": "neutral"
   }
 ]

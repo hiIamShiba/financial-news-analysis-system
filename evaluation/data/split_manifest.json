@@ -6,49 +6,51 @@
     "hub_url": "https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment",
     "inputs": {
       "en": {
-        "path": "raw/ndanh/eng_dataset.json",
-        "sha256": "ce4b07bb8abfa6970f5f2454535dbb955a3c21d339fa034e15b7eeb0c5df3cb4"
+        "path": "raw/ttphong/en_dataset.json",
+        "sha256": "dd042a9478ecaf69aaa37d7b4e2bd3f69840e24b2b0500a7bc0b33990a469832",
+        "source_count": 17773
       },
       "vi": {
-        "path": "raw/ndanh/vie_dataset.json",
-        "sha256": "aec10489da8afdf9deb1d10824c562a69f43227b7c4a8f0924e7e0c5f230f9a1"
+        "path": "raw/ttphong/vi_dataset.json",
+        "sha256": "aff242a29561959bc22a8a4cdba7bf2ad0fd132d1777d68b92405cf1caf509e6",
+        "source_count": 17683
       }
     },
-    "paired_upload_revision": "73a320b8f2c05c4048138da2bbc172d56b3701c9",
+    "paired_upload_revision": "39cf6cdaa22a809caadb36fbcabdecbdd6a3402a",
     "languages": {
-      "en": "Published English source text. Original text collection method is undocumented.",
-      "vi": "Published translations of the English source. Translation method for this subset is undocumented."
+      "en": "Published English financial sentences from the 5,842-row Financial Sentiment block in raw/ttphong (Financial PhraseBank and FiQA headlines).",
+      "vi": "LLM-translated Vietnamese sentences paired with the English source. Evaluates translation-augmented training rather than native Vietnamese reporting."
     },
-    "pairing": "Same zero-based row position in the two files uploaded together. All labels agree and translation spot checks support alignment. The upstream files contain no pair IDs.",
+    "pairing": "Exact positional alignment of the 5,842-row Financial Sentiment block inside raw/ttphong: English indices [0:4050] + [15981:17773] paired with Vietnamese indices [0:5842]. All 5,842 sentiment labels agree in order and spot checks across the range confirm translation alignment. The separate 11,931-row Twitter block (English [4050:15981], Vietnamese [5842:]) is excluded because 90 translated rows were dropped during batch translation. raw/ndanh is excluded because its labels are near-random across sentiment words.",
     "label_origin": "Sentiment strings published with each source row."
   },
   "method": {
-    "version": 1,
-    "pair_id": "ndanh- followed by the zero-padded zero-based source row index",
+    "version": 2,
+    "pair_id": "ttphong- followed by the zero-padded zero-based index in the aligned 5,842-row block",
     "duplicate_handling": "Connect pairs sharing NFKC-normalized, casefolded, whitespace-collapsed text in either language. Retain the first source pair in each same-label component and discard all pairs in mixed-label components.",
     "partition": "Replacement split stratified by label. Rank each label by SHA-256 of seed:pair_id, then pair_id. Use the first floor(n/10) pairs for validation, the next floor(n/10) for test, and the rest for train. Validation and test each receive at least one pair per label."
   },
-  "source_pair_count": 10038,
+  "source_pair_count": 5842,
   "discarded_pair_counts": {
-    "conflicting_pairs": 179,
-    "duplicate_pairs": 21
+    "conflicting_pairs": 1028,
+    "duplicate_pairs": 14
   },
   "split_counts": {
     "train": {
-      "negative": 2636,
-      "neutral": 2616,
-      "positive": 2622
+      "negative": 278,
+      "neutral": 2084,
+      "positive": 1480
     },
     "validation": {
-      "negative": 329,
-      "neutral": 326,
-      "positive": 327
+      "negative": 34,
+      "neutral": 260,
+      "positive": 185
     },
     "test": {
-      "negative": 329,
-      "neutral": 326,
-      "positive": 327
+      "negative": 34,
+      "neutral": 260,
+      "positive": 185
     }
   },
-  "rows_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377"
+  "rows_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a"
 }

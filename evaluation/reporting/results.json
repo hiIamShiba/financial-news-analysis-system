@@ -8,51 +8,53 @@
       "hub_url": "https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment",
       "inputs": {
         "en": {
-          "path": "raw/ndanh/eng_dataset.json",
-          "sha256": "ce4b07bb8abfa6970f5f2454535dbb955a3c21d339fa034e15b7eeb0c5df3cb4"
+          "path": "raw/ttphong/en_dataset.json",
+          "sha256": "dd042a9478ecaf69aaa37d7b4e2bd3f69840e24b2b0500a7bc0b33990a469832",
+          "source_count": 17773
         },
         "vi": {
-          "path": "raw/ndanh/vie_dataset.json",
-          "sha256": "aec10489da8afdf9deb1d10824c562a69f43227b7c4a8f0924e7e0c5f230f9a1"
+          "path": "raw/ttphong/vi_dataset.json",
+          "sha256": "aff242a29561959bc22a8a4cdba7bf2ad0fd132d1777d68b92405cf1caf509e6",
+          "source_count": 17683
         }
       },
-      "paired_upload_revision": "73a320b8f2c05c4048138da2bbc172d56b3701c9",
+      "paired_upload_revision": "39cf6cdaa22a809caadb36fbcabdecbdd6a3402a",
       "languages": {
-        "en": "Published English source text. Original text collection method is undocumented.",
-        "vi": "Published translations of the English source. Translation method for this subset is undocumented."
+        "en": "Published English financial sentences from the 5,842-row Financial Sentiment block in raw/ttphong (Financial PhraseBank and FiQA headlines).",
+        "vi": "LLM-translated Vietnamese sentences paired with the English source. Evaluates translation-augmented training rather than native Vietnamese reporting."
       },
-      "pairing": "Same zero-based row position in the two files uploaded together. All labels agree and translation spot checks support alignment. The upstream files contain no pair IDs.",
+      "pairing": "Exact positional alignment of the 5,842-row Financial Sentiment block inside raw/ttphong: English indices [0:4050] + [15981:17773] paired with Vietnamese indices [0:5842]. All 5,842 sentiment labels agree in order and spot checks across the range confirm translation alignment. The separate 11,931-row Twitter block (English [4050:15981], Vietnamese [5842:]) is excluded because 90 translated rows were dropped during batch translation. raw/ndanh is excluded because its labels are near-random across sentiment words.",
       "label_origin": "Sentiment strings published with each source row."
     },
     "method": {
-      "version": 1,
-      "pair_id": "ndanh- followed by the zero-padded zero-based source row index",
+      "version": 2,
+      "pair_id": "ttphong- followed by the zero-padded zero-based index in the aligned 5,842-row block",
       "duplicate_handling": "Connect pairs sharing NFKC-normalized, casefolded, whitespace-collapsed text in either language. Retain the first source pair in each same-label component and discard all pairs in mixed-label components.",
       "partition": "Replacement split stratified by label. Rank each label by SHA-256 of seed:pair_id, then pair_id. Use the first floor(n/10) pairs for validation, the next floor(n/10) for test, and the rest for train. Validation and test each receive at least one pair per label."
     },
-    "source_pair_count": 10038,
+    "source_pair_count": 5842,
     "discarded_pair_counts": {
-      "conflicting_pairs": 179,
-      "duplicate_pairs": 21
+      "conflicting_pairs": 1028,
+      "duplicate_pairs": 14
     },
     "split_counts": {
       "train": {
-        "negative": 2636,
-        "neutral": 2616,
-        "positive": 2622
+        "negative": 278,
+        "neutral": 2084,
+        "positive": 1480
       },
       "validation": {
-        "negative": 329,
-        "neutral": 326,
-        "positive": 327
+        "negative": 34,
+        "neutral": 260,
+        "positive": 185
       },
       "test": {
-        "negative": 329,
-        "neutral": 326,
-        "positive": 327
+        "negative": 34,
+        "neutral": 260,
+        "positive": 185
       }
     },
-    "rows_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377"
+    "rows_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a"
   },
   "split": "test",
   "labels": [
@@ -69,19 +71,19 @@
   },
   "test_samples": {
     "en": {
-      "count": 982,
+      "count": 479,
       "label_counts": {
-        "negative": 329,
-        "neutral": 326,
-        "positive": 327
+        "negative": 34,
+        "neutral": 260,
+        "positive": 185
       }
     },
     "vi": {
-      "count": 982,
+      "count": 479,
       "label_counts": {
-        "negative": 329,
-        "neutral": 326,
-        "positive": 327
+        "negative": 34,
+        "neutral": 260,
+        "positive": 185
       }
     }
   },
@@ -91,7 +93,7 @@
       "language": "en",
       "batch_size": 16,
       "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
-      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
       "repository": "finance-sentiment/finetuned-FinBERT-sentiment-classification",
       "revision": "fbadeaac35da2a89fea66785953bfeb84a7dc694",
       "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
@@ -111,90 +113,90 @@
         "transformers": "4.46.3"
       },
       "torch_num_threads": 6,
-      "prediction_sha256": "004fd7e333de5545b7c5e20dcac7ab5cbae54588198c2cce65e9c9250e72f3fe",
+      "prediction_sha256": "1ec06ec4af2ff95d678140074c80da6765314723db07c1054da98b5abe63d603",
       "result_type": "diagnostic",
-      "sample_count": 982,
-      "accuracy": 0.4195519348268839,
-      "macro_f1": 0.37409174686591545,
+      "sample_count": 479,
+      "accuracy": 0.9457202505219207,
+      "macro_f1": 0.9099227256761503,
       "per_class": {
         "negative": {
-          "precision": 0.5679012345679012,
-          "recall": 0.1398176291793313,
-          "f1": 0.22439024390243903,
-          "support": 329,
-          "predicted_count": 81
+          "precision": 0.7692307692307693,
+          "recall": 0.8823529411764706,
+          "f1": 0.821917808219178,
+          "support": 34,
+          "predicted_count": 39
         },
         "neutral": {
-          "precision": 0.4855769230769231,
-          "recall": 0.3098159509202454,
-          "f1": 0.3782771535580524,
-          "support": 326,
-          "predicted_count": 208
+          "precision": 0.9653846153846154,
+          "recall": 0.9653846153846154,
+          "f1": 0.9653846153846154,
+          "support": 260,
+          "predicted_count": 260
         },
         "positive": {
-          "precision": 0.3823953823953824,
-          "recall": 0.8103975535168195,
-          "f1": 0.5196078431372549,
-          "support": 327,
-          "predicted_count": 693
+          "precision": 0.9555555555555556,
+          "recall": 0.9297297297297298,
+          "f1": 0.9424657534246575,
+          "support": 185,
+          "predicted_count": 180
         }
       },
       "confusion": {
         "negative": {
-          "negative": 46,
-          "neutral": 56,
-          "positive": 227
+          "negative": 30,
+          "neutral": 2,
+          "positive": 2
         },
         "neutral": {
-          "negative": 24,
-          "neutral": 101,
-          "positive": 201
+          "negative": 3,
+          "neutral": 251,
+          "positive": 6
         },
         "positive": {
-          "negative": 11,
-          "neutral": 51,
-          "positive": 265
+          "negative": 6,
+          "neutral": 7,
+          "positive": 172
         }
       },
       "latency_ms": {
-        "mean": 19.06159511201498,
-        "median": 12.736518749989045,
-        "p95": 39.35407500000565
+        "mean": 35.04623757828754,
+        "median": 37.878800000044066,
+        "p95": 53.99760624999317
       },
       "errors": [
         {
-          "pair_id": "ndanh-00477",
-          "text": "Microsoft earnings - Bloomberg",
+          "pair_id": "ttphong-03201",
+          "text": "UPDATE 5-Barclays Chairman McFarlane axes CEO to speed up strategic change",
           "gold_label": "negative",
           "predicted_label": "neutral"
         },
         {
-          "pair_id": "ndanh-00488",
-          "text": "New York Stock Exchange (NYSE): Salesforce.com - earnings in December",
+          "pair_id": "ttphong-01219",
+          "text": "$XLF http://stks.co/1KJ9 Bounced off target buy area, bought $skf as a hedge. watch 50ma's slope",
           "gold_label": "negative",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-01416",
-          "text": "Irreversible correction in US stocks after rally, but a little less than expected",
+          "pair_id": "ttphong-00714",
+          "text": "$TRIP maintains Neutral rating at JP Morgan- PT cut $61 from $66",
           "gold_label": "neutral",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00969",
-          "text": "Apple Inc. Earnings: Revenue up 95%",
+          "pair_id": "ttphong-00330",
+          "text": "MILAN ( AFX ) - The Italian shipping group Grimaldi has increased its stake in the Finnish company Finnlines to 35.4 pct from the 30.5 pct held in June , according to news agency ANSA .",
           "gold_label": "neutral",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-00215",
-          "text": "Apple's product plan may be a disaster.",
+          "pair_id": "ttphong-00550",
+          "text": "$AAPL Dips being bought up real quick. Higher lows fo sho",
           "gold_label": "positive",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00042",
-          "text": "AIG Earnings - Friday: Cisco Electronics earnings",
+          "pair_id": "ttphong-00198",
+          "text": "The company has established a 3G base station at about 17,000 feet at the foot of Mount Everest that will enable mountain climbers at the 29,035-foot summit to surf the Internet and even send videos of their exploits .",
           "gold_label": "positive",
           "predicted_label": "neutral"
         }
@@ -205,7 +207,7 @@
       "language": "en",
       "batch_size": 16,
       "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
-      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
       "repository": "finance-sentiment/roberta-financial-sentiment",
       "revision": "032ba68df2baa9f01120aa7457b790335847a317",
       "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
@@ -225,90 +227,84 @@
         "transformers": "4.46.3"
       },
       "torch_num_threads": 6,
-      "prediction_sha256": "1aa7da615c938efed56c2ddf06adeb24110f092b532d0d80982f2919cf13ec0a",
+      "prediction_sha256": "4329addfc5d90fbc94370513b1bc225981f8e082169bf2d18c29361a80e4a1cb",
       "result_type": "diagnostic",
-      "sample_count": 982,
-      "accuracy": 0.4134419551934827,
-      "macro_f1": 0.38365057910613204,
+      "sample_count": 479,
+      "accuracy": 0.9373695198329853,
+      "macro_f1": 0.915727783482516,
       "per_class": {
         "negative": {
-          "precision": 0.43478260869565216,
-          "recall": 0.3343465045592705,
-          "f1": 0.37800687285223367,
-          "support": 329,
-          "predicted_count": 253
+          "precision": 0.8,
+          "recall": 0.9411764705882353,
+          "f1": 0.8648648648648649,
+          "support": 34,
+          "predicted_count": 40
         },
         "neutral": {
-          "precision": 0.5959595959595959,
-          "recall": 0.18098159509202455,
-          "f1": 0.2776470588235294,
-          "support": 326,
-          "predicted_count": 99
+          "precision": 0.9368029739776952,
+          "recall": 0.9692307692307692,
+          "f1": 0.9527410207939508,
+          "support": 260,
+          "predicted_count": 269
         },
         "positive": {
-          "precision": 0.3761904761904762,
-          "recall": 0.7247706422018348,
-          "f1": 0.4952978056426332,
-          "support": 327,
-          "predicted_count": 630
+          "precision": 0.9705882352941176,
+          "recall": 0.8918918918918919,
+          "f1": 0.9295774647887324,
+          "support": 185,
+          "predicted_count": 170
         }
       },
       "confusion": {
         "negative": {
-          "negative": 110,
-          "neutral": 20,
-          "positive": 199
+          "negative": 32,
+          "neutral": 2,
+          "positive": 0
         },
         "neutral": {
-          "negative": 73,
-          "neutral": 59,
-          "positive": 194
+          "negative": 3,
+          "neutral": 252,
+          "positive": 5
         },
         "positive": {
-          "negative": 70,
-          "neutral": 20,
-          "positive": 237
+          "negative": 5,
+          "neutral": 15,
+          "positive": 165
         }
       },
       "latency_ms": {
-        "mean": 17.12411395112181,
-        "median": 9.502868749990512,
-        "p95": 41.132343750007294
+        "mean": 18.888036325682727,
+        "median": 15.001918749987908,
+        "p95": 47.71091250000836
       },
       "errors": [
         {
-          "pair_id": "ndanh-00807",
-          "text": "IPO: Apple IPO in China",
+          "pair_id": "ttphong-03171",
+          "text": "$SIGA Bid for Reargument Denied by Judge",
           "gold_label": "negative",
           "predicted_label": "neutral"
         },
         {
-          "pair_id": "ndanh-00477",
-          "text": "Microsoft earnings - Bloomberg",
-          "gold_label": "negative",
-          "predicted_label": "positive"
-        },
-        {
-          "pair_id": "ndanh-01222",
-          "text": "Apple announces a $10 billion layoff",
+          "pair_id": "ttphong-00714",
+          "text": "$TRIP maintains Neutral rating at JP Morgan- PT cut $61 from $66",
           "gold_label": "neutral",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00969",
-          "text": "Apple Inc. Earnings: Revenue up 95%",
+          "pair_id": "ttphong-00330",
+          "text": "MILAN ( AFX ) - The Italian shipping group Grimaldi has increased its stake in the Finnish company Finnlines to 35.4 pct from the 30.5 pct held in June , according to news agency ANSA .",
           "gold_label": "neutral",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-00076",
-          "text": "Intel, Verizon, Intel to merge",
+          "pair_id": "ttphong-01619",
+          "text": "$PLUG Closed short position. Small gain. Not interested in options expiring worthless",
           "gold_label": "positive",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00091",
-          "text": "The SEC's Intel Corp. is a part of a larger company - but with a lower stake in the company.",
+          "pair_id": "ttphong-00198",
+          "text": "The company has established a 3G base station at about 17,000 feet at the foot of Mount Everest that will enable mountain climbers at the 29,035-foot summit to surf the Internet and even send videos of their exploits .",
           "gold_label": "positive",
           "predicted_label": "neutral"
         }
@@ -319,14 +315,14 @@
       "language": "en",
       "batch_size": 16,
       "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
-      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
-      "revision": "sha256:70ebc8662b8a42cf371871d118787b9c03f2d36f0d2a3fbf74714c48971fea4c",
+      "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
+      "revision": "sha256:50fc3502d5514605a28547245acf589dd006f591c9b80cca583d7a80d6039005",
       "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
       "device": "cpu",
       "held_out_eligible": true,
       "training_overlap_status": "excluded_by_design",
       "eligibility_reason": "Fitted only to this language's designated training rows. Train/test pair IDs and normalized texts are disjoint.",
-      "training_count": 7874,
+      "training_count": 3842,
       "vectorizer": {
         "ngram_range": [
           1,
@@ -343,90 +339,90 @@
       "runtime_versions": {
         "scikit-learn": "1.7.2"
       },
-      "prediction_sha256": "a2f7ac82c3cd4e094ff2fbdb1b6b9662dadf23e2f48fa5463ea28382ee33b03e",
+      "prediction_sha256": "b6934a36c652886da39fd27edcfa9177ece88d41b93bd3072b3e15cebd4cc096",
       "result_type": "held-out",
-      "sample_count": 982,
-      "accuracy": 0.3167006109979633,
-      "macro_f1": 0.3164683890433895,
+      "sample_count": 479,
+      "accuracy": 0.7807933194154488,
+      "macro_f1": 0.7229727470760015,
       "per_class": {
         "negative": {
-          "precision": 0.3333333333333333,
-          "recall": 0.3404255319148936,
-          "f1": 0.3368421052631579,
-          "support": 329,
-          "predicted_count": 336
+          "precision": 0.55,
+          "recall": 0.6470588235294118,
+          "f1": 0.5945945945945946,
+          "support": 34,
+          "predicted_count": 40
         },
         "neutral": {
-          "precision": 0.2996845425867508,
-          "recall": 0.29141104294478526,
-          "f1": 0.2954898911353033,
-          "support": 326,
-          "predicted_count": 317
+          "precision": 0.8416988416988417,
+          "recall": 0.8384615384615385,
+          "f1": 0.8400770712909441,
+          "support": 260,
+          "predicted_count": 259
         },
         "positive": {
-          "precision": 0.3161094224924012,
-          "recall": 0.3180428134556575,
-          "f1": 0.3170731707317073,
-          "support": 327,
-          "predicted_count": 329
+          "precision": 0.7444444444444445,
+          "recall": 0.7243243243243244,
+          "f1": 0.7342465753424657,
+          "support": 185,
+          "predicted_count": 180
         }
       },
       "confusion": {
         "negative": {
-          "negative": 112,
-          "neutral": 117,
-          "positive": 100
+          "negative": 22,
+          "neutral": 3,
+          "positive": 9
         },
         "neutral": {
-          "negative": 106,
-          "neutral": 95,
-          "positive": 125
+          "negative": 5,
+          "neutral": 218,
+          "positive": 37
         },
         "positive": {
-          "negative": 118,
-          "neutral": 105,
-          "positive": 104
+          "negative": 13,
+          "neutral": 38,
+          "positive": 134
         }
       },
       "latency_ms": {
-        "mean": 0.025418329940205004,
-        "median": 0.02490625001883018,
-        "p95": 0.02856250000604632
+        "mean": 0.03216868475977441,
+        "median": 0.03208749996019833,
+        "p95": 0.03690625004537651
       },
       "errors": [
         {
-          "pair_id": "ndanh-00477",
-          "text": "Microsoft earnings - Bloomberg",
+          "pair_id": "ttphong-04107",
+          "text": "@TraceyRyniec not just energy, it's so broad. You will see it in WWG and Kaman as well. I'd be short $fast",
           "gold_label": "negative",
           "predicted_label": "neutral"
         },
         {
-          "pair_id": "ndanh-00484",
-          "text": "The Nvidia Technology Group reported an annual net loss of $1.5 billion for the year.",
+          "pair_id": "ttphong-00042",
+          "text": "InterContinental Hotels first-quarter global room revenue lags estimates",
           "gold_label": "negative",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-00969",
-          "text": "Apple Inc. Earnings: Revenue up 95%",
+          "pair_id": "ttphong-00274",
+          "text": "However short-term rentals are becoming more popular .",
           "gold_label": "neutral",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-01044",
-          "text": "Microsoft buys Microsoft for $420 billion",
+          "pair_id": "ttphong-00097",
+          "text": "- Moody 's said it gave P A1 long-term senior unsecured and P P-1 short-term debt ratings to Finnish lender Aktia Bank 's EUR1bn USD1 .4 bn euro medium-term note EMTN program of 25 March 2011 .",
           "gold_label": "neutral",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-00039",
-          "text": "Cisco makes earnings and a huge jump in revenue.",
+          "pair_id": "ttphong-00565",
+          "text": "Buffett's Berkshire builds Deere stake, dumps Exxon",
           "gold_label": "positive",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00001",
-          "text": "Stocks: Microsoft, Facebook, Google, and Microsoft to earn double-digit earnings",
+          "pair_id": "ttphong-00198",
+          "text": "The company has established a 3G base station at about 17,000 feet at the foot of Mount Everest that will enable mountain climbers at the 29,035-foot summit to surf the Internet and even send videos of their exploits .",
           "gold_label": "positive",
           "predicted_label": "neutral"
         }
@@ -437,7 +433,7 @@
       "language": "vi",
       "batch_size": 16,
       "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
-      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
+      "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
       "repository": "finance-sentiment/phobert-vfa-sentiment",
       "revision": "5568320ec9ab0417034efc0b9a9a467846ba80ac",
       "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
@@ -458,90 +454,90 @@
         "pyvi": "0.1.1"
       },
       "torch_num_threads": 6,
-      "prediction_sha256": "72e689951e3686e87141de8684d7dbea0336877ab916975fe448e6213e3fcb27",
+      "prediction_sha256": "f3db6adf90133e459b4be73e72f50db579057d2fc2c8a1919a34603614d7cad3",
       "result_type": "diagnostic",
-      "sample_count": 982,
-      "accuracy": 0.5173116089613035,
-      "macro_f1": 0.509321937303803,
+      "sample_count": 479,
+      "accuracy": 0.9582463465553236,
+      "macro_f1": 0.9452887623128995,
       "per_class": {
         "negative": {
-          "precision": 0.5370370370370371,
-          "recall": 0.5288753799392097,
-          "f1": 0.5329249617151608,
-          "support": 329,
-          "predicted_count": 324
+          "precision": 0.8888888888888888,
+          "recall": 0.9411764705882353,
+          "f1": 0.9142857142857143,
+          "support": 34,
+          "predicted_count": 36
         },
         "neutral": {
-          "precision": 0.6363636363636364,
-          "recall": 0.34355828220858897,
-          "f1": 0.44621513944223107,
-          "support": 326,
-          "predicted_count": 176
+          "precision": 0.9548872180451128,
+          "recall": 0.9769230769230769,
+          "f1": 0.9657794676806084,
+          "support": 260,
+          "predicted_count": 266
         },
         "positive": {
-          "precision": 0.4605809128630705,
-          "recall": 0.6788990825688074,
-          "f1": 0.5488257107540173,
-          "support": 327,
-          "predicted_count": 482
+          "precision": 0.9774011299435028,
+          "recall": 0.9351351351351351,
+          "f1": 0.9558011049723757,
+          "support": 185,
+          "predicted_count": 177
         }
       },
       "confusion": {
         "negative": {
-          "negative": 174,
-          "neutral": 36,
-          "positive": 119
+          "negative": 32,
+          "neutral": 1,
+          "positive": 1
         },
         "neutral": {
-          "negative": 73,
-          "neutral": 112,
-          "positive": 141
+          "negative": 3,
+          "neutral": 254,
+          "positive": 3
         },
         "positive": {
-          "negative": 77,
-          "neutral": 28,
-          "positive": 222
+          "negative": 1,
+          "neutral": 11,
+          "positive": 173
         }
       },
       "latency_ms": {
-        "mean": 8.626882484723307,
-        "median": 7.923493750013222,
-        "p95": 12.333643749997236
+        "mean": 20.074282672232627,
+        "median": 15.12791875001085,
+        "p95": 55.83719999998493
       },
       "errors": [
         {
-          "pair_id": "ndanh-00544",
-          "text": "Apple đang bỏ lỡ thỏa thuận mua lại Verizon và Amazon qua điện thoại.",
+          "pair_id": "ttphong-03201",
+          "text": "CẬP NHẬT 5-Chủ tịch Barclays McFarlane sa thải CEO để đẩy nhanh thay đổi chiến lược",
           "gold_label": "negative",
           "predicted_label": "neutral"
         },
         {
-          "pair_id": "ndanh-00477",
-          "text": "Thu nhập của Microsoft - Bloomberg",
+          "pair_id": "ttphong-04870",
+          "text": "$FB từ chối mức CAO có thể bán khống... tại 109",
           "gold_label": "negative",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-01112",
-          "text": "Thị trường: Chỉ số Dow Jones tăng vọt sau khi FTSE 100 đóng cửa",
+          "pair_id": "ttphong-00714",
+          "text": "$TRIP duy trì xếp hạng Trung lập tại JP Morgan - mục tiêu giá cắt giảm từ 66 USD xuống 61 USD.",
           "gold_label": "neutral",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00969",
-          "text": "Thu nhập của Apple Inc.: Doanh thu tăng 95%",
+          "pair_id": "ttphong-00842",
+          "text": "MarketsBP thăng chức cho giám đốc mảng thượng nguồn lên làm phó giám đốc điều hành",
           "gold_label": "neutral",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-00014",
-          "text": "Lợi nhuận của Apple tăng vọt: Apple",
+          "pair_id": "ttphong-01619",
+          "text": "$PLUG Đã đóng vị thế bán khống. Lợi nhuận nhỏ. Không quan tâm đến các quyền chọn hết hạn mà không có giá trị.",
           "gold_label": "positive",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00211",
-          "text": "Các sản phẩm của Apple tạo tiếng vang lớn tại Mỹ",
+          "pair_id": "ttphong-00681",
+          "text": "Các khoản nắm giữ hiện tại thông qua quyền chọn - Mua (Long): $AAPL $V $GS $AET & Bán (Short): $VXX",
           "gold_label": "positive",
           "predicted_label": "neutral"
         }
@@ -552,14 +548,14 @@
       "language": "vi",
       "batch_size": 16,
       "timing_method": "perf_counter wall-clock for each batch after one untimed warm-up batch. Includes preprocessing, inference, and label decoding. CUDA is synchronized before and after prediction. Each row records elapsed batch milliseconds divided by the actual batch size. Excludes fitting, model loading, and file I/O.",
-      "split_sha256": "08ee7fb2d7ac451f2feb77f2204b437b29fce4ed0b7cb0f712acc99e5b0ef377",
-      "revision": "sha256:df10dc6477b3c605604bbff0aab162b95dc078c827496743163b235da354d89e",
+      "split_sha256": "58db868b60f2a4ab7c5b3a3157cf0bf8c7aa144696918613c8cca842d3d6ec8a",
+      "revision": "sha256:525ed2b881506dd83d51bf91fd092506ffe383b7fb714fc7d4e20dd5eaef0b01",
       "hardware": "CPU (Intel64 Family 6 Model 183 Stepping 1, GenuineIntel, 20 logical CPUs)",
       "device": "cpu",
       "held_out_eligible": true,
       "training_overlap_status": "excluded_by_design",
       "eligibility_reason": "Fitted only to this language's designated training rows. Train/test pair IDs and normalized texts are disjoint.",
-      "training_count": 7874,
+      "training_count": 3842,
       "vectorizer": {
         "ngram_range": [
           1,
@@ -576,90 +572,90 @@
       "runtime_versions": {
         "scikit-learn": "1.7.2"
       },
-      "prediction_sha256": "a2f7ac82c3cd4e094ff2fbdb1b6b9662dadf23e2f48fa5463ea28382ee33b03e",
+      "prediction_sha256": "b6934a36c652886da39fd27edcfa9177ece88d41b93bd3072b3e15cebd4cc096",
       "result_type": "held-out",
-      "sample_count": 982,
-      "accuracy": 0.34317718940936864,
-      "macro_f1": 0.34318624719866914,
+      "sample_count": 479,
+      "accuracy": 0.8204592901878914,
+      "macro_f1": 0.775757352875623,
       "per_class": {
         "negative": {
-          "precision": 0.34545454545454546,
-          "recall": 0.3465045592705167,
-          "f1": 0.34597875569044007,
-          "support": 329,
-          "predicted_count": 330
+          "precision": 0.5869565217391305,
+          "recall": 0.7941176470588235,
+          "f1": 0.675,
+          "support": 34,
+          "predicted_count": 46
         },
         "neutral": {
-          "precision": 0.34796238244514105,
-          "recall": 0.34049079754601225,
-          "f1": 0.34418604651162793,
-          "support": 326,
-          "predicted_count": 319
+          "precision": 0.8784313725490196,
+          "recall": 0.8615384615384616,
+          "f1": 0.8699029126213592,
+          "support": 260,
+          "predicted_count": 255
         },
         "positive": {
-          "precision": 0.33633633633633636,
-          "recall": 0.3425076452599388,
-          "f1": 0.3393939393939394,
-          "support": 327,
-          "predicted_count": 333
+          "precision": 0.797752808988764,
+          "recall": 0.7675675675675676,
+          "f1": 0.7823691460055097,
+          "support": 185,
+          "predicted_count": 178
         }
       },
       "confusion": {
         "negative": {
-          "negative": 114,
-          "neutral": 109,
-          "positive": 106
+          "negative": 27,
+          "neutral": 2,
+          "positive": 5
         },
         "neutral": {
-          "negative": 100,
-          "neutral": 111,
-          "positive": 115
+          "negative": 5,
+          "neutral": 224,
+          "positive": 31
         },
         "positive": {
-          "negative": 116,
-          "neutral": 99,
-          "positive": 112
+          "negative": 14,
+          "neutral": 29,
+          "positive": 142
         }
       },
       "latency_ms": {
-        "mean": 0.031498472505505325,
-        "median": 0.03063750000364962,
-        "p95": 0.04023125001140215
+        "mean": 0.04018747390517714,
+        "median": 0.03973125001266453,
+        "p95": 0.04684999998971762
       },
       "errors": [
         {
-          "pair_id": "ndanh-00477",
-          "text": "Thu nhập của Microsoft - Bloomberg",
+          "pair_id": "ttphong-00042",
+          "text": "Doanh thu phòng nghỉ toàn cầu quý đầu tiên của InterContinental Hotels thấp hơn dự báo",
           "gold_label": "negative",
           "predicted_label": "neutral"
         },
         {
-          "pair_id": "ndanh-00498",
-          "text": "Chỉ số công nghiệp Dow Jones đóng cửa ở mức 4.708 điểm, với mức thấp nhất trong 52 tuần là 4.972.",
+          "pair_id": "ttphong-00503",
+          "text": "EasyJet bác bỏ kế hoạch giá rẻ của Lufthansa trong cuộc cạnh tranh tại Đức",
           "gold_label": "negative",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-00969",
-          "text": "Thu nhập của Apple Inc.: Doanh thu tăng 95%",
+          "pair_id": "ttphong-00714",
+          "text": "$TRIP duy trì xếp hạng Trung lập tại JP Morgan - mục tiêu giá cắt giảm từ 66 USD xuống 61 USD.",
           "gold_label": "neutral",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-01012",
-          "text": "Fidelity Ventures tham gia cùng FB trong thương vụ sáp nhập",
+          "pair_id": "ttphong-00097",
+          "text": "- Moody's cho biết họ đã xếp hạng nợ dài hạn không bảo đảm P A1 và nợ ngắn hạn P P-1 cho chương trình ghi chú trung hạn bằng đồng euro (EMTN) trị giá 1 tỷ EUR (1,4 tỷ USD) của ngân hàng Aktia Bank (Phần Lan) vào ngày 25 tháng 3 năm 2011.",
           "gold_label": "neutral",
           "predicted_label": "positive"
         },
         {
-          "pair_id": "ndanh-00042",
-          "text": "Lợi nhuận AIG - Thứ Sáu: Lợi nhuận của Cisco Electronics",
+          "pair_id": "ttphong-00060",
+          "text": "$VIPS có mô hình tương tự như hồi đầu tháng 5. Bạn đã bán chưa? Bây giờ cũng vậy.. sẽ tăng cao hơn nhiều sau đợt giảm này.",
           "gold_label": "positive",
           "predicted_label": "negative"
         },
         {
-          "pair_id": "ndanh-00076",
-          "text": "Intel, Verizon, Intel sáp nhập",
+          "pair_id": "ttphong-00198",
+          "text": "Công ty đã thiết lập một trạm cơ sở 3G ở độ cao khoảng 17.000 feet dưới chân núi Everest, cho phép những người leo núi tại đỉnh cao 29.035 feet có thể lướt Internet và thậm chí gửi video về những thành tích của họ.",
           "gold_label": "positive",
           "predicted_label": "neutral"
         }
