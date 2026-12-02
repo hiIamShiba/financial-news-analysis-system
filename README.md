@@ -1,55 +1,98 @@
 # Financial News Analysis System
 
-**What news about a company had been published by a particular date?** This Streamlit dashboard lets you check. Select a ticker and a cutoff date to replay the latest ten matching stories from a snapshot of **33,178 financial articles**. Follow a headline citation to its source card to inspect the publication time, publisher, original link, and FinBERT sentiment.
+An end-to-end financial NLP platform that combines a **33,178-article FinBERT-labeled news corpus**, point-in-time historical replay with article-level citations, an optional live LLM analysis agent, and a reproducible English–Vietnamese sentiment benchmark.
+
+**Tech stack:** Python 3.10 · PyTorch · Hugging Face Transformers (FinBERT, RoBERTa, PhoBERT) · scikit-learn · ChromaDB · Streamlit · Groq (Llama 3.3 70B) · Finnhub · Yahoo Finance
 
 ![Recorded AAPL historical replay showing a citation, a date change, and an English–Vietnamese prediction example](docs/media/historical-replay.gif)
 
-In the recording, a May 12 citation opens its source card. Moving the cutoff to **May 11, 2026** changes the headlines and removes the later article from the evidence. The final view shows how FinBERT and PhoBERT scored an English sentence and its Vietnamese translation. [Open the recording](docs/media/historical-replay.gif)
+*Historical replay demo: inspecting a cited May 12, 2026 AAPL story, stepping back to May 11 to verify cutoff filtering, and viewing a parallel English/Vietnamese sentiment prediction.*
 
-## Run the demo
+## Key Highlights
 
-From the repository root, use an activated Python 3.10 virtual environment. After installing the dependencies, historical replay runs offline using the tracked snapshot and saved predictions.
+- **Point-in-time retrieval without lookahead leakage:** Exact ticker-membership filtering and calendar-day cutoffs over 33,178 tracked articles with deterministic tie-breaking and clickable headline-to-source citations.
+- **Offline-first demo & CI suite:** Launch the full historical replay dashboard with zero API keys or GPU dependencies, backed by automated unit tests for retrieval, summary citations, ChromaDB idempotency, and evaluation integrity.
+- **Live agentic analysis (optional):** Combines Finnhub quotes, 30-day Yahoo Finance history, FinBERT sentiment, and Groq Llama 3.3 70B structured financial reasoning via Streamlit or CLI.
+- **Audited bilingual evaluation:** Single-command benchmark comparing held-out TF-IDF baselines against revision-pinned FinBERT, RoBERTa, and PhoBERT checkpoints with per-class metrics, confusion matrices, and latency measurements.
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    A["Finnhub News<br/>(33,178 articles)"] --> B["FinBERT Labeling<br/>& Deduplication"]
+    B --> C["Processed Snapshot<br/>& Optional ChromaDB"]
+    C --> D["Offline Historical Replay<br/>(Streamlit + Citations)"]
+    C --> E["Live Analysis Agent<br/>(Finnhub + Yahoo + Groq)"]
+    F["Parallel EN–VI Corpus<br/>(4,800 clean pairs)"] --> G["Reproducible Benchmark<br/>(TF-IDF, FinBERT, RoBERTa, PhoBERT)"]
+```
+
+For detailed module responsibilities, ChromaDB indexing, and GPU/live-mode setup, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Sentiment Evaluation
+
+The news dashboard classifies English articles with **FinBERT**. Separately, the benchmark below compares English classifiers against a Vietnamese **PhoBERT** track built to test whether LLM-translated data can train a Vietnamese financial sentiment model.
+
+Evaluation runs on **4,800 conflict-free English–Vietnamese sentence pairs** (`3,842` train / `479` validation / `479` test) from the aligned Financial Sentiment block (`raw/ttphong`). Each row reports metrics on 479 test sentences in the indicated language:
+
+| Model | Test language | Evaluation | Macro-F1 | Accuracy | P95 ms (CPU) |
+| --- | --- | --- | ---: | ---: | ---: |
+| TF-IDF + logistic regression | English | Held-out | 0.7230 | 0.7808 | 0.037 |
+| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.7758 | 0.8205 | 0.047 |
+| FinBERT | English | Diagnostic | 0.9099 | 0.9457 | 53.998 |
+| RoBERTa | English | Diagnostic | 0.9157 | 0.9374 | 47.711 |
+| PhoBERT | Translated Vietnamese | Diagnostic | 0.9453 | 0.9582 | 55.837 |
+
+Held-out TF-IDF scores confirm strong learnable sentiment signal in both English and translated Vietnamese. Because the original notebook train/test splits are absent from Git, the published transformer checkpoints likely saw rows from this replacement test split during training and are reported as **diagnostic** rather than held-out generalization. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for dataset audit findings, error analysis, and reproduction steps, or inspect [evaluation/reporting/results.json](evaluation/reporting/results.json).
+
+### Published Models & Dataset
+
+| Resource | Role | Hugging Face |
+| --- | --- | --- |
+| Bilingual Financial Sentiment Dataset | Parallel EN–VI training & benchmark source | [finance-sentiment/financial-phrase-sentiment](https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment) |
+| FinBERT (English) | Deployed news sentiment classifier | [finance-sentiment/finetuned-FinBERT-sentiment-classification](https://huggingface.co/finance-sentiment/finetuned-FinBERT-sentiment-classification) |
+| RoBERTa (English) | English transformer comparison | [finance-sentiment/roberta-financial-sentiment](https://huggingface.co/finance-sentiment/roberta-financial-sentiment) |
+| PhoBERT (Vietnamese) | Translation-augmented Vietnamese experiment | [finance-sentiment/phobert-vfa-sentiment](https://huggingface.co/finance-sentiment/phobert-vfa-sentiment) |
+
+## Quickstart
+
+### 1. Offline Historical Replay (No API Keys)
+
+Requires Python 3.10+ in an activated virtual environment:
 
 ```sh
 python -m pip install -r requirements-demo.txt
 python -m streamlit run src/app/app.py
 ```
 
-Open the local URL printed by Streamlit. Start with **AAPL · May 12, 2026**, then try the previous day. Select **BRK-B** to see how the dashboard handles missing coverage. The snapshot contains articles tagged to 14 of the 15 selectable tickers. [Setup and CI instructions](docs/QUICKSTART.md)
+Open the local URL printed by Streamlit. Start with **AAPL · May 12, 2026**, move the cutoff back to **May 11, 2026** to see citations and cards update, or select **BRK-B** to inspect missing-coverage handling. See [docs/QUICKSTART.md](docs/QUICKSTART.md) for full setup and CI commands.
 
-## Bilingual sentiment benchmark
+### 2. Reproduce the Sentiment Benchmark
 
-The dashboard classifies English financial news with **FinBERT**. Separately, the benchmark below compares English classifiers against a Vietnamese **PhoBERT** experiment built to test whether LLM-translated data can train a sentiment model.
-
-The evaluation uses **4,800 conflict-free English–Vietnamese pairs** recovered from the exact-aligned 5,842-row Financial Sentiment block (`raw/ttphong`) in the pinned public dataset (excluding `raw/ndanh` after an audit showed near-random label noise). Preparation keeps each sentence and its translation together, removes normalized duplicates and 1,028 label conflicts, then assigns 3,842 pairs to training, 479 to validation, and 479 to testing. Each row below reports scores on 479 test sentences in the indicated language.
-
-| Model | Test language | Evaluation | Macro-F1 | Accuracy |
-| --- | --- | --- | ---: | ---: |
-| TF-IDF + logistic regression | English | Held-out | 0.7230 | 0.7808 |
-| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.7758 | 0.8205 |
-| FinBERT | English | Diagnostic | 0.9099 | 0.9457 |
-| RoBERTa | English | Diagnostic | 0.9157 | 0.9374 |
-| PhoBERT | Translated Vietnamese | Diagnostic | 0.9453 | 0.9582 |
-
-The two TF-IDF classifiers were fitted exclusively on their 3,842-pair training partitions and confirm that sentiment signal survives English-to-Vietnamese translation. Because the original notebook split files are unavailable in Git, the published transformer checkpoints likely saw examples from this replacement test set during training; treat their scores as diagnostic rather than held-out generalization. Two full CPU runs reproduced all five confusion matrices identically. [Verified results and error analysis](docs/BENCHMARKS.md) · [Machine-readable report](evaluation/reporting/results.json)
-
-To reproduce the scores, install the pinned evaluation dependencies from the [benchmark guide](docs/BENCHMARKS.md) in a separate environment, then run the following command. The first run fetches the pinned dataset and model checkpoints.
+Install the pinned evaluation dependencies listed in [docs/BENCHMARKS.md](docs/BENCHMARKS.md) in a separate environment, then run:
 
 ```sh
 python -m evaluation.run
 ```
 
-## How it works
+### 3. Live Analysis Mode (Optional)
 
-| Component | Implementation |
-| --- | --- |
-| Historical retrieval | Filters the processed JSON by exact ticker membership, includes the entire cutoff day on the snapshot’s recorded calendar, and breaks timestamp ties by article ID. An extractive summary cites up to three distinct headlines. [Application guide](src/app/AGENTS.md) |
-| News ingestion | Collects Finnhub company news, merges shared stories by article ID, and labels titles and summaries with FinBERT. An optional Chroma index stores MiniLM embeddings and supports repeatable imports keyed by source ID. [Ingestion guide](src/ingestion/AGENTS.md) |
-| Language evaluation | Fits a scikit-learn baseline per language and runs three revision-pinned transformer checkpoints. Outputs include per-class metrics, confusion matrices, timings, and cited dataset revisions. [Split provenance](evaluation/data/README.md) · [Original research notebooks](notebooks/AGENTS.md) |
-| Optional live analysis | Uses a Finnhub quote, English FinBERT sentiment, and a Groq-generated report. Yahoo Finance history feeds the dashboard chart. For this mode, install the full app dependencies and configure `FINNHUB_API_KEY` and `GROQ_API_KEY` in a local `.env`. The CLI entry point is `python src/app/main_agent.py`. [Full app dependencies](src/app/requirements.txt) |
+To enable real-time quotes, 30-day trend charts, and Groq LLM reports, install `src/app/requirements.txt`, configure `FINNHUB_API_KEY` and `GROQ_API_KEY` in `.env`, and switch the sidebar to **Live analysis** (or run `python src/app/main_agent.py`). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#full--gpu-environment-setup) for CUDA setup details.
 
-For the full app’s pinned CUDA 12.1 PyTorch wheels, use `python -m pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r src/app/requirements.txt` in its own environment. For component ownership, offline checks, and development entry points, see the [repository guide](AGENTS.md).
+## Project Structure
 
-The [release checklist](docs/RELEASE.md) records the walkthrough and benchmark verification.
+```text
+.
+├── data/               # Tracked raw and FinBERT-labeled news snapshots (33,178 articles)
+├── docs/               # Architecture, benchmarks, quickstart, and demo media
+├── evaluation/         # Reproducible split preparation, model runners, and verified reports
+├── notebooks/          # Training notebooks for Baseline, FinBERT, RoBERTa, and PhoBERT
+├── src/
+│   ├── app/            # Streamlit replay/live UI, point-in-time store, and Groq CLI agent
+│   ├── augmentation/   # English-to-Vietnamese Gemini translation pipeline
+│   └── ingestion/      # Finnhub news collection, FinBERT labeling, and ChromaDB indexing
+└── tests/              # Offline unit and Streamlit UI regression tests
+```
 
-Developed for an Industrial NLP course. Market analysis is for educational use.
+---
+
+*Developed for an Industrial NLP research project. All market analysis outputs are for educational purposes only and do not constitute financial advice.*

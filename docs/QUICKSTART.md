@@ -74,5 +74,5 @@ To run the full offline verification suite (matching `.github/workflows/ci.yml`)
 
 ## 3. Optional Full / GPU / Chroma Workflows
 
-- **Rebuild the local ChromaDB index** from `data/processed/news_with_sentiment.json`: see [src/ingestion/AGENTS.md](../src/ingestion/AGENTS.md).
-- **Run live analysis with Groq, Finnhub, and local FinBERT/PhoBERT models**: install `src/app/requirements.txt` and configure `.env` as documented in [README.md](../README.md).
+- **Rebuild the local ChromaDB index** from `data/processed/news_with_sentiment.json` and review full system details: see [ARCHITECTURE.md](ARCHITECTURE.md).
+- **Run live analysis with Groq, Finnhub, and local FinBERT/PhoBERT models**: install `src/app/requirements.txt` and configure `.env` as documented in [ARCHITECTURE.md](ARCHITECTURE.md#full--gpu-environment-setup).
