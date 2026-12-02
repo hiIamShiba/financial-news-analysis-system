@@ -19,17 +19,19 @@ Open the local URL printed by Streamlit. Start with **AAPL · May 12, 2026**, th
 
 ## Bilingual sentiment benchmark
 
-The evaluation uses **9,838 English–Vietnamese pairs** from a pinned public dataset. Preparation keeps each sentence and its translation together, removes normalized duplicates and label conflicts, then assigns 7,874 pairs to training, 982 to validation, and 982 to testing. Each row below reports scores on 982 test sentences in the indicated language.
+The dashboard classifies English financial news with **FinBERT**. Separately, the benchmark below compares English classifiers against a Vietnamese **PhoBERT** experiment built to test whether LLM-translated data can train a sentiment model.
+
+The evaluation uses **4,800 conflict-free English–Vietnamese pairs** recovered from the exact-aligned 5,842-row Financial Sentiment block (`raw/ttphong`) in the pinned public dataset (excluding `raw/ndanh` after an audit showed near-random label noise). Preparation keeps each sentence and its translation together, removes normalized duplicates and 1,028 label conflicts, then assigns 3,842 pairs to training, 479 to validation, and 479 to testing. Each row below reports scores on 479 test sentences in the indicated language.
 
 | Model | Test language | Evaluation | Macro-F1 | Accuracy |
 | --- | --- | --- | ---: | ---: |
-| TF-IDF + logistic regression | English | Held-out | 0.3165 | 0.3167 |
-| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.3432 | 0.3432 |
-| FinBERT | English | Diagnostic | 0.3741 | 0.4196 |
-| RoBERTa | English | Diagnostic | 0.3837 | 0.4134 |
-| PhoBERT | Translated Vietnamese | Diagnostic | 0.5093 | 0.5173 |
+| TF-IDF + logistic regression | English | Held-out | 0.7230 | 0.7808 |
+| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.7758 | 0.8205 |
+| FinBERT | English | Diagnostic | 0.9099 | 0.9457 |
+| RoBERTa | English | Diagnostic | 0.9157 | 0.9374 |
+| PhoBERT | Translated Vietnamese | Diagnostic | 0.9453 | 0.9582 |
 
-The two TF-IDF classifiers were fitted exclusively on their training partitions. The original notebook split files are unavailable, so the published transformer checkpoints may have seen examples in this replacement test set. Their scores describe checkpoint behavior on this sample. For example, FinBERT labeled **227 of 329 negative English sentences** as positive. The release rerun reproduced all five confusion matrices. [Verified results and error analysis](docs/BENCHMARKS.md) · [Machine-readable report](evaluation/reporting/results.json)
+The two TF-IDF classifiers were fitted exclusively on their 3,842-pair training partitions and confirm that sentiment signal survives English-to-Vietnamese translation. Because the original notebook split files are unavailable in Git, the published transformer checkpoints likely saw examples from this replacement test set during training; treat their scores as diagnostic rather than held-out generalization. Two full CPU runs reproduced all five confusion matrices identically. [Verified results and error analysis](docs/BENCHMARKS.md) · [Machine-readable report](evaluation/reporting/results.json)
 
 To reproduce the scores, install the pinned evaluation dependencies from the [benchmark guide](docs/BENCHMARKS.md) in a separate environment, then run the following command. The first run fetches the pinned dataset and model checkpoints.
 

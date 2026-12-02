@@ -2,19 +2,19 @@
 
 ## Measured results
 
-Each row covers 982 test sentences in one language. Two full CPU runs produced identical confusion matrices. The figures below use the second run. Times are amortized milliseconds per example within a batch of 16.
+Each row covers 479 test sentences in one language from the aligned `raw/ttphong` Financial Sentiment block. Two full CPU runs produced identical confusion matrices. The figures below use the second run. Times are amortized milliseconds per example within a batch of 16.
 
 | Model | Language | Evidence | Macro-F1 | Accuracy | P95 ms |
 | --- | --- | --- | ---: | ---: | ---: |
-| TF-IDF + logistic regression | English | Held-out | 0.3165 | 0.3167 | 0.029 |
-| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.3432 | 0.3432 | 0.040 |
-| FinBERT | English | Diagnostic | 0.3741 | 0.4196 | 39.354 |
-| RoBERTa | English | Diagnostic | 0.3837 | 0.4134 | 41.132 |
-| PhoBERT | Translated Vietnamese | Diagnostic | 0.5093 | 0.5173 | 12.334 |
+| TF-IDF + logistic regression | English | Held-out | 0.7230 | 0.7808 | 0.037 |
+| TF-IDF + logistic regression | Translated Vietnamese | Held-out | 0.7758 | 0.8205 | 0.047 |
+| FinBERT | English | Diagnostic | 0.9099 | 0.9457 | 53.998 |
+| RoBERTa | English | Diagnostic | 0.9157 | 0.9374 | 47.711 |
+| PhoBERT | Translated Vietnamese | Diagnostic | 0.9453 | 0.9582 | 55.837 |
 
-The test set has nearly equal class counts, and both held-out baselines scored close to one-third macro-F1. English FinBERT assigned positive sentiment to 227 of 329 negative examples and to 201 of 326 neutral examples. On pair `ndanh-00477`, the published negative label accompanies a headline that only names Microsoft earnings and the publisher. Both baselines predicted neutral. The brief text makes the intended polarity difficult to infer. The report includes the corresponding sentence pairs and confusion matrices for inspecting such disagreements. [Full results](../evaluation/reporting/results.json)
+Both held-out TF-IDF baselines confirm strong learnable sentiment signal in the aligned `raw/ttphong` pairs (0.7230 English and 0.7758 Translated Vietnamese macro-F1), showing that translation preserved sentiment polarity on this corpus. The three transformer checkpoints score 0.91–0.95 macro-F1 on this replacement test split, but because the original notebook train/test splits are unavailable in Git and `raw/ttphong` was part of the merged training corpus, those transformer scores are **diagnostic only** and likely inflated by training-set overlap. Representative disagreements highlight genuine financial-NLP ambiguities: on `ttphong-00714` (`$TRIP maintains Neutral rating at JP Morgan- PT cut $61 from $66`), the gold label is `neutral`, while FinBERT, RoBERTa, PhoBERT, and Vietnamese TF-IDF all predicted `negative` due to the price-target cut; on `ttphong-01619` (`$PLUG Closed short position. Small gain. Not interested in options expiring worthless`), RoBERTa and PhoBERT misread short-selling jargon as `negative`. [Full results](../evaluation/reporting/results.json)
 
-FinBERT remains the live English classifier. RoBERTa scored slightly higher on diagnostic macro-F1, while FinBERT had higher diagnostic accuracy. Unknown checkpoint overlap prevents a generalization-based choice between them. PhoBERT's score measures translated text; a decision about using it on native Vietnamese reporting needs a separately labeled native sample.
+FinBERT remains the deployed English classifier for the 33,178-article English news corpus. RoBERTa scored slightly higher on diagnostic macro-F1, while FinBERT had higher diagnostic accuracy; unknown checkpoint overlap prevents a generalization-based choice between them. The Vietnamese PhoBERT track is not used on the English news dashboard—it was designed specifically to test whether LLM-translated data can train a Vietnamese financial sentiment model. Evaluating PhoBERT on native Vietnamese reporting still requires a separately labeled native Vietnamese test set.
 
 ## Reproduce
 
@@ -30,7 +30,7 @@ One command prepares the split, fits TF-IDF/logistic regression for each languag
 python -m evaluation.run --example evaluation/examples/parallel.json
 ```
 
-The first run fetches public data and pinned transformer checkpoints. It uses CPU inference and a batch size of 16 by default. Run with `--device cuda` in a CUDA-enabled PyTorch environment, or use `--models tfidf` for the two baselines. For an offline invocation, supply the two verified source files with `--source-dir PATH` and use `--local-files-only` for cached checkpoints or `--checkpoint MODEL=PATH` for local checkpoint directories. The local input filenames are `eng_dataset.json` and `vie_dataset.json`. Reported latencies depend on hardware, batch size, and runtime.
+The first run fetches public data and pinned transformer checkpoints. It uses CPU inference and a batch size of 16 by default. Run with `--device cuda` in a CUDA-enabled PyTorch environment, or use `--models tfidf` for the two baselines. For an offline invocation, supply the two verified source files with `--source-dir PATH` and use `--local-files-only` for cached checkpoints or `--checkpoint MODEL=PATH` for local checkpoint directories. The local input filenames are `en_dataset.json` and `vi_dataset.json`. Reported latencies depend on hardware, batch size, and runtime.
 
 The default output directory is `build/benchmark`.
 
@@ -46,9 +46,9 @@ The published run used Python 3.10.11 on Windows, an Intel Core i5-14600KF, and 
 
 ## Dataset and split
 
-The replacement split uses the paired English and Vietnamese files published together in the [financial-phrase-sentiment dataset](https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment/tree/7e1c64281eb867f817116a7db7b9363bce9e9425/raw/ndanh). The original notebook split files are unavailable in this repository. English is the published source text and its original collection method is undocumented. The Vietnamese set contains translations of those English sentences. It provides evidence about performance on translated financial text. Native Vietnamese reporting requires its own evaluation.
+The replacement split uses the 5,842-row Financial Sentiment block (Financial PhraseBank and FiQA headlines) recovered by exact positional alignment from `raw/ttphong` in the [financial-phrase-sentiment dataset](https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment/tree/7e1c64281eb867f817116a7db7b9363bce9e9425/raw/ttphong). The original notebook split files are unavailable in this repository. We explicitly excluded `raw/ndanh` after an audit showed near-random label noise across strong sentiment words (causing even a held-out TF-IDF baseline to score ~0.32–0.34 macro-F1), and excluded the separate 11,931-row Twitter block in `raw/ttphong` because 90 translated rows were dropped during batch translation. The Vietnamese set contains LLM translations of the English source sentences and evaluates translation-augmented training; native Vietnamese reporting requires its own evaluation.
 
-With seed 42, the replacement has 7,874 training pairs, 982 validation pairs, and 982 test pairs. Each language’s test set contains 329 negative, 326 neutral, and 327 positive examples. Preparation groups normalized duplicates found in either language and partitions by pair. It removes 179 conflicting pairs and 21 same-label duplicates from 10,038 source pairs. The split manifest records the exact source hashes and split method.
+With seed 42, the replacement has 3,842 training pairs, 479 validation pairs, and 479 test pairs. Each language’s test set contains 34 negative, 260 neutral, and 185 positive examples. Preparation groups normalized duplicates found in either language and partitions by pair. It removes 1,028 conflicting pairs and 14 same-label duplicates from 5,842 source pairs. The split manifest records the exact source hashes and split method.
 
 ## Metrics and eligibility
 
