@@ -1,11 +1,9 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
-import { readFileSync } from 'node:fs';
+import { readSnapshot } from './snapshot.js';
 import { createHash } from 'node:crypto';
 
-const snapshot = JSON.parse(readFileSync(
-  new URL('../data/processed/news_with_sentiment.json', import.meta.url), 'utf8'
-));
+const snapshot = readSnapshot();
 const rows = Object.entries(snapshot)
   .map(([id, { title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }]) =>
     ({ id, title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }))
@@ -21,11 +19,21 @@ for (const { affected_tickers, ...article } of rows) {
 const assets = new Map();
 const coverage = {};
 for (const [ticker, articles] of companies) {
-  const source = JSON.stringify(articles);
-  const hash = createHash('sha256').update(source).digest('hex').slice(0, 16);
-  const path = 'news/' + ticker + '-' + hash + '.json';
-  assets.set(path, source);
-  coverage[ticker] = { path, count: articles.length, first: articles.at(-1).pubDate, last: articles[0].pubDate };
+  const months = new Map();
+  for (const article of articles) {
+    const month = article.pubDate.slice(0, 7);
+    if (!months.has(month)) months.set(month, []);
+    months.get(month).push(article);
+  }
+  const paths = [];
+  for (const [month, records] of months) {
+    const source = JSON.stringify(records);
+    const hash = createHash('sha256').update(source).digest('hex').slice(0, 16);
+    const path = `news/${ticker}-${month}-${hash}.json`;
+    assets.set(path, source);
+    paths.push(path);
+  }
+  coverage[ticker] = { paths, count: articles.length, first: articles.at(-1).pubDate, last: articles[0].pubDate };
 }
 
 export default defineConfig({

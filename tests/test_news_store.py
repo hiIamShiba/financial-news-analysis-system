@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+from src.ingestion.snapshot import read_snapshot
 from src.app import news_store
 from src.app.sentiment_analyzer import run_sentiment_analysis_pipeline
 
@@ -30,7 +31,7 @@ class NewsStoreSnapshotTests(unittest.TestCase):
             Path(__file__).resolve().parents[1]
             / "data" / "processed" / "news_with_sentiment.json"
         )
-        snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        snapshot = read_snapshot(snapshot_path)
         cutoff = date(2026, 1, 8)
         for ticker in ("AAPL", "BRK-B"):
             with self.subTest(ticker=ticker):

@@ -4,13 +4,19 @@ Each stage is a standalone script. Paths in the table are relative to the reposi
 
 | Script | Reads | Writes and operational details |
 | --- | --- | --- |
-| [collect_news.py](collect_news.py) | Finnhub company news, `FINNHUB_API_KEY`, existing raw snapshot | Merges by article ID into `data/raw/bert_news_db.json`. Collection runs at import time. Dates and tickers are hard-coded. |
-| [sentiment_inference.py](sentiment_inference.py) | Raw snapshot and local `model/finbert_fine_tuned` | Rewrites `data/processed/news_with_sentiment.json` with FinBERT predictions. Selects CPU or CUDA at runtime. |
+| [collect_news.py](collect_news.py) | Finnhub company news, `FINNHUB_API_KEY`, existing raw snapshot | Merges by article ID into the raw archive. Starts one day before the last successful query date and collects through the current Vietnam calendar date. Override the end with `--through YYYY-MM-DD`. |
+| [sentiment_inference.py](sentiment_inference.py) | Raw and processed snapshots, local checkpoint or `--published` | Classifies new or changed text and refreshes ticker membership. Selects CPU or CUDA at runtime. |
 | [chroma_ingestion.py](chroma_ingestion.py) | Processed snapshot and MiniLM embeddings | Upserts collection `financial_news` in `data/chroma_db` using source `news_id` as the Chroma record ID. Selects CUDA when available, otherwise CPU (override via `--device`). |
+
+## Daily refresh
+
+The **Collect Finnhub news** GitHub Actions workflow runs daily at 08:17 Vietnam time (01:17 UTC). Use **Run workflow** on `main` to retry. It reads the encrypted `FINNHUB_API_KEY` secret, queries all 15 configured symbols (Finnhub uses `BRK.B` for the site’s `BRK-B`), and commits the raw snapshot, processed snapshot, and last queried date together. It then dispatches **Test and publish**, which tests and deploys the snapshot to Cloudflare Pages. A missed run catches up from the stored date. Finnhub can return zero stories for a symbol. If an individual UTC day returns 250 or more rows, check the workflow log for a possible provider limit.
+
+For a local refresh run `python src/ingestion/collect_news.py` followed by `python src/ingestion/sentiment_inference.py --published`. The collector accepts the environment variable or the ingestion directory’s `.env` file (requires python-dotenv). The published classifier uses the pinned project FinBERT revision. Historical labels created with the earlier local checkpoint retain their original scores.
 
 ## Data contract
 
-Both JSON files are objects keyed by Finnhub article ID. A raw article has `title`, `summary`, `pubDate`, `publisher`, `link`, and an `affected_tickers` list. The processed version adds `sentiment` and `sentiment_score`. Preserve articles shared by multiple tickers. Publication timestamps are strings produced using local time with no timezone offset.
+The base JSON files hold articles through May 2026. Later articles live in sibling files named `<stem>.YYYY-MM.json`. Each file is keyed by Finnhub article ID. Use `read_snapshot(base_path)` from `src.ingestion.snapshot` to load the complete archive. A raw article has `title`, `summary`, `pubDate`, `publisher`, `link`, and an `affected_tickers` list. The processed version adds `sentiment` and `sentiment_score`. Preserve articles shared by multiple tickers. Publication timestamps use Vietnam time (UTC+7) without an offset. Finnhub query dates use UTC. New predictions record their checkpoint in `sentiment_model`.
 
 The Chroma writer embeds `title` plus `summary`, stores `affected_tickers` as comma-separated text, and adds exact-membership boolean flags (`ticker_<SYMBOL>`, such as `ticker_AAPL` and `ticker_BRK_B`) so utilities like [retrieve_database.py](../app/retrieve_database.py) can filter exact tickers without substring collisions. Each record uses `str(news_id)` as its Chroma ID and `collection.upsert(...)` so repeated runs update metadata in place instead of creating duplicates.
 
@@ -34,4 +40,4 @@ Verify the rebuilt index with the inspection utility:
 python src/app/check_data_type.py
 ```
 
-Confirm that collection `financial_news` reports 33,178 records (matching `data/processed/news_with_sentiment.json`), includes `affected_tickers` and `ticker_*` metadata keys, and shows matching `id` and `news_id` values without a legacy-ID warning.
+Confirm that collection `financial_news` matches the record count in `data/processed/news_with_sentiment.json`, includes `affected_tickers` and `ticker_*` metadata keys, and shows matching `id` and `news_id` values without a legacy-ID warning.

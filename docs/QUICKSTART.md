@@ -99,7 +99,7 @@ To run the full offline verification suite (matching `.github/workflows/ci.yml`)
 3. Verify article ID consistency across the two tracked JSON snapshots:
 
    ```bash
-   python -c "import json, pathlib; load = lambda p: json.loads(pathlib.Path(p).read_text(encoding='utf-8')); raw = load('data/raw/bert_news_db.json'); processed = load('data/processed/news_with_sentiment.json'); assert raw.keys() == processed.keys(), 'Article IDs differ'; print(len(raw), 'matching article IDs')"
+   python -c "from src.ingestion.snapshot import read_snapshot as load; raw = load('data/raw/bert_news_db.json'); processed = load('data/processed/news_with_sentiment.json'); assert raw.keys() == processed.keys(), 'Article IDs differ'; print(len(raw), 'matching article IDs')"
    ```
 
 4. Discover and run all offline unit tests:

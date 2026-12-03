@@ -19,7 +19,7 @@ These commands run with the Python standard library. The first parses the source
 
 ```sh
 python -c "import ast, pathlib; files = list(pathlib.Path('src').rglob('*.py')); [ast.parse(p.read_text(encoding='utf-8-sig'), filename=str(p)) for p in files]; print('Parsed', len(files), 'modules')"
-python -c "import json, pathlib; load = lambda p: json.loads(pathlib.Path(p).read_text(encoding='utf-8')); raw = load('data/raw/bert_news_db.json'); processed = load('data/processed/news_with_sentiment.json'); assert raw.keys() == processed.keys(), 'Article IDs differ'; print(len(raw), 'matching article IDs')"
+python -c "from src.ingestion.snapshot import read_snapshot as load; raw = load('data/raw/bert_news_db.json'); processed = load('data/processed/news_with_sentiment.json'); assert raw.keys() == processed.keys(), 'Article IDs differ'; print(len(raw), 'matching article IDs')"
 ```
 
 Install the dependencies in `requirements-ci.txt` and run `python -m unittest discover -s tests -v` to exercise the offline CI suite. For a behavior change, exercise the affected entry point or use a small fixture that covers the changed contract. Report which checks ran and whether models, the local index, or live providers were involved.

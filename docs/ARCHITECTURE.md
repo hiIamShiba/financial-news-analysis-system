@@ -9,7 +9,7 @@ flowchart LR
     subgraph Ingestion["Offline Ingestion & Indexing"]
         FH["Finnhub Company News API"] --> CN["collect_news.py<br/>Deduplicate by article ID"]
         CN --> SI["sentiment_inference.py<br/>English FinBERT labeling"]
-        SI --> JSON["data/processed/<br/>news_with_sentiment.json<br/>(33,178 articles)"]
+        SI --> JSON["data/processed/<br/>news_with_sentiment.json"]
         JSON --> CI["chroma_ingestion.py<br/>MiniLM embeddings"]
         CI --> CH["ChromaDB Vector Index<br/>(optional)"]
     end
@@ -33,14 +33,14 @@ flowchart LR
 
 ### 1. Historical Retrieval & Extractive Summary (`src/app/`)
 
-- **`news_store.py`**: Implements `get_news(ticker, as_of, limit=10)` over `data/processed/news_with_sentiment.json`. Filters by exact membership in `affected_tickers`, includes the full cutoff calendar day on the snapshot's recorded timestamps without lookahead leakage, and sorts latest-first with deterministic article-ID tie-breaking.
+- **`news_store.py`**: Implements `get_news(ticker, as_of, limit=10)` over the base and monthly files in `data/processed/`. Filters by exact membership in `affected_tickers`, includes the full cutoff calendar day on the snapshot's recorded timestamps without lookahead leakage, and sorts latest-first with deterministic article-ID tie-breaking.
 - **`replay_summary.py`**: Builds a concise extractive summary from up to three distinct headlines, attaching source article IDs so every claim links directly to its underlying article card.
-- **`replay_ui.py`**: Renders the offline historical replay view, date selector, cited article cards (publication timestamp, publisher, original URL, FinBERT sentiment score), empty-state handling for uncovered tickers (e.g. `BRK-B`), and the expandable English–Vietnamese parallel prediction preview from `evaluation/examples/parallel.json`.
+- **`replay_ui.py`**: Renders the offline historical replay view, date selector, cited article cards (publication timestamp, publisher, original URL, FinBERT sentiment score), empty-state handling for uncovered tickers (e.g. `BRK-B` on January 1, 2026), and the expandable English–Vietnamese parallel prediction preview from `evaluation/examples/parallel.json`.
 
 ### 2. News Ingestion & ChromaDB Indexing (`src/ingestion/`)
 
-- **`collect_news.py`**: Pulls company news from Finnhub across the 15 tracked tickers and merges multi-ticker articles by source article ID into `data/raw/bert_news_db.json`.
-- **`sentiment_inference.py`**: Runs offline English FinBERT classification on article titles and summaries, producing `data/processed/news_with_sentiment.json` with identical article IDs.
+- **`collect_news.py`**: Pulls company news from Finnhub across the 15 tracked tickers and merges multi-ticker articles by source article ID into the base and monthly files in `data/raw/`.
+- **`sentiment_inference.py`**: Runs offline English FinBERT classification on article titles and summaries, producing matching monthly and base files in `data/processed/` with identical article IDs.
 - **`chroma_ingestion.py`**: Optionally indexes the processed snapshot into a local ChromaDB collection using `all-MiniLM-L6-v2` embeddings. Writes are keyed by source article ID so re-imports are idempotent and stale ticker memberships are cleared cleanly.
 
 ### 3. Live Analysis Mode (`src/app/`)

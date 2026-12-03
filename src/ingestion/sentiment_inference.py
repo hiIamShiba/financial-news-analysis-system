@@ -1,55 +1,69 @@
-import json
-import torch
-import os
-from transformers import pipeline
+"""Apply FinBERT to new or edited article text and refresh ticker metadata."""
+import argparse
 
-# Xác định đường dẫn thư mục gốc (root) của project
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if __package__:
+    from .collect_news import ROOT, RAW, read_snapshot, write_snapshot
+else:
+    from collect_news import ROOT, RAW, read_snapshot, write_snapshot
 
-# Đường dẫn file
-INPUT_JSON = os.path.join(BASE_DIR, "data", "raw", "bert_news_db.json")
-OUTPUT_JSON = os.path.join(BASE_DIR, "data", "processed", "news_with_sentiment.json")
-MODEL_PATH = os.path.join(BASE_DIR, "model", "finbert_fine_tuned")
+OUTPUT = ROOT / "data/processed/news_with_sentiment.json"
+LOCAL_MODEL = ROOT / "model/finbert_fine_tuned"
+PUBLISHED_MODEL = "PhongTuThe/finbert-financial-sentiment"
+REVISION = "5d87bdaec1c997dd8d8feb0750343191b06131af"
+
+
+def update(articles, previous, classify, model_id):
+    pending = []
+    for key, row in articles.items():
+        old = previous.get(key, {})
+        if (old.get("title") == row["title"] and old.get("summary") == row["summary"]
+                and old.get("sentiment") in {"Positive", "Negative", "Neutral"}
+                and isinstance(old.get("sentiment_score"), (int, float))):
+            for field in ("sentiment", "sentiment_score", "sentiment_model"):
+                if field in old:
+                    row[field] = old[field]
+        else:
+            pending.append(key)
+    if pending:
+        texts = [f"{articles[key]['title']}. {articles[key]['summary']}" for key in pending]
+        predictions = classify(texts)
+        for key, prediction in zip(pending, predictions, strict=True):
+            label = prediction["label"].capitalize()
+            if label not in {"Positive", "Negative", "Neutral"}:
+                raise ValueError(f"Unknown sentiment label {label!r}")
+            articles[key].update(sentiment=label, sentiment_score=prediction["score"],
+                                 sentiment_model=model_id)
+    return len(pending)
 
 
 def main():
-    # Load dữ liệu
-    with open(INPUT_JSON, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--published", action="store_true", help="Use the pinned public project checkpoint")
+    args = parser.parse_args()
+    articles = read_snapshot(RAW)
+    previous = read_snapshot(OUTPUT) if OUTPUT.exists() else {}
+    model = PUBLISHED_MODEL if args.published else str(LOCAL_MODEL)
+    model_id = f"{PUBLISHED_MODEL}@{REVISION}" if args.published else LOCAL_MODEL.name
 
-    # Khởi tạo pipeline trên GPU (cuda:0)
-    device = 0 if torch.cuda.is_available() else -1
-    sentiment_pipeline = pipeline(
-        "text-classification", model=MODEL_PATH, tokenizer=MODEL_PATH, device=device
-    )
+    def classify(texts):
+        import torch
+        from transformers import pipeline
+        on_gpu = torch.cuda.is_available()
+        classifier = pipeline("text-classification", model=model,
+                              revision=REVISION if args.published else None, device=0 if on_gpu else -1)
+        # Group similar lengths so a long summary does not pad every short headline.
+        order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+        results = [None] * len(texts)
+        for start in range(0, len(order), 256):
+            batch = order[start:start + 256]
+            scores = classifier([texts[i] for i in batch], batch_size=16, truncation=True, max_length=512)
+            for index, score in zip(batch, scores, strict=True):
+                results[index] = score
+        return results
 
-    # Chuẩn bị dữ liệu cho batch inference
-    news_ids = list(data.keys())
-    texts_to_infer = []
-
-    for news_id in news_ids:
-        item = data[news_id]
-        # Kết hợp title và summary để có ngữ cảnh tốt nhất
-        combined_text = f"{item['title']}. {item['summary']}"
-        texts_to_infer.append(combined_text)
-
-    # Chạy inference theo batch (RTX 3060 12GB có thể chạy batch 16-32 tùy độ dài chuỗi)
-    print("Bắt đầu chạy FinBERT inference...")
-    results = sentiment_pipeline(
-        texts_to_infer, batch_size=16, truncation=True, max_length=512
-    )
-
-    # Map kết quả trở lại JSON
-    for news_id, sentiment_result in zip(news_ids, results):
-        # Đảm bảo nhãn ở định dạng text chuẩn (Positive, Negative, Neutral)
-        label = sentiment_result["label"].capitalize()
-        data[news_id]["sentiment"] = label
-        data[news_id]["sentiment_score"] = sentiment_result["score"]
-
-    # Lưu file
-    with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=4, ensure_ascii=False)
-    print(f"Đã lưu dữ liệu kèm sentiment vào {OUTPUT_JSON}")
+    count = update(articles, previous, classify, model_id)
+    write_snapshot(OUTPUT, articles)
+    print(f"Classified {count} articles; {len(articles)} IDs in the processed snapshot")
 
 
 if __name__ == "__main__":

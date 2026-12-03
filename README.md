@@ -1,8 +1,8 @@
 # Financial News Analysis System
 
-[Open the public financial news replay](https://financial-news-replay.pages.dev/) · Browse 33,178 historical news articles across 14 tickers.
+[Open the public financial news replay](https://financial-news-replay.pages.dev/) · Browse historical company news, refreshed daily from Finnhub.
 
-An end-to-end financial NLP platform that combines a **33,178-article FinBERT-labeled news corpus**, point-in-time historical replay with article-level citations, an optional live LLM analysis agent, and a reproducible English–Vietnamese sentiment benchmark.
+An end-to-end financial NLP platform that combines a **FinBERT-labeled news corpus**, point-in-time historical replay with article-level citations, an optional live LLM analysis agent, and a reproducible English–Vietnamese sentiment benchmark.
 
 **Tech stack:** Python 3.10 · PyTorch · Hugging Face Transformers (FinBERT, RoBERTa, PhoBERT) · scikit-learn · ChromaDB · Streamlit · Groq (Llama 3.3 70B) · Finnhub · Yahoo Finance
 
@@ -12,7 +12,7 @@ An end-to-end financial NLP platform that combines a **33,178-article FinBERT-la
 
 ## Key Highlights
 
-- **Point-in-time retrieval without lookahead leakage:** Exact ticker-membership filtering and calendar-day cutoffs over 33,178 tracked articles with deterministic tie-breaking and clickable headline-to-source citations.
+- **Point-in-time retrieval without lookahead leakage:** Exact ticker-membership filtering and calendar-day cutoffs over the tracked articles with deterministic tie-breaking and clickable headline-to-source citations.
 - **Offline-first demo & CI suite:** Launch the full historical replay dashboard with zero API keys or GPU dependencies, backed by automated unit tests for retrieval, summary citations, ChromaDB idempotency, and evaluation integrity.
 - **Live agentic analysis (optional):** Combines Finnhub quotes, 30-day Yahoo Finance history, FinBERT sentiment, and Groq Llama 3.3 70B structured financial reasoning via Streamlit or CLI.
 - **Audited bilingual evaluation:** Single-command benchmark comparing held-out TF-IDF baselines against revision-pinned FinBERT, RoBERTa, and PhoBERT checkpoints with per-class metrics, confusion matrices, and latency measurements.
@@ -21,7 +21,7 @@ An end-to-end financial NLP platform that combines a **33,178-article FinBERT-la
 
 ```mermaid
 flowchart LR
-    A["Finnhub News<br/>(33,178 articles)"] --> B["FinBERT Labeling<br/>& Deduplication"]
+    A["Finnhub Company News"] --> B["FinBERT Labeling<br/>& Deduplication"]
     B --> C["Processed Snapshot<br/>& Optional ChromaDB"]
     C --> D["Offline Historical Replay<br/>(Streamlit + Citations)"]
     C --> E["Live Analysis Agent<br/>(Finnhub + Yahoo + Groq)"]
@@ -70,7 +70,7 @@ python -m pip install -r requirements-demo.txt
 python -m streamlit run src/app/app.py
 ```
 
-Open the local URL printed by Streamlit. Start with **AAPL · May 12, 2026**, move the cutoff back to **May 11, 2026** to see citations and cards update, or select **BRK-B** to inspect missing-coverage handling. See [docs/QUICKSTART.md](docs/QUICKSTART.md) for full setup and CI commands.
+Open the local URL printed by Streamlit. Start with **AAPL · May 12, 2026**, move the cutoff back to **May 11, 2026** to see citations and cards update, or select **BRK-B** with a January 1, 2026 cutoff to inspect missing-coverage handling. See [docs/QUICKSTART.md](docs/QUICKSTART.md) for full setup and CI commands.
 
 ### 2. Reproduce the Sentiment Benchmark
 
@@ -88,7 +88,7 @@ To enable real-time quotes, 30-day trend charts, and Groq LLM reports, install `
 
 ```text
 .
-├── data/               # Tracked raw and FinBERT-labeled news snapshots (33,178 articles)
+├── data/               # Tracked raw and FinBERT-labeled news snapshots
 ├── docs/               # Architecture, benchmarks, quickstart, and demo media
 ├── evaluation/         # Reproducible split preparation, model runners, and verified reports
 ├── notebooks/          # Training notebooks for Baseline, FinBERT, RoBERTa, and PhoBERT

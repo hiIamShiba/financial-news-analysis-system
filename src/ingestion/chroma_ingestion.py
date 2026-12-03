@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import argparse
-import json
 import re
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 import chromadb
+
+if __package__:
+    from .snapshot import read_snapshot
+else:
+    from snapshot import read_snapshot
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -113,8 +117,7 @@ def ingest_news(
         raise ValueError("batch_size must be greater than zero.")
 
     source_path = Path(input_path)
-    with source_path.open("r", encoding="utf-8") as handle:
-        data = json.load(handle)
+    data = read_snapshot(source_path)
 
     target_dir = Path(persist_directory)
     target_dir.mkdir(parents=True, exist_ok=True)

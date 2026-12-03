@@ -73,7 +73,8 @@ class ReplayUITests(unittest.TestCase):
         self.assertTrue(earlier_citations)
         self.assertTrue(earlier_citations <= earlier_headings.keys())
 
-    def test_ticker_without_coverage_shows_empty_state(self):
+    def test_date_before_ticker_coverage_shows_empty_state(self):
+        self.app.date_input(key="as_of").set_value(date(2026, 1, 1)).run()
         self.app.selectbox(key="ticker").set_value("BRK-B").run()
 
         self.assertFalse(self.app.exception)
@@ -81,7 +82,7 @@ class ReplayUITests(unittest.TestCase):
         self.assertFalse(self.citation_targets())
         self.assertFalse(self.app.get("link_button"))
         self.assertIn(
-            "No articles in the snapshot for BRK-B through 12 May 2026.",
+            "No articles in the snapshot for BRK-B through 01 January 2026.",
             [element.value for element in self.app.info],
         )
 

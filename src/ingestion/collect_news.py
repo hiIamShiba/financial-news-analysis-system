@@ -1,131 +1,124 @@
-import finnhub
+"""Collect Finnhub company news and merge it into the research snapshot."""
+import argparse
 import json
 import os
+import sys
 import time
-from datetime import datetime, timedelta
-from dotenv import load_dotenv
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
-BASE_DIR = Path(__file__).resolve().parent
-
-# Khởi tạo client Finnhub từ biến môi trường
-load_dotenv()
-api_key = os.environ.get("FINNHUB_API_KEY")
-if not api_key:
-    raise ValueError("Thiếu biến môi trường FINNHUB_API_KEY")
-finnhub_client = finnhub.Client(api_key=api_key)
-
-# Khởi tạo danh sách các mã chứng khoán cần lấy tin tức
-tickers_list = [
-    "AAPL",
-    "MSFT",
-    "NVDA",
-    "GOOGL",
-    "AMZN",
-    "META",
-    "TSLA",
-    "BRK-B",
-    "LLY",
-    "V",
-    "JPM",
-    "WMT",
-    "JNJ",
-    "MA",
-    "PG",
-]
-
-# Thiết lập khoảng thời gian lấy tin (Finnhub bắt buộc _from và to)
-date_from_str = "2026-01-01"
-date_to_str = "2026-05-12"
-
-start_date_global = datetime.strptime(date_from_str, "%Y-%m-%d")
-end_date_global = datetime.strptime(date_to_str, "%Y-%m-%d")
-
-# Đường dẫn file database cục bộ
-db_file = (BASE_DIR / "../../data/raw/bert_news_db.json").resolve()
-
-# Tải dữ liệu cũ nếu file đã tồn tại
-if db_file.exists() and db_file.stat().st_size > 0:
-    with open(db_file, "r", encoding="utf-8") as f:
-        unique_articles = json.load(f)
+if __package__:
+    from .snapshot import read_snapshot, write_snapshot, write_json
 else:
-    # Sử dụng dictionary để lưu trữ và loại bỏ trùng lặp dựa trên ID bài báo
-    unique_articles = {}
-    db_file.parent.mkdir(parents=True, exist_ok=True)  # Tạo thư mục nếu chưa tồn tại
+    from snapshot import read_snapshot, write_snapshot, write_json
 
-for ticker_symbol in tickers_list:
-    current_start_date = start_date_global
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data/raw/bert_news_db.json"
+CURSOR = ROOT / "data/raw/finnhub_through.txt"
+CACHE = ROOT / ".finnhub-cache"
+TICKERS = "AAPL MSFT NVDA GOOGL AMZN META TSLA BRK-B LLY V JPM WMT JNJ MA PG".split()
+DAY = timedelta(days=1)
+LOCAL_TIME = timezone(timedelta(hours=7))
 
-    while current_start_date <= end_date_global:
-        # Cộng thêm 6 ngày để tạo thành cửa sổ 1 tuần (tính cả ngày bắt đầu là 7 ngày)
-        current_end_date = current_start_date + timedelta(days=6)
 
-        # Đảm bảo không vượt quá ngày kết thúc tổng
-        if current_end_date > end_date_global:
-            current_end_date = end_date_global
+def company_news(symbol, start, end, key):
+    url = "https://finnhub.io/api/v1/company-news?" + urlencode(
+        {"symbol": symbol, "from": start, "to": end})
+    request = Request(url, headers={"X-Finnhub-Token": key})
+    for attempt in range(5):
+        time.sleep(1.1)
+        try:
+            with urlopen(request, timeout=45) as response:
+                rows = json.load(response)
+            if not isinstance(rows, list):
+                raise ValueError(f"Unexpected Finnhub response for {symbol} {start}..{end}")
+            if start == end and len(rows) >= 250:
+                print(f"Possible Finnhub daily limit: {symbol} {start} returned {len(rows)} rows",
+                      file=sys.stderr, flush=True)
+            return rows
+        except HTTPError as error:
+            if attempt == 4 or (error.code != 429 and error.code < 500):
+                raise
+            time.sleep(max(2 ** attempt, int(error.headers.get("Retry-After", "60"))))
+        except (URLError, TimeoutError):
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
 
-        str_from = current_start_date.strftime("%Y-%m-%d")
-        str_to = current_end_date.strftime("%Y-%m-%d")
 
-        # Lấy danh sách tin tức liên quan đến mã chứng khoán từ Finnhub
-        news_data = finnhub_client.company_news(
-            ticker_symbol, _from=str_from, to=str_to
-        )
+def collect_range(symbol, start, end, fetch):
+    # Finnhub returns the newest slice. Query the oldest returned UTC day
+    # again on its own because the slice may have ended midway through it.
+    while start <= end:
+        rows = fetch(symbol, start, end)
+        if not rows:
+            break
+        yield from rows
+        if start == end:
+            break
+        boundary = min(datetime.fromtimestamp(row["datetime"], timezone.utc).date() for row in rows)
+        if not start <= boundary <= end:
+            raise ValueError(f"Finnhub returned out-of-range dates for {symbol} {start}..{end}")
+        yield from fetch(symbol, boundary, boundary)
+        end = boundary - DAY
 
-        # Tạm dừng để tránh lỗi 429 Too Many Requests từ Finnhub
-        time.sleep(3)
 
-        # In thông tin các bài báo
-        for article in news_data:
-            # In toàn bộ từ điển để xác định các khóa (keys) thực tế hiện tại
-            # print(article)
+def merge(articles, symbol, rows):
+    for row in rows:
+        if not row.get("id"):
+            raise ValueError(f"Missing Finnhub ID for {symbol}")
+        key = str(row["id"])
+        if key not in articles:
+            articles[key] = {
+                "title": row["headline"], "summary": row.get("summary") or "",
+                "pubDate": datetime.fromtimestamp(row["datetime"], LOCAL_TIME).strftime("%Y-%m-%d %H:%M:%S"),
+                "publisher": row["source"], "link": row["url"], "affected_tickers": [],
+            }
+        if symbol not in articles[key]["affected_tickers"]:
+            articles[key]["affected_tickers"].append(symbol)
 
-            # Lấy ID duy nhất của bài báo để kiểm tra trùng lặp
-            article_id = str(article.get("id"))
 
-            if not article_id or article_id == "None":
-                continue
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--through", type=date.fromisoformat, default=datetime.now(LOCAL_TIME).date())
+    args = parser.parse_args()
+    key = os.environ.get("FINNHUB_API_KEY")
+    if not key and (Path(__file__).parent / ".env").exists():
+        from dotenv import dotenv_values
+        key = dotenv_values(Path(__file__).parent / ".env").get("FINNHUB_API_KEY")
+    if not key:
+        parser.error("Set FINNHUB_API_KEY in the environment")
+    previous = date.fromisoformat(CURSOR.read_text().strip())
+    start = previous - DAY  # Revisit late arrivals and the previous partial day.
+    if args.through > datetime.now(LOCAL_TIME).date():
+        parser.error("--through cannot be in the future")
+    if args.through < previous:
+        parser.error("--through precedes the last successful collection")
+    CACHE.mkdir(exist_ok=True)
+    today = datetime.now(timezone.utc).date()
 
-            # Kiểm tra xem bài báo đã tồn tại trong dictionary chưa
-            if article_id in unique_articles:
-                # Nếu đã tồn tại, kiểm tra và thêm Ticker hiện tại vào danh sách bị ảnh hưởng
-                if ticker_symbol not in unique_articles[article_id]["affected_tickers"]:
-                    unique_articles[article_id]["affected_tickers"].append(
-                        ticker_symbol
-                    )
-            else:
-                # Lấy các trường dữ liệu cần thiết theo format của Finnhub
-                title = article.get("headline", "")
-                summary = article.get("summary", "")
+    def fetch(symbol, first, last):
+        path = CACHE / f"{symbol}_{first}_{last}.json"
+        cacheable = last < today - 2 * DAY
+        if cacheable and path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+        rows = company_news(symbol, first, last, key)
+        if cacheable:
+            write_json(path, rows)
+        return rows
 
-                unix_time = article.get("datetime")
-                pub_date = (
-                    datetime.fromtimestamp(unix_time).strftime("%Y-%m-%d %H:%M:%S")
-                    if unix_time
-                    else ""
-                )
+    articles = read_snapshot(RAW)
+    for symbol in TICKERS:
+        before = len(articles)
+        provider_symbol = "BRK.B" if symbol == "BRK-B" else symbol
+        merge(articles, symbol, collect_range(provider_symbol, start, args.through, fetch))
+        print(f"{symbol}: {len(articles)-before} new IDs ({len(articles)} total)", flush=True)
+    write_snapshot(RAW, articles)
+    CURSOR.write_text(args.through.isoformat() + "\n", encoding="ascii")
 
-                publisher = article.get("source", "")
-                link = article.get("url", "")
 
-                # Lưu vào dictionary mới
-                unique_articles[article_id] = {
-                    "title": title,
-                    "summary": summary,
-                    "pubDate": pub_date,
-                    "publisher": publisher,
-                    "link": link,
-                    "affected_tickers": [
-                        ticker_symbol
-                    ],  # Khởi tạo danh sách với Ticker đầu tiên phát hiện được
-                }
-
-        # Tịnh tiến ngày bắt đầu của cửa sổ tiếp theo lên 1 ngày sau ngày kết thúc của cửa sổ hiện tại
-        current_start_date = current_end_date + timedelta(days=1)
-
-# Lưu lại toàn bộ dữ liệu vào file JSON cục bộ
-print(type(unique_articles))
-with open(db_file, "w", encoding="utf-8") as f:
-    json.dump(unique_articles, f, ensure_ascii=False, indent=4)
-
-print(f"Hoàn thành. Tổng số bài báo hiện có trong Database: {len(unique_articles)}")
+if __name__ == "__main__":
+    main()

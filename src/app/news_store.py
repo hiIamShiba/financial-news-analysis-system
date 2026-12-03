@@ -1,8 +1,16 @@
 """Select historical articles from the tracked news snapshot."""
 
-import json
+import sys
 from datetime import date, datetime
 from pathlib import Path
+
+
+if __package__:
+    from ..ingestion.snapshot import read_snapshot
+else:
+    # Streamlit and the CLI load app modules directly from src/app.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingestion"))
+    from snapshot import read_snapshot
 
 
 SNAPSHOT_PATH = (
@@ -20,8 +28,7 @@ def get_news(ticker: str, as_of: date, limit: int = 10) -> list[dict]:
         return []
 
     ticker = ticker.strip().upper()
-    with SNAPSHOT_PATH.open(encoding="utf-8") as snapshot:
-        articles = json.load(snapshot)
+    articles = read_snapshot(SNAPSHOT_PATH, through_month=as_of.strftime("%Y-%m"))
 
     matches = []
     for news_id, article in articles.items():

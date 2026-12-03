@@ -1,3 +1,4 @@
+import { readSnapshot } from '../snapshot.js';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
@@ -20,9 +21,7 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     dom.window.eval(await readFile(new URL(script.slice(1), dist), 'utf8'));
     await loaded();
     const links = () => [...document.querySelectorAll('article a')].map(a => a.href);
-    const snapshot = JSON.parse(await readFile(
-      new URL('../../data/processed/news_with_sentiment.json', import.meta.url), 'utf8'
-    ));
+    const snapshot = readSnapshot();
     const rows = Object.entries(snapshot);
     const dates = rows.map(([, row]) => row.pubDate.slice(0, 10)).sort();
     const symbols = [...new Set(rows.flatMap(([, row]) => row.affected_tickers))].sort();
@@ -69,8 +68,9 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     for (const symbol of symbols) {
       await change('[name=ticker]', symbol, 'change');
       checkCompany(symbol, dates.at(-1));
-      const file = (await readdir(new URL('news/', dist))).find(name => name.startsWith(symbol + '-'));
-      const articles = JSON.parse(await readFile(new URL('news/' + file, dist), 'utf8'));
+      const files = (await readdir(new URL('news/', dist))).filter(name => name.startsWith(symbol + '-'));
+      const articles = (await Promise.all(files.map(async file =>
+        JSON.parse(await readFile(new URL('news/' + file, dist), 'utf8'))))).flat();
       assert.deepEqual(articles.map(a => a.id).sort(), rows.filter(([, a]) =>
         a.affected_tickers.includes(symbol)).map(([id]) => id).sort());
       for (const article of articles) {

@@ -10,18 +10,20 @@
   let articles = $state.raw([]);
   let loadState = $state('loading');
   $effect(() => {
-    const path = coverage.path;
+    const paths = coverage.paths;
     void retry;
     const controller = new AbortController();
     articles = [];
     loadState = 'loading';
     (async () => {
       try {
-        const response = await fetch(path, { signal: controller.signal });
-        if (!response.ok) throw new Error('Article request failed');
-        const rows = await response.json();
+        const months = await Promise.all(paths.map(async path => {
+          const response = await fetch(path, { signal: controller.signal });
+          if (!response.ok) throw new Error('Article request failed');
+          return response.json();
+        }));
         if (controller.signal.aborted) return;
-        articles = rows;
+        articles = months.flat();
         loadState = 'ready';
       } catch {
         if (!controller.signal.aborted) loadState = 'error';
