@@ -44,6 +44,39 @@ Prerequisites: Python **3.10+** and `pip`.
 
 The default replay reads the tracked processed news snapshot. Open the English and Vietnamese example below the article cards to inspect the saved predictions from the [bilingual evaluation](BENCHMARKS.md).
 
+## Public replay deployment
+
+The public Svelte app bundles the two Apple announcements in
+`data/demo/apple_announcements.json`. It runs in the browser without credentials.
+The local Python dashboard reads the full research snapshot.
+
+With Node.js 22.12 or newer, run these commands from the repository root:
+
+```sh
+cd frontend
+npm ci
+npm test
+npm run preview
+```
+
+`npm test` builds the production site and exercises its controls. Open the local
+URL printed by Vite. For a development server with live updates, run `npm run dev`.
+
+GitHub Actions tests pull requests. On a push to `main`, the **Test and publish**
+workflow waits for both the frontend walkthrough and the Python offline suite,
+uploads the tested build to the existing `financial-news-replay` Pages project,
+and compares each public file with the build artifact. To retry after changing
+credentials, run the workflow manually on `main`.
+
+In repository Settings → Secrets and variables → Actions, set the secret
+`CLOUDFLARE_API_TOKEN` to a token with Cloudflare Pages Edit access scoped to the
+hosting account. Set the variable `CLOUDFLARE_ACCOUNT_ID` to that account's ID.
+[Production replay](https://financial-news-replay.pages.dev/)
+
+Before adding the URL to the README or CV, open it signed out. Select AAPL on
+May 12 and open the developer bulletin. Move to May 11 and verify only the
+dividend remains. Select BRK-B and verify the coverage message.
+
 ## 2. Offline Verification & CI Checks
 
 To run the full offline verification suite (matching `.github/workflows/ci.yml`):

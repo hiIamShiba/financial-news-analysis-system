@@ -1,5 +1,7 @@
 # Financial News Analysis System
 
+[Open the public financial news replay](https://financial-news-replay.pages.dev/) · Explore two Apple announcements by publication date.
+
 An end-to-end financial NLP platform that combines a **33,178-article FinBERT-labeled news corpus**, point-in-time historical replay with article-level citations, an optional live LLM analysis agent, and a reproducible English–Vietnamese sentiment benchmark.
 
 **Tech stack:** Python 3.10 · PyTorch · Hugging Face Transformers (FinBERT, RoBERTa, PhoBERT) · scikit-learn · ChromaDB · Streamlit · Groq (Llama 3.3 70B) · Finnhub · Yahoo Finance
@@ -54,6 +56,11 @@ Every transformer outperforms its language's TF-IDF baseline by **+6.1 to +9.0 m
 | PhoBERT (Vietnamese) | Translation-augmented Vietnamese experiment | [PhongTuThe/phobert-financial-sentiment](https://huggingface.co/PhongTuThe/phobert-financial-sentiment) |
 
 ## Quickstart
+
+The [public replay quickstart](docs/QUICKSTART.md#public-replay-deployment) builds
+a static Svelte app for Cloudflare Pages with two dated AAPL announcements,
+headline citations, and links to Apple sources.
+The recorded walkthrough above uses the larger local research snapshot.
 
 ### 1. Offline Historical Replay (No API Keys)
 

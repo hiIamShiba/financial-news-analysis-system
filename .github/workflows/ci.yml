@@ -1,12 +1,80 @@
-name: Offline CI
+name: Test and publish
 
 on:
   push:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: replay-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
+  public-replay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Save tested production build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-dist
+          path: frontend/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [public-replay, offline-checks]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: replay-dist
+          path: dist
+      - name: Deploy tested assets to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.170.0'
+          command: pages deploy dist --project-name financial-news-replay --branch main --commit-hash ${{ github.sha }}
+      - name: Verify production files
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://financial-news-replay.pages.dev
+          for attempt in {1..12}; do
+            verified=true
+            while IFS= read -r -d '' file; do
+              path=${file#dist/}
+              if [[ "$path" == index.html ]]; then path=""; fi
+              if ! curl --fail --silent --show-error --max-time 15 "$base/$path?revision=$GITHUB_SHA" | cmp --silent "$file" -; then
+                verified=false
+                break
+              fi
+            done < <(find dist -type f -print0)
+            if [[ "$verified" == true ]]; then exit 0; fi
+            sleep 5
+          done
+          echo "Production files did not match the tested build." >&2
+          exit 1
+
   offline-checks:
     runs-on: ubuntu-latest
     env:
