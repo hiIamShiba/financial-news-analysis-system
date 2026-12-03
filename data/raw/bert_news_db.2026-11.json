@@ -2989,8 +2989,20 @@
         "link": "https://finnhub.io/api/news?id=f661f5894ff43491fcd5027889f9ed4d9e7cdcc41bfdb8709e99aab1788b00a0",
         "affected_tickers": [
             "AAPL",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "CRWV",
+                    "GOOGL",
+                    "TSM"
+                ]
+            }
+        }
     },
     "144084180": {
         "title": "Attorney General Bonta Files Amicus Brief in Epic v. Apple; Asks U.S. Supreme Court to Affirm That Apple Cannot Sidestep Court Order",
@@ -3012,8 +3024,22 @@
             "AAPL",
             "MSFT",
             "GOOGL",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMZN",
+                    "CRWV",
+                    "GOOGL",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        }
     },
     "144051238": {
         "title": "Nvidia Is Now Second To Apple In The World’s Most Valued Companies On Jensen Huang Optimism",
@@ -3095,8 +3121,23 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=df2b15bd418d7f694c3f6b429cb09f1ac0117f1cfa89a5bf85a55ff09c88884e",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMD",
+                    "ARM",
+                    "AVGO",
+                    "CRWV",
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
     },
     "144051267": {
         "title": "Jensen Huang Returns to NVIDA. Why Apple, Broadcom, and Anthropic Could Be Under Pressure",
@@ -3128,8 +3169,20 @@
             "AAPL",
             "MSFT",
             "AMZN",
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMZN",
+                    "MSFT",
+                    "TSLA"
+                ]
+            }
+        }
     },
     "144051272": {
         "title": "DELL Gears Up to Report Q3 Earnings: Should You Buy the Stock?",
@@ -3171,8 +3224,18 @@
         "link": "https://finnhub.io/api/news?id=724b7a701e87a5b3199e0f9f684bd86245e42eb2626c6a6df6163a8094d65f2a",
         "affected_tickers": [
             "AAPL",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "144050050": {
         "title": "Own Dell Stock? Its Profit Isn't All Cash",
@@ -3252,8 +3315,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=38e8a3f51e34b78678c82d4dcf93c21485bc0b5177353e43a031dfa68ab0e96e",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "144048413": {
         "title": "Apple vs. Microsoft: Here's Where I'd Put $2,000 Right Now",
@@ -3295,8 +3367,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=ad78c26f5095e038435c22843a3e9af34f0f6e3caf65c996c560988d1881cc9c",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "144047513": {
         "title": "Michael Burry Says Apple, Costco and Walmart Could Face a Delayed Selloff",
@@ -3317,8 +3398,18 @@
         "link": "https://finnhub.io/api/news?id=66cfb64831088708680e9b91977fc5079becbb76f60f55822e7be6e13c480299",
         "affected_tickers": [
             "AAPL",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "144048416": {
         "title": "Nvidia stock jumps as Trump makes U-turn on Jensen Huang",
@@ -3526,8 +3617,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=aa19996fe966c91503244423b4faf2091a6df7eb288e6935fad5505072b69e82",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "144048325": {
         "title": "Dan Ives Says Bears Will Get 'Louder and Louder' But AI Boom Will Not Slow: Names Apple, Hyperscalers, SpaceX, Cybersecurity Stocks as Winners",
@@ -3584,8 +3684,18 @@
         "link": "https://finnhub.io/api/news?id=a99d249ed252126f5a47ee60dfd784d6e14b0b7c2d5f598e4850384dfb296be1",
         "affected_tickers": [
             "AAPL",
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "TSLA"
+                ]
+            }
+        }
     },
     "144045378": {
         "title": "Apple Will Have “One of the Top Three Agents in the World” Within 24 Months, Predicts Jason Calacanis",
@@ -8704,8 +8814,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=ef3690a199cad18ff4738586e3d039e04181020736c4f5f692d69e801c1f082a",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143774193": {
         "title": "China Renaissance Upgraded Apple (AAPL) to Buy. DZ Bank Cut It to Sell. Here’s the Split",
@@ -8724,8 +8843,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=2abb57e56d0f1c510f425288ea96d066022a2a0fcf77c5583f44d82ea9e0803b",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143774195": {
         "title": "Nvidia Needs a Colossus to Replace Jensen Huang, and Eric Schmidt May Be the Only One Who Fits",
@@ -8735,8 +8863,18 @@
         "link": "https://finnhub.io/api/news?id=034f14283f4fcbd3268f00172f916edeffd0fb70ffdd8f7b7d8f3850c8c9df44",
         "affected_tickers": [
             "AAPL",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143774196": {
         "title": "Microsoft And Amazon Show AI Spending Can Pay Off",
@@ -8757,8 +8895,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=b7eddc2b502b04d7c94753e94a3b96c303617b23a641a6e0c2f844376558c5d5",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143774197": {
         "title": "Even in Crisis, Nvidia Stock Is Still a Buy",
@@ -8767,8 +8914,19 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=dcd28071f6067ff406d7bcb04d2e8a3ec6ede9dd1d3ec2a7c7966aaafa149d3f",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMD",
+                    "CRWV"
+                ]
+            }
+        }
     },
     "143773168": {
         "title": "Apple (AAPL): A CIBC Pick Riding Record Results and a New iPhone Lineup",
@@ -8997,8 +9155,20 @@
         "link": "https://finnhub.io/api/news?id=ec17931163d3cc540c1578e82bf26d094ab05d6bdc583e1b3f36f9fb4483ee03",
         "affected_tickers": [
             "AAPL",
-            "LLY"
-        ]
+            "LLY",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMD",
+                    "AVGO",
+                    "LLY"
+                ]
+            }
+        }
     },
     "143772000": {
         "title": "Intellectual Property: Valuing, Protecting and Securitizing, 6th Palm Beach CorpGov Forum",
@@ -9030,8 +9200,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=d707b07336dd80a83cc4222d092ba77c754ba83b2f218d0957a3659b16bd115e",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143770653": {
         "title": "Trump to Nvidia: Hire Tim Cook so “a Legend Replaces a Legend.” Bad Idea.",
@@ -9040,8 +9219,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=e524e910dfcd1e71f398ba4144df9d7c38c13ec56f7e085ead07bd869c4db618",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "TSM"
+                ]
+            }
+        }
     },
     "143770657": {
         "title": "Trump says Apple's Tim Cook should replace Jensen Huang as Nvidia CEO",
@@ -9050,8 +9239,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=8dfe0fcb57696c8f808c1e491b3036cf6bc14bd41d64d27a0069b7f0757ee2e1",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143770654": {
         "title": "Trump floats Apple chairman Tim Cook as Jensen Huang’s successor",
@@ -9149,8 +9347,18 @@
         "link": "https://finnhub.io/api/news?id=1ddef5d396897c5a59fcf33a0270acf5fabb6f2e146eedf9157109cc91196e8f",
         "affected_tickers": [
             "AAPL",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "META"
+                ]
+            }
+        }
     },
     "143769280": {
         "title": "How Jensen Huang went from irreplaceable to expendable in 24 hours",
@@ -9194,8 +9402,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=dd83b91fec9501cca4843c26801d0698697ab53bf9af5728fddd27384f27b3cd",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143769281": {
         "title": "Jim Cramer Is Bullish on These 5 Stocks Amid Nvidia Controversy",
@@ -9206,8 +9423,19 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMZN",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143769282": {
         "title": "He Wants AI to Pick Winning Stocks for His $200,000 401(k). A 0.75% Fee Could Cost Him $1,400 More a Year Than a Low-Cost Fund. He’ll Pay the Extra Fees Even if AI Picks Losers",
@@ -9284,8 +9512,19 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "GOOGL",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143769285": {
         "title": "Nvidia’s Jensen Huang Resigns As CEO With CFO Colette Kress To Step In: Analyst Compares To Apple’s ‘Steve Jobs Moment’",
@@ -9294,8 +9533,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=b5c75f42321283d6e30b759b92fc6e4163b97358da0cc02fa5e7ba284fc96414",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143769275": {
         "title": "Mount Thor Raises $45 Million to Build Cloud Infrastructure for Agentic AI on Apple Hardware",
@@ -9402,8 +9650,19 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMZN",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143766663": {
         "title": "Micron Out-Earned Apple Last Quarter, Yet It’s Worth 1/6 as Much. One of Those Two Things Is Wrong",
@@ -9422,8 +9681,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=43749139d5aa917d561dc2e66e2a5a29719ec7416a2325d8683a089c8259e9cc",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143766664": {
         "title": "Apple Vs. Alphabet: Who’s The Better Flight-to-Quality Anchor Now?",
@@ -9536,8 +9804,20 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMD",
+                    "AMZN",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143764932": {
         "title": "What SPDR Portfolio S&P 500 Growth (SPYG) Sold: NVIDIA Leads on Nov. 10",
@@ -9548,8 +9828,20 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AVGO",
+                    "GOOGL",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143764924": {
         "title": "iShares Core S&P 500 ETF (IVV) Sells $26.6 Million of Apple on Tuesday",
@@ -9573,8 +9865,20 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AVGO",
+                    "GOOGL",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143764926": {
         "title": "What SPDR S&P 500 ETF (SPY) Bought: Apple Leads on Nov. 10",
@@ -9598,8 +9902,20 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMD",
+                    "AMZN",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143764928": {
         "title": "Apple (AAPL) Sees $460.3 Million in Net ETF Buying on Nov. 10",
@@ -9683,8 +9999,18 @@
         "link": "https://finnhub.io/api/news?id=df282d74873d9316d118a046311fea1afb6de3bebf6a5474eac637072ecf5b5c",
         "affected_tickers": [
             "AAPL",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "META"
+                ]
+            }
+        }
     },
     "143763476": {
         "title": "Nvidia Stock At $174: Could It Repeat Microsoft's Lost Decade?",
@@ -9695,8 +10021,19 @@
         "affected_tickers": [
             "AAPL",
             "MSFT",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "GOOGL",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143770409": {
         "title": "Apple's pricing power fuels record holiday outlook",
@@ -9747,8 +10084,18 @@
         "link": "https://finnhub.io/api/news?id=ae67bdd107dcd10f8f7e297b301b2e59f6b43b9549efa9ba7f7e9e3b36093334",
         "affected_tickers": [
             "AAPL",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143752360": {
         "title": "Tim Cook as Nvidia CEO? Kalshi Bettors See These Names as Top Replacement Bets for Scandal-Embroiled Jensen Huang",
@@ -9757,8 +10104,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=512726584f106083eb6e7fffecb0c795f98756a051373c73545915aca84de7b4",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143749495": {
         "title": "Why Did AAPL, XERS, ZETA Stocks Jump To 52-Week Highs Today?",
@@ -9777,8 +10133,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=95ed06642cc383b0f34912f19e57775b09226f28e28c06c5f63c307480fc2512",
         "affected_tickers": [
-            "AAPL"
-        ]
+            "AAPL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL"
+                ]
+            }
+        }
     },
     "143749745": {
         "title": "Return Of The King",
@@ -23233,8 +23598,23 @@
             "MSFT",
             "GOOGL",
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "AVGO",
+                    "CRWV",
+                    "GOOGL",
+                    "META",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        }
     },
     "144053555": {
         "title": "Palantir Rips 10% to Lead Software Stocks. Cloudflare and ServiceNow Also Join ‘Jensen Rally’",
@@ -23320,8 +23700,24 @@
             "GOOGL",
             "AMZN",
             "META",
-            "WMT"
-        ]
+            "WMT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "AVGO",
+                    "CRWV",
+                    "GOOGL",
+                    "META",
+                    "MSFT",
+                    "MU",
+                    "WMT"
+                ]
+            }
+        }
     },
     "144052576": {
         "title": "Billionaire Ray Dalio Is Going All-In on These 10 AI and Chip Stocks: Should You Buy?",
@@ -23548,8 +23944,22 @@
             "MSFT",
             "GOOGL",
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AMZN",
+                    "CRWV",
+                    "GOOGL",
+                    "META",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "144050062": {
         "title": "Nvidia's $115B neocloud exposure and what its backstops really cover",
@@ -23625,8 +24035,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=1d7a5e75e71b2af66cea40cfff033717023888f951169e2d4a8badf7fb4b187a",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT",
+                    "SMCI"
+                ]
+            }
+        }
     },
     "144052945": {
         "title": "Whispers From Texas: AI Infrastructure Hits New Stride",
@@ -23664,8 +24084,20 @@
         "affected_tickers": [
             "MSFT",
             "GOOGL",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "GOOGL",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        }
     },
     "144050061": {
         "title": "Danaher partners with Microsoft to create an agentic AI platform",
@@ -23718,8 +24150,21 @@
             "MSFT",
             "GOOGL",
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "GOOGL",
+                    "META",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        }
     },
     "144050072": {
         "title": "Here's Why You Should Retain ICLR Stock in Your Portfolio for Now",
@@ -23741,8 +24186,22 @@
             "MSFT",
             "GOOGL",
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "AVGO",
+                    "GOOGL",
+                    "META",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        }
     },
     "144082483": {
         "title": "Peter Thiel Bets Big on Semiconductors in Q3 And He Might Be Down 33% Already",
@@ -23775,8 +24234,22 @@
         "affected_tickers": [
             "MSFT",
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "CRWV",
+                    "META",
+                    "MSFT",
+                    "ORCL",
+                    "SMCI"
+                ]
+            }
+        }
     },
     "144050076": {
         "title": "Oracle Or The Fed: What Really Moves Nvidia Stock?",
@@ -23788,8 +24261,22 @@
             "MSFT",
             "GOOGL",
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AMZN",
+                    "GOOGL",
+                    "META",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        }
     },
     "144048422": {
         "title": "Intel Stock Could Have More Upside Than Its Current Valuation Suggests",
@@ -31737,8 +32224,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=8182509c322e3eaa5ae1408c36379a38f464fe3e0e2a38175f1f52317f89b234",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143774227": {
         "title": "Musk: SpaceX Makes Compute “Actually Usable” in 2 Months, 3x Faster than Rivals",
@@ -31780,8 +32276,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=a522a5c460f3e472e70909fcd66bb8dd9cb1af4c1692ff5fc2d8bab36dda9d4a",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143773192": {
         "title": "AI Debt Binge Hits a Wall As Global Bond Markets Reach Saturation Point, Wells Fargo Warns",
@@ -31860,8 +32365,19 @@
         "link": "https://finnhub.io/api/news?id=35e7b0dd8a77bbec31ae1452094bc58e53ca5c30f12ae4849f0ef7f0ca5da554",
         "affected_tickers": [
             "MSFT",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "GOOGL",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143773206": {
         "title": "Should You Buy HubSpot Stock For Its Cash?",
@@ -31913,8 +32429,20 @@
         "affected_tickers": [
             "MSFT",
             "GOOGL",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "AVGO",
+                    "GOOGL",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143772030": {
         "title": "Microsoft Stocks Edge Higher as Anthropic Ties Deepen Despite Spreadsheet Rivalry",
@@ -31945,8 +32473,18 @@
         "link": "https://finnhub.io/api/news?id=fd698a88d6b2dc674e8535e54234ab27d68d33bcd158470e77671e7a698dec7f",
         "affected_tickers": [
             "MSFT",
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT",
+                    "TSLA"
+                ]
+            }
+        }
     },
     "143772034": {
         "title": "Broadcom Stocks Climb 4.54% as Custom AI Chips Gain Appeal After NVIDIA Shake-Up",
@@ -31956,8 +32494,22 @@
         "link": "https://finnhub.io/api/news?id=657e0d1d08f9bcebe8d599f8e8dba624670151ff0154b600352da5bb0ab0831e",
         "affected_tickers": [
             "MSFT",
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "GOOGL",
+                    "MSFT",
+                    "MU",
+                    "TSM"
+                ]
+            }
+        }
     },
     "143772035": {
         "title": "Michael Burry Says Nvidia Has Bigger Problems Than Jensen Huang",
@@ -31967,8 +32519,18 @@
         "link": "https://finnhub.io/api/news?id=1819d22038e3ab2c9a7456b53b0b3c679d3f53a7a3978080e3c7246de751d7ab",
         "affected_tickers": [
             "MSFT",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143772036": {
         "title": "DBS’s $290 Oracle Target Still Implies 126% Upside, Even After a Cut",
@@ -32050,8 +32612,20 @@
             "MSFT",
             "GOOGL",
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "GOOGL",
+                    "META",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143770684": {
         "title": "IREN says Horizon 1 delivered 22% faster than industry benchmark",
@@ -32112,8 +32686,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=829a5691c02db473475ab33e7f7fff84496fed26fd32a4274d09f5eefa06b4c4",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143770693": {
         "title": "Will MongoDB Stock Ever Get Back To Its Old High?",
@@ -32179,8 +32762,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=e5dabe305e6204c136795cce330582bebbeb5902a4503e1d288355fe8d16a831",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143802452": {
         "title": "EXCLUSIVE: Google, Microsoft ‘Fail to Sway’ Democrats With AI Power Pledge",
@@ -32213,8 +32805,19 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=1eae582c0f70097e341aff9f29ca5ba2fe0d18e3a229c79149c3f5d7cb27af85",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143769313": {
         "title": "Meta Is Handing Its AI Data Center Buildout to an Amazon Veteran",
@@ -32278,8 +32881,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=97d4a082abc198afd6a5e0eb0b001606307ce4bf4fa5dd8b7f94c51acc172274",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143769303": {
         "title": "Global Online Collaborative Learning Platform Market Report 2026 | Capitalize on AI and Mobile Learning as Google, Microsoft, Coursera, and Udemy Drive Market to $68.69B by 2030",
@@ -32299,8 +32911,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=0ceaa8659e8accae6d4bcb5d379703d33ccdbfb7d021eb2c73234653b8bf8bd4",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        }
     },
     "143769305": {
         "title": "AI in IT Operations Global Market Report 2026 | Capitalize on 22.3% CAGR with Microsoft, Cisco, IBM, and ServiceNow",
@@ -32319,8 +32941,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=007d02c9cd6d1b226cad968cf16d968375481c91ef1aad549274a38782fc5925",
         "affected_tickers": [
-            "MSFT"
-        ]
+            "MSFT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        }
     },
     "143766707": {
         "title": "Buy Nebius’ Bounce Even Though It’s Still Down 30% Over a Month? One Analyst Predicts 165% Returns So It Is Tempting",
@@ -32500,8 +33131,23 @@
         "affected_tickers": [
             "MSFT",
             "GOOGL",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AMZN",
+                    "AVGO",
+                    "GOOGL",
+                    "MSFT",
+                    "MU",
+                    "TSM"
+                ]
+            }
+        }
     },
     "143764953": {
         "title": "5 Best Growth Stocks to Buy for the Next Decade",
@@ -97426,8 +98072,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=788ff0bfa2cc7d282f2645e183c11e7569d2f805989cbd86e6a866d0851b848c",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "CRWV",
+                    "DELL",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "144052613": {
         "title": "Alphabet Stocks Jump 6.97% as AI Rebound Spotlights Google Cloud's 103% Growth",
@@ -97531,8 +98189,18 @@
         "link": "https://finnhub.io/api/news?id=6f6d94f7d7e5e0d4ad694a1933e57c90b34d19831ac2b8980f9bce934d80ef8a",
         "affected_tickers": [
             "GOOGL",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "GOOGL",
+                    "META"
+                ]
+            }
+        }
     },
     "144050114": {
         "title": "Is Broadcom Stock's Drop A Chance To Buy?",
@@ -97668,8 +98336,20 @@
         "affected_tickers": [
             "GOOGL",
             "AMZN",
-            "WMT"
-        ]
+            "WMT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "GOOGL",
+                    "MU",
+                    "WMT"
+                ]
+            }
+        }
     },
     "144048451": {
         "title": "What Is Behind The Move In CoreWeave Stock?",
@@ -97807,8 +98487,19 @@
         "link": "https://finnhub.io/api/news?id=946a6895071ed0dd2c1bee98a0d69edec36c01b3a8f20e00d83f7e2598ff3cac",
         "affected_tickers": [
             "GOOGL",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "GOOGL",
+                    "META",
+                    "MU"
+                ]
+            }
+        }
     },
     "144048319": {
         "title": "Nasdaq Tumbles Over 5% As Tech Stocks Plunge; Investor Sentiment Weakens Further, Fear & Greed Index In ‘Extreme Fear’ Zone",
@@ -101869,8 +102560,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=036891b4b569eb2e7bafb0e1aaffea69bfd70a0b430a8c885ba531bc6b274662",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143772037": {
         "title": "Pimco CEO Warns: AI Companies Risk Borrowing \"Too Much\" ($10 Trillion)",
@@ -101891,8 +102591,18 @@
         "publisher": "CNBC",
         "link": "https://finnhub.io/api/news?id=6cf5d6b8504db684052607fd6ed099888f03cdc86caabff199237eb131adee79",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143772050": {
         "title": "Is investor appetite for AI running out? Why Ranmore is turning to Asia",
@@ -101913,8 +102623,20 @@
         "link": "https://finnhub.io/api/news?id=ace7a0c782d9b5ac2c9e20e7770ed09e5e21a7a162e8a5a3bfae1b3c1b4ac470",
         "affected_tickers": [
             "GOOGL",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "GOOGL",
+                    "INTC",
+                    "META"
+                ]
+            }
+        }
     },
     "143772053": {
         "title": "Nvidia succession uncertainty opens door for Google TPU and Broadcom, analyst says",
@@ -101923,8 +102645,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=9f2dc50514f525a10dd1ec74ebe6bc1a0ec58e090c99e00b513f4ddd9532f76d",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AVGO",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143802450": {
         "title": "EXCLUSIVE: Jay Woods Names ‘Stock to Watch in 2027’ Amid Potential Democratic Big Tech Breakups",
@@ -102006,8 +102738,19 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=70945a7716e7113599fb697cf45372407ccbbed16db45bfdcc772a3fa85196f5",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143770716": {
         "title": "Nvidia’s Single-Class Stock Left Jensen Huang Vulnerable at the Top",
@@ -102017,8 +102760,18 @@
         "link": "https://finnhub.io/api/news?id=bbc789d8ec77c48a86ab658487d92a53d4eba2351633da5b1604627a02d897d7",
         "affected_tickers": [
             "GOOGL",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "GOOGL",
+                    "META"
+                ]
+            }
+        }
     },
     "143770717": {
         "title": "Alphabet vs. Broadcom: the best AI stocks for risk and reward",
@@ -102067,8 +102820,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=653c961f557445eaffe174971b71b0703828811b09c2e6e8207467d88789826d",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "GOOGL",
+                    "INTC"
+                ]
+            }
+        }
     },
     "143769328": {
         "title": "Meta Nose-Dived 12% Over a Month: This Pro Analyst Expects 60% Gains Within 12 Months",
@@ -102120,8 +102885,18 @@
         "publisher": "CNBC",
         "link": "https://finnhub.io/api/news?id=e490f2d08c4b91951a682393d2b12abf573a11cbc66f17e3b1d863e853db9dc6",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143769336": {
         "title": "AMD Swung 17% Down and Back in One Week: Take Profits, or Buy More?",
@@ -102273,8 +103048,21 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=85db2f0bafb11f8dc09b95b422bcf7c15a38bd25a4dd2b8f6fa13b94721a930d",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "CRWV",
+                    "GOOGL",
+                    "MU",
+                    "QCOM"
+                ]
+            }
+        }
     },
     "143764972": {
         "title": "Nvidia CEO Exit Reports Sends Shockwaves Through AI Chip Stocks --  AMD and Broadcom Stocks Jump",
@@ -102284,8 +103072,20 @@
         "link": "https://finnhub.io/api/news?id=730caf34cba65a93b679925f0a06b138b5c37ac65f155a9ff8bb6b5f6e3d6ef4",
         "affected_tickers": [
             "GOOGL",
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AMZN",
+                    "AVGO",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143766730": {
         "title": "Tesla's Texas Robotaxi Fleet Tops Waymo: Should You Get Bullish?",
@@ -102440,8 +103240,18 @@
         "publisher": "Benzinga",
         "link": "https://finnhub.io/api/news?id=995135e2c31e9ec6524abd6ff552ce82aed3478cbaca6b2971fe3300472c6a78",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143766632": {
         "title": "‘SpaceX Will Be Worth More Than Earth’: Elon Musk Reveals Bold 1 Petawatt Power Goal for the Moon",
@@ -102463,8 +103273,19 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=d0d2b1ba8ae6ca0ae31028f8a649c4e131d8ab4ebfe8ae7f312ed7dc9b9d85a7",
         "affected_tickers": [
-            "GOOGL"
-        ]
+            "GOOGL",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "GOOGL"
+                ]
+            }
+        }
     },
     "143749096": {
         "title": "Alphabet Kicks Off Asia Bond Sale as AI Firms Face Scrutiny",
@@ -110227,8 +111048,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=2d3e9c8f365c5b2e14389296a788c6a0ea239e6aaa95e7f1e389a99c29a9ff29",
         "affected_tickers": [
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN"
+                ]
+            }
+        }
     },
     "144051305": {
         "title": "Stanley Druckenmiller and 45 Other Big Funds Bought Amazon Last Quarter. Dan Loeb and 25 Others Sold. Who’s Right?",
@@ -113920,8 +114750,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=d15bd61567e4a31ba0fc2eb5e78a5a3a0da72c2f0b481ed41849a4ee83b140fe",
         "affected_tickers": [
-            "AMZN"
-        ]
+            "AMZN",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN"
+                ]
+            }
+        }
     },
     "143774235": {
         "title": "What X-Energy (XE) Said on Its Q3 Earnings Call",
@@ -113992,8 +114831,18 @@
         "link": "https://finnhub.io/api/news?id=7f981f103c53e2d406aa15085b3d8e2ec41692d7bf3368dfdb62909f811b3040",
         "affected_tickers": [
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "META"
+                ]
+            }
+        }
     },
     "143770697": {
         "title": "Are Thanksgiving meal deal bundles worth it? Here's what to think about",
@@ -114219,8 +115068,18 @@
         "link": "https://finnhub.io/api/news?id=8cb89288b98d6fa12898d12b4b1fcbfd554200733e551aed71dfaf979c55ee7a",
         "affected_tickers": [
             "AMZN",
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "META"
+                ]
+            }
+        }
     },
     "143761737": {
         "title": "3 Cash Flow Stocks Trading Up To 50% Below Fair Value",
@@ -121417,8 +122276,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=35e258c92a4fe75a5854e7c9212b6eabf5db3822168b5fb271f7b4150d38fe7e",
         "affected_tickers": [
-            "META"
-        ]
+            "META",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "META"
+                ]
+            }
+        }
     },
     "143772080": {
         "title": "The Role of AI in Shareholder Activism, 6th Palm Beach CorpGov Forum",
@@ -126619,8 +127487,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=21c25a066f488d74e57256b7983a67ab801fbd7a50e9f001128714609e6301c0",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "144053599": {
         "title": "Trump, tech CEOs cheer Huang's return, but lawmakers question board",
@@ -126659,8 +127536,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=329ed3b996f85ff47d6fbae1b04450b31e7fdaa17c2c87624dd4c75a696aacc4",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "MU",
+                    "TSLA",
+                    "TSM"
+                ]
+            }
+        }
     },
     "144052637": {
         "title": "Elon Musk Warns AI Companies Could Be in Serious Trouble Next Year",
@@ -126709,8 +127598,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=e003fd27b9d74e9ba1becfc3668b6df75933e9ba686b641062b1b2a1f6ac7f4d",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "144051395": {
         "title": "Tesla Stock Jumps 12.1% as AI Rally Sends Shares Higher on Nov. 23",
@@ -126749,8 +127647,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=9693dcba9459ca765632711ec7422e381eac423f344de43b97fbaa6fa1a6c43c",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "DELL",
+                    "TSLA",
+                    "TSM"
+                ]
+            }
+        }
     },
     "144051399": {
         "title": "Tesla Leaps 13%, Retakes Key Levels. New FSD Update Announced.",
@@ -126779,8 +127689,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=3b53742bd913dad9238f4c773f43ed5b90bb0c0b20e78989576b88e293c4a4c5",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "144051401": {
         "title": "Ford Beats Out Tesla, Barely",
@@ -127049,8 +127968,17 @@
         "publisher": "Benzinga",
         "link": "https://finnhub.io/api/news?id=c19cb81db3dbf6975f83dfa0393d8634836d5172087945692747d61898eb3d4c",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "144048072": {
         "title": "Tesla: Stagnation Priced For Growth",
@@ -130072,8 +131000,24 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=70f13ef23f96413dc789a38f244a443b04be18620e75dc257d47ff4199bb9927",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "CRWV",
+                    "DELL",
+                    "INTC",
+                    "MU",
+                    "SMCI",
+                    "TSLA"
+                ]
+            }
+        }
     },
     "143802672": {
         "title": "QUICK SPARK: Tesla Stock Has Best 5-Day Rally in Over a Year as Elon Musk Pushes for SpaceX Merger by December",
@@ -130202,8 +131146,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=b56089d74dad715616e20c2639da8b044b66acb1c4e00aa923390bb1f1426807",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "143766798": {
         "title": "Elon Musk’s ‘Funding Secured’ Post to Take Tesla Private Still Cost Him 8 Years Later: SEC Moves to Close Payout to TSLA Investors",
@@ -130232,8 +131185,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=754ca3c76cfe42dfeb410287dcfba3c55ac310ac708e882a7bae4b3669e33048",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "143766800": {
         "title": "Tesla to Wind Down Cybertruck: Can Cybercab Justify the Shift?",
@@ -130363,8 +131325,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=2aa6d979b18d9f3b47dd9456f1eec399e8b6bbd44aca1305d6377b419af2e43b",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "143750290": {
         "title": "SpaceX investors confront a painful post-election reality",
@@ -130383,8 +131354,17 @@
         "publisher": "Benzinga",
         "link": "https://finnhub.io/api/news?id=fc39f782f4983dae0512744cac4dd0aed771270713674e3b80753c28693bea90",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSLA"
+                ]
+            }
+        }
     },
     "143749511": {
         "title": "If SpaceX and Tesla Merge, Here's What a $10,000 Investment in the Combined Company Could Be Worth by 2030",
@@ -130413,8 +131393,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=d7e64c7d1c923e54529848fa5f0a9c68b37f6ea780e8006c16005e87309242b6",
         "affected_tickers": [
-            "TSLA"
-        ]
+            "TSLA",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "TSLA"
+                ]
+            }
+        }
     },
     "143740234": {
         "title": "3 Growth Stocks With At Least 18% Revenue Growth",
@@ -136936,8 +137926,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=8323de4a92386483a45df7cf230d781629640d903d10bf727726240a3a67580f",
         "affected_tickers": [
-            "LLY"
-        ]
+            "LLY",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "LLY"
+                ]
+            }
+        }
     },
     "143765036": {
         "title": "Baron Funds Sees Eli Lilly’s (LLY) Mounjaro, Zepbound and Orforglipron as Transformational",
@@ -147570,8 +148569,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=52cc5d53dc2170360ddcbbc22660b1a25464322553c1dbf5b5c8ffbbc4123563",
         "affected_tickers": [
-            "WMT"
-        ]
+            "WMT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL",
+                    "WMT"
+                ]
+            }
+        }
     },
     "144053615": {
         "title": "Why Walmart and Other Defensive Stocks Are Losing Their Luster",
@@ -150374,8 +151383,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=7aa17c138d1bbf76987a920680ca9c07a58e83e21ee70d7952a8df76922556ad",
         "affected_tickers": [
-            "WMT"
-        ]
+            "WMT",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "WMT"
+                ]
+            }
+        }
     },
     "143766838": {
         "title": "Walmart To Host Third Quarter Earnings Conference Call November 19, 2026",
@@ -158311,8 +159329,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=85210a9e8083f03eb75836123c30eb04569d4d2a331ccfb17347db4124d14a6c",
         "affected_tickers": [
-            "BRK-B"
-        ]
+            "BRK-B",
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "BRK.B",
+                    "INTC"
+                ]
+            }
+        }
     },
     "143747540": {
         "title": "How Berkshire Hathaway Performed Vs. Warren Buffett's 3 Main Goals",
@@ -159263,5 +160291,2818 @@
         "affected_tickers": [
             "BRK-B"
         ]
+    },
+    "143774248": {
+        "title": "Stock Market Today, Nov. 12: Nvidia CEO's Stunning Exit Sends Wall Street Lower as Rivals Surge",
+        "summary": "Markets retreated Thursday following Nvidia CEO Jensen Huang's resignation, raising new questions about the AI industry's leadership as investors shifted toward competing chipmakers.",
+        "pubDate": "2026-11-13 05:45:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=c2b52f3c31e6af5600be62940cb6af9c78ac92f7715ae5e1db8fadad7117678d",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143774250": {
+        "title": "Stock Market Today, Nov. 12: Nvidia Shares Slide on Reports of CEO Jensen Huang's Resignation",
+        "summary": "Today, Nov. 12, 2026, Nvidia's sharp drop and fresh analyst downgrades put its leadership's future squarely in focus for investors.",
+        "pubDate": "2026-11-13 05:18:40",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=016f8fd16e50452a9e5d510d15e0c24587f421822205857248dd6292ddffb186",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143774251": {
+        "title": "Stocks Slip on Nvidia's CEO Crisis: Stock Market Today",
+        "summary": "The Nasdaq tumbled sharply at Thursday's open on news that Jensen Huang resigned as Nvidia CEO, but quickly stabilized.",
+        "pubDate": "2026-11-13 04:09:01",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=98294fdc4aaa927402b189895fa78a7c0d61ea8bd45a71777a727e9b0f8aaf9e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "143774252": {
+        "title": "Stocks Couldn't Overcome Nvidia and Bond Yields",
+        "summary": "A stock market grappling with Nvidia after Jensen Huang was also forced to contend with a spike in bond yields.",
+        "pubDate": "2026-11-13 04:01:15",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=50b8941204a05567927fca4ad425e94772cbf8e854e286238fe9ee0ade62685a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143773221": {
+        "title": "Analog Devices Vs NVIDIA: Which Stock Is The Better Buy?",
+        "summary": "For questions about this article or underlying research, email help@trefis.com.",
+        "pubDate": "2026-11-13 03:48:56",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=4e4fd9732c697cabdcd5b4b374e60ffe898ed1330e34cd8d2aa671a4503e4614",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143773259": {
+        "title": "Nvidia Stock Just Got Downgraded After Jensen Huang's Exit. Should You Sell?",
+        "summary": "Truist and Craig-Hallum both moved to Hold on Thursday, warning that Nvidia's problems extend beyond the loss of its founder. Not everyone on Wall Street agrees.",
+        "pubDate": "2026-11-13 03:46:51",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=62117baf8c61859571e4cce229c19394985fa4a9cf13a29ee0951d1328fb8d25",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143773258": {
+        "title": "AMD Is Up 127% in a Year. William Blair Just Upgraded It as Nvidia Loses Its CEO",
+        "summary": "Key TakeawaysAMD stock rose 6% today after William Blair upgraded it to Outperform, on the same day Nvidia’s CEO Jensen Huang resigned and Nvidia was downgraded by several firms. AMD’s own numbers support the upgrade, and Nvidia’s turmoil doesn’t add much to it.",
+        "pubDate": "2026-11-13 03:05:35",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=60cde37ea8dd6a3240daf73bdc8ce3c5ac2337ff35ff29d2b2d3cf713d140d87",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143773222": {
+        "title": "11-12-2026: Nvidia CEO Exit, Impact on the AI Trade + Broad Rally Continues",
+        "summary": "Eric Criscuolo, Market Strategist at the NYSE, reviews a week in which the S&P 500 rallied 3.5% even as Nvidia CEO Jensen Huang resigned and the company fell 30% from its high. A hot CPI print and talk of a possible 50bp hike lifted short-end yields over 30bp and sent the Dollar to a year-and-a-half high. All 11 sectors rose as investors moved up the risk ladder, with chipmakers like AMD and Broadcom gaining over 20%. Energy ranked second on natural gas strength, while CoreWeave’s earnings eased AI financing concerns. Looking ahead, Friday’s PPI, retail earnings, Nvidia’s update and a further IPOs take center stage.",
+        "pubDate": "2026-11-13 03:01:36",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=497ad14c07ec14881f608e8fd49d96463f7d9c7ae1e8d5bdb1d75363a2009924",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143772113": {
+        "title": "Micron, Other Memory Chip Stocks Fall on Nvidia Shakeup. Why They’re at Risk.",
+        "summary": "Shares of Micron, SK Hynix, and Sandisk were all down.",
+        "pubDate": "2026-11-13 01:16:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=781b0cdf5752e4692c859dacf632e378d70ef67f46628c28a796d001b5509a59",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "CRWV",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "143772061": {
+        "title": "Nvidia, AMD, Broadcom: The AI Stock Winners and Losers After Jensen Huang’s Ousting",
+        "summary": "Nvidia shares tumbled after Jensen Huang’s exit, while AMD and Broadcom climbed and Nvidia-backed CoreWeave sank. Here's how the AI trade is shaping up.",
+        "pubDate": "2026-11-13 01:06:03",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=82669f40e831025b9e3cf22cc9c89a6e741924855cf6b76407d2bbbc2cea1f73",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143772108": {
+        "title": "Stock Market Midday, Nov. 12: Nvidia CEO Resigns, AMD Surges as Wall Street Edges Higher",
+        "summary": "Stocks edged higher Thursday as strength in semiconductor shares helped support Wall Street, while gold prices tumbled.",
+        "pubDate": "2026-11-13 01:05:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=d6ed04c4e538347bbe33202bef574e83497537d3530d2ce466c4e255507d0345",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143772063": {
+        "title": "Nvidia’s Loss Is AMD and Broadcom’s Gain",
+        "summary": "Shares of Nvidia's rivals rise as CEO Jensen Huang resigns.",
+        "pubDate": "2026-11-13 01:02:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b20ae77b8219ebdc096adf6151b65c05d23f7cfa9285172dae61048e477ad4c8",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143770725": {
+        "title": "AMD Soars 6%, Broadcom Up 6% as Nvidia CEO Jensen Huang Exits",
+        "summary": "Key TakeawaysAMD shares jumped 6% after Jensen Huang resigned as Nvidia’s CEO, and Broadcom rose with it. IonQ, SoundHound and Oklo fell instead, as investors cut back on the riskiest AI bets.",
+        "pubDate": "2026-11-13 00:05:16",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3228204b6e8fe0eef48d9eb4f1b0348782120c2fe7e32b9781da8676eab32fc1",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143770733": {
+        "title": "NVIDIA Is Bouncing After a $430 Billion Wipeout. One Analyst Just Downgraded It. Where’s the Price Target?",
+        "summary": "A scandal at the top erased hundreds of billions from NVIDIA in weeks, and the first analyst downgrade just landed. Yet earnings estimates keep climbing while the stock sinks, and one model sees that gap as the real story.",
+        "pubDate": "2026-11-13 00:03:50",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=26a7f52e14c367ece1a0588914073d7579fe73d716b8413754937cb306bf4a32",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143770780": {
+        "title": "AMD Stocks Gain 2.6% as Investors Look Beyond NVIDIA After CEO Exit",
+        "summary": "William Blair upgrades AMD to Outperform, while Anthropic's filing shows a $2.5 billion AMD purchase at the IPO price.",
+        "pubDate": "2026-11-12 23:44:04",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b7497f8481a2096781d3b2967c43fc614023887098c2b9678eb20653354f2f81",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143770788": {
+        "title": "Nvidia's Valuation, Demand Outlook Mitigate Potential CEO Transition Risks, Wedbush Says",
+        "summary": "Nvidia's (NVDA) potential executive transition following the reported possibility of CEO Jensen Huan",
+        "pubDate": "2026-11-12 23:16:21",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=635adf4716d2ddd7f88b7d1e530bd759458158f47cd2dfe3fbfe0c05d275fdb8",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143770729": {
+        "title": "AMD and Broadcom emerge as winners amid Nvidia leadership uncertainty",
+        "summary": "Investing.com -- The clearest beneficiaries are Advanced Micro Devices Inc (AMD) and Broadcom Inc (AVGO). Both rose as leadership uncertainty hit NVIDIA Corporation (NVDA). Read more (Nov 12, 2026)",
+        "pubDate": "2026-11-12 23:15:59",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=708c8b040af9af17ed419f4c95b632dc8deab631bb3fdd4a7d8602fb2184a17c",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143770783": {
+        "title": "Anthropic’s Model Taught Itself to Run on AMD in “Three Days.” Bad News for Nvidia’s Moat",
+        "summary": "Key TakeawaysAnthropic told IPO investors that its Mythos model got Claude running on AMD chips in about three days. It says that work used to take six to 12 months.",
+        "pubDate": "2026-11-12 23:09:52",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=00ead86578ff2fecfed95dde345dd323f18b319c709483dc7e8d5205e1ccf04f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143769345": {
+        "title": "Broadcom, AMD stock outlook after Huang’s exit from Nvidia",
+        "summary": "Investing.com -- The rally looks real but fragile. The market is treating NVIDIA (NVDA) turmoil as a chance for rivals. That is a trade on sentiment, not yet a change in market share. All prices are as of Nov 12, 9:57 AM EST.",
+        "pubDate": "2026-11-12 22:32:31",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=ac24033f1e330b62ce55ba0b549fac7611a5360d97c2a823595e26d632a27489",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143769346": {
+        "title": "Jensen Huang's exit puts Nvidia's $530 billion web of AI deals under the microscope",
+        "summary": "Jensen Huang's resignation puts a spotlight on the deals Nvidia used to fund the AI boom.",
+        "pubDate": "2026-11-12 22:31:42",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=bf27ad4f7235c65958a14da035d95c6d23cad48f2f1b76dc97898229705f002b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "CRWV",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143769344": {
+        "title": "Jensen Huang Just Resigned From Nvidia. If You Have $5,000, These Are the 3 Tech Stocks to Buy",
+        "summary": "Jensen Huang resigned as Nvidia's CEO on Thursday; CFO Colette Kress is interim CEO and Harvey C. Jones is the board's first chair. Eric Bleeker's three picks for $5,000: Broadcom at $363.98, AMD at $577.47 and Anthropic, which is expected to list November 19, with the split computed share by share.",
+        "pubDate": "2026-11-12 22:17:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1bd1def22b62f79c438607191103d7ffb15f76b3f33fcdcf08745a1ebfd20ba5",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143769399": {
+        "title": "Nvidia vs. AMD: Which Is the Better Artificial Intelligence (AI) Stock for 2027 After the Tech Sell-Off?",
+        "summary": "Investors have an easy choice to make if they are looking to buy one of these two semiconductor stocks right now.",
+        "pubDate": "2026-11-12 21:29:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3dfa8341b4ea224921786e13c91fe9168551d8bf2cdf2d179ec17fdd3bc869d6",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143769401": {
+        "title": "AMD Shares Jump on Stunning Upgrade Amid Nvidia Turmoil",
+        "summary": "AMD Stock Gets a Bullish Boost as Wall Street Reassesses Nvidia's Future",
+        "pubDate": "2026-11-12 21:04:14",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=711b6f7527d359a62833a5919020f4a8036529f1c1288032870afc60012f24ee",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143766814": {
+        "title": "Dow Jones Futures Fall, Techs Tumble As Nvidia Board Mulls Ousting CEO Jensen Huang; CoreWeave Rival Nebius Dives On Results",
+        "summary": "Futures fell as Nvidia dived on news that the board may oust CEO Huang. CoreWeave rival Nebius beat views but sold off.",
+        "pubDate": "2026-11-12 20:19:57",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=5fc43a6e1eaa99a62dde58067ef8655d831b41345b15dfab820fe297eaa8247f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143766810": {
+        "title": "Buy, Sell, or Hold? Thursday’s Top Upgrades and Downgrades: Advanced Micro Devices, Alibaba Group, Cleveland-Cliffs, Conoco Phillips, Diamondback Energy, General Mills, NVIDIA, Toyota, Wendy’s and More",
+        "summary": "Bernstein and Oppenheimer both just soured on NVIDIA, with one analyst saying \"we've had enough,\" while a CEO shake-up rumor rattles futures and a blockbuster AI IPO draws a frenzy of orders. Which stocks did analysts upgrade instead?",
+        "pubDate": "2026-11-12 20:07:06",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=cd404529de068b17d7d91e440410e77efe0d9dc9e150f28db3cf2dbb5b8903e9",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143766815": {
+        "title": "NVIDIA Sinks 18% in a Week as Board Probes Huang: “Target of a Foreign Intelligence Effort”",
+        "summary": "Key TakeawaysNVIDIA fell 18% from its Nov. 3 close to its Nov.",
+        "pubDate": "2026-11-12 20:02:55",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=a4adad092b1d8ec7815afee1ca2d1f960829c94b8ca68b425b1617b0ab6ae03f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "143766758": {
+        "title": "3 Big Questions for the Stock Market If Huang Exits Nvidia",
+        "summary": "All you need to know before the market opens.",
+        "pubDate": "2026-11-12 19:44:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=4c63cc305f8f77eb57fbf8d2863cb5d9fbd4651be83c491cd335019fac38f1b9",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "CRWV",
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143766812": {
+        "title": "AMD Has Opportunity As NVDA Faces Scrutiny And Potential Leadership Vacuum, William Blair Says — Sees Runway For Shares",
+        "summary": "William Blair said Intel’s server roadmap delays and a less disruptive shift to Arm-based processors have also improved AMD’s competitive position.",
+        "pubDate": "2026-11-12 19:24:57",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=c027084991c4f412d0057d40625cf88bcb4fdcaf7a372979ebd50df713dedf51",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143765000": {
+        "title": "AMD, Broadcom gain after reports say Nvidia board preparing to oust Huang",
+        "summary": "Investing.com -- AMD and Broadcom rallied in Thursday premarket trading after The Wall Street Journal reported that Nvidia’s board is preparing to oust founder and CEO Jensen Huang.",
+        "pubDate": "2026-11-12 18:21:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=2b30f1ae1f303999a9d511e781c91d8a10f3fe3269a7c751f94d71c624e0eb12",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143765001": {
+        "title": "AMD, Broadcom rally as Nvidia faces a major leadership test",
+        "summary": "Investors turned toward rival chipmakers following reports that Nvidia's board was considering CEO Jensen Huang's future.",
+        "pubDate": "2026-11-12 18:15:38",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0d8af3ac22d3302f83be9fe08f990a9b2e9038094ceccf9576d59b72534d609b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143765005": {
+        "title": "Nvidia's boardroom bombshell hits a fragile chip rally: Chart of the Day",
+        "summary": "The S&P 500 has recovered most of its slide, while tech still has old floors overhead.",
+        "pubDate": "2026-11-12 18:00:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=cdd36973a525704548c0fe5913a491ab65edd9e02ed0609d715d0387c85bb52e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "143756543": {
+        "title": "Nvidia faces governance risks; watch these 2 chip stocks for buy opportunities",
+        "summary": "Investing.com-- NVIDIA (NVDA) fell 7.8% in after hours trade on Wednesday following a report that the board is preparing to oust CEO Jensen Huang. Read more",
+        "pubDate": "2026-11-12 13:14:29",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=2484dc859bcf4f41d2d65e0dd42e239a71c175b0047a2889039cc948fec8a849",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143770436": {
+        "title": "Nerves around Nvidia as investors await the outcome of Board's crisis CEO meeting",
+        "summary": "Shares in Nvidia are back in the red in premarket trading as Huang's future hangs in the balance",
+        "pubDate": "2026-11-12 13:06:41",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=5b1774f71dbcfa5648336ad89b05ef39f5595a2864791cce1f608f24e09d923c",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143750793": {
+        "title": "NVDA Fallout Pressures Tech Trade As Investors Turn To Cerebras, Applied Materials For Chip Demand Cues",
+        "summary": "Even as the Nvidia saga grips the market, investors are watching key earnings.",
+        "pubDate": "2026-11-12 12:06:03",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=7c6818cf3a8cbdf7a8eff07de627d1b95304b771b5d37e495c30b2044137a40f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143770437": {
+        "title": "Nvidia stock pares morning losses after CEO Jensen Huang announces resignation",
+        "summary": "Chief Financial Officer Colette Kress will serve as interim CEO until a new leader is appointed.",
+        "pubDate": "2026-11-12 11:02:10",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=132e3b96c321b900dcc0a6841e775901dbcadc3d3b61ce2a5859e0b3b498122d",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "INTC",
+                    "QCOM"
+                ]
+            }
+        }
+    },
+    "143749500": {
+        "title": "Dow Jones Futures Rise, Techs Fall As Nvidia May Oust CEO Huang After CoreWave Leads Rally",
+        "summary": "Techs fell as Nvidia dived on news that it may oust CEO Jensen Huang. AMD extended gains. Will that spoil Wednesday's rally?",
+        "pubDate": "2026-11-12 11:03:25",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=a21756ac6ed967ae106cb7837c5e5183410ca5d54340801f8811cc3adff02857",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143766386": {
+        "title": "China's AI Firms Fear Jensen Huang's Turmoil Could Cut Off Their Nvidia Lifeline — Now They're Hunting for Computing Power Abroad: Report",
+        "summary": "Chinese AI firms are reportedly seeking access to Nvidia Corp. (NASDAQ: NVDA)-equipped data centers beyond China&#39;s borders, looking to secure computing resources amid concerns surrounding CEO Jensen Huang.",
+        "pubDate": "2026-11-12 10:17:13",
+        "publisher": "Benzinga",
+        "link": "https://finnhub.io/api/news?id=832ee6e9d8b897336db3d1df6c41c7dd5966d096daba9ad8a31d4b7ef57cfc87",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143749501": {
+        "title": "Dow, S&P 500, Nasdaq Futures Mixed As Tech Rebounds Despite Nvidia CEO Crisis: AMD, CSCO, AMAT In Focus",
+        "summary": "Media reports suggest that Nvidia’s board is looking to replace CEO Jensen Huang after additional news indicated that he had an affair with a company executive.",
+        "pubDate": "2026-11-12 10:15:12",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=03b4e21341fcc3072e8bb7a5f28aaa3e4103d4bcff2b4d0b8b94f7ecd94e110a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143749504": {
+        "title": "Jensen Huang’s Future At Nvidia Hangs In Balance As Board Weighs Fallout: Analysts Warn Of Challenges Ahead",
+        "summary": "Nvidia CEO Jensen Huang’s possible departure would have implications well beyond Nvidia’s business.",
+        "pubDate": "2026-11-12 09:43:31",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0f9172ce47c008549edae02e48c73ee7cebc88b8ff88055a8f34a38bc2b15831",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "INTC",
+                    "MU",
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143747071": {
+        "title": "Meet Ian Buck: The NVIDIA Executive Insiders Believe Is the One Man Who Can Replace Jensen Huang",
+        "summary": "Nvidia's board is reportedly preparing to oust Jensen Huang, and the company has never named a successor. Ian Buck, a key architect of CUDA who runs Nvidia's hyperscale business, is the name that keeps coming up: an essay in Time called him a 'hugely strong replacement' with endorsements including Jim Cramer's.",
+        "pubDate": "2026-11-12 08:11:50",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=bd031e3b70eddb9f737d884278ac008efb8d13f032600f8ca2077610c4b0c97a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "143747064": {
+        "title": "Nvidia Stock Sinks as Jensen Huang Ouster Report Sends Investors Toward AMD, Broadcom",
+        "summary": "Broadcom Inc. (NASDAQ:AVGO) and Advanced Micro Devices Inc. (NASDAQ:AMD) shares each rose more than 3% in extended trading Wednesday as fresh turmoil surrounding Nvidia Corp. (NASDAQ:NVDA) CEO Jensen Huang sent investors toward rival chipmakers. Nvidia moved sharply in the other direction. Its shares fell 8.08% after hours to $159.68, according to Benzinga Pro. • Broadcom stock is moving in positive territory. Why is AVGO stock advancing? Board Reportedly Preparing to Act Nvidia’s board is prepa",
+        "pubDate": "2026-11-12 07:25:04",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=407992f75d0a56c8bd01297bee7864730d3600f1425ea884dc0d36f12a2bf59c",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143747076": {
+        "title": "More Bad News for NVIDIA. With Board Planning to Boot Jensen Huang, Sam Altman Reveals Master Plan to Stop Buying Their Chips",
+        "summary": "Nvidia fell 7.9% after hours to $160.03 as the Wall Street Journal reported its board is preparing to oust Jensen Huang. The same day, Sam Altman's remarks to Samsung executives laid out OpenAI's plan: vertically integrated infrastructure cheaper than anyone's, including chips it designs itself, which means paying Nvidia less over time.",
+        "pubDate": "2026-11-12 07:19:31",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b7274ffe8d305767ac587314853c37608d530523537d24b60b5d80cb6b4ac4dc",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143773526": {
+        "title": "Betting markets see a longtime Nvidia insider as the favorite to replace Jensen Huang, interim CEO Colette Kress is second",
+        "summary": "The company’s high-performance computing chief, Ian Buck, leads Kalshi’s CEO succession market with 37% odds.",
+        "pubDate": "2026-11-13 00:35:23",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=17e770f26104cbcef6ddcb26f595d2b20c09ee81f02bfeb55870ff68e5f60ebc",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "143772369": {
+        "title": "Nvidia book author said there are only two real candidates to replace Jensen Huang",
+        "summary": "Investing.com -- Following this morning’s stunning news, the question of who should lead NVIDIA (NASDAQ:NVDA) after Jensen Huang is no longer just a matter of corporate succession. It is about whether one of the world’s most influential technology companies can maintain its extraordinary momentum without the man who built it.",
+        "pubDate": "2026-11-12 23:03:51",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=5ae08085902cb53738747162a19fcc07b29e21565591b42c715ad8e81c5b7c90",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "143770730": {
+        "title": "How the Stock Market Avoided the Nvidia Blast Crater",
+        "summary": "The stock market may be flat, but make no mistake: Nvidia’s leadership crisis is rippling through Wall Street.",
+        "pubDate": "2026-11-12 23:03:47",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=31c4e3833640b17f7f651d1d432875c473eea958ac09d80511d65dec3e40430e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143769342": {
+        "title": "AMD, Broadcom stocks jump as Nvidia CEO Jensen Huang resigns",
+        "summary": "Chip giants Broadcom and AMD rose on the back of Nvidia's recent woes. Other AI trade-related names didn't fare as well.",
+        "pubDate": "2026-11-12 20:39:10",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9eee9c30d10e31fb9f3f9b8b80999a5a1a547d7659cebd820f889c99727346b4",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143766756": {
+        "title": "Bernstein Just Gave Up on Nvidia, Cutting Its Target in Half to $200",
+        "summary": "Two brokers landed on the same price target within hours, a board shake-up looms, and the stock sits below its 52-week low. Does a 14x forward multiple mean Wall Street is overreacting, or seeing something earnings haven't shown yet?",
+        "pubDate": "2026-11-12 20:05:07",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=afaf0b03f604744d89fcea6a0c4e8b32c55c58acfd85299da345106cf76f4301",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "143773534": {
+        "title": "“The Hub Was Suddenly Removed”: Nvidia’s CEO Exit Sinks CoreWeave 7%",
+        "summary": "Key TakeawaysCoreWeave fell as much as 15% on Thursday after Jensen Huang resigned as Nvidia’s CEO, and CFO Colette Kress took over as interim CEO. CoreWeave has far more to lose than Nvidia if a more cautious Nvidia backs its customers less.",
+        "pubDate": "2026-11-13 04:26:17",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=c023c9b1a918fc15132084eb9b7db88d4d6a7859db7521eb3652650b00000c24",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143771239": {
+        "title": "Micron Stocks Fall 3.24% as NVIDIA Exit Tests Memory Rally After 11.9% Jump",
+        "summary": "Micron gives back part of Wednesday's best day since July while joining Anthropic's IPO placement with a $1 billion purchase.",
+        "pubDate": "2026-11-13 01:04:05",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=8e3eca2fe07f6cc3bcba277c833ae455f8ccde7796438c8a8227f44e0c5aafff",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "143771240": {
+        "title": "Michael Burry Says Nvidia’s Biggest Problem Isn’t Jensen Huang",
+        "summary": "With Jensen Huang gone and Nvidia stock sliding, Michael Burry says the real threat sits somewhere else entirely. It lies in how the AI boom gets financed, and Tuesday's earnings could expose it.",
+        "pubDate": "2026-11-13 00:30:49",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=fc4c38e47853df03ed4c5318ad5c0c69b47797a00ac7e4f3b3ae8acb216af13b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143771058": {
+        "title": "These Energy Stocks Can’t Escape Nvidia’s Wake",
+        "summary": "Any hiccup in the AI buildout will also slow the growth of power demand needed to energize data centers.",
+        "pubDate": "2026-11-12 22:40:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=38b6b8d7bd24e88b37d3d08815f8d599b2084730e9eff996724eca2dd022037f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143769891": {
+        "title": "CoreWeave slides 15% as Nvidia leadership shock rattles AI infrastructure trade",
+        "summary": "Investing.com -- CoreWeave shares fell 15% on Thursday, giving back much of the previous session’s nearly 25% rally, as Jensen Huang’s departure as Nvidia CEO rattled the AI infrastructure sector and disappointing guidance from Nebius added to investor concerns.",
+        "pubDate": "2026-11-12 22:00:49",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=7c5d892b1509d96429bf4673d39293667bd54ea06b1565e5c5ed37f8d5af1490",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143769893": {
+        "title": "Nebius Earnings Top Estimates. Nvidia-Backed Neoclouds Sell Off.",
+        "summary": "Nebius stock rose after the AI-focused, cloud company reported a smaller-than-expected Q3 loss while revenue topped expectations.",
+        "pubDate": "2026-11-12 21:45:06",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=959f47e4b27c1be0f0f58d35e29ca0e25fc73696aead7b7d020a0325d6b6ff1a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143765471": {
+        "title": "CoreWeave's $4 billion debt plan faces an Nvidia-sized risk",
+        "summary": "The AI cloud provider's close financial ties to Nvidia are drawing scrutiny despite stronger quarterly results.",
+        "pubDate": "2026-11-12 18:16:29",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1293e17830ed6255edc40fac71dc6f907cf9930c485a14f081b20501a34f471e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143765226": {
+        "title": "CoreWeave Stock Drops. Why Nvidia AI Contagion Will be Widespread.",
+        "summary": "Shares of companies with ties to the $4 trillion chip maker are dropping as investors wonder what will happen next.",
+        "pubDate": "2026-11-12 18:07:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=77389fe3ca2f33e356655f77e0edc25af6d721ab339331416aa7a773a7376ad1",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "DELL",
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143765473": {
+        "title": "Chip Rivals Cushion Nvidia Drop as Sector Falls Premarket",
+        "summary": "Semiconductor stocks pulled back Thursday morning as a deepening leadership crisis at Nvidia dented sentiment across the chip sector, threatening to unwind part of the previous session's AI-fueled rally.",
+        "pubDate": "2026-11-12 17:39:31",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=dfe11b974e4eca43265c8353028d551c652c7882fcfd45bae09482194b320282",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143765478": {
+        "title": "US Stock Futures Decline as Nvidia Leadership Reports Weigh on Technology Shares: Dow Jones, S&P, Nasdaq, Wall Street",
+        "summary": "US stock futures traded mostly lower on Thursday, November 12, 2026, as reports concerning Nvidia’s leadership and renewed uncertainty over semiconductor exports to China weighed on technology stocks. At 03:09 ET (08:09 GMT), Nasdaq 100 futures declined 0.",
+        "pubDate": "2026-11-12 17:03:23",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1be815c1e8b078fff1fbaf01d91144a36ab9b94c6391d0e21d8b22e2421651c0",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143750794": {
+        "title": "Asia stocks hold up as Nvidia leadership crisis clouds AI trade",
+        "summary": "Investing.com -- Asian stocks held modest gains on Thursday as investors weighed resilient technology shares against fresh uncertainty over Nvidia’s leadership, after reports that its board was discussing the future of Chief Executive Jensen Huang.",
+        "pubDate": "2026-11-12 11:39:51",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0212d0ef0389a48259022491be7d4c9b19daa89ee3460db76fc09ead7aba2d3a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143749503": {
+        "title": "Asian stocks extend gains but traders keep eye on Nvidia crisis",
+        "summary": "Asian stocks rose Thursday to extend a global tech-led rally, though investors kept a nervous eye on Nvidia as influential boss Jensen Huang faced a probe into an affair with a woman accused of spying for China.Traders' nerves are being tested by the crisis at Nvidia, with co-founder and CEO Huang facing the boot after he admitted a relationship with Alice Huang, a senior executive at Singapore-based data centre company Megaspeed.",
+        "pubDate": "2026-11-12 15:29:25",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=fb21856ea16be3034b5279c0b28174a35bd5605eecf0a0f35424ea71a5c58bba",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "143747221": {
+        "title": "Wall St futures fall as Nvidia slides on report of possible CEO ouster",
+        "summary": "Investing.com-- U.S. stock futures fell on Wednesday evening as Nvidia shares tumbled in extended trading following a report that the chipmaker's board was preparing to remove Chief Executive Jensen Huang, raising concerns about stability at the company at the centre of the AI boom.",
+        "pubDate": "2026-11-12 08:15:40",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=329c271faa350d06fede8947e98aec8b87d6dacbc90e9d6d70067fddb69b6a92",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143745700": {
+        "title": "CoreWeave Reportedly Plans $4B Investment-Grade Loan After Strong Earnings Beat — But Shares Fall After-Hours On Nvidia CEO Drama",
+        "summary": "The AI cloud provider is preparing to raise the funds through an investment-grade loan, with Morgan Stanley and Mitsubishi UFJ Financial Group leading the potential offering, people familiar with the matter told Bloomberg.",
+        "pubDate": "2026-11-12 07:26:40",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=431179156ef133e7a3180778cae8eb5f5deeb163a14ddd5883d2fb65f01b5256",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "143769617": {
+        "title": "Nvidia Sinks 11% on Report Board Will Oust Jensen Huang; Bernstein Downgrades: “We’ve Had Enough”",
+        "summary": "Key TakeawaysNVIDIA stock fell 11% on a report that its board is preparing to oust CEO Jensen Huang, and Bernstein, Evercore ISI and William Blair downgraded it. Super Micro Computer, Dell, Sandisk and Astera Labs fell with it, though the news says nothing about AI demand.",
+        "pubDate": "2026-11-12 21:06:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=840509d3a1d84b731b1620e4c726e61da1018596889d97bdf58bc04e936cb60f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL",
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143774295": {
+        "title": "Applied Materials’ Beat Gets a Lukewarm Reception as Nvidia Fallout Lingers",
+        "summary": "Sometimes even exceeding expectations doesn’t do the trick.",
+        "pubDate": "2026-11-13 05:21:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=10adecf156802d1d735a6658667e1ca3810bfcfae68e0b4c3e0496264207c13b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "143770852": {
+        "title": "What Happens to the AI Boom Now That Nvidia CEO Jensen Huang Is Gone?",
+        "summary": "Jensen Huang quit Nvidia as AI debt, rate hikes and dot-com-style valuations pile up. Here is what the AI boom faces next.",
+        "pubDate": "2026-11-13 00:21:33",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=e25de5c143e26d34762f49e06987c7a40ee488abf1fe69c3e2d384e593324d2a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143770850": {
+        "title": "Intel Is the Real Loser in Nvidia’s “Boardroom Bombshell”. Here’s the Number That Matters",
+        "summary": "Key TakeawaysNvidia shares fell 4% as Jensen Huang resigned as CEO, after a report that its board was preparing to oust him. Intel has a lot riding on Huang.",
+        "pubDate": "2026-11-12 23:09:23",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=28d49c57933f50a8c01addbba9f3a618a8b83fbee2336c6341095b2e09ade336",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143769484": {
+        "title": "Jensen Huang Just Resigned and Nvidia Has No Permanent CEO. The Last Company That Did That Left Shareholders 17 Points Behind the Market",
+        "summary": "Jensen Huang Just Resigned and Nvidia Has No Permanent CEO. Nvidia was at $158.96 pre-market, 14.8% below the November 6 close. The Intel (2018) and McDonald's (2019) cases show what a fast successor does for shareholders.",
+        "pubDate": "2026-11-12 21:03:57",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=f60b971f1e1252a03bfb3840fa1aec6b3d8d5d3b8e4d2dfd111c6dedfaa3fecd",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143766877": {
+        "title": "NVIDIA Gears Up for Q3 Earnings: Should Investors Buy the Stock?",
+        "summary": "NVDA heads into Q3 earnings with expectations of surging revenues and profits, fueled by AI chip demand, but will its growth momentum deliver an earnings beat?",
+        "pubDate": "2026-11-12 18:22:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=7e78dd0599f5b308ecbab4fab17bb29af8966b1b88f40c285c7d1ed5208f5048",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143765682": {
+        "title": "Stock market today: S&P 500, Nasdaq futures sink as Nvidia CEO turmoil jolts confidence",
+        "summary": "Stocks wobbled as tech investors assessed the fallout from reports of Nvidia CEO Jensen Huang's second affair and the potential for his ouster.",
+        "pubDate": "2026-11-12 18:00:27",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=432ef51875d9d24b77a4d7cc6fdfd1322f7d901361c210f4babbe8cb2c78e3cd",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "143765128": {
+        "title": "NVDA Turmoil Weighs On Nasdaq Futures — INTC, BABA, NBIS, ONDS In Focus",
+        "summary": "Investors are navigating a mix of corporate uncertainty and fresh earnings catalysts on Thursday, as reports about Nvidia’s leadership and personal controversies draw attention across the technology sector.",
+        "pubDate": "2026-11-12 17:27:55",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=4ca9442221563252cf7a789351a56ae04254986dfd260bdb64fafb9b0da067e1",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143753929": {
+        "title": "What Happens to Nvidia Stock if Jensen Huang Is Fired? History Has a Warning",
+        "summary": "Analysts see a 20% Nvidia drop if Jensen Huang is fired. Four past CEO ousters suggest bigger losses came later.",
+        "pubDate": "2026-11-12 13:15:48",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=df20f99ce37d566da1774f391faa1cb593deb041f017ca297400c355923ef30a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143766878": {
+        "title": "Nasdaq futures fall as Nvidia sinks 8% after hours on report board may oust Huang",
+        "summary": "Stock futures were sliding Wednesday evening as a selloff in shares of Nvidia after the closing bell weighed on the Nasdaq-100 and dragged down shares of other chip makers.",
+        "pubDate": "2026-11-12 11:41:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=552a7c99f5f9c2d286a4810f5a6425f9735f5d554eeb4b3628561d5e40a1d3ee",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "143770793": {
+        "title": "Sandisk, Micron, and SK Hynix Slide 3% as NVIDIA Shake-Up Hits Memory Stocks",
+        "summary": "When the AI industry's biggest name loses its chief executive, the chips that feed it feel the tremor first. Memory makers are sliding while tech climbs, and one of them has a surprisingly low multiple that cuts both ways.",
+        "pubDate": "2026-11-12 23:56:05",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=4f123c4876b6247e8fe02d41b80c176a73a8970b571792239acc8d3500c666b8",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "143769408": {
+        "title": "The Zacks Analyst Blog Highlights iShares Semiconductor ETF, NVIDIA, Arista, TSMC and Micron",
+        "summary": "The AI sell-off is testing semiconductor stocks, but ANET, TSM and MU offer exposure to networking, chipmaking and memory demand.",
+        "pubDate": "2026-11-12 20:40:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=d2bf24951a5aeb6b7506674a46bc975d4c0cf06435fc12f8a2609e2d4d26ce20",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "143766826": {
+        "title": "Zacks.com featured highlights include Micron, NVIDIA and Sandisk",
+        "summary": "MU, NVDA and SNDK stand out as profitable stocks, boasting net profit margins above 63% and strong expected earnings growth.",
+        "pubDate": "2026-11-12 19:44:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1550aff2aa0ceab7dc43e4ddfe644b3449c52af9afe13c403c001d78abefaa97",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "143774348": {
+        "title": "Stocks Recover as Other Chipmakers May Benefit from Nvidia’s Turmoil",
+        "summary": "The S&P 500 Index ($SPX ) (SPY ) is up +0.17% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.27%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.20%. December E-mini S&P futures (ESZ26 ) are up +0.24%, and December E-mini Nasdaq futures...",
+        "pubDate": "2026-11-12 23:22:43",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9fa5a2a8f76f2166e12f1553ac08973c8756b04973721a2927f7a8d0b53da290",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "QCOM"
+                ]
+            }
+        }
+    },
+    "143773467": {
+        "title": "Update: US Equity Indexes Fall as Nvidia CEO Jensen Huang Resigns, Crude Oil Jumps",
+        "summary": "(Updates with index/price moves from the first paragraph.) US equity indexes declined after Nvidi",
+        "pubDate": "2026-11-13 04:04:33",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9211cdb6f40bcce993dbc1f6f2a9c7eced6e8b5d4d529ebecea253ec623a0954",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143774803": {
+        "title": "Before Megaspeed, there was Supermicro: The other Nvidia partner tied to China chip smuggling—and to Jensen Huang",
+        "summary": "Prosecutors are now reportedly probing whether Alice Huang and entities linked to her helped move Supermicro hardware to China—and authorities in Singapore say Supermicro hasn’t been forthcoming.",
+        "pubDate": "2026-11-13 03:01:26",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=feba139424dea4d63a1cda7d0c43d6b8db4069625be67b88a00d081cb6702e33",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143772316": {
+        "title": "Equities Rise Intraday Despite Nvidia Sell-Off Post CEO's Departure",
+        "summary": "US stocks edged higher intraday Thursday as markets seemed to shrug off a sell-off in Nvidia's (NVDA",
+        "pubDate": "2026-11-13 01:24:33",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=ff55dcc5a2442795362ca456604d49841da576cd56a8e0f336326d39fab1a0d4",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143771152": {
+        "title": "Supermicro, Nvidia Reportedly Face DOJ Scrutiny In Separate Inquiries — SMCI Stock Plunges",
+        "summary": "According to Bloomberg, Federal prosecutors are investigating whether entities linked to Alice Huang were involved in efforts to smuggle Supermicro products into China.",
+        "pubDate": "2026-11-13 00:58:45",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=aeec0543de46902c03337425cee41fa0d901f97af4c4a2c3cd0a3613fae6fe2a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "143779441": {
+        "title": "‘That Nvidia guarantee is not worth what it was worth a week ago’: What Jensen Huang’s exit means for neoclouds",
+        "summary": "Neoclouds have the most to lose",
+        "pubDate": "2026-11-13 04:15:25",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=bb38fd817706bad804d0c6774cd365fccea290ba2ac1f2d303e4db62674ca44b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "143779437": {
+        "title": "TSMC Stocks Fall 2.21% as NVIDIA Shake-Up Overshadows Record October Revenue",
+        "summary": "TSMC's October sales jumped 59.7% to NT$586.89 billion, but NVIDIA's leadership change dragged chip supply-chain shares lower.",
+        "pubDate": "2026-11-13 01:02:51",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0cabcfccc5541bc88afa7a0570adaac4d9256a55ad137b41d5ca3445dcd699be",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "143779443": {
+        "title": "Jensen Huang has a ‘rockstar’ reputation in Taiwan. Will it survive now that he’s out of Nvidia?",
+        "summary": "Jensen Huang's affairs might not dent his rockstar status in Taiwan. Allegations of Chinese espionage are another matter.",
+        "pubDate": "2026-11-12 22:21:51",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1c73511b8183f15099ae50b97b61314383b3dfa4fc52702e7e5583caa30fd2af",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "144054553": {
+        "title": "Stock Market Today, Nov. 23: Advanced Micro Devices Climbs on AI-Chip Rebound After Nvidia Reinstates Jensen Huang as CEO",
+        "summary": "On Nov. 23, 2026, investors rotated back into AI-chip names, with sector sentiment lifting shares across the group.",
+        "pubDate": "2026-11-24 05:10:40",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b13eb09aead18e22a83a6b08c95307a499c26e81bdafc1965be41bf4078b9247",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "144086472": {
+        "title": "U.S. National security risks surrounding Nvidia’s Jensen Huang are ‘very, very minor’: Cascend Securities",
+        "summary": "Cascend Securities’ Eric Ross downplays the national security risks surrounding Jensen Huang, describing chip diversion to China as a longstanding issue. He sees Nvidia as a ‘dicey trade’ in the near term but expects Huang’s return to benefit the stock over the longer term.",
+        "pubDate": "2026-11-24 04:19:00",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=0991ca334d6cc3e2c64a43a29aa1ec25f030a4af58c57f690462517fbfda9d3f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "144054520": {
+        "title": "Nasdaq Soars 1,471 Points as Jensen Huang Returns to Nvidia: Stock Market Today",
+        "summary": "Jensen Huang's return as Nvidia CEO sparked a historic $1 trillion surge for the chip stock — and lifted the Dow and S&P 500 out of correction territory.",
+        "pubDate": "2026-11-24 04:11:56",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=de0a9da61df730365ca3410ed8c3d2bbc1a960974fbaad50d602263c4aebce62",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "144053580": {
+        "title": "Jensen Huang’s Return Just Added About $500 Billion to Micron, Dell, TSMC and the AI Stocks That Depend on Nvidia",
+        "summary": "Jensen Huang's return added about $500 billion to 10 companies tied to Nvidia on Monday. Broadcom rose 2% and AMD 7%, the reverse of the day his resignation was announced.",
+        "pubDate": "2026-11-24 03:13:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=d0e13968a9cd407de3bbd6e4281847394f71cf489c6693620b7cd21d19ebe70a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "DELL",
+                    "MU",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "144053605": {
+        "title": "Why Does AMD Trade at 30x When Nvidia Is at 10x Forward Earnings? AMD’s China Exposure Is Bigger",
+        "summary": "Key TakeawaysNvidia stock jumped 31% today after its board reinstated Jensen Huang as CEO, lifting its forward P/E off a three-year low of 8. 7x.",
+        "pubDate": "2026-11-24 02:51:41",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=8103cc02a5cd6d653387695cca9520b634679a495847db7f4b155d622e9f49fa",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "144052648": {
+        "title": "AI Energy Stocks, From Fuel Cells To Uranium, Leap As Nvidia Soars",
+        "summary": "Beaten-down Bloom Energy led the relief rally among AI energy stocks on Monday. But there were plenty of big winners.",
+        "pubDate": "2026-11-24 01:42:05",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=aa0053252499cd11fa5921efffe5e9e5114f2632df5883280b3714da03c49d63",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ORCL"
+                ]
+            }
+        }
+    },
+    "144052649": {
+        "title": "Why Is GlobalFoundries (GFS) Stock Up Today? Chip Rally on Nvidia CEO Return",
+        "summary": "On Monday, Nov. 23, the stock rose 11.7% as chip stocks rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 01:31:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=7f21d4ecf86828474762ce9864d34d158e5da0f73f1671d4cf502403c0544b8f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144051409": {
+        "title": "AMD Stocks Rise 3.41% as Nvidia Leadership Reset Narrows the Challenger's Window",
+        "summary": "AMD guided fourth-quarter revenue to about $17 billion, yet GuruFocus values the shares well below Monday's price.",
+        "pubDate": "2026-11-24 00:06:28",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=8429fc88fa502f66509dc546f49a1544936e97142ac795593f5e631509ffa82b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "144051418": {
+        "title": "Nvidia, Dell, Micron, Anthropic, CrowdStrike, UnitedHealth, and More Stocks That Explain Today’s Market",
+        "summary": "Nvidia surges after saying it will reinstate Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 00:03:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=09cf19af0fe9a0487238ba27a10caf366fe163161448fa75ad70d74e6b741720",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "DELL",
+                    "INTC",
+                    "MU",
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "144051415": {
+        "title": "Marvell Stock Jumps 16.6% as Nvidia Rally Lifts Chip Shares on Nov. 23",
+        "summary": "Marvell rose 16.6% alongside chip stocks as Nvidia's reinstated CEO fueled AI bets, according to Bloomberg.",
+        "pubDate": "2026-11-24 00:02:14",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b258e9692df55d68d194fcfe89ad065f9dfa36595078cdf4564409569c8e71a9",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144051412": {
+        "title": "Bitcoin Rallies, Anthropic Sinks as Nvidia Surges 35% on Jensen Huang’s Return",
+        "summary": "Nvidia’s comeback sent chip shares soaring and gave Bitcoin a lift after a punishing selloff. Anthropic, fresh from its record IPO, missed the party.",
+        "pubDate": "2026-11-23 23:32:04",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1638acbb5385b4859d635e1cfa57b32036bcb4ed4c110b5e7b0fc783d9d44dca",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        }
+    },
+    "144050188": {
+        "title": "Nvidia, Arm, Anthropic, CrowdStrike, Zscaler, UnitedHealth, and More Stocks That Explain Today’s Market",
+        "summary": "Nvidia surges after saying it will reinstate Jensen Huang as CEO following his resignation earlier this month.",
+        "pubDate": "2026-11-23 22:11:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=936e6e0a5673865c50c8c5da28de8369c90dbc2c9585f4af09c40b55a4b65211",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "DELL",
+                    "INTC",
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "144050179": {
+        "title": "Stock Market Today: Dow, S&P 500, and Nasdaq Surge as Nvidia Leads a Major AI Rebound",
+        "summary": "Nvidia is rebounding after a brutal selloff, but the VIX still sits in high-fear territory and a short holiday week is loaded with data. Can this bounce survive the tests waiting for it?",
+        "pubDate": "2026-11-23 21:15:17",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1a50c8aae075ced3aa0ed7986d04d4bf574267779c0d73420def5a0240b8bcb6",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ORCL"
+                ]
+            }
+        }
+    },
+    "144050183": {
+        "title": "NVIDIA Jumps 28% as Jensen Huang Reportedly Reinstated as CEO; Intel Rallies 13%, AMD Gains 7%",
+        "summary": "After a brutal week that dragged chip stocks into correction territory, buyers are rushing back into AI hardware. One name is posting the biggest bounce yet it still trails its rivals for the year, so is this a relief rally or a real recovery?",
+        "pubDate": "2026-11-23 21:13:39",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=ada02be496f89eba9e03ddb28610ee68ea2005ce2191f33ea82803bd97154e83",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "144050185": {
+        "title": "FT’s Gillian Tett Sees “Uncanny Micro-Level Parallels” Between Nvidia and AIG. That’s a Warning for Nvidia",
+        "summary": "Key TakeawaysFinancial Times columnist Gillian Tett sees “uncanny micro-level parallels” between Nvidia (NVDA:NASDAQ) and AIG during the subprime bubble. Nvidia’s maximum exposure on its guarantees rose to $118 billion, $105 billion of it backing 20-year leases at one OpenAI campus.",
+        "pubDate": "2026-11-23 20:37:09",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0b9c9ec7b4851353c404b20c9da2d12c7dddf03bf7b36729787a1c274f4d3f7a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ORCL"
+                ]
+            }
+        }
+    },
+    "144050131": {
+        "title": "Stocks rebound as Nvidia spikes after Jensen Huang's return",
+        "summary": "Major U.S. equity indexes are higher Monday after last week's steep AI selloff, with investors eyeing Nvidia's recovery and Wednesday's PCE inflation report.",
+        "pubDate": "2026-11-23 20:36:58",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=97fcc8ca350a43833cdc9ce9298172e0ec7afb58c414ca446a95d122399791c2",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144050126": {
+        "title": "Nvidia soars 30% as board reinstates Jensen Huang as CEO, chip stocks jump",
+        "summary": "Chip giant Nvidia led semiconductor stocks higher on Monday as Jensen Huang was reinstated as CEO of the company.",
+        "pubDate": "2026-11-23 20:31:09",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1891764cdb65af0671d1d924b622f4b798b6b8bc1fee4a725a55d27429869799",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "144048472": {
+        "title": "When Did Nvidia Buyers Break Even After 30% Falls?",
+        "summary": "Today's big story: Reported SEC Probe: Could Nvidia Stock Fall To $92.",
+        "pubDate": "2026-11-23 19:39:53",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=6b1444b15920c8b2ad2c70917f8b514c1f4f9fa4c8b5b3efb902d48f12781a9a",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "INTC",
+                    "QCOM"
+                ]
+            }
+        }
+    },
+    "144048473": {
+        "title": "What Sent NVIDIA Stock Lower On Friday?",
+        "summary": "Today's big story: Reported SEC Probe: Could Nvidia Stock Fall To $92.",
+        "pubDate": "2026-11-23 19:27:08",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3119fd433bdf5df04e742f7a6e78c668edd68aa3995803b12147128f7b5e7cda",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "INTC",
+                    "QCOM"
+                ]
+            }
+        }
+    },
+    "144048474": {
+        "title": "Down 33% YTD, Is Nvidia a Golden Buying Opportunity?",
+        "summary": "Jensen Huang is out, export controls are tightening, and the stock has dropped below its prior 52-week low. Yet the latest quarter set records. One valuation gap between Nvidia and its rivals may explain why our model sees something the market does not.",
+        "pubDate": "2026-11-23 19:17:12",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=c6bdab85d87606998662935428bb43e315b878d48278175a9c7d64ce1d06c2d5",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        }
+    },
+    "144029389": {
+        "title": "NVDA, INTC, MU, AMD Chip Stocks Rip Higher: Dan Ives Says ‘Bears Feel Validated,’ But There’s No Stopping The AI Wave",
+        "summary": "Ives said Apple, SpaceX, hyperscalers and cybersecurity firms could emerge as winners.",
+        "pubDate": "2026-11-23 09:24:05",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=32fa092f51c1a523b9e77c2c02b19ded9999f423d9aced02dcfb88a7f57c4cca",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144063950": {
+        "title": "Nvidia’s Board Had Other Options: Robert Maciejko",
+        "summary": "By Robert Maciejko Jensen Huang is back at Nvidia Corp. (Nasdaq: NVDA). The stock jumped more than 30% on the news, after losing about a third of its value in two weeks. I understand why. What interests me more than the last decision is what the board could have done in the eleven days before […] The post Nvidia’s Board Had Other Options: Robert Maciejko appeared first on CorpGov.",
+        "pubDate": "2026-11-24 05:22:13",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=6f56025e4f952062d3472579c1560775f683902e4e8775c0c2bc537c3be50222",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM",
+                    "DELL",
+                    "MU",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "144153246": {
+        "title": "Morning Movers: Nvidia skyrockets following reinstatement of CEO Jensen Huang",
+        "summary": "Stock futures are sharply higher as technology and semiconductor shares lead a broad premarket rebound. Nvidia, Broadcom and AMD are among the notable gainers. The rally followed a bruising week that pushed the S&P 500 and Dow into correction territory, while the Nasdaq also suffered a significant retreat. The rebound comes as investors look to buy beaten-down AI and technology stocks following concerns about elevated valuations, enormous infrastructure spending and the sustainability of AI dema",
+        "pubDate": "2026-11-24 05:21:19",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1e8e988341eb6b85482cf6bad28822557b28af2441e7501cfe134f41791b5616",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144052656": {
+        "title": "Tech stocks surge as Nvidia rally adds $2 trillion to Nasdaq 100",
+        "summary": "US technology stocks staged a broad rally Monday, with gains across chipmakers, AI infrastructure providers and software companies adding nearly $2 trillion to the Nasdaq 100's market capitalization as investors welcomed Jensen Huang's return to Nvidia Corp (NASDAQ:NVDA, XETRA:NVD). The...",
+        "pubDate": "2026-11-24 02:20:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=28d1af4b27f817969c4333a489d9b1688b6e6e9ce643c75317be27d2352362d5",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM",
+                    "CRWV",
+                    "DELL",
+                    "INTC",
+                    "MU",
+                    "ORCL",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "144050680": {
+        "title": "Nvidia CEO Search Ends as Jensen Huang Returns, Arm Boss Stays Put",
+        "summary": "Arm CEO Rene Haas commits to staying through 2033 as Jensen Huang's surprise return reshapes Nvidia",
+        "pubDate": "2026-11-23 22:33:42",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9fbbff768912f6faddb5ece9b1d266992359251b6ee332d4d84a479cd245aedd",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144050684": {
+        "title": "Arm Secures CEO Rene Haas Through 2033 and Expands SoftBank Role Amid Nvidia Leadership Speculation",
+        "summary": "Arm Holdings (NASDAQ:ARM) has announced a new long-term agreement with Chief Executive Officer Rene Haas, extending his commitment to the British semiconductor designer through 2033 and potentially ending speculation that he could become the next chief executive of Nvidia (NASDAQ:NVDA). The agreement comes as Nvidia searches for a permanent successor to co-founder Jensen Huang, who resigned on November 12, 2026, following allegations of personal misconduct and concerns involving national securit",
+        "pubDate": "2026-11-23 20:53:47",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0521aa8da357a7d3bf3b3e3b2e41f1cd3fb00efe68f61814613164fa5d22fea1",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144048955": {
+        "title": "Arm Chief Not Interested In Nvidia CEO Job",
+        "summary": "Arm CEO Rene Haas, a top candidate to replace Nvidia CEO Jensen Huang, has taken himself out of contention for the job.",
+        "pubDate": "2026-11-23 20:10:55",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=a3c0b3c2b522074860f664051be7c2ebecb0da23e47e7acf5e891ee94cfcd9a3",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144048956": {
+        "title": "Arm CEO Rene Haas Extends Tenure Through 2033 After Reports Said He Was Approached For Nvidia CEO Role",
+        "summary": "SoftBank Group is Arm's controlling shareholder, holding over 86% of the chip designer, according to the company’s latest filings.",
+        "pubDate": "2026-11-23 20:10:50",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b9d6c3f8a1de893621e42dcd1f57ccfdf579b14c41cab82f553d217e749b6787",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144048957": {
+        "title": "Arm locks in CEO Rene Haas through 2033, ending Nvidia succession speculation",
+        "summary": "Investing.com -- Arm Holdings announced today that Chief Executive Officer Rene Haas has signed a new long-term agreement committing to lead the British chip designer through 2033, effectively taking one of the semiconductor industry’s top executives out of contention for the vacant chief executive role at Nvidia.",
+        "pubDate": "2026-11-23 19:56:31",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3f9caabd192a6269036923afd8c424e5990943fe39ec0aab872c6a3e60e6bc06",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144048958": {
+        "title": "Arm CEO Extends Contract Through 2033 After Nvidia Approach",
+        "summary": "Arm Holdings Plc Chief Executive Officer Rene Haas, approached as a potential successor to Nvidia Corp.'s Jensen Huang, has extended his contract to stay in his current role leading the chip designer through 2033.",
+        "pubDate": "2026-11-23 19:19:06",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9a4c1f5f9df3e73702dec06d3031f50c786c583ed7fd33b1cc077534dce15ac6",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144049197": {
+        "title": "Potential Nvidia CEO Candidate Rene Haas Calls Jensen Huang a 'Legend,' Expects 'No Change' in Arm-Nvidia Relationship",
+        "summary": "Arm CEO Rene Haas, a rumored Nvidia CEO candidate, calls Jensen Huang a &#39;legend&#39; and expects &#39;no change&#39; in the Arm-Nvidia partnership.",
+        "pubDate": "2026-11-23 16:09:36",
+        "publisher": "Benzinga",
+        "link": "https://finnhub.io/api/news?id=aba495cc38b771b3d6cf13d169c48da4f6f9fd624a6fde83d1951f46294e2d9e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM"
+                ]
+            }
+        }
+    },
+    "144050127": {
+        "title": "Metal-Oxide-Semiconductor (MOS) Microprocessor Market Global Report 2026 | Capitalize on AI, Chiplets and RISC-V as NVIDIA, Intel, Broadcom and Texas Instruments Drive 10.1% CAGR",
+        "summary": "NVIDIA, Intel, Broadcom, Texas Instruments and Infineon are profiled for their MOS microprocessor offerings, strategies and market activity.Dublin, Nov. 23, 2026 (GLOBE NEWSWIRE) -- \"Metal-Oxide-Semiconductor (MOS) Microprocessor Market Report 2026\" has been added to ResearchAndMarkets.com's offering. The global metal-oxide-semiconductor (MOS) microprocessor market is recording strong growth as demand increases across cloud computing, artificial intelligence (AI), consumer electronics, telecommu",
+        "pubDate": "2026-11-23 22:28:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=37e1be4a52efda4d8c1db776dfb8171b967b496ea77e8243c3d45ca11b1e5833",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AVGO",
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "144055041": {
+        "title": "Stock Market Today, Nov. 23: CoreWeave Surges 22% as Nvidia Reinstates Jensen Huang as CEO",
+        "summary": "Today, Nov. 23, 2026, AI cloud names rallied as CoreWeave closed sharply higher on renewed sector optimism and heavy trading volume.",
+        "pubDate": "2026-11-24 05:09:10",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=de6f3f31fb962997897218f454f4a4aabecdb5ddc77f7f444d14001ce7fd0b17",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "144053823": {
+        "title": "Gavin Baker: “At Least Three Companies” Want to Replace Nvidia as AI’s Central Bank. Good News for CoreWeave",
+        "summary": "Key TakeawaysAtreides Management’s Gavin Baker says at least three companies are competing to replace Nvidia as the financier behind GPU buyers like CoreWeave and Nebius. Nvidia shares jumped 31% today after its board reinstated Jensen Huang as CEO, which puts Nvidia in a stronger position to keep that role.",
+        "pubDate": "2026-11-24 03:30:44",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0ae527b722afcca0fdbaa72a692f24df4bb58c73d02080e303f785f0560b5296",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "144052979": {
+        "title": "Nvidia-backed AI stock soars 26% as Jensen Huang returns as CEO",
+        "summary": "Jensen Huang’s return to Nvidia lifts Nebius stock after data center delays forced the AI cloud provider to lower its 2026 revenue outlook.",
+        "pubDate": "2026-11-24 02:08:21",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=c8f78afc2e46ea30b3e38b162cc796810f0ce77c36538db809b1cbea7ea85177",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "144051890": {
+        "title": "CoreWeave Stocks Soar 18.19% as Huang's Return Eases Nvidia Backstop Fears",
+        "summary": "Nvidia held $36 billion in off-balance-sheet cloud agreements for neoclouds, and CoreWeave carries a $132.5 billion backlog.",
+        "pubDate": "2026-11-24 00:53:28",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=ce6be7f20347514416f0362e4a968cad25f90bcfb696c77ed809031d5681e680",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "144051891": {
+        "title": "CoreWeave Jumps 19.6% as Nvidia Surges on Huang's Return on Nov. 23",
+        "summary": "CoreWeave shares rose 19.6% as Nvidia jumped 30.9% after reinstating Jensen Huang as CEO, according to an 8-K filing.",
+        "pubDate": "2026-11-24 00:03:41",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=8852ac9f476e0e10472718ea6c38143d0017f4e9bd670da2b9b22e2a134fc2df",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "144051440": {
+        "title": "Nasdaq futures tripped a circuit breaker built for market crashes as Jensen Huang returned to Nvidia",
+        "summary": "Monday was the first time the stock futures hit CME's 7% overnight limit since it was set in 2020.",
+        "pubDate": "2026-11-23 23:25:06",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0bd511f08c6aab88b9cfe49b8680197d93491406d4870101770128340662a238",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "MU",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "144050540": {
+        "title": "CoreWeave, Nebius lead neocloud stocks higher as Jensen Huang's Nvidia return lifts AI trade",
+        "summary": "CoreWeave and Nebius shares soared on Monday as CEO Jensen Huang returned to Nvidia, a major backer of the AI trade.",
+        "pubDate": "2026-11-23 22:14:17",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=948de46c42d400fe0d905ff9c0bcb4f10e72aa8583accbfacd64fd638812c92b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "144050705": {
+        "title": "Nvidia reinstates Jensen Huang as CEO, stock rockets",
+        "summary": "Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-23 21:09:19",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=18c6aeaeccaba7788860888284df93c798a938a047763a09590d51592028d842",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        }
+    },
+    "144045348": {
+        "title": "Good News for Micron: Citi Says Ending Nvidia’s Financing Would Cut DRAM Demand Only 12%",
+        "summary": "Key TakeawaysCiti estimates even a full stop to Nvidia-linked financing would cut DRAM demand about 12% and NAND demand about 7%. Micron says 75% of its 2027 output is already sold, yet the stock trades as if a far deeper bust is coming.",
+        "pubDate": "2026-11-23 13:15:41",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=d1ca4ed541ac002f2febf4e3670d4c68e6f32e2bbec2a5e6d28528735bee7002",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144053724": {
+        "title": "5 Stocks Up 20% Or More on Monday Following NVIDIA CEO Jensen Huang’s Return",
+        "summary": "Eric Bleeker, Chief Investment Officer at 24/7 Wall St., looks at the chip stocks jumping on Monday after Jensen Huang's return to NVIDIA (NASDAQ: NVDA). The Philadelphia Semiconductor Index is up 13% in late trading, but five stocks tied closely to Nvidia's plans are up 20% or more, and Bleeker walks through what they share.",
+        "pubDate": "2026-11-24 03:21:35",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=000100dd30da31e3afc264e35ec5d55539282168ffa91adcccc08879d1a9763b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL"
+                ]
+            }
+        }
+    },
+    "144051617": {
+        "title": "Dell Stock Jumps 20% as AI Hardware Rallies on Nvidia CEO News on Nov. 23",
+        "summary": "Dell shares rose 20.4% as AI hardware stocks rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 00:03:13",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=c131465db3c5642645fcc0054a77b6203056905f60775ff12fadc8a1bee4efde",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL"
+                ]
+            }
+        }
+    },
+    "144051578": {
+        "title": "Week ahead: Wall Street looks for Thanksgiving lift as Nvidia rebound puts AI trade back in focus",
+        "summary": "Wall Street heads into Thanksgiving week in a brighter mood after Nvidia Corp (NASDAQ:NVDA, XETRA:NVD)'s dramatic leadership U-turn helped lift technology shares and restore some confidence in the battered AI trade. The return of Jensen Huang as CEO, just 11 days after his departure, has given...",
+        "pubDate": "2026-11-23 23:30:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1c318ecb58822b63da5351fcd7bc24963c730a4e1003f0c1480821e1bad2448e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL"
+                ]
+            }
+        }
+    },
+    "144048717": {
+        "title": "Nvidia’s Legal Bill Could Run to “Low Billions,” Says DA Davidson. It Earned $65 Billion Last Quarter",
+        "summary": "Key TakeawaysDA Davidson sees NVIDIA’s legal settlements at hundreds of millions to low billions of dollars. NVIDIA earns about $5 billion a week, roughly the top of that range.",
+        "pubDate": "2026-11-23 19:20:18",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=ae90ac444fa1adfc508ce0bdea3acc6af0acf182b047aeed1fd85507f217a0ff",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL",
+                    "SMCI"
+                ]
+            }
+        }
+    },
+    "144033454": {
+        "title": "Anthropic Stock Trend, Jensen Huang’s Potential Return As Nvidia CEO And Dell’s Q4 Results To Keep Tech Investors Busy This Week",
+        "summary": "President Donald Trump has backed Huang’s reinstatement.",
+        "pubDate": "2026-11-23 13:14:45",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9e3c0f630e4ffecb3d2f013cd15586f0e91b8bf6b2888827f8fcc5d6973ac9d1",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL"
+                ]
+            }
+        }
+    },
+    "144052680": {
+        "title": "Belden (BDC) Stock Is Up 9.4% Today: Nvidia Rally Lifts AI Hardware Stocks",
+        "summary": "On Monday, Nov. 23, Belden rose 9.4% as the Nvidia rally lifted AI hardware and networking stocks",
+        "pubDate": "2026-11-24 02:00:30",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1f67ae0ecabd7665519a335325e6b19a477880f6e6b0fcb37c400515f3e698e6",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "HPE"
+                ]
+            }
+        }
+    },
+    "144051700": {
+        "title": "HPE Jumps 12.1% as Nvidia Rally Lifts AI Hardware Stocks on Monday",
+        "summary": "Shares rose 12.1% by 12:02 p.m. ET, along with AI hardware stocks as Nvidia jumped 30.9% after reinstating Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 00:02:44",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=31c3444e82e743d0346a6d47f942afa05078e12893f2bb7494de4dbdabb21177",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "HPE"
+                ]
+            }
+        }
+    },
+    "144048753": {
+        "title": "US Equity Futures Rise Pre-Bell as Nvidia Starts Off Week Strong",
+        "summary": "US equity futures were higher pre-bell Monday as shares of artificial intelligence sector bellwether",
+        "pubDate": "2026-11-23 20:05:23",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=68bb6a8a3375a76d86a02df4933e2ecc9366941adeac12e84147230669e6bc19",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "HPE"
+                ]
+            }
+        }
+    },
+    "144052654": {
+        "title": "Why Diodes (DIOD) Stock Is Up Today: Chip Rally After Nvidia's CEO Return",
+        "summary": "Diodes rose 13.4% on Monday, Nov. 23, as chip stocks rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 01:00:47",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=18c321b14f62662e16acda4a4d593acb54d061adac735e69ea63e0cb2b16effb",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144052655": {
+        "title": "Why Is Ambiq Micro (AMBQ) Stock Up Today? Nvidia's CEO Return Lifts Chip Stocks",
+        "summary": "On Monday, Nov. 23, Ambiq Micro rose 14.0% as chip stocks rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 01:00:29",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=04f225efe16584ca9136e7cb946f628475d0dcb242e85785e52935765529fc59",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144051429": {
+        "title": "Qualcomm Jumps 9.8% as Chip Stocks Rally on Nvidia News on Monday",
+        "summary": "Qualcomm rose 9.8% as chip stocks rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 00:04:07",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=e19c599fb865af9d748d49ff25724959dd2ab23a41e591f0149d80b4e02d6352",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC",
+                    "MU",
+                    "QCOM"
+                ]
+            }
+        }
+    },
+    "144051435": {
+        "title": "SiTime Jumps 17.7% as Chip Stocks Rally on Nvidia CEO Return on Monday",
+        "summary": "SiTime rose 17.7% as semiconductor stocks rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 00:03:20",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1bb020e2533c67347d1a3e5b9bcdd2bcfba8b223276c84e529f55d87335a7c41",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144051436": {
+        "title": "MACOM Stock Jumps 16.7% as Chip Rally Follows Nvidia's CEO Return on Nov. 23",
+        "summary": "MACOM shares rose 16.7% as chipmakers rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 00:02:21",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=018a2179ecb4e622f6c477e7446776ba5815e4cd9a8a3acc35960a17550a2bce",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC",
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144050268": {
+        "title": "Why Nvidia Reinstated Jensen Huang as CEO",
+        "summary": "Shares of companies tied to AI surged after Nvidia reinstated Jensen Huang as president and CEO. Mandeep Singh has more on \"Bloomberg Open Interest.\"",
+        "pubDate": "2026-11-23 21:42:16",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=281e2e22060b4f6bb0505732dbaa9faf338524d35eda78703001b7441335c98e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        }
+    },
+    "144054559": {
+        "title": "Stock Market Today, Nov. 23: Micron Surges 19% as Nvidia CEO Change Calms AI Spending Fears",
+        "summary": "Today, Nov. 23, 2026, memory chipmaker Micron's rally came on volume well above its three-month average.",
+        "pubDate": "2026-11-24 05:20:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=596ade0790d5e12c2941bcea86addac0c5a63464632773b80d8d892c4f2cc81e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144051423": {
+        "title": "Why Is Micron (MU) Stock Soaring Today? Nvidia's CEO Return Lifts Chip Stocks",
+        "summary": "On Monday, Nov. 23, Micron shares rose 19.4% as chip stocks rallied after Nvidia reinstated Jensen Huang as CEO, according to an 8-K filing.",
+        "pubDate": "2026-11-24 00:30:33",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3fc2fd5974bd09fe257a988478c8cf0acdef8d414395704bc1b3f986d20502fe",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144051434": {
+        "title": "Why Anthropic’s Stock Is Sitting Out Nvidia’s Big Rally",
+        "summary": "The AI firm’s IPO has been a bummer for retail investors so far.",
+        "pubDate": "2026-11-24 02:58:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=51c3f043e47c4ef0338e4c99ecd9ada2b1c3bbf2c7a6167af5cf0fc3fb654ff9",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU",
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "144051437": {
+        "title": "Monolithic Power Stock Jumps 14.6% as Chip Rally Follows Nvidia News on Nov. 23",
+        "summary": "Shares rose 14.6% as chip stocks rallied after Nvidia reinstated Jensen Huang as CEO.",
+        "pubDate": "2026-11-24 00:02:08",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=7ce718cf575cb69d1ca4005e4941fd4f1e2b76a50214d27fdbd85dd83d8318c2",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144050541": {
+        "title": "Semiconductor Stocks like Micron, Marvell, and Bloom Energy See Massive Gains as Jensen Huang Returns to NVIDIA",
+        "summary": "Eric Bleeker, Chief Investment Officer at 24/7 Wall St., covers the news that Jensen Huang is returning to NVIDIA, announced shortly before Monday's open. Shares of NVIDIA are up 31%. The Nasdaq (Nasdaq: QQQ) is up about 5.7%, the S&P 500 about 4% and the Dow Jones 2.1%. The VanEck semiconductor ETF (Nasdaq: SMH) is up 13%. Bleeker names three stocks with the most to gain outside NVIDIA. Marvell Technology (NASDAQ: MRVL) fell hard after big gains at the start of 2026, and Huang himself has said it could be the next trillion dollar company. It's rising along with the broader optics group after its recent move for Lumentum. Micron Technology (NASDAQ: MU) is up 14%, recovering Friday's losses, and Huang's return supports confidence in ecosystems like NeoClouds. Bloom Energy (NYSE: BE) is up 19% in a broad rebound of behind-the-meter power stocks that the elections had beaten down. Broadcom (NASDAQ: AVGO) and many hyperscalers, which could have gained from losing a key rival, are seeing much more muted moves. Many of these stocks are up 15% or 20% but are mostly replacing losses from Friday and sometimes Thursday. Rising rates and the midterm elections remain as overhangs, and many chip stocks sit more than 50% below recent highs. Bleeker's question is whether this becomes an enduring rally.",
+        "pubDate": "2026-11-23 22:52:20",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=5547e8755d4e3381b3e5642149a552d2205441976b37543bf94eca12620e34de",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144051428": {
+        "title": "Why Nvidia Rehiring Jensen Huang Is Making Micron Stock Skyrocket Today",
+        "summary": "Jensen Huang is back at the helm of Nvidia, and all's well with AI again.",
+        "pubDate": "2026-11-23 22:49:53",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=78be81db562d3057f0bcdbc3f129602ddf151f463e49c3b6a69b51eed020f66f",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144050194": {
+        "title": "Micron Soars 20% as Citi Says Ending Nvidia’s Financing Would Cut DRAM Demand Only 12%",
+        "summary": "Key TakeawaysMicron rose 20% after Citi estimated a full halt to Nvidia-linked financing would cut DRAM demand only about 12%. With over 75% of its 2027 output committed, Micron trades as if a far deeper bust is coming.",
+        "pubDate": "2026-11-23 22:20:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=54d17fa129c40204658bcacda17097f5775b438f7f320af66ead17e184dec07e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144050195": {
+        "title": "SanDisk Surges 22% as Jensen Huang’s Return to NVIDIA Sparks AI Chip Rebound; Seagate Jumps 18%, Micron Rallies 16%",
+        "summary": "A boardroom reversal at NVIDIA just yanked memory stocks off the mat, and the flash maker with the steepest losses is bouncing hardest. But the same board's about-face may be exactly what bears should worry about.",
+        "pubDate": "2026-11-23 22:04:38",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=e9b9e1e31324951f997dcf2b31bf1188c5a4e046d8cee60a4f044a33a5292583",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MU"
+                ]
+            }
+        }
+    },
+    "144092890": {
+        "title": "Short sellers get smoked as Nvidia tallies biggest one-day gain in stock-market history",
+        "summary": "Two products aiming to profit off daily declines in Nvidia shares were nearly wiped out as the stock rallied more than 30%.",
+        "pubDate": "2026-11-24 04:19:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=84bf00f59eb2c90b69a4dafd5360601429c65dbb6bdf9854fec18ef8aa836925",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "NVDL"
+                ]
+            }
+        }
+    },
+    "144051525": {
+        "title": "Oracle Stocks Jump 12.02% as Funding Pledge and Nvidia Reversal Ease AI Debt Fears",
+        "summary": "Oracle says it has secured all funding for its OpenAI contract and targets more than $30 billion of free cash flow in fiscal 2029.",
+        "pubDate": "2026-11-23 23:57:14",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=992d2a06cb99b5a0313cb4e0e77805133e764c589e763c7b2581721313f3ed54",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ORCL"
+                ]
+            }
+        }
+    },
+    "144030668": {
+        "title": "Why Did NVDA, NFLX, ORCL Slip To 52-Week Lows Last Week?",
+        "summary": "Nvidia, Netflix and Oracle shares plunged to annual lows on Friday amid leadership concerns, slowing pace of growth, and broader liquidity issues following Anthropic’s recent IPO.",
+        "pubDate": "2026-11-23 12:11:19",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=be9f73a5c2efe84387ef6e2eb48c90e73acf5030c035e68ef108f4bebc0779d2",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ORCL"
+                ]
+            }
+        }
+    },
+    "144061164": {
+        "title": "Nvidia vs. TSMC: With Jensen Huang Back, Which AI Stock Is the Better Buy for 2027?",
+        "summary": "Following a turbulent stretch for semiconductor stocks, investors must decide whether Nvidia's exceptional profitability or TSMC's broader exposure to the AI industry offers the more compelling opportunity heading into 2027.",
+        "pubDate": "2026-11-24 01:50:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=8bf5527c230bf1bf8e776fba4524cc80dd263fc5900f225f4a8c8961d3143fd5",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSM"
+                ]
+            }
+        }
+    },
+    "144061167": {
+        "title": "Taiwan Semiconductor Stocks Jump 13.84% as Nvidia CEO Return Revives AI Foundry Bets",
+        "summary": "October revenue rose 59.7% year over year, and after Monday's rebound the ADR trades close to its GF Value estimate.",
+        "pubDate": "2026-11-23 23:59:20",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=2e5b709d86b14e9568e46fe811c264394066303b3c2b9a5e3c65896634848ab8",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSM"
+                ]
+            }
+        }
     }
 }

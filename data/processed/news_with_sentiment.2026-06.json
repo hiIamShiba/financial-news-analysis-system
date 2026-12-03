@@ -22386,8 +22386,19 @@
         "publisher": "SeekingAlpha",
         "link": "https://finnhub.io/api/news?id=3783867596100064d80db35e3ba4cbb1119baf0973012bb0e29711e5e8baf19b",
         "affected_tickers": [
-            "AAPL"
+            "AAPL",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMD",
+                    "TSM"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.9134857058525085,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -22529,8 +22540,22 @@
         "link": "https://finnhub.io/api/news?id=47ea683786a023ab078a4e7b3cc6bc524fd85a968d68c8b84c52b14bfd94ab4c",
         "affected_tickers": [
             "AAPL",
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMD",
+                    "DELL",
+                    "INTC",
+                    "MSFT",
+                    "QCOM"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.632725715637207,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -22643,8 +22668,20 @@
         "link": "https://finnhub.io/api/news?id=a8ad6dfd6578bed8ad8f229db36640f465fdb93616b1dbe21f58fb239d1d3ea6",
         "affected_tickers": [
             "AAPL",
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "DELL",
+                    "INTC",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.6686719059944153,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -22938,8 +22975,20 @@
         "affected_tickers": [
             "AAPL",
             "AMZN",
-            "TSLA"
+            "TSLA",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "AMZN",
+                    "MU",
+                    "TSLA"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.7702537775039673,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -22952,8 +23001,20 @@
         "link": "https://finnhub.io/api/news?id=50b16dea4fbe1a4cc2b6ac5571c16d0c34c2988f8a427ddc628175e30f204abf",
         "affected_tickers": [
             "AAPL",
-            "META"
+            "META",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AAPL",
+                    "INTC",
+                    "META",
+                    "QCOM"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.8778780102729797,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -39500,8 +39561,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=15d44f2c32eb18d9afb03cd29ba9fbc2cb371a508cca58cad6d0f6d31a495e18",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.5484951734542847,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -45759,8 +45829,20 @@
         "publisher": "CNBC",
         "link": "https://finnhub.io/api/news?id=0a39200a2caa6d89634d4b6d5724a1be7dce9127f0c53245b8f76c8089e4e537",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.6071509718894958,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -45774,8 +45856,20 @@
         "affected_tickers": [
             "MSFT",
             "AMZN",
-            "META"
+            "META",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AMZN",
+                    "META",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.7263744473457336,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -45814,8 +45908,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=c54e10425589275705d34d3cc4c0a77790919f3f275190b10f063f549a5e346d",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AVGO",
+                    "DELL",
+                    "HPE",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.9612011313438416,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -45827,8 +45933,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=d21228e13703f33773c93f295ae4fead188b6582123cdda41718719a50f87365",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.69765704870224,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -45937,8 +46052,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=df3f8878ddad6d899961270df70fc9851a380b3353e3d9b108ff10397a0fe3a3",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL",
+                    "INTC",
+                    "MSFT",
+                    "QCOM"
+                ]
+            }
+        },
         "sentiment": "Negative",
         "sentiment_score": 0.6007440090179443,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46032,8 +46159,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=59481ed2c092c550aa2959028c4f7cb41995ce3d3476469f444f7d41fbd685fe",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "MSFT",
+                    "QCOM"
+                ]
+            }
+        },
         "sentiment": "Negative",
         "sentiment_score": 0.7922348380088806,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46201,8 +46340,21 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=0b75ccf36bace0fdbf3d334346bb2a0af6858360e91f6d039c592e99d24d3359",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "DELL",
+                    "INTC",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.902684211730957,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46227,8 +46379,21 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=889c231ad19dc92d4a8c6a276b8b29758c60b7946677af03976ea2f6d3b1907f",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "DELL",
+                    "INTC",
+                    "MSFT",
+                    "QCOM"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.9170275926589966,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46282,8 +46447,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=6d12b8e28ba7bd6e5f2f8a96c537fdf9d772f5ab50827c1f6341e28be47f7512",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "DELL",
+                    "INTC",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.9439564943313599,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46337,8 +46514,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=c53f81955e6e011ed1f1ed1f7628ff1bedd5950ec7554b3de41b7e3690553bc8",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM",
+                    "DELL",
+                    "MSFT",
+                    "MU"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.8223874568939209,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46472,8 +46661,19 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=d44b585f5ff01c0dd1c78a85be4fb0751df7d12e35bcc6a5dd6685822d97945f",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM",
+                    "DELL",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.9612541198730469,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46498,8 +46698,20 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=2e5664616a16289d16b64b73e764d29b3c3dcef49fba5528b5e3b3ff1349ce92",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL",
+                    "INTC",
+                    "MSFT",
+                    "MU"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.51201993227005,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46554,8 +46766,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=62bbc9250f00dfc06cc83343296fe4d61e413fd073ab5fa4106a1cabfa4849fb",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.9419786334037781,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46794,8 +47016,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=f636f8cc209a719e4022f58c18ce77a39d9a015603b4d2cf7de99698a41c09c5",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.6459495425224304,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46847,8 +47078,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=52c14d95e93f08c032e4795c6e2b438ed6f4b09d5092cc53f61eda200b2c4224",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.5006349086761475,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -46903,8 +47143,19 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=0931970c1c406aa8df06c419db7a06ec048107e7acb1897fde81006b9c2532b4",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "MSFT",
+                    "ORCL"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.8925434350967407,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -47028,8 +47279,20 @@
         "link": "https://finnhub.io/api/news?id=a09dff4f596b651480307b0a1f479dc4dd9701c8a3a00e51cb14a6562876c38a",
         "affected_tickers": [
             "MSFT",
-            "BRK-B"
+            "BRK-B",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "BRK.B",
+                    "INTC",
+                    "MSFT",
+                    "QCOM"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.8304768800735474,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -47059,8 +47322,21 @@
             "AMZN",
             "META",
             "WMT",
-            "JNJ"
+            "JNJ",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "JNJ",
+                    "META",
+                    "MSFT",
+                    "WMT"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.8764249086380005,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -47128,8 +47404,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=ade0db1cc0930a9f7f29a9a0a4604d9253ed7946543c3d4ac613923594de9a4f",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.5707693099975586,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -47141,8 +47426,17 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=221816ce034e4532b4260e21e5332eae90cfad6dde40b91fcb8bccb0884a2d56",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.927462100982666,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -47181,8 +47475,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=b5e08a309f44a45b65c0d1fa0c2044fb8046d3a5b2889e1a825102722200c871",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.5000438690185547,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -47207,8 +47511,19 @@
         "publisher": "Benzinga",
         "link": "https://finnhub.io/api/news?id=8ce49b64dd671ca89103d49d03945cd1179ebc7a46c5aa07bdf07db26c0e73dd",
         "affected_tickers": [
-            "MSFT"
+            "MSFT",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "ARM",
+                    "DELL",
+                    "MSFT"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.7056647539138794,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -122465,8 +122780,20 @@
         "link": "https://finnhub.io/api/news?id=a6c590c9f827d53e863f95a4e2f3372061da6ae4c199c17096de3a2ab8cee9f0",
         "affected_tickers": [
             "GOOGL",
-            "META"
+            "META",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO",
+                    "GOOGL",
+                    "META"
+                ]
+            }
+        },
         "sentiment": "Negative",
         "sentiment_score": 0.9685035347938538,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -137259,8 +137586,18 @@
         "link": "https://finnhub.io/api/news?id=dfe4fd49b29329d3658e1d87cf946b97943b932f42dbad849374ff37c8ae6b51",
         "affected_tickers": [
             "AMZN",
-            "META"
+            "META",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMZN",
+                    "META"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.958747148513794,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -140296,8 +140633,19 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=95b451e5de0decd25507e97770313062c3871914ffc42eec9d7c73f6892ae5af",
         "affected_tickers": [
-            "AMZN"
+            "AMZN",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AMZN",
+                    "INTC"
+                ]
+            }
+        },
         "sentiment": "Neutral",
         "sentiment_score": 0.6843273639678955,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -148773,8 +149121,18 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=22087e0bb159db1ede61441edb66761104080525fab6c68d375f7f6895365107",
         "affected_tickers": [
-            "META"
+            "META",
+            "NVDA"
         ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AVGO",
+                    "META"
+                ]
+            }
+        },
         "sentiment": "Positive",
         "sentiment_score": 0.9545281529426575,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
@@ -187099,6 +187457,659 @@
         ],
         "sentiment": "Positive",
         "sentiment_score": 0.8312090039253235,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140489742": {
+        "title": "Nvidia, IBM, Arm, Taylor Morrison, and More Stocks That Explain the Market Today",
+        "summary": "Nvidia unveils a new PC chip, driving up shares in several computer makers and sparking a selloff for rivals Intel, AMD, and Qualcomm.",
+        "pubDate": "2026-06-01 23:28:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=fd80279ac223b8303443186d3c625754a964ae3396b884becb8d29f2b79865af",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.6561972498893738,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140489744": {
+        "title": "Why Arm Stock Is on Pace for Record High on Nvidia’s Chip Announcement",
+        "summary": "Nvidia  has roiled the semiconductor sector with the launch of a PC chip.  Nvidia late on Sunday unveiled its RTX Spark, which integrates Arm’s designs for a custom central-processing unit.  Arm shares soared 18% to $417.20 on Monday, setting them up to notch a record closing high.",
+        "pubDate": "2026-06-01 23:04:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=55685f930ef9932df1c1976565a7c6c66b58b3fc69de6fec36d953f2c9ae3419",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.9480653405189514,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140487802": {
+        "title": "The real winners of Nvidia's new AI superchip",
+        "summary": "Bokeh Capital Partners Founder and Chief Investment Officer Kimberly Forrest joins Julie Hyman on Market Catalysts to discuss Nvidia's (NVDA) new superchip, its role in the AI race, and who will use the chip.",
+        "pubDate": "2026-06-01 22:02:31",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=83ca88811951e48a4b46c89a99c4afec2532170952dad35d2449f40b71d998c9",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Neutral",
+        "sentiment_score": 0.7806629538536072,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140487764": {
+        "title": "NVIDIA's ACIE Business Is Booming: What Is Driving the Surge?",
+        "summary": "NVDA's ACIE revenues jump 74% YoY to $37.38B in Q1, as enterprises, industry and governments scale AI infrastructure.",
+        "pubDate": "2026-06-01 21:01:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1af573c1cc9abdf253eace28c8246fe1ae2e0d3f112313612319a5719b1d0431",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "AVGO"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.974174976348877,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140486589": {
+        "title": "Nvidia Stock: A Path To $10 Trillion?",
+        "summary": "Nvidia stock (NVDA) growth story is expanding beyond GPUs. Customers increasingly buy complete AI systems that combine computing, networking, software, and services, giving Nvidia a larger share of AI infrastructure spending. That broader role is now extending into adjacent markets, including CPUs, where the company is making its first serious push to become a major supplier taking on the likes of AMD (AMD) and Intel (INTC). This trajectory gives the company a real shot at boosting its market ca",
+        "pubDate": "2026-06-01 20:10:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=fbc90b20fb5bc0141a5b38917a80ed1b81fbff87ee7a62ffdbe1bdeca000ef72",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.9296649694442749,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140487812": {
+        "title": "Microsoft, Dell, and HP stocks rise as Nvidia announces new AI chip for personal computers",
+        "summary": "Microsoft, Dell, and HP stocks popped after Nvidia announced a push into the personal computer market.",
+        "pubDate": "2026-06-01 20:09:15",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=cda284fd4611ad4f222dc0d86fe29cf2e84d492f692ed379c6e4ab1e1273b818",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "ARM",
+                    "HPE"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.943374752998352,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140486569": {
+        "title": "Nvidia CEO Jensen Huang just perfectly explained the AI stock boom",
+        "summary": "Jensen level sets with the bulls.",
+        "pubDate": "2026-06-01 20:08:35",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3d9399ebefc012aaf16e4d82ae672da9d77cab263d46bf152bf17732dba30dcd",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC",
+                    "MU"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.4159005284309387,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140486593": {
+        "title": "Nvidia Just Derailed the Chip Rally. Intel, AMD Are Falling Sharply.",
+        "summary": "Nvidia  has been on the defensive against  Intel  and  Advanced Micro Devices  in recent months when it comes to artificial-intelligence processors.  Nvidia late on Sunday unveiled the RTX Spark, which it described as “the most efficient PC chip ever built,” designed for personal devices to run AI agents—programs that can act autonomously.  The move is an effort to disrupt Intel and AMD’s dominance of the PC chip market, with Nvidia using technology licensed from processor-design firm  Arm Holding  It will also be competing with  Qualcomm  which has made a push into the PC market with a range of AI chips.",
+        "pubDate": "2026-06-01 18:33:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b070ab5f2c58a3c39b5ca6df3097003a3e0d2ca588943ea06cbca67692f61af1",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "DELL",
+                    "INTC",
+                    "QCOM"
+                ]
+            }
+        },
+        "sentiment": "Neutral",
+        "sentiment_score": 0.48004403710365295,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140485830": {
+        "title": "Nvidia Stock Rises as It Takes On Intel, AMD With New PC Chip",
+        "summary": "Nvidia  has been on the defensive against  Intel  and  Advanced Micro Devices  in recent months when it comes to artificial-intelligence processors.  Nvidia late on Sunday unveiled the RTX Spark, which it described as “the most efficient PC chip ever built,” designed for personal devices to run AI agents—programs that can act autonomously.  The move is an effort to disrupt Intel and AMD’s dominance of the PC chip market, with Nvidia using technology licensed from processor-design firm Arm Holding.",
+        "pubDate": "2026-06-01 15:16:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=6b5925f5cc07a6eec410afa011baf73ab8c2e8b3ba12ba11684d8f3615316e16",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "DELL",
+                    "INTC",
+                    "QCOM"
+                ]
+            }
+        },
+        "sentiment": "Neutral",
+        "sentiment_score": 0.674643337726593,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140483200": {
+        "title": "US moves to block Nvidia AI chip sales to Chinese firms outside China",
+        "summary": "Investing.com-- The U.S. Department of Commerce on Sunday moved to block Nvidia artificial intelligence chip sales to Chinese entities outside China– a loophole that may have been used to bypass U.S. restrictions.",
+        "pubDate": "2026-06-01 07:29:39",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=bdebbaf1bf2a6abaf6c18c33b1e433a2f7e83fbf300cb9dd8e52ffed764476b0",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        },
+        "sentiment": "Neutral",
+        "sentiment_score": 0.7208635807037354,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140504440": {
+        "title": "CoreWeave Is First to Offer Nvidia’s Newest AI System. The Stock Rises.",
+        "summary": "The cloud provider now offers fully operational Nvidia Vera Rubin NVL72 systems, which feature more than 100 chips per rack.",
+        "pubDate": "2026-06-01 22:53:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=f3abc20774ea40034fa923c42b37a0e0a1463d3281bf1a5d998ef5769cce0230",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        },
+        "sentiment": "Neutral",
+        "sentiment_score": 0.8852959871292114,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140491033": {
+        "title": "CoreWeave Strengthens AI Cloud Lead With Nvidia Partnership",
+        "summary": "CRWV shares climb as the company completes industry-first validation of Nvidia&#39;s Vera Rubin NVL72, a major step in AI cloud infrastructure.",
+        "pubDate": "2026-06-01 20:20:48",
+        "publisher": "Benzinga",
+        "link": "https://finnhub.io/api/news?id=eff1635fc2e4f3681a46753e1efd09d859c54b35f0aaffda8af4e1b131ae1fff",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.959926962852478,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140486572": {
+        "title": "Michael Dell Says 'We're Thrilled' – CRWV Stock Climbs After Dell Delivers World's First Nvidia Vera Rubin NVL72 Server Rack To CoreWeave",
+        "summary": "CoreWeave announced on Monday that it is the first AI cloud provider to deploy the Nvidia Vera Rubin platform.",
+        "pubDate": "2026-06-01 19:27:55",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=10444585a9104fc0899804b8e4e055007c5d5d61773fe0086f58e97401ebeeab",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV",
+                    "DELL",
+                    "MU"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.90870600938797,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140504442": {
+        "title": "CoreWeave Completes Industry-First Bring-Up and Validation of NVIDIA Vera Rubin NVL72",
+        "summary": "LIVINGSTON, N.J., June 01, 2026--CoreWeave, Inc. (Nasdaq: CRWV), The Essential Cloud for AI™, today announced its bring up of NVIDIA Vera Rubin NVL72 on CoreWeave Cloud. Leveraging its purpose-built software and engineering solutions, CoreWeave is the first AI cloud provider to bring up Vera Rubin, extending the CoreWeave platform’s support for NVIDIA hardware. The milestone achievement includes the completion of rigorous system-level validation for the entire rack scale architecture.",
+        "pubDate": "2026-06-01 19:00:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=43d585c2845bc1e30c559aa489970ecfd31d3a5eb57eabc8e780378c6d25ff6b",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "CRWV"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.7456866502761841,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140501940": {
+        "title": "S&P 500 scales to fresh record high as Nvidia leads chips higher: Live updates",
+        "summary": "All three major indexes notched new intraday and closing highs on Monday.",
+        "pubDate": "2026-06-02 01:02:16",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=86838303b054dec4875a298147e87f9f06d26a9695350d6d4bf58f2d0bfc7522",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.956902265548706,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140491460": {
+        "title": "Nvidia Rises As AI Chip Leader Knocks On Door With Windows Market Entry; Is It A Buy Now?",
+        "summary": "Nvidia stock rises to start the month after the company announces it is entering the Windows laptop market.",
+        "pubDate": "2026-06-02 00:59:18",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=a3d2014a55bd6feb6cd8e19180efe882b818ad74713f0c693d8dfe4051cf32ea",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.9169583320617676,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140483803": {
+        "title": "NVIDIA Unveils Vera, the CPU for Agents",
+        "summary": "1.8x Faster Than x86 Processors to Drive Diverse Workloads Across Industries, Generating More Data Center Token Revenue NVIDIA Vera CPU Rack NVIDIA Vera is a new class of processor enabling 1.8x faster task completion compared with x86 CPUs. News Summary: NVIDIA launches high-performance, energy-efficient NVIDIA Vera CPUs to drive diverse workloads across industries, including agentic AI, reinforcement learning and data processing.Vera serves as the CPU powering standalone Vera servers, NVIDIA V",
+        "pubDate": "2026-06-01 10:57:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b5b66c096e0fd5005557311aebaa4c204c87e623beab925d4c91821dc48848eb",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "DELL",
+                    "HPE",
+                    "SMCI"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.8975209593772888,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140485946": {
+        "title": "HPE Stock On Track To Hit Fresh Record High After Unveiling New Server Featuring Nvidia Chips – ‘Agentic AI Has Arrived, And It Needs A New CPU’",
+        "summary": "The new server boasts Nvidia’s Vera CPUs and HPE’s enterprise-grade security features and dashboard for managing and automating server farms.",
+        "pubDate": "2026-06-01 17:39:43",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=ed09210fe97f87f20894da0ec3be623d6d4da29c6127f07baefa535d509d8416",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "HPE"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.8375816345214844,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140489017": {
+        "title": "Arm, IBM and Hewlett Packard soar as Nvidia chip 'reinvention' extends software rally",
+        "summary": "Shares in software compares surged ahead on Monday.",
+        "pubDate": "2026-06-01 12:58:23",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=1b3073feb22448abed495a971c6f1f2425afae06e07cd931da220afbcf4aa3ae",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "HPE",
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.9634275436401367,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140493275": {
+        "title": "Intel Stock’s 200% Rally Cracks as Nvidia Strikes Before a Make-or-Break Keynote",
+        "summary": "Intel stock price fell 5% to $114 as Nvidia's new chip and Morgan Stanley's yield warning clouded its $128 recovery target.",
+        "pubDate": "2026-06-02 03:16:06",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1872b56d2ba1150677cf5ee22009458e5c55f5c044c75cb88e0543f946aec447",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Negative",
+        "sentiment_score": 0.81828373670578,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140491328": {
+        "title": "Nvidia Jumps on Vera Rubin News, but Market Indexes Stay Close to Flat Anyhow",
+        "summary": "Nvidia announced its next-gen AI platform and surged 5%. But Apple, Amazon, Tesla, and Meta didn't get invited to the party, and oil prices are up. As a result, the top market indexes barely moved today.",
+        "pubDate": "2026-06-02 00:58:46",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=34b9ad88e6310d87b9f48696c9606113df7dfed64ac4942b43f639daefa9593c",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.6765524744987488,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140486615": {
+        "title": "3 Reasons Why Now is the Perfect Time to Buy Nvidia Stock",
+        "summary": "The GPU maker may not be the market's top stock anymore, but it should be.",
+        "pubDate": "2026-06-01 19:31:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=8aa9120e3e2cac1bf364c672a2c8ef190e565ad518b3736f1fb61225ce2e1519",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.3833017945289612,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140484236": {
+        "title": "Insiders Are Buying This Nvidia-Backed $15 Stock Hand Over Fist. Should You?",
+        "summary": "Nvidia invested $1 billion into Nokia back in October.",
+        "pubDate": "2026-06-01 11:01:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=bd2fbe2cb8bc27774202c22ff9a2e03b0cffc443f9f487198190f649689ec69d",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.7212739586830139,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140483197": {
+        "title": "Will Nvidia Stock Rise During June 1 to June 4 From CEO Jensen Huang's Participation in COMPUTEX 2026?",
+        "summary": "At COMPUTEX, global industry giants unveil and launch innovative new products in artificial intelligence (AI) and computing, robotics and mobility, and next-generation technology.",
+        "pubDate": "2026-06-01 08:36:01",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=df3d3345a72ce00e72002fa8bef20b51cf006bcf0ad58e41b9ff95bc606168bf",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.9548338651657104,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140489077": {
+        "title": "Nvidia's CUDA software ecosystem will be a key driver in company's future growth: Analyst",
+        "summary": "Bob O'Donnell, President and Chief Analyst of TECHnalysis Research, breaks down Jensen Huang's keynote address at Nvidia GTC Taipei. He explains how the company's CUDA software system has enabled Nvidia to remain the dominant player in the industry.",
+        "pubDate": "2026-06-01 08:10:55",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=890a9d1b539d6b9ac4456b62133a9c6db9e701a66336a997f778879d23ba80c8",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "QCOM"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.5031697154045105,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140487258": {
+        "title": "Super Micro Unveils AI Data Center Design That Can Scale to Thousands of NVIDIA Chips, Launches Turnkey AI Infrastructure Platform for Massive Data Center Projects",
+        "summary": "Super Micro Computer, Inc. (NASDAQ:SMCI), a Total IT Solutions provider for AI, Cloud, Storage, and 5G/Edge, introduces Data Center Building Block Solutions (DCBBS) Blueprints based on the NVIDIA Vera Rubin NVL72 and the",
+        "pubDate": "2026-06-01 10:54:30",
+        "publisher": "Benzinga",
+        "link": "https://finnhub.io/api/news?id=01fcf0a904056ff47115b2d5bfd05b77ffc0cc67bff545d7a113e8ae8e78a07e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "SMCI"
+                ]
+            }
+        },
+        "sentiment": "Neutral",
+        "sentiment_score": 0.7310616374015808,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140488509": {
+        "title": "TSMC Uses NVIDIA AI Technology to Speed Up Chip Design and Manufacturing",
+        "summary": "NVIDIA GTC Taipei -- NVIDIA today announced that TSMC, the world&#39;s leading semiconductor company, is using NVIDIA accelerated computing and AI to advance semiconductor design and manufacturing.As chips move to more",
+        "pubDate": "2026-06-01 11:05:30",
+        "publisher": "Benzinga",
+        "link": "https://finnhub.io/api/news?id=30ca252a731914eeb4ecf9aa11e6b5847b0ae3b6796f3797837f496322fd7f92",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "TSM"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.9314076900482178,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140589129": {
+        "title": "Nvidia Stock Looks Undervalued. Why Buying Now Could Offer 46% Upside Potential.",
+        "summary": "Nvidia looks compelling near the current levels and offers an attractive entry point. Analysts still see significant upside potential.",
+        "pubDate": "2026-06-10 01:25:59",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=c841452278bbec9e720dd1f69feb63d0e32363e5572e42d53712d1350eb095e5",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.9582181572914124,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140584943": {
+        "title": "AMD Still Trades at a Significant Premium to Nvidia Stock: Don’t Miss Your Chance to Snag AMD Shares Here",
+        "summary": "With strong revenue growth, expanding market share, and significant exposure to rising AI infrastructure spending, AMD remains well-positioned to capitalize on the AI infrastructure boom.",
+        "pubDate": "2026-06-09 20:47:32",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=6b1926e933620ea9d24ac4e0284685589383f16d504e554e2ed612c491cad940",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.934177041053772,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "140580215": {
+        "title": "NVIDIA's 12% YTD Gain Underperforms Peers: Should You Still Hold It?",
+        "summary": "NVDA's 11.9% YTD gain trails chip peers, but AI data center demand, the Blackwell ramp-up and a lower P/E keep the upside case alive, backed by strong quarterly results.",
+        "pubDate": "2026-06-09 18:37:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=607ef713f1b441bc7453d89efb0881aef03be54926265c8a967634243b54019e",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "ticker_evidence": {
+            "NVDA": {
+                "method": "headline",
+                "finnhub_source_symbols": [
+                    "AMD",
+                    "INTC"
+                ]
+            }
+        },
+        "sentiment": "Positive",
+        "sentiment_score": 0.751288890838623,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
     }
 }
