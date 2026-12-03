@@ -3,6 +3,7 @@
   const tickers = Object.keys(replay.coverage).sort();
   let ticker = $state(tickers[0]);
   let cutoff = $state(replay.last.slice(0, 10));
+  let sentiment = $state('');
   let page = $state(0);
   let retry = $state(0);
   let coverage = $derived(replay.coverage[ticker]);
@@ -28,7 +29,9 @@
     })();
     return () => controller.abort();
   });
-  let matches = $derived(articles.filter(row => row.pubDate.slice(0, 10) <= cutoff));
+  let matches = $derived(articles.filter(row =>
+    row.pubDate.slice(0, 10) <= cutoff && (!sentiment || row.sentiment === sentiment)
+  ));
   let selected = $derived(matches.slice(page * 10, (page + 1) * 10));
   let claims = $derived.by(() => {
     const sources = new Map();
@@ -55,12 +58,18 @@
 
   <section class="filters" aria-label="Replay filters">
     <label>Company ticker
-      <select bind:value={ticker} onchange={() => page = 0}>
+      <select name="ticker" bind:value={ticker} onchange={() => page = 0}>
         {#each tickers as symbol}<option value={symbol}>{symbol}</option>{/each}
       </select>
     </label>
     <label>Published through
       <input type="date" bind:value={cutoff} oninput={() => page = 0} />
+    </label>
+    <label>FinBERT sentiment
+      <select name="sentiment" bind:value={sentiment} onchange={() => page = 0}>
+        <option value="">All sentiments</option>
+        {#each ['Positive', 'Neutral', 'Negative'] as label}<option value={label}>{label}</option>{/each}
+      </select>
     </label>
     <div class="count" role="status">
       <strong>{matches.length} matching articles</strong>
@@ -107,6 +116,6 @@
       </nav>
     {/if}
   {:else}
-    <p class="empty">No articles for {ticker} through {displayDate(cutoff)}.</p>
+    <p class="empty">No {sentiment ? sentiment.toLowerCase() + ' ' : ''}articles for {ticker} through {displayDate(cutoff)}.</p>
   {/if}
 </main>

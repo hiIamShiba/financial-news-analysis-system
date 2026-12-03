@@ -26,7 +26,7 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     const rows = Object.entries(snapshot);
     const dates = rows.map(([, row]) => row.pubDate.slice(0, 10)).sort();
     const symbols = [...new Set(rows.flatMap(([, row]) => row.affected_tickers))].sort();
-    assert.deepEqual([...document.querySelectorAll('option')].map(o => o.value), symbols);
+    assert.deepEqual([...document.querySelectorAll('[name=ticker] option')].map(o => o.value), symbols);
     assert.equal(document.querySelector('input').value, dates.at(-1));
     function checkCitations(expectedIds) {
       const citations = [...document.querySelectorAll('.brief a')];
@@ -40,9 +40,11 @@ test('built Pages replay filters headlines, citations, and publisher links toget
       await new Promise(resolve => setTimeout(resolve, 0));
       await loaded();
     }
-    function checkCompany(symbol, cutoff, page = 0) {
+    function checkCompany(symbol, cutoff, page = 0, sentiment = '') {
       const company = rows.filter(([, row]) => row.affected_tickers.includes(symbol));
-      const expected = company.filter(([, row]) => row.pubDate.slice(0, 10) <= cutoff)
+      const matching = company.filter(([, row]) => row.pubDate.slice(0, 10) <= cutoff &&
+        (!sentiment || row.sentiment === sentiment));
+      const expected = matching
         .sort(([idA, a], [idB, b]) => b.pubDate.localeCompare(a.pubDate) || idA.localeCompare(idB))
         .slice(page * 10, (page + 1) * 10);
       assert.deepEqual(links(), expected.map(([, row]) => row.link));
@@ -52,14 +54,14 @@ test('built Pages replay filters headlines, citations, and publisher links toget
       }
       assert.equal(document.querySelector('input').value, cutoff);
       const status = document.querySelector('[role="status"]').textContent;
-      assert.ok(status.includes(`${company.filter(([, r]) => r.pubDate.slice(0, 10) <= cutoff).length} matching articles`));
+      assert.ok(status.includes(`${matching.length} matching articles`));
       const headlines = [...new Set(expected.map(([, row]) => row.title))].slice(0, 3);
       checkCitations(expected.filter(([, row]) => headlines.includes(row.title)).map(([id]) => id));
     }
     assert.ok(document.querySelector('.intro').textContent.includes(rows.length.toLocaleString('en-US')));
     const publishedIds = new Set();
     for (const symbol of symbols) {
-      await change('select', symbol, 'change');
+      await change('[name=ticker]', symbol, 'change');
       checkCompany(symbol, dates.at(-1));
       const file = (await readdir(new URL('news/', dist))).find(name => name.startsWith(symbol + '-'));
       const articles = JSON.parse(await readFile(new URL('news/' + file, dist), 'utf8'));
@@ -72,15 +74,24 @@ test('built Pages replay filters headlines, citations, and publisher links toget
       }
     }
     assert.equal(publishedIds.size, rows.length);
-    await change('select', 'AAPL', 'change');
+    await change('[name=ticker]', 'AAPL', 'change');
     await change('input', '2026-05-12', 'input');
     checkCompany('AAPL', '2026-05-12');
     document.querySelector('nav button:last-child').click();
     await new Promise(resolve => setTimeout(resolve, 0));
     checkCompany('AAPL', '2026-05-12', 1);
+    for (const label of ['Positive', 'Neutral', 'Negative']) {
+      await change('[name=sentiment]', label, 'change');
+      checkCompany('AAPL', '2026-05-12', 0, label);
+      document.querySelector('nav button:last-child').click();
+      await new Promise(resolve => setTimeout(resolve, 0));
+      checkCompany('AAPL', '2026-05-12', 1, label);
+    }
     await change('input', '2026-05-11', 'input');
-    checkCompany('AAPL', '2026-05-11');
-    await change('select', 'NVDA', 'change');
+    checkCompany('AAPL', '2026-05-11', 0, 'Negative');
+    await change('[name=ticker]', 'NVDA', 'change');
+    checkCompany('NVDA', '2026-05-11', 0, 'Negative');
+    await change('[name=sentiment]', '', 'change');
     checkCompany('NVDA', '2026-05-11');
     assert.ok(links().length > 0);
     await change('input', '2000-01-01', 'input');
