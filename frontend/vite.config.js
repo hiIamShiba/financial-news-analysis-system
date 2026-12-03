@@ -7,8 +7,8 @@ const snapshot = JSON.parse(readFileSync(
   new URL('../data/processed/news_with_sentiment.json', import.meta.url), 'utf8'
 ));
 const rows = Object.entries(snapshot)
-  .map(([id, { title, summary, pubDate, publisher, link, affected_tickers }]) =>
-    ({ id, title, summary, pubDate, publisher, link, affected_tickers }))
+  .map(([id, { title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }]) =>
+    ({ id, title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }))
   .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.id.localeCompare(b.id));
 
 const companies = new Map();

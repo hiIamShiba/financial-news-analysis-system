@@ -20,9 +20,10 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     dom.window.eval(await readFile(new URL(script.slice(1), dist), 'utf8'));
     await loaded();
     const links = () => [...document.querySelectorAll('article a')].map(a => a.href);
-    const rows = Object.entries(JSON.parse(await readFile(
+    const snapshot = JSON.parse(await readFile(
       new URL('../../data/processed/news_with_sentiment.json', import.meta.url), 'utf8'
-    )));
+    ));
+    const rows = Object.entries(snapshot);
     const dates = rows.map(([, row]) => row.pubDate.slice(0, 10)).sort();
     const symbols = [...new Set(rows.flatMap(([, row]) => row.affected_tickers))].sort();
     assert.deepEqual([...document.querySelectorAll('option')].map(o => o.value), symbols);
@@ -45,6 +46,10 @@ test('built Pages replay filters headlines, citations, and publisher links toget
         .sort(([idA, a], [idB, b]) => b.pubDate.localeCompare(a.pubDate) || idA.localeCompare(idB))
         .slice(page * 10, (page + 1) * 10);
       assert.deepEqual(links(), expected.map(([, row]) => row.link));
+      for (const [id, row] of expected) {
+        assert.equal(document.querySelector('#article-' + id + ' .sentiment').textContent,
+          `FinBERT sentiment · ${row.sentiment} (${Math.round(row.sentiment_score * 100)}% confidence)`);
+      }
       assert.equal(document.querySelector('input').value, cutoff);
       const status = document.querySelector('[role="status"]').textContent;
       assert.ok(status.includes(`${company.filter(([, r]) => r.pubDate.slice(0, 10) <= cutoff).length} matching articles`));
@@ -60,7 +65,11 @@ test('built Pages replay filters headlines, citations, and publisher links toget
       const articles = JSON.parse(await readFile(new URL('news/' + file, dist), 'utf8'));
       assert.deepEqual(articles.map(a => a.id).sort(), rows.filter(([, a]) =>
         a.affected_tickers.includes(symbol)).map(([id]) => id).sort());
-      for (const article of articles) publishedIds.add(article.id);
+      for (const article of articles) {
+        assert.equal(article.sentiment, snapshot[article.id].sentiment);
+        assert.equal(article.sentiment_score, snapshot[article.id].sentiment_score);
+        publishedIds.add(article.id);
+      }
     }
     assert.equal(publishedIds.size, rows.length);
     await change('select', 'AAPL', 'change');

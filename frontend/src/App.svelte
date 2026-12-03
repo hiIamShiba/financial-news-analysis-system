@@ -92,6 +92,7 @@
           <article id={'article-' + row.id} tabindex="-1">
             <p class="metadata"><time datetime={row.pubDate}>{displayDate(row.pubDate)}</time> · {row.publisher}</p>
             <h3>{row.title}</h3>
+            <p class="metadata sentiment">FinBERT sentiment &middot; <strong>{row.sentiment}</strong> ({Math.round(row.sentiment_score * 100)}% confidence)</p>
             <p>{row.summary}</p>
             <a href={row.link}>Open article<span class="sr"> from {row.publisher}</span></a>
           </article>
