@@ -1,15 +1,14 @@
 <script>
-  import snapshot from '../../data/demo/apple_announcements.json';
-
-  let ticker = $state('AAPL');
-  let cutoff = $state('2026-05-12');
+  import snapshot from '../../data/demo/company_announcements.json';
 
   const articles = Object.entries(snapshot)
     .map(([id, row]) => ({ ...row, id }))
     .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.id.localeCompare(b.id));
-  let selected = $derived(articles.filter(row =>
-    row.affected_tickers.includes(ticker) && row.pubDate.slice(0, 10) <= cutoff
-  ).slice(0, 10));
+  const tickers = [...new Set(articles.flatMap(row => row.affected_tickers))].sort();
+  let ticker = $state(tickers[0]);
+  let cutoff = $state(articles[0].pubDate);
+  let coverage = $derived(articles.filter(row => row.affected_tickers.includes(ticker)));
+  let selected = $derived(coverage.filter(row => row.pubDate <= cutoff).slice(0, 10));
   let claims = $derived.by(() => {
     const sources = new Map();
     for (const row of selected) {
@@ -31,16 +30,21 @@
 <header><div class="masthead"><span class="mark" aria-hidden="true">▥</span> Financial News Research</div></header>
 <main>
   <h1>Historical news replay</h1>
-  <p class="intro">Explore two Apple announcements from April 30 to May 12, 2026. Move the cutoff to May 11 to see what a reader could have known then.</p>
+  <p class="intro">Explore {articles.length} announcements from {tickers.length} companies, published from {displayDate(articles.at(-1).pubDate)} to {displayDate(articles[0].pubDate)}. Switch companies to compare what each had announced by the same date.</p>
 
   <section class="filters" aria-label="Replay filters">
     <label>Company ticker
-      <select bind:value={ticker}><option>AAPL</option><option>BRK-B</option></select>
+      <select bind:value={ticker}>
+        {#each tickers as symbol}<option value={symbol}>{symbol}</option>{/each}
+      </select>
     </label>
     <label>Published through
       <input type="date" bind:value={cutoff} />
     </label>
-    <div class="count" role="status">{selected.length} {selected.length === 1 ? 'article' : 'articles'}</div>
+    <div class="count" role="status">
+      <strong>{selected.length} of {coverage.length} shown</strong>
+      <span>{ticker} coverage · {displayDate(coverage.at(-1).pubDate)} – {displayDate(coverage[0].pubDate)}</span>
+    </div>
   </section>
 
   {#if !cutoff}

@@ -46,8 +46,11 @@ The default replay reads the tracked processed news snapshot. Open the English a
 
 ## Public replay deployment
 
-The public Svelte app bundles the two Apple announcements in
-`data/demo/apple_announcements.json`. It runs in the browser without credentials.
+The public Svelte app reads curated company announcements from
+`data/demo/company_announcements.json`. Each record has a stable ID, publication
+date, publisher, primary source URL, ticker membership, and an original description.
+The selector and coverage dates come from those records. The latest publication
+date is the initial cutoff. The replay runs in the browser without credentials.
 The local Python dashboard reads the full research snapshot.
 
 With Node.js 22.12 or newer, run these commands from the repository root:
@@ -73,9 +76,10 @@ In repository Settings → Secrets and variables → Actions, set the secret
 hosting account. Set the variable `CLOUDFLARE_ACCOUNT_ID` to that account's ID.
 [Production replay](https://financial-news-replay.pages.dev/)
 
-Before adding the URL to the README or CV, open it signed out. Select AAPL on
-May 12 and open the developer bulletin. Move to May 11 and verify only the
-dividend remains. Select BRK-B and verify the coverage message.
+Open the public URL signed out. Select AAPL and set the cutoff to May 12, 2026.
+Open the developer bulletin, then step back to May 11 and verify it disappears.
+Switch to NVDA at that same cutoff and follow a citation to its source card.
+Pick a date before the displayed coverage range to view the empty state.
 
 ## 2. Offline Verification & CI Checks
 
