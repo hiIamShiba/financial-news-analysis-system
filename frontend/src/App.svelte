@@ -29,9 +29,13 @@
     })();
     return () => controller.abort();
   });
-  let matches = $derived(articles.filter(row =>
-    row.pubDate.slice(0, 10) <= cutoff && (!sentiment || row.sentiment === sentiment)
-  ));
+  let throughCutoff = $derived(articles.filter(row => row.pubDate.slice(0, 10) <= cutoff));
+  let totals = $derived.by(() => {
+    const counts = { Positive: 0, Neutral: 0, Negative: 0 };
+    for (const row of throughCutoff) counts[row.sentiment]++;
+    return counts;
+  });
+  let matches = $derived(sentiment ? throughCutoff.filter(row => row.sentiment === sentiment) : throughCutoff);
   let selected = $derived(matches.slice(page * 10, (page + 1) * 10));
   let claims = $derived.by(() => {
     const sources = new Map();
@@ -76,6 +80,14 @@
       <span>{ticker} coverage · {displayDate(coverage.first)} – {displayDate(coverage.last)}</span>
     </div>
   </section>
+
+  {#if cutoff && loadState === 'ready'}
+    <dl class="sentiment-counts" aria-label="Article counts by FinBERT sentiment">
+      {#each Object.entries(totals) as [label, total]}
+        <div><dt>{label}</dt><dd>{total.toLocaleString('en-US')}</dd></div>
+      {/each}
+    </dl>
+  {/if}
 
   {#if !cutoff}
     <p class="empty">Choose a publication cutoff to view articles.</p>

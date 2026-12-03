@@ -42,6 +42,12 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     }
     function checkCompany(symbol, cutoff, page = 0, sentiment = '') {
       const company = rows.filter(([, row]) => row.affected_tickers.includes(symbol));
+      const counts = ['Positive', 'Neutral', 'Negative'].map(label => [
+        label, company.filter(([, row]) => row.pubDate.slice(0, 10) <= cutoff && row.sentiment === label)
+          .length.toLocaleString('en-US'),
+      ]);
+      assert.deepEqual([...document.querySelectorAll('.sentiment-counts div')].map(group =>
+        [group.querySelector('dt').textContent, group.querySelector('dd').textContent]), counts);
       const matching = company.filter(([, row]) => row.pubDate.slice(0, 10) <= cutoff &&
         (!sentiment || row.sentiment === sentiment));
       const expected = matching
@@ -96,9 +102,11 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     assert.ok(links().length > 0);
     await change('input', '2000-01-01', 'input');
     assert.match(document.querySelector('main').textContent, /No articles for NVDA/);
+    checkCompany('NVDA', '2000-01-01');
     assert.deepEqual(links(), []);
     checkCitations([]);
     await change('input', '', 'input');
+    assert.equal(document.querySelector('.sentiment-counts'), null);
     assert.match(document.querySelector('main').textContent, /Choose a publication cutoff/);
   } finally {
     dom.window.close();

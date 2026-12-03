@@ -20,6 +20,11 @@ label { display: grid; gap: .35rem; font-size: .875rem; font-weight: 650; }
 input, select { font: inherit; font-size: 1rem; color: inherit; padding: .55rem .7rem; border: 1px solid #879b91; border-radius: .25rem; background: white; min-width: 10rem; }
 .count { margin-left: auto; align-self: center; display: grid; font-variant-numeric: tabular-nums; }
 .count span { font-size: .875rem; color: #465b50; }
+.sentiment-counts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.sentiment-counts div { padding-inline: clamp(.5rem, 2vw, 1.2rem); }
+.sentiment-counts div + div { border-left: 1px solid var(--rule); }
+.sentiment-counts dt { color: #465b50; font-size: .875rem; }
+.sentiment-counts dd { margin: 0; font-weight: 650; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .columns { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 5rem); margin-top: 2.5rem; }
 h2 { font-size: 1.75rem; margin: 0; padding-bottom: .65rem; border-bottom: 2px solid var(--green); }
 h3 { font-size: 1.55rem; margin: .5rem 0; }
