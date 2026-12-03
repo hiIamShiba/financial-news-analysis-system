@@ -2,17 +2,19 @@
 import argparse
 import json
 import os
-import sys
 import time
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 if __package__:
+    from .capped_news import PROFILES, StoryIndex, recover
     from .snapshot import read_snapshot, write_snapshot, write_json
 else:
+    from capped_news import PROFILES, StoryIndex, recover
     from snapshot import read_snapshot, write_snapshot, write_json
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,9 +37,6 @@ def company_news(symbol, start, end, key):
                 rows = json.load(response)
             if not isinstance(rows, list):
                 raise ValueError(f"Unexpected Finnhub response for {symbol} {start}..{end}")
-            if start == end and len(rows) >= 250:
-                print(f"Possible Finnhub daily limit: {symbol} {start} returned {len(rows)} rows",
-                      file=sys.stderr, flush=True)
             return rows
         except HTTPError as error:
             if attempt == 4 or (error.code != 429 and error.code < 500):
@@ -49,36 +48,60 @@ def company_news(symbol, start, end, key):
             time.sleep(2 ** attempt)
 
 
-def collect_range(symbol, start, end, fetch):
-    # Finnhub returns the newest slice. Query the oldest returned UTC day
-    # again on its own because the slice may have ended midway through it.
-    while start <= end:
-        rows = fetch(symbol, start, end)
-        if not rows:
-            break
-        yield from rows
-        if start == end:
-            break
-        boundary = min(datetime.fromtimestamp(row["datetime"], timezone.utc).date() for row in rows)
-        if not start <= boundary <= end:
-            raise ValueError(f"Finnhub returned out-of-range dates for {symbol} {start}..{end}")
-        yield from fetch(symbol, boundary, boundary)
-        end = boundary - DAY
+def article(row):
+    if not row.get("id"):
+        raise ValueError("Missing Finnhub article ID")
+    return str(row["id"]), {
+        "title": row["headline"], "summary": row.get("summary") or "",
+        "pubDate": datetime.fromtimestamp(row["datetime"], LOCAL_TIME).strftime("%Y-%m-%d %H:%M:%S"),
+        "publisher": row["source"], "link": row["url"], "affected_tickers": [],
+    }
 
 
-def merge(articles, symbol, rows):
-    for row in rows:
-        if not row.get("id"):
-            raise ValueError(f"Missing Finnhub ID for {symbol}")
-        key = str(row["id"])
-        if key not in articles:
-            articles[key] = {
-                "title": row["headline"], "summary": row.get("summary") or "",
-                "pubDate": datetime.fromtimestamp(row["datetime"], LOCAL_TIME).strftime("%Y-%m-%d %H:%M:%S"),
-                "publisher": row["source"], "link": row["url"], "affected_tickers": [],
-            }
-        if symbol not in articles[key]["affected_tickers"]:
-            articles[key]["affected_tickers"].append(symbol)
+def merge(articles, symbol, rows, recovered=None):
+    for source in rows:
+        key, record = article(source)
+        if key not in articles and recovered is not None:
+            key = recovered.match(record) or key
+        tickers = articles.setdefault(key, record)["affected_tickers"]
+        if symbol not in tickers:
+            tickers.append(symbol)
+
+
+def collect_day(articles, day, fetch, tickers=TICKERS):
+    # Scope the request cache to this day. A peer shared by several companies
+    # (or already queried as a primary feed) only costs one Finnhub request.
+    @lru_cache(maxsize=None)
+    def daily(symbol):
+        return fetch(symbol, day, day)
+
+    midnight = datetime.combine(day, datetime.min.time(), timezone.utc).astimezone(LOCAL_TIME)
+    start = midnight.strftime("%Y-%m-%d %H:%M:%S")
+    end = (midnight + DAY).strftime("%Y-%m-%d %H:%M:%S")
+    recovered = StoryIndex()
+    for key, row in articles.items():
+        if row.get("ticker_evidence") and start <= row["pubDate"] < end:
+            recovered.add(key, row)
+
+    capped = []
+    for symbol in tickers:
+        provider_symbol = "BRK.B" if symbol == "BRK-B" else symbol
+        rows = daily(provider_symbol)
+        if len(rows) >= 250:
+            capped.append(symbol)
+        # The API can include midnight of the next day at the upper endpoint.
+        merge(articles, symbol, (r for r in rows if datetime.fromtimestamp(
+            r["datetime"], timezone.utc).date() == day), recovered)
+    if not capped:
+        return
+
+    day_ids = {key for key, row in articles.items() if start <= row["pubDate"] < end}
+    known_urls = {row["link"] for row in articles.values() if row["link"]}
+    for symbol in capped:
+        sources = PROFILES[symbol][1].split()
+        peers = ((peer, *article(row)) for peer in sources for row in daily(peer)
+                 if datetime.fromtimestamp(row["datetime"], timezone.utc).date() == day)
+        recover(articles, symbol, day, day_ids, known_urls, peers)
 
 
 def main():
@@ -111,11 +134,11 @@ def main():
         return rows
 
     articles = read_snapshot(RAW)
-    for symbol in TICKERS:
-        before = len(articles)
-        provider_symbol = "BRK.B" if symbol == "BRK-B" else symbol
-        merge(articles, symbol, collect_range(provider_symbol, start, args.through, fetch))
-        print(f"{symbol}: {len(articles)-before} new IDs ({len(articles)} total)", flush=True)
+    day = start
+    while day <= args.through:
+        collect_day(articles, day, fetch)
+        day += DAY
+    print(f"Collected through {args.through}; {len(articles)} total IDs", flush=True)
     write_snapshot(RAW, articles)
     CURSOR.write_text(args.through.isoformat() + "\n", encoding="ascii")
 

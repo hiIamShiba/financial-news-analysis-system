@@ -1,10 +1,13 @@
+from collections import Counter
+from copy import deepcopy
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from datetime import date, datetime, timezone
 
-from src.ingestion.collect_news import collect_range, merge
+from src.ingestion.capped_news import PROFILES, matches_company
+from src.ingestion.collect_news import collect_day, TICKERS
 from src.ingestion.sentiment_inference import update
 from src.ingestion.snapshot import read_snapshot, write_snapshot
 
@@ -23,12 +26,68 @@ class FinnhubCollectionTests(unittest.TestCase):
                     datetime.fromtimestamp(r["datetime"], timezone.utc).date() <= last][:2]
 
         articles = {}
-        for ticker in ("AAPL", "NVDA", "AAPL"):
-            merge(articles, ticker, collect_range(ticker, date(2026, 5, 12),
-                                                 date(2026, 5, 14), capped_fetch))
+        for day in (12, 13, 14, 14):
+            collect_day(articles, date(2026, 5, day), capped_fetch, ["AAPL", "NVDA"])
         self.assertEqual(set(articles), {"1", "2", "3", "4"})
         self.assertEqual(articles["4"]["pubDate"], "2026-05-15 03:00:00")
         self.assertTrue(all(row["affected_tickers"] == ["AAPL", "NVDA"] for row in articles.values()))
+
+    def test_all_tracked_companies_have_distinct_peer_feeds_and_unambiguous_identifiers(self):
+        self.assertEqual(set(PROFILES), set(TICKERS))
+        for symbol, (_, peers) in PROFILES.items():
+            with self.subTest(symbol=symbol):
+                self.assertTrue(peers.split())
+                self.assertNotIn(symbol, peers.split())
+                self.assertTrue(matches_company(symbol, f"Shares of ${symbol} rise"))
+        self.assertFalse(matches_company("V", "New visa rules for travel"))
+        self.assertFalse(matches_company("MA", "MA residents vote on taxes"))
+        self.assertFalse(matches_company("NVDA", "Forget Nvidia. Buy this bank."))
+        self.assertTrue(matches_company("BRK-B", "Berkshire Hathaway buys shares"))
+
+    def test_recovery_shares_peer_queries_preserves_evidence_and_is_idempotent(self):
+        day = date(2026, 6, 1)
+        timestamp = int(datetime(2026, 6, 1, 23, tzinfo=timezone.utc).timestamp())
+
+        def row(key, headline, **fields):
+            return dict(dict(id=key, datetime=timestamp, headline=headline, summary="",
+                             source="Wire", url=f"https://news.example/{key}"), **fields)
+
+        feeds = {
+            "V": [row(n, f"Payment report {n}") for n in range(1, 251)],
+            "MA": [row(n, f"Other report {n}") for n in range(251, 501)],
+            "AXP": [row(501, "Mastercard and Visa shares rise"),
+                    row(502, "Mastercard and Visa shares rise!"),
+                    row(503, "Visa shares reach a record", url="https://news.example/501"),
+                    row(504, "Visa shares rose yesterday", datetime=timestamp-86400),
+                    row(505, "Travel visa wait times drop")],
+            "COF": [row(501, "Mastercard and Visa shares rise")],
+        }
+        feeds["MA"][0]["headline"] = "Visa stock rises on new lending agreement"
+        calls = Counter()
+
+        def fetch(symbol, first, last):
+            self.assertEqual((first, last), (day, day))
+            calls[symbol] += 1
+            return feeds.get(symbol, [])
+
+        articles = {}
+        collect_day(articles, day, fetch, ["V", "MA"])
+        self.assertEqual(len(articles), 501)
+        self.assertEqual(articles["501"]["affected_tickers"], ["V", "MA"])
+        self.assertEqual(articles["251"]["affected_tickers"], ["MA", "V"])
+        for symbol in ("V", "MA"):
+            self.assertEqual(articles["501"]["ticker_evidence"][symbol]["finnhub_source_symbols"],
+                             ["AXP", "COF"])
+        self.assertEqual(set(calls.values()), {1})
+        saved = deepcopy(articles)
+        collect_day(articles, day, fetch, ["V", "MA"])
+        self.assertEqual(articles, saved)
+        # The recovered story later appears directly under an alternate ID.
+        feeds["V"] = [row(506, "Mastercard and Visa shares rise")]
+        calls.clear()
+        collect_day(articles, day, fetch, ["V"])
+        self.assertEqual(articles, saved)
+        self.assertEqual(calls, {"V": 1})
 
     def test_month_boundaries_round_trip_and_duplicate_ids_are_rejected(self):
         rows = {"1": {"pubDate": "2026-05-31"}, "2": {"pubDate": "2026-06-01"}}
