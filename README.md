@@ -1,6 +1,6 @@
 # Financial News Analysis System
 
-[Open the public financial news replay](https://financial-news-replay.pages.dev/) · Compare dated announcements from Apple, Microsoft, NVIDIA, Amazon, and Alphabet.
+[Open the public financial news replay](https://financial-news-replay.pages.dev/) · Browse 33,178 historical news articles across 14 tickers.
 
 An end-to-end financial NLP platform that combines a **33,178-article FinBERT-labeled news corpus**, point-in-time historical replay with article-level citations, an optional live LLM analysis agent, and a reproducible English–Vietnamese sentiment benchmark.
 
@@ -58,9 +58,8 @@ Every transformer outperforms its language's TF-IDF baseline by **+6.1 to +9.0 m
 ## Quickstart
 
 The [public replay quickstart](docs/QUICKSTART.md#public-replay-deployment) builds
-a static Svelte app for Cloudflare Pages with five-company coverage,
-headline citations, and links to the original announcements.
-The recorded walkthrough above uses the larger local research snapshot.
+a static Svelte app for Cloudflare Pages with ticker and date filters,
+headline citations, and links to the source articles. Both replays use the same research snapshot.
 
 ### 1. Offline Historical Replay (No API Keys)
 

@@ -1,14 +1,35 @@
 <script>
-  import snapshot from '../../data/demo/company_announcements.json';
-
-  const articles = Object.entries(snapshot)
-    .map(([id, row]) => ({ ...row, id }))
-    .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.id.localeCompare(b.id));
-  const tickers = [...new Set(articles.flatMap(row => row.affected_tickers))].sort();
+  const replay = __REPLAY__;
+  const tickers = Object.keys(replay.coverage).sort();
   let ticker = $state(tickers[0]);
-  let cutoff = $state(articles[0].pubDate);
-  let coverage = $derived(articles.filter(row => row.affected_tickers.includes(ticker)));
-  let selected = $derived(coverage.filter(row => row.pubDate <= cutoff).slice(0, 10));
+  let cutoff = $state(replay.last.slice(0, 10));
+  let page = $state(0);
+  let retry = $state(0);
+  let coverage = $derived(replay.coverage[ticker]);
+  let articles = $state.raw([]);
+  let loadState = $state('loading');
+  $effect(() => {
+    const path = coverage.path;
+    void retry;
+    const controller = new AbortController();
+    articles = [];
+    loadState = 'loading';
+    (async () => {
+      try {
+        const response = await fetch(path, { signal: controller.signal });
+        if (!response.ok) throw new Error('Article request failed');
+        const rows = await response.json();
+        if (controller.signal.aborted) return;
+        articles = rows;
+        loadState = 'ready';
+      } catch {
+        if (!controller.signal.aborted) loadState = 'error';
+      }
+    })();
+    return () => controller.abort();
+  });
+  let matches = $derived(articles.filter(row => row.pubDate.slice(0, 10) <= cutoff));
+  let selected = $derived(matches.slice(page * 10, (page + 1) * 10));
   let claims = $derived.by(() => {
     const sources = new Map();
     for (const row of selected) {
@@ -23,32 +44,36 @@
     year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
   });
   function displayDate(value) {
-    return formatter.format(new Date(value + 'T00:00:00Z'));
+    return formatter.format(new Date(value.slice(0, 10) + 'T00:00:00Z'));
   }
 </script>
 
 <header><div class="masthead"><span class="mark" aria-hidden="true">▥</span> Financial News Research</div></header>
 <main>
   <h1>Historical news replay</h1>
-  <p class="intro">Explore {articles.length} announcements from {tickers.length} companies, published from {displayDate(articles.at(-1).pubDate)} to {displayDate(articles[0].pubDate)}. Switch companies to compare what each had announced by the same date.</p>
+  <p class="intro">Explore {replay.count.toLocaleString('en-US')} articles covering {tickers.length} tickers, published from {displayDate(replay.first)} to {displayDate(replay.last)}.</p>
 
   <section class="filters" aria-label="Replay filters">
     <label>Company ticker
-      <select bind:value={ticker}>
+      <select bind:value={ticker} onchange={() => page = 0}>
         {#each tickers as symbol}<option value={symbol}>{symbol}</option>{/each}
       </select>
     </label>
     <label>Published through
-      <input type="date" bind:value={cutoff} />
+      <input type="date" bind:value={cutoff} oninput={() => page = 0} />
     </label>
     <div class="count" role="status">
-      <strong>{selected.length} of {coverage.length} shown</strong>
-      <span>{ticker} coverage · {displayDate(coverage.at(-1).pubDate)} – {displayDate(coverage[0].pubDate)}</span>
+      <strong>{matches.length} matching articles</strong>
+      <span>{ticker} coverage · {displayDate(coverage.first)} – {displayDate(coverage.last)}</span>
     </div>
   </section>
 
   {#if !cutoff}
     <p class="empty">Choose a publication cutoff to view articles.</p>
+  {:else if loadState === 'loading'}
+    <p role="status">Loading {ticker} articles�</p>
+  {:else if loadState === 'error'}
+    <p role="alert">Could not load {ticker} articles. <button onclick={() => retry++}>Retry</button></p>
   {:else if selected.length}
     <div class="columns">
       <section class="brief">
@@ -73,7 +98,14 @@
         {/each}
       </section>
     </div>
+    {#if matches.length > 10}
+      <nav aria-label="Article pages">
+        <button disabled={page === 0} onclick={() => page--}>Previous</button>
+        <span>Page {page + 1} of {Math.ceil(matches.length / 10)}</span>
+        <button disabled={(page + 1) * 10 >= matches.length} onclick={() => page++}>Next</button>
+      </nav>
+    {/if}
   {:else}
-    <p class="empty">No articles in the public sample for {ticker} through {displayDate(cutoff)}.</p>
+    <p class="empty">No articles for {ticker} through {displayDate(cutoff)}.</p>
   {/if}
 </main>

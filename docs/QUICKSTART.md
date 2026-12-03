@@ -46,12 +46,11 @@ The default replay reads the tracked processed news snapshot. Open the English a
 
 ## Public replay deployment
 
-The public Svelte app reads curated company announcements from
-`data/demo/company_announcements.json`. Each record has a stable ID, publication
-date, publisher, primary source URL, ticker membership, and an original description.
-The selector and coverage dates come from those records. The latest publication
-date is the initial cutoff. The replay runs in the browser without credentials.
-The local Python dashboard reads the full research snapshot.
+The public replay and the local Python dashboard read the same processed corpus,
+`data/processed/news_with_sentiment.json`. The public build groups articles by
+ticker so the browser loads only the selected company's coverage. The initial
+cutoff is the latest publication day. Use Next and Previous to browse all
+matching articles, ten per page. The replay runs without credentials.
 
 With Node.js 22.12 or newer, run these commands from the repository root:
 
@@ -77,7 +76,7 @@ hosting account. Set the variable `CLOUDFLARE_ACCOUNT_ID` to that account's ID.
 [Production replay](https://financial-news-replay.pages.dev/)
 
 Open the public URL signed out. Select AAPL and set the cutoff to May 12, 2026.
-Open the developer bulletin, then step back to May 11 and verify it disappears.
+Follow a May 12 headline citation, then step back to May 11 and verify that the May 12 articles disappear.
 Switch to NVDA at that same cutoff and follow a citation to its source card.
 Pick a date before the displayed coverage range to view the empty state.
 

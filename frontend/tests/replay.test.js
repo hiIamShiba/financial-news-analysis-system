@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
 
@@ -10,12 +10,20 @@ test('built Pages replay filters headlines, citations, and publisher links toget
   const { document, Event } = dom.window;
   try {
     const script = document.querySelector('script[type="module"]').getAttribute('src');
+    dom.window.fetch = async path => ({
+      ok: true, json: async () => JSON.parse(await readFile(new URL(path, dist), 'utf8')),
+    });
+    async function loaded() {
+      for (let i = 0; i < 100 && document.querySelector('main').textContent.includes('Loading '); i++)
+        await new Promise(resolve => setTimeout(resolve, 10));
+    }
     dom.window.eval(await readFile(new URL(script.slice(1), dist), 'utf8'));
+    await loaded();
     const links = () => [...document.querySelectorAll('article a')].map(a => a.href);
     const rows = Object.entries(JSON.parse(await readFile(
-      new URL('../../data/demo/company_announcements.json', import.meta.url), 'utf8'
+      new URL('../../data/processed/news_with_sentiment.json', import.meta.url), 'utf8'
     )));
-    const dates = rows.map(([, row]) => row.pubDate).sort();
+    const dates = rows.map(([, row]) => row.pubDate.slice(0, 10)).sort();
     const symbols = [...new Set(rows.flatMap(([, row]) => row.affected_tickers))].sort();
     assert.deepEqual([...document.querySelectorAll('option')].map(o => o.value), symbols);
     assert.equal(document.querySelector('input').value, dates.at(-1));
@@ -29,36 +37,45 @@ test('built Pages replay filters headlines, citations, and publisher links toget
       input.value = value;
       input.dispatchEvent(new Event(event, { bubbles: true }));
       await new Promise(resolve => setTimeout(resolve, 0));
+      await loaded();
     }
-    function checkCompany(symbol, cutoff) {
+    function checkCompany(symbol, cutoff, page = 0) {
       const company = rows.filter(([, row]) => row.affected_tickers.includes(symbol));
-      const expected = company.filter(([, row]) => row.pubDate <= cutoff)
+      const expected = company.filter(([, row]) => row.pubDate.slice(0, 10) <= cutoff)
         .sort(([idA, a], [idB, b]) => b.pubDate.localeCompare(a.pubDate) || idA.localeCompare(idB))
-        .slice(0, 10);
+        .slice(page * 10, (page + 1) * 10);
       assert.deepEqual(links(), expected.map(([, row]) => row.link));
       assert.equal(document.querySelector('input').value, cutoff);
       const status = document.querySelector('[role="status"]').textContent;
-      assert.ok(status.includes(`${expected.length} of ${company.length} shown`));
+      assert.ok(status.includes(`${company.filter(([, r]) => r.pubDate.slice(0, 10) <= cutoff).length} matching articles`));
       const headlines = [...new Set(expected.map(([, row]) => row.title))].slice(0, 3);
       checkCitations(expected.filter(([, row]) => headlines.includes(row.title)).map(([id]) => id));
     }
+    assert.ok(document.querySelector('.intro').textContent.includes(rows.length.toLocaleString('en-US')));
+    const publishedIds = new Set();
     for (const symbol of symbols) {
       await change('select', symbol, 'change');
       checkCompany(symbol, dates.at(-1));
+      const file = (await readdir(new URL('news/', dist))).find(name => name.startsWith(symbol + '-'));
+      const articles = JSON.parse(await readFile(new URL('news/' + file, dist), 'utf8'));
+      assert.deepEqual(articles.map(a => a.id).sort(), rows.filter(([, a]) =>
+        a.affected_tickers.includes(symbol)).map(([id]) => id).sort());
+      for (const article of articles) publishedIds.add(article.id);
     }
+    assert.equal(publishedIds.size, rows.length);
     await change('select', 'AAPL', 'change');
     await change('input', '2026-05-12', 'input');
     checkCompany('AAPL', '2026-05-12');
-    const bulletin = 'https://developer.apple.com/news/?id=qtzr82f0';
-    assert.ok(links().includes(bulletin));
+    document.querySelector('nav button:last-child').click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    checkCompany('AAPL', '2026-05-12', 1);
     await change('input', '2026-05-11', 'input');
     checkCompany('AAPL', '2026-05-11');
-    assert.ok(!links().includes(bulletin));
     await change('select', 'NVDA', 'change');
     checkCompany('NVDA', '2026-05-11');
     assert.ok(links().length > 0);
     await change('input', '2000-01-01', 'input');
-    assert.match(document.querySelector('main').textContent, /No articles in the public sample for NVDA/);
+    assert.match(document.querySelector('main').textContent, /No articles for NVDA/);
     assert.deepEqual(links(), []);
     checkCitations([]);
     await change('input', '', 'input');
