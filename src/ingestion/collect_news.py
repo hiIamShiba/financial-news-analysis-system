@@ -12,9 +12,11 @@ from urllib.request import Request, urlopen
 
 if __package__:
     from .capped_news import PROFILES, StoryIndex, recover
+    from .run_report import build_collection_report, snapshot_baseline
     from .snapshot import read_snapshot, write_snapshot, write_json
 else:
     from capped_news import PROFILES, StoryIndex, recover
+    from run_report import build_collection_report, snapshot_baseline
     from snapshot import read_snapshot, write_snapshot, write_json
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,10 +28,12 @@ DAY = timedelta(days=1)
 LOCAL_TIME = timezone(timedelta(hours=7))
 
 
-def company_news(symbol, start, end, key):
+def company_news(symbol, start, end, key, api_stats=None):
     url = "https://finnhub.io/api/v1/company-news?" + urlencode(
         {"symbol": symbol, "from": start, "to": end})
     request = Request(url, headers={"X-Finnhub-Token": key})
+    if api_stats is not None:
+        api_stats["requests"] = api_stats.get("requests", 0) + 1
     for attempt in range(5):
         time.sleep(1.1)
         try:
@@ -41,10 +45,14 @@ def company_news(symbol, start, end, key):
         except HTTPError as error:
             if attempt == 4 or (error.code != 429 and error.code < 500):
                 raise
+            if api_stats is not None:
+                api_stats["retries"] = api_stats.get("retries", 0) + 1
             time.sleep(max(2 ** attempt, int(error.headers.get("Retry-After", "60"))))
         except (URLError, TimeoutError):
             if attempt == 4:
                 raise
+            if api_stats is not None:
+                api_stats["retries"] = api_stats.get("retries", 0) + 1
             time.sleep(2 ** attempt)
 
 
@@ -68,7 +76,7 @@ def merge(articles, symbol, rows, recovered=None):
             tickers.append(symbol)
 
 
-def collect_day(articles, day, fetch, tickers=TICKERS):
+def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
     # Scope the request cache to this day. A peer shared by several companies
     # (or already queried as a primary feed) only costs one Finnhub request.
     @lru_cache(maxsize=None)
@@ -83,30 +91,50 @@ def collect_day(articles, day, fetch, tickers=TICKERS):
         if row.get("ticker_evidence") and start <= row["pubDate"] < end:
             recovered.add(key, row)
 
+    queried_symbols = set()
+    fetched = {}
     capped = []
     for symbol in tickers:
         provider_symbol = "BRK.B" if symbol == "BRK-B" else symbol
+        queried_symbols.add(provider_symbol)
         rows = daily(provider_symbol)
+        fetched[symbol] = len(rows)
         if len(rows) >= 250:
             capped.append(symbol)
         # The API can include midnight of the next day at the upper endpoint.
         merge(articles, symbol, (r for r in rows if datetime.fromtimestamp(
             r["datetime"], timezone.utc).date() == day), recovered)
-    if not capped:
-        return
 
-    day_ids = {key for key, row in articles.items() if start <= row["pubDate"] < end}
-    known_urls = {row["link"] for row in articles.values() if row["link"]}
-    for symbol in capped:
-        sources = PROFILES[symbol][1].split()
-        peers = ((peer, *article(row)) for peer in sources for row in daily(peer)
-                 if datetime.fromtimestamp(row["datetime"], timezone.utc).date() == day)
-        recover(articles, symbol, day, day_ids, known_urls, peers)
+    recovered_stats = {}
+    if capped:
+        def peer_daily(peer):
+            if peer not in queried_symbols:
+                queried_symbols.add(peer)
+                if api_stats is not None:
+                    api_stats["peer_requests"] = api_stats.get("peer_requests", 0) + 1
+            return daily(peer)
+
+        day_ids = {key for key, row in articles.items() if start <= row["pubDate"] < end}
+        known_urls = {row["link"] for row in articles.values() if row["link"]}
+        for symbol in capped:
+            sources = PROFILES[symbol][1].split()
+            peers = ((peer, *article(row)) for peer in sources for row in peer_daily(peer)
+                     if datetime.fromtimestamp(row["datetime"], timezone.utc).date() == day)
+            added, linked = recover(articles, symbol, day, day_ids, known_urls, peers)
+            recovered_stats[symbol] = {"new": added, "linked": linked}
+
+    return {
+        "day": day.isoformat(),
+        "fetched": fetched,
+        "capped": capped,
+        "recovered": recovered_stats,
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", type=date.fromisoformat, default=datetime.now(LOCAL_TIME).date())
+    parser.add_argument("--report", type=Path, default=None, help="Write structured JSON collection report")
     args = parser.parse_args()
     key = os.environ.get("FINNHUB_API_KEY")
     if not key and (Path(__file__).parent / ".env").exists():
@@ -122,25 +150,51 @@ def main():
         parser.error("--through precedes the last successful collection")
     CACHE.mkdir(exist_ok=True)
     today = datetime.now(timezone.utc).date()
+    started_at = datetime.now(LOCAL_TIME).isoformat()
+    t0 = time.monotonic()
+    api_stats = {"requests": 0, "cache_hits": 0, "peer_requests": 0, "retries": 0}
 
     def fetch(symbol, first, last):
         path = CACHE / f"{symbol}_{first}_{last}.json"
         cacheable = last < today - 2 * DAY
         if cacheable and path.exists():
+            api_stats["cache_hits"] += 1
             return json.loads(path.read_text(encoding="utf-8"))
-        rows = company_news(symbol, first, last, key)
+        rows = company_news(symbol, first, last, key, api_stats=api_stats)
         if cacheable:
             write_json(path, rows)
         return rows
 
     articles = read_snapshot(RAW)
+    if args.report:
+        before_ids, before_links = snapshot_baseline(articles)
+        day_stats = []
     day = start
     while day <= args.through:
-        collect_day(articles, day, fetch)
+        stats = collect_day(articles, day, fetch, api_stats=api_stats)
+        if args.report:
+            day_stats.append(stats)
         day += DAY
     print(f"Collected through {args.through}; {len(articles)} total IDs", flush=True)
     write_snapshot(RAW, articles)
     CURSOR.write_text(args.through.isoformat() + "\n", encoding="ascii")
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        report = build_collection_report(
+            before_ids,
+            before_links,
+            articles,
+            tickers=TICKERS,
+            window_from=start.isoformat(),
+            window_to=args.through.isoformat(),
+            day_stats=day_stats,
+            api_stats=api_stats,
+            started_at=started_at,
+            duration_s=time.monotonic() - t0,
+            run_id=os.environ.get("GITHUB_RUN_ID"),
+            event=os.environ.get("GITHUB_EVENT_NAME"),
+        )
+        write_json(args.report, report)
 
 
 if __name__ == "__main__":

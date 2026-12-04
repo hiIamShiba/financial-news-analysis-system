@@ -1,0 +1,461 @@
+"""Structured per-run telemetry, anomaly detection, and summaries for Finnhub collection."""
+import json
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from statistics import median
+from tempfile import NamedTemporaryFile
+
+SCHEMA_VERSION = 1
+VN = timezone(timedelta(hours=7))
+DEFAULT_HISTORY = Path(__file__).resolve().parents[2] / "data/raw/collection_runs.jsonl"
+
+
+def _parse_run_id(value):
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        return int(text)
+    except ValueError:
+        return text
+
+
+def _is_weekend(day_str):
+    try:
+        return date.fromisoformat(str(day_str)[:10]).weekday() >= 5
+    except ValueError:
+        return False
+
+
+def snapshot_baseline(articles):
+    """Capture article IDs and ticker memberships prior to a collection run."""
+    before_ids = set(articles.keys())
+    before_links = {key: set(row.get("affected_tickers", ())) for key, row in articles.items()}
+    return before_ids, before_links
+
+
+def build_collection_report(
+    before_ids,
+    before_links,
+    articles,
+    *,
+    tickers,
+    window_from,
+    window_to,
+    day_stats,
+    api_stats,
+    started_at,
+    duration_s,
+    run_id=None,
+    event=None,
+):
+    """Build a structured collection report from pre/post archive state and day stats."""
+    new_ids = sorted(set(articles.keys()) - before_ids)
+    new_id_set = set(new_ids)
+
+    pub_dates = Counter()
+    for key in new_ids:
+        pub = str(articles[key].get("pubDate") or "")
+        day_key = pub[:10] if len(pub) >= 10 else "unknown"
+        pub_dates[day_key] += 1
+    by_pub_date = dict(sorted(pub_dates.items()))
+
+    existing_added_links = 0
+    existing_links_by_ticker = Counter()
+    for key in before_ids:
+        row = articles.get(key)
+        if not row:
+            continue
+        prev = before_links.get(key, set())
+        for sym in row.get("affected_tickers", ()):
+            if sym not in prev:
+                existing_added_links += 1
+                existing_links_by_ticker[sym] += 1
+
+    new_by_ticker = Counter()
+    for key in new_id_set:
+        for sym in articles[key].get("affected_tickers", ()):
+            new_by_ticker[sym] += 1
+
+    by_ticker = {}
+    for sym in tickers:
+        fetched_rows = sum(day.get("fetched", {}).get(sym, 0) for day in day_stats)
+        capped_days = sorted({day["day"] for day in day_stats if sym in day.get("capped", ())})
+        recovered_new = sum(day.get("recovered", {}).get(sym, {}).get("new", 0) for day in day_stats)
+        recovered_linked = sum(day.get("recovered", {}).get(sym, {}).get("linked", 0) for day in day_stats)
+        by_ticker[sym] = {
+            "fetched_rows": fetched_rows,
+            "new_articles": new_by_ticker[sym],
+            "linked_existing": existing_links_by_ticker[sym],
+            "capped_days": capped_days,
+            "recovered_new": recovered_new,
+            "recovered_linked": recovered_linked,
+        }
+
+    totals = {
+        "archive_ids": len(articles),
+        "new_ids": len(new_ids),
+        "linked_existing": existing_added_links,
+        "classified": 0,
+        "reclassified_edited": 0,
+        "capped_ticker_days": sum(len(info["capped_days"]) for info in by_ticker.values()),
+        "recovered_new": sum(info["recovered_new"] for info in by_ticker.values()),
+        "recovered_linked": sum(info["recovered_linked"] for info in by_ticker.values()),
+    }
+
+    collect_s = round(float(duration_s), 2)
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "run_id": _parse_run_id(run_id),
+        "event": event or None,
+        "started_at": started_at,
+        "finished_at": None,
+        "durations_s": {"collect": collect_s, "inference": 0.0, "total": collect_s},
+        "window": {"from": str(window_from), "to": str(window_to)},
+        "totals": totals,
+        "by_pub_date": by_pub_date,
+        "by_ticker": by_ticker,
+        "sentiment_new": {"Positive": 0, "Neutral": 0, "Negative": 0, "avg_score": None},
+        "top_publishers": [],
+        "notable_headlines": [],
+        "api": dict(api_stats or {}),
+        "anomalies": [],
+        "_new_ids": new_ids,
+    }
+
+
+def _select_notable_headlines(articles, batch_ids):
+    rows = []
+    for key in batch_ids:
+        row = articles.get(key)
+        if not row:
+            continue
+        score = row.get("sentiment_score")
+        numeric_score = float(score) if isinstance(score, (int, float)) else 0.0
+        rows.append((key, row, numeric_score))
+
+    selected_ids = []
+    seen = set()
+
+    def take(candidates, limit):
+        count = 0
+        for key, _row, _score in candidates:
+            if key in seen:
+                continue
+            seen.add(key)
+            selected_ids.append(key)
+            count += 1
+            if count >= limit or len(selected_ids) >= 8:
+                break
+
+    positives = sorted(
+        (item for item in rows if item[1].get("sentiment") == "Positive"),
+        key=lambda item: (-item[2], item[0]),
+    )
+    negatives = sorted(
+        (item for item in rows if item[1].get("sentiment") == "Negative"),
+        key=lambda item: (-item[2], item[0]),
+    )
+    multi_ticker = sorted(
+        (item for item in rows if len(item[1].get("affected_tickers", ())) >= 2),
+        key=lambda item: (-len(item[1].get("affected_tickers", ())), -item[2], item[0]),
+    )
+
+    take(positives, 3)
+    if len(selected_ids) < 8:
+        take(negatives, 3)
+    if len(selected_ids) < 8:
+        take(multi_ticker, 2)
+
+    result = []
+    for key in selected_ids[:8]:
+        row = articles[key]
+        title = str(row.get("title") or "").strip()
+        if len(title) > 180:
+            title = title[:177].rstrip() + "..."
+        score = row.get("sentiment_score")
+        result.append({
+            "id": key,
+            "title": title,
+            "tickers": list(row.get("affected_tickers", ())),
+            "sentiment": row.get("sentiment"),
+            "score": round(float(score), 4) if isinstance(score, (int, float)) else None,
+            "publisher": row.get("publisher") or "",
+            "pubDate": row.get("pubDate") or "",
+            "link": row.get("link") or "",
+        })
+    return result
+
+
+def detect_anomalies(report, history=()):
+    """Identify capped feeds, zero-volume tickers, rolling volume drops, and API retries."""
+    anomalies = []
+    window_to = report.get("window", {}).get("to", "")
+    is_weekend = _is_weekend(window_to)
+    by_ticker = report.get("by_ticker", {})
+
+    current_run_id = report.get("run_id")
+    matching_history = []
+    for prior in history:
+        if current_run_id is not None and prior.get("run_id") == current_run_id:
+            continue
+        prior_to = prior.get("window", {}).get("to", "")
+        if prior_to and _is_weekend(prior_to) == is_weekend:
+            matching_history.append(prior)
+    recent_history = matching_history[-14:]
+
+    for sym, info in by_ticker.items():
+        capped_days = info.get("capped_days") or []
+        if capped_days:
+            anomalies.append({
+                "kind": "capped",
+                "severity": "warn",
+                "ticker": sym,
+                "detail": (
+                    f"{', '.join(capped_days)} hit 250-row cap "
+                    f"(+{info.get('recovered_new', 0)} new, +{info.get('recovered_linked', 0)} linked)"
+                ),
+            })
+
+        fetched = info.get("fetched_rows", 0)
+        new_articles = info.get("new_articles", 0)
+        if fetched == 0:
+            anomalies.append({
+                "kind": "zero_fetched",
+                "severity": "info" if is_weekend else "warn",
+                "ticker": sym,
+                "detail": "0 rows fetched from Finnhub",
+            })
+        elif new_articles == 0:
+            anomalies.append({
+                "kind": "zero_new",
+                "severity": "info" if is_weekend else "warn",
+                "ticker": sym,
+                "detail": f"0 new articles ({fetched} rows fetched)",
+            })
+        elif len(recent_history) >= 5:
+            prior_counts = [
+                h.get("by_ticker", {}).get(sym, {}).get("new_articles")
+                for h in recent_history
+            ]
+            prior_counts = [c for c in prior_counts if isinstance(c, (int, float))]
+            if len(prior_counts) >= 5:
+                med = median(prior_counts)
+                if med >= 8 and 0 < new_articles < 0.25 * med:
+                    anomalies.append({
+                        "kind": "low_volume",
+                        "severity": "warn",
+                        "ticker": sym,
+                        "detail": f"{new_articles} new vs median {med:.0f}",
+                    })
+
+    retries = (report.get("api") or {}).get("retries", 0)
+    if retries > 0:
+        anomalies.append({
+            "kind": "api_retries",
+            "severity": "warn",
+            "ticker": None,
+            "detail": f"{retries} Finnhub API retries",
+        })
+
+    return anomalies
+
+
+def finalize_report(report, articles, pending_ids, *, inference_duration_s, finished_at=None, history=()):
+    """Finalize a collection report after sentiment inference and run anomaly checks."""
+    finalized = json.loads(json.dumps(report))
+    raw_new_ids = finalized.pop("_new_ids", None)
+
+    pending_list = list(pending_ids)
+    pending_set = set(pending_list)
+    new_ids = list(raw_new_ids) if raw_new_ids is not None else pending_list
+    new_ids_set = set(new_ids)
+
+    reclassified_edited = len(pending_set - new_ids_set)
+
+    totals = dict(finalized.get("totals", {}))
+    totals["archive_ids"] = len(articles)
+    totals["classified"] = len(pending_set)
+    totals["reclassified_edited"] = reclassified_edited
+    finalized["totals"] = totals
+
+    if finished_at is None:
+        finished_at = datetime.now(VN).isoformat()
+    finalized["finished_at"] = finished_at
+
+    durations = dict(finalized.get("durations_s", {}))
+    collect_s = float(durations.get("collect", 0.0))
+    infer_s = round(float(inference_duration_s), 2)
+    durations["inference"] = infer_s
+    total_s = round(collect_s + infer_s, 2)
+    started_str = finalized.get("started_at")
+    if started_str and finished_at:
+        try:
+            wall = (datetime.fromisoformat(finished_at) - datetime.fromisoformat(started_str)).total_seconds()
+            if wall >= 0:
+                total_s = round(wall, 2)
+        except ValueError:
+            pass
+    durations["total"] = total_s
+    finalized["durations_s"] = durations
+
+    batch_ids = [key for key in new_ids if key in articles]
+    if raw_new_ids is None:
+        batch_ids = [key for key in pending_list if key in articles]
+
+    sent_counts = Counter()
+    scores = []
+    publishers = Counter()
+    for key in batch_ids:
+        row = articles[key]
+        label = row.get("sentiment")
+        if label in {"Positive", "Neutral", "Negative"}:
+            sent_counts[label] += 1
+        score = row.get("sentiment_score")
+        if isinstance(score, (int, float)):
+            scores.append(float(score))
+        pub = str(row.get("publisher") or "").strip()
+        if pub:
+            publishers[pub] += 1
+
+    finalized["sentiment_new"] = {
+        "Positive": sent_counts["Positive"],
+        "Neutral": sent_counts["Neutral"],
+        "Negative": sent_counts["Negative"],
+        "avg_score": round(sum(scores) / len(scores), 4) if scores else None,
+    }
+    finalized["top_publishers"] = [
+        [pub, count] for pub, count in sorted(publishers.items(), key=lambda item: (-item[1], item[0]))[:6]
+    ]
+    finalized["notable_headlines"] = _select_notable_headlines(articles, batch_ids)
+    finalized["anomalies"] = detect_anomalies(finalized, history)
+    return finalized
+
+
+def read_history(path):
+    """Read newline-delimited run summaries from path, skipping blank or invalid lines."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    records = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        text = line.strip()
+        if not text:
+            continue
+        try:
+            item = json.loads(text)
+        except ValueError:
+            continue
+        if isinstance(item, dict):
+            records.append(item)
+    return records
+
+
+def append_history(path, report):
+    """Atomically append a finalized report to path, replacing any prior entry with the same run_id."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    clean = {k: v for k, v in report.items() if k != "_new_ids"}
+    records = read_history(path)
+    run_id = clean.get("run_id")
+    if run_id is not None:
+        records = [r for r in records if r.get("run_id") != run_id]
+    records.append(clean)
+    payload = "\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in records) + "\n"
+    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8", newline="\n") as handle:
+        handle.write(payload)
+    Path(handle.name).replace(path)
+
+
+def format_markdown_summary(report):
+    """Format a finalized run report as GitHub-flavored Markdown for $GITHUB_STEP_SUMMARY."""
+    totals = report.get("totals", {})
+    window = report.get("window", {})
+    durations = report.get("durations_s", {})
+    api = report.get("api", {})
+    sentiment = report.get("sentiment_new", {})
+
+    lines = ["## Finnhub Collection Summary", ""]
+    lines.append(
+        f"- **Window:** `{window.get('from', '?')}` -> `{window.get('to', '?')}` "
+        f"| **Event:** `{report.get('event') or 'local'}`"
+    )
+    lines.append(
+        f"- **Articles:** **+{totals.get('new_ids', 0):,}** new, "
+        f"**{totals.get('linked_existing', 0):,}** existing linked, "
+        f"**{totals.get('classified', 0):,}** classified "
+        f"(edited: {totals.get('reclassified_edited', 0):,}), "
+        f"**{totals.get('archive_ids', 0):,}** total in archive"
+    )
+    lines.append(
+        f"- **Cap recovery:** {totals.get('capped_ticker_days', 0)} capped ticker-days "
+        f"(+{totals.get('recovered_new', 0):,} new, +{totals.get('recovered_linked', 0):,} linked)"
+    )
+    lines.append(
+        f"- **Timing & API:** collect `{durations.get('collect', 0)}s`, "
+        f"FinBERT `{durations.get('inference', 0)}s`, total `{durations.get('total', 0)}s` "
+        f"| requests `{api.get('requests', 0)}` (peers `{api.get('peer_requests', 0)}`, "
+        f"cache `{api.get('cache_hits', 0)}`, retries `{api.get('retries', 0)}`)"
+    )
+
+    anomalies = report.get("anomalies") or []
+    if anomalies:
+        lines.extend(["", "### Alerts", ""])
+        for item in anomalies:
+            badge = "WARN" if item.get("severity") == "warn" else "INFO"
+            ticker = item.get("ticker") or "API"
+            lines.append(f"- **[{badge}] {ticker}:** {item.get('detail', '')}")
+
+    by_ticker = report.get("by_ticker") or {}
+    if by_ticker:
+        lines.extend([
+            "",
+            "### By Ticker",
+            "",
+            "| Ticker | Fetched | +New | Linked | Capped | Recovered |",
+            "| --- | ---: | ---: | ---: | --- | --- |",
+        ])
+        for sym, info in by_ticker.items():
+            capped = ", ".join(info.get("capped_days") or []) or "-"
+            rec = f"+{info.get('recovered_new', 0)} / {info.get('recovered_linked', 0)} link"
+            lines.append(
+                f"| `{sym}` | {info.get('fetched_rows', 0)} | {info.get('new_articles', 0)} | "
+                f"{info.get('linked_existing', 0)} | {capped} | {rec} |"
+            )
+
+    pos = sentiment.get("Positive", 0)
+    neu = sentiment.get("Neutral", 0)
+    neg = sentiment.get("Negative", 0)
+    avg = sentiment.get("avg_score")
+    avg_text = f"{avg:.3f}" if isinstance(avg, (int, float)) else "-"
+    lines.extend([
+        "",
+        "### New Batch Sentiment & Dates",
+        "",
+        f"- **Sentiment:** Positive `{pos}` | Neutral `{neu}` | Negative `{neg}` | Avg confidence `{avg_text}`",
+    ])
+    by_pub_date = report.get("by_pub_date") or {}
+    if by_pub_date:
+        date_parts = ", ".join(f"`{d}`: {c}" for d, c in by_pub_date.items())
+        lines.append(f"- **By publication date:** {date_parts}")
+    top_pubs = report.get("top_publishers") or []
+    if top_pubs:
+        pub_parts = ", ".join(f"{name} ({count})" for name, count in top_pubs)
+        lines.append(f"- **Top publishers:** {pub_parts}")
+
+    headlines = report.get("notable_headlines") or []
+    if headlines:
+        lines.extend(["", "### Notable Headlines", ""])
+        for item in headlines:
+            tickers_str = ", ".join(item.get("tickers") or [])
+            score = item.get("score")
+            score_str = f"{score:.2f}" if isinstance(score, (int, float)) else "-"
+            title = item.get("title") or ""
+            link = item.get("link") or ""
+            headline_md = f"[{title}]({link})" if link.startswith(("http://", "https://")) else title
+            lines.append(f"- **[{item.get('sentiment') or '?'} {score_str}]** (`{tickers_str}`) {headline_md}")
+
+    return "\n".join(lines)

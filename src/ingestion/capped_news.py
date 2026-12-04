@@ -125,3 +125,4 @@ def recover(articles, symbol, day, day_ids, known_urls, peer_rows):
             "method": "headline", "finnhub_source_symbols": sorted(feeds[key])}
         tagged.add(target, row)
     print(f"{symbol} {day}: recovered {added} new IDs and {linked} existing articles", flush=True)
+    return added, linked

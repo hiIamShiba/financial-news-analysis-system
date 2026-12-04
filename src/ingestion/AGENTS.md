@@ -14,6 +14,8 @@ The **Collect Finnhub news** GitHub Actions workflow runs daily at 08:17 Vietnam
 
 For a local refresh run `python src/ingestion/collect_news.py` followed by `python src/ingestion/sentiment_inference.py --published`. The collector accepts the environment variable or the ingestion directory’s `.env` file (requires python-dotenv). The published classifier uses the pinned project FinBERT revision. Historical labels created with the earlier local checkpoint retain their original scores.
 
+In CI, `collect_news.py --report <path>` and `sentiment_inference.py --report <path> --history data/raw/collection_runs.jsonl --github-summary` record per-run telemetry (new IDs, linked existing articles, per-ticker counts, sentiment distribution, notable headlines, and anomaly flags) to `data/raw/collection_runs.jsonl` and `$GITHUB_STEP_SUMMARY`. When snapshot and cursor files are unchanged, `collect-news.yml` still commits the run record without dispatching `ci.yml`.
+
 ## Data contract
 
 The base JSON files hold articles through May 2026. Later articles live in sibling files named `<stem>.YYYY-MM.json`. Each file is keyed by Finnhub article ID. Use `read_snapshot(base_path)` from `src.ingestion.snapshot` to load the complete archive. A raw article has `title`, `summary`, `pubDate`, `publisher`, `link`, and an `affected_tickers` list. The processed version adds `sentiment` and `sentiment_score`. Preserve articles shared by multiple tickers. Publication timestamps use Vietnam time (UTC+7) without an offset. Finnhub query dates use UTC. New predictions record their checkpoint in `sentiment_model`.
