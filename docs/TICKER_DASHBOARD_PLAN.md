@@ -4,6 +4,22 @@ The [product specification](TICKER_DASHBOARD_SPEC.md) defines the company page a
 
 ## Implementation sequence
 
+For parallel implementation, give one agent [the company page and market data assignment](DASHBOARD_AGENT_1.md) and the other [the news, assessments and publication assignment](DASHBOARD_AGENT_2.md). Both can start on the same revision. The interface below is their starting agreement.
+
+### Integration contract for both agents
+
+| Boundary | Producer → consumer | Version 1 agreement |
+| --- | --- | --- |
+| Security catalog | Agent 1 → both | One tracked catalog at `data/reference/securities.json`. Each entry has `ticker, aliases, name, exchange, timezone, currency, provider_symbols`. Canonical ticker is the key used across services and URLs. |
+| Market snapshot | Agent 1 → Agent 2 | A Python callable `get_session_market(ticker, session_date, as_of)` in `src/app/dashboard_market.py` returns a JSON-compatible record. Fields are `ticker, session_date, as_of, status, observations, returns, gaps, revision`. Each observation has `id, observed_at, fetched_at, session_date, close, currency, basis, provider`. Returns for keys `5` and `20` contain `pct, start_id, end_id`. A percentage of 2.5 means 2.5%. Missing values are null with a reason in gaps. Agent 2 persists the actual record captured at issue time. |
+| Live headline quote | Agent 1 → browser | Same-origin `GET /api/quote?ticker=AAPL` returns `ticker, price, previous_close, change, change_pct, currency, observed_at, fetched_at, session, delay_minutes, status`. Status is `ok`, `stale`, or `unavailable`. An unknown delay is null. The replay view reads its saved close. |
+| Published sessions | Agent 2 → browser | `/research/v1/{ticker}/index.json` returns `schema_version: 1` and a newest-first `sessions` array of `{session_date, bundle_id, path}`. Each path resolves to immutable public JSON with `schema_version, bundle_id, ticker, session_date, issued_at, cutoff, collection_at, market, articles, events, assessment, assessment_status, gaps`. An empty index is valid. |
+| Evidence and visibility | Agent 2 → browser | Articles have `id, title, summary, publisher, url, published_at, sentiment`. Events have `id, text, article_ids`. Each assessment has `stance, horizon_sessions, reasons, counterevidence, limitations, reconsideration`. Each reason and counterevidence entry is `{text, evidence_ids}`. Use unique evidence IDs within a bundle. Public `assessment_status` is `withheld`, `unavailable`, or `published`. Send `assessment: null` for the first two. Keep shadow outputs private, including in static build inputs. |
+
+Use ISO dates for sessions, offset-bearing timestamps for instants, empty arrays for empty collections, and the four stance labels in the spec. Agent 1 owns the market contract fixtures. Agent 2 owns the report contract fixtures. Each agent's first change should supply a minimal example for the other, including a degraded response. Until those land, use test doubles matching this table. Coordinate any incompatible change in both producer and consumer tests.
+
+**Integration order.** Land the small catalog, fixtures and callable interface first. Agent 1 can finish the UI with the saved report fixture while Agent 2 exercises the pipeline with the saved market fixture. Agent 2 then runs the real pipeline against recorded inputs and stages its public output. Agent 1 runs the browser walkthrough against that output and signs off on presentation. Agent 2 owns deployment verification and the release record. The first public release can ship price and news with a withheld assessment while the forward run accumulates observations.
+
 | Milestone | Work and dependencies | Definition of done |
 | --- | --- | --- |
 | 1. Prove the company page offline | Extend the [public frontend](../frontend/src/App.svelte) with a searchable catalog, price header, chart, article cards and assessment panel. Use a saved two-session fixture, including a material follow-up on day two. | Searching by name, symbol and alias selects the same company. A deep link reloads that ticker and date. Moving the cutoff removes the later story and changes the brief. Keyboard users can reach search and citations. The page works on a phone and without keys. |
