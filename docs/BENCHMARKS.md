@@ -1,5 +1,7 @@
 # Bilingual sentiment benchmark
 
+The [recent Finnhub article–ticker evaluation](../evaluation/data/news_2026-12-04/README.md) tests the two English models on the daily news feed with human annotations.
+
 ## Measured results
 
 Each row covers 479 held-out test sentences in one language from the aligned `raw/ttphong` Financial Sentiment block (published as leak-free splits at [PhongTuThe/bilingual-financial-sentiment](https://huggingface.co/datasets/PhongTuThe/bilingual-financial-sentiment)). Two full CPU runs produced identical confusion matrices. The figures below use the second run. Times are amortized milliseconds per example within a batch of 16.

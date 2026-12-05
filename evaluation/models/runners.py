@@ -196,7 +196,8 @@ def _held_out_eligibility(
     }
 
 
-def _load_transformer(name: str, device_name: str, local_files_only: bool, path: Path | None) -> tuple:
+def _load_transformer(name: str, device_name: str, local_files_only: bool, path: Path | None,
+                      *, max_length: int = MAX_LENGTH) -> tuple:
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -232,7 +233,7 @@ def _load_transformer(name: str, device_name: str, local_files_only: bool, path:
         if segment is not None:
             texts = [segment(text) for text in texts]
         encoded = tokenizer(
-            texts, padding=True, truncation=True, max_length=MAX_LENGTH, return_tensors="pt"
+            texts, padding=True, truncation=True, max_length=max_length, return_tensors="pt"
         ).to(device)
         with torch.inference_mode():
             indices = model(**encoded).logits.argmax(dim=-1).tolist()
@@ -256,7 +257,7 @@ def _load_transformer(name: str, device_name: str, local_files_only: bool, path:
         ),
         "_training_manifest": manifest,
         "id2label": labels,
-        "max_length": MAX_LENGTH,
+        "max_length": max_length,
         "word_segmentation": "pyvi.ViTokenizer.tokenize" if segment is not None else None,
         "runtime_versions": runtime_versions,
         "torch_num_threads": torch.get_num_threads(),
