@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market Desk · Company research</title><link rel="stylesheet" href="desk.css"><script defer src="articles.js"></script><script defer src="desk.js"></script></head>
+<body>
+<header><b class="brand"><i>▥</i> Market Desk</b><span class="context">Company research</span><span class="mode">● &nbsp; Prototype replay</span></header>
+<div class="layout"><aside><label for="search">Company finder</label><input id="search" type="search" placeholder="Search ticker or name"><nav id="companies" aria-label="Company results"></nav></aside>
+<main><div class="top"><div><small id="identity"></small><h1 id="company"></h1></div><label class="date">Replay date<select id="day"><option value="4">Dec 4, 2026</option><option value="3">Dec 3, 2026</option></select></label></div>
+<div class="grid"><section id="market"><div class="eyebrow">Market snapshot</div><div class="price" id="price"></div><p id="change"></p><div class="chart-head"><b>Closing price</b><select id="range" aria-label="Chart period"><option value="5">5 sessions</option><option value="3">3 sessions</option></select></div><div id="plot"></div><div class="axis"><span id="start"></span><span id="finish"></span></div><p class="foot" id="chartnote"></p></section>
+<section class="assessment"><div class="eyebrow">Purchase assessment</div><h2 id="stance"></h2><small>Five-session outlook · sample analysis</small><p id="reason"></p><div class="rule"></div><strong>What would change the view?</strong><p id="trigger"></p><a href="#brief">Inspect the news evidence ↓</a></section></div>
+<section class="brief" id="brief"><div class="eyebrow">From the article archive</div><h2>Recent news brief</h2><p id="digest"></p><div id="stories"></div></section>
+<footer>Historical article excerpts and saved sentiment labels. Prices are illustrative. Assessments are authored examples.</footer></main></div></body></html>
