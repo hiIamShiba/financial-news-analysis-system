@@ -47,7 +47,28 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
 - `.github/workflows/collect-news.yml`:
   - Runs an idempotent post-collection publication step with public stances withheld and stages only `data/published/research/v1` (never `data/shadow/`).
 
-## 6. Integrated Verification Summary (Recorded Inputs)
+## 6. Security & Free-Tier Rate-Limit Runbook
+
+### Free-Tier Quota Protection (Finnhub & Groq)
+- **Cloudflare Edge Cache + Single-Flight Coalescing (`frontend/functions/api/quote.js`, `frontend/lib/quote-handler.js`):**
+  - `GET /api/quote?ticker=...` caches `status: "ok"` responses in Cloudflare's shared POP cache (`caches.default`) keyed strictly by canonical ticker (`Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=900`), ignoring arbitrary cache-busting query parameters.
+  - Concurrent cache misses for the same ticker coalesce into a single upstream Finnhub request (`inFlight` map).
+  - Enforces a per-IP limit (`20 req / 60s` default) and conservative global upstream budget (`30 req / 60s`, leaving Finnhub headroom for scheduled news collection).
+  - Supports optional backup keys (`FINNHUB_API_KEY_BACKUP` or comma-separated `FINNHUB_API_KEYS`) and enters an automatic upstream cooldown circuit breaker on HTTP `429` — serving stale cached quotes with a friendly notice or HTTP `429` (`Retry-After`) while keeping the saved session close and news brief usable.
+  - Frontend [CompanyResearch.svelte](file:///c:/Users/admin/Documents/financial-news-analysis-system/frontend/src/lib/CompanyResearch.svelte) displays a calm cooldown notice and disables manual refresh (`Wait Xs` for `30s` or server `retry_after_seconds`) to prevent accidental spam.
+- **Groq & `yfinance` Batch Pacing (`src/app/assessment_pipeline.py`, `src/app/publish_research.py`):**
+  - Supports optional `GROQ_API_KEY_BACKUP` / `GROQ_API_KEYS` rotation, bounded `Retry-After` backoff on HTTP `429`, `--llm-delay-seconds` pacing (`2.5s` default, `3.0s` in CI), and a batch circuit breaker that preserves live `yfinance` closes and Finnhub news briefs for remaining tickers whenever Groq hits a rate limit (`provider_rate_limited`).
+
+### Public Deployment Security Controls
+- **Cloudflare Pages Security Headers (`frontend/public/_headers`):**
+  - Enforces `Content-Security-Policy` (`default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `connect-src 'self'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `Strict-Transport-Security`.
+- **API Hardening (`frontend/lib/quote-handler.js`):**
+  - Strict 15-ticker allowlist and `<= 64`-char input bound with non-reflecting `400` errors, cross-origin `Origin` blocking (`403`, no wildcard CORS), and server-side-only `X-Finnhub-Token` injection.
+- **XSS & Secret-Leakage Guards:**
+  - `safeExternalUrl` restricts article links to `http:` / `https:` with `rel="noopener noreferrer"`; Vite build and CI reject any public JSON containing shadow keys or secret patterns (`FINNHUB_API_KEY*`, `GROQ_API_KEY*`, `gsk_*`).
+- **Cloudflare Dashboard Recommendation:** Add a Cloudflare WAF Rate Limiting rule on `/api/quote*` (e.g., block/challenge bursts > 30 requests / 10 seconds per IP) and configure `FINNHUB_API_KEY` (plus optional `FINNHUB_API_KEY_BACKUP`) as encrypted Cloudflare Pages production secrets.
+
+## 7. Integrated Verification Summary
 
 - **Published snapshot staging:** Generated 30 public bundles across all 15 covered tickers for `2026-12-03` and `2026-12-04` in `data/published/research/v1/` using recorded market fixtures and the tracked processed news archive (`GROQ_API_KEY` unset -> graceful `unavailable` / `model_outage` degradation with full market + cited brief panels preserved). Verified repeat-run idempotency (`cache_hits: 4`, `llm_calls: 0` on `AAPL` & `MSFT`) and atomic `rollback_ticker` restoration in a temporary directory.
 - **Offline suites:** `85/85` Python `unittest` cases passed, `51` Python modules parsed, `123,517` raw/processed article IDs matched, `69` public report JSON files passed `find_shadow_leakage` with `0` leaks, and `frontend` production build + `8/8` Node/JSDOM tests passed.

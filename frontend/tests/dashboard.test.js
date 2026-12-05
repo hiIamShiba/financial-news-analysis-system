@@ -439,3 +439,59 @@ test('rapid ticker switching discards stale responses from an earlier ticker', a
     dom.window.close();
   }
 });
+
+test('dashboard sanitizes unsafe external URLs, enforces quote cooldown on 429, and emits _headers', async () => {
+  const headersRaw = await readFile(new URL('../dist/_headers', import.meta.url), 'utf8');
+  assert.match(headersRaw, /Content-Security-Policy:/);
+  assert.match(headersRaw, /X-Content-Type-Options:\s*nosniff/);
+  assert.match(headersRaw, /X-Frame-Options:\s*DENY/);
+
+  const fixtures = buildResearchFixtures();
+  // Inject an unsafe javascript: URL into one article to verify safeExternalUrl blocks it.
+  const injectedBundle = structuredClone(fixtures['/research/v1/AAPL/sessions/2026-12-04.json']);
+  injectedBundle.articles[0].url = 'javascript:alert(1)';
+  fixtures['/research/v1/AAPL/sessions/2026-12-04.json'] = injectedBundle;
+
+  const rateLimitedFetch = async rawUrl => {
+    const u = new URL(String(rawUrl), 'http://dashboard.test');
+    if (u.pathname === '/api/quote') {
+      return {
+        ok: false,
+        status: 429,
+        json: async () => ({
+          ticker: 'AAPL',
+          price: null,
+          previous_close: null,
+          change: null,
+          change_pct: null,
+          currency: 'USD',
+          observed_at: null,
+          fetched_at: '2026-12-04T16:00:00-05:00',
+          session: 'regular',
+          delay_minutes: null,
+          status: 'unavailable',
+          rate_limited: true,
+          retry_after_seconds: 42,
+          notice: 'Live quote limit reached. Please wait before refreshing; the saved session close and news brief remain available.',
+        }),
+      };
+    }
+    return { ok: true, status: 200, json: async () => fixtures[u.pathname] };
+  };
+
+  const dom = await mountBuiltDashboard('http://dashboard.test/?ticker=AAPL&date=2026-12-04', rateLimitedFetch);
+  try {
+    const { document } = dom.window;
+    assert.match(document.getElementById('live-change').textContent, /Live quote limit reached/);
+    const refreshBtn = document.querySelector('.refresh-quote');
+    assert.equal(refreshBtn.disabled, true);
+    assert.match(refreshBtn.textContent, /^Wait \d+s$/);
+    // Unsafe javascript: URL must NOT be rendered as an anchor href
+    assert.equal(document.querySelector('#article-144332090 a'), null);
+    // Saved session close and news brief remain usable
+    assert.equal(document.getElementById('price').textContent, '$102.50');
+    assert.ok(document.getElementById('article-144331230'));
+  } finally {
+    dom.window.close();
+  }
+});

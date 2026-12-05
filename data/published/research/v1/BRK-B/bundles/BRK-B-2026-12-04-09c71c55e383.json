@@ -1,331 +1,416 @@
 {
   "schema_version": 1,
-  "bundle_id": "BRK-B-2026-12-04-8ec022482f76",
+  "bundle_id": "BRK-B-2026-12-04-09c71c55e383",
   "ticker": "BRK-B",
   "session_date": "2026-12-04",
-  "issued_at": "2026-12-05T08:17:00+07:00",
-  "cutoff": "2026-12-05T08:17:00+07:00",
-  "collection_at": null,
+  "issued_at": "2026-12-05T16:10:00+07:00",
+  "cutoff": "2026-12-05T16:10:00+07:00",
+  "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
   "revisions": {
-    "market_revision": "fixture-2026-12-04",
-    "snapshot_revision": "4f3666ec6602",
-    "input_revision_hash": "8ec022482f76"
+    "market_revision": "yfinance:2026-12-04",
+    "snapshot_revision": "286168c7fde9",
+    "input_revision_hash": "09c71c55e383"
   },
   "market": {
     "ticker": "BRK-B",
     "session_date": "2026-12-04",
-    "as_of": "2026-12-04T20:17:00-05:00",
+    "as_of": "2026-12-05T04:10:00-05:00",
     "status": "ok",
     "observations": [
       {
-        "id": "px:BRK-B:2026-10-26:close",
-        "observed_at": "2026-10-26T16:00:00-04:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
-        "session_date": "2026-10-26",
-        "close": 465.7,
+        "id": "px:BRK-B:2026-10-16:close",
+        "observed_at": "2026-10-16T16:00:00-04:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
+        "session_date": "2026-10-16",
+        "close": 532.02002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 532.22998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 539.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 538.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 546.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 542.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 548.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-10-27:close",
         "observed_at": "2026-10-27T16:00:00-04:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-10-27",
-        "close": 466.63,
+        "close": 542.98999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-10-28:close",
         "observed_at": "2026-10-28T16:00:00-04:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-10-28",
-        "close": 467.56,
+        "close": 540.340027,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-10-29:close",
         "observed_at": "2026-10-29T16:00:00-04:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-10-29",
-        "close": 468.49,
+        "close": 541.960022,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-10-30:close",
         "observed_at": "2026-10-30T16:00:00-04:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-10-30",
-        "close": 469.42,
+        "close": 542.48999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-02:close",
         "observed_at": "2026-11-02T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-02",
-        "close": 470.35,
+        "close": 556.109985,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-03:close",
         "observed_at": "2026-11-03T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-03",
-        "close": 471.28,
+        "close": 557.070007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-04:close",
         "observed_at": "2026-11-04T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-04",
-        "close": 464.16,
+        "close": 579.090027,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-05:close",
         "observed_at": "2026-11-05T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-05",
-        "close": 465.09,
+        "close": 572.330017,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-06:close",
         "observed_at": "2026-11-06T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-06",
-        "close": 466.02,
+        "close": 570.890015,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-09:close",
         "observed_at": "2026-11-09T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-09",
-        "close": 466.95,
+        "close": 575.25,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-10:close",
         "observed_at": "2026-11-10T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-10",
-        "close": 467.88,
+        "close": 583.340027,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-11:close",
         "observed_at": "2026-11-11T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-11",
-        "close": 468.81,
+        "close": 588.23999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-12:close",
         "observed_at": "2026-11-12T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-12",
-        "close": 469.74,
+        "close": 589.830017,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-13:close",
         "observed_at": "2026-11-13T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-13",
-        "close": 462.62,
+        "close": 592.940002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-16:close",
         "observed_at": "2026-11-16T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-16",
-        "close": 463.55,
+        "close": 592.849976,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-17:close",
         "observed_at": "2026-11-17T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-17",
-        "close": 464.48,
+        "close": 586.76001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-18:close",
         "observed_at": "2026-11-18T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-18",
-        "close": 465.41,
+        "close": 574.619995,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-19:close",
         "observed_at": "2026-11-19T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-19",
-        "close": 466.34,
+        "close": 572.039978,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-20:close",
         "observed_at": "2026-11-20T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-20",
-        "close": 467.27,
+        "close": 570.0,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-23:close",
         "observed_at": "2026-11-23T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-23",
-        "close": 468.2,
+        "close": 572.359985,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-24:close",
         "observed_at": "2026-11-24T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-24",
-        "close": 461.08,
+        "close": 577.210022,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-25:close",
         "observed_at": "2026-11-25T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-25",
-        "close": 462.01,
+        "close": 579.320007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-27:close",
         "observed_at": "2026-11-27T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-27",
-        "close": 462.94,
+        "close": 580.789978,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-11-30:close",
         "observed_at": "2026-11-30T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-11-30",
-        "close": 463.87,
+        "close": 574.119995,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-12-01:close",
         "observed_at": "2026-12-01T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-12-01",
-        "close": 464.8,
+        "close": 573.719971,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-12-02:close",
         "observed_at": "2026-12-02T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-12-02",
-        "close": 465.73,
+        "close": 575.960022,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-12-03:close",
         "observed_at": "2026-12-03T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-12-03",
-        "close": 466.66,
+        "close": 574.460022,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
         "id": "px:BRK-B:2026-12-04:close",
         "observed_at": "2026-12-04T16:00:00-05:00",
-        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "fetched_at": "2026-12-05T04:10:00-05:00",
         "session_date": "2026-12-04",
-        "close": 459.54,
+        "close": 581.950012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       }
     ],
     "returns": {
       "5": {
-        "pct": -0.734436,
+        "pct": 0.199734,
         "start_id": "px:BRK-B:2026-11-27:close",
         "end_id": "px:BRK-B:2026-12-04:close"
       },
       "20": {
-        "pct": -1.193317,
+        "pct": 1.680848,
         "start_id": "px:BRK-B:2026-11-05:close",
         "end_id": "px:BRK-B:2026-12-04:close"
       }
     },
     "gaps": [],
-    "revision": "fixture-2026-12-04"
+    "revision": "yfinance:2026-12-04"
   },
   "articles": [
+    {
+      "id": "144371441",
+      "title": "UBS doubles down on Berkshire Hathaway after Buffett's death",
+      "summary": "UBS still sees upside in Berkshire stock after Buffett’s death. A quiet change in how Berkshire buys back its own shares could matter more.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6b2d49077be9b3524f6201c21c57c8701e752c8f98addbe78edc90a462007b9d",
+      "published_at": "2026-12-05T10:03:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.786386,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
     {
       "id": "144368586",
       "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
@@ -377,36 +462,20 @@
         "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
         "scope": "whole_article"
       }
-    },
-    {
-      "id": "144368594",
-      "title": "Berkshire Could “Fall 99% From Today” and Still Match the S&P 500 Since 1965, Says Josh Brown. Here’s Abel’s Problem",
-      "summary": "Key TakeawaysJosh Brown said Berkshire Hathaway could “fall 99% from today” and still have kept pace with the S&P 500 since 1965, and the figures bear him out: $100 grew to $6. 1 million in Berkshire against $46,161 in the index through 2025.",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=5de1762a1275395d522a7082ddf77c9a080b700c80feb2ac112dfffcb0b49b6f",
-      "published_at": "2026-12-05T04:54:52+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "BRK-B"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "summary_match",
-        "method_version": "capped_news.v1",
-        "shared_article": false
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.621159,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article"
-      }
     }
   ],
   "events": [
     {
       "id": "evt:BRK-B:2026-12-04:1",
+      "text": "UBS doubles down on Berkshire Hathaway after Buffett's death",
+      "article_ids": [
+        "144371441"
+      ],
+      "published_at": "2026-12-05T10:03:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:BRK-B:2026-12-04:2",
       "text": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
       "article_ids": [
         "144368586"
@@ -415,34 +484,16 @@
       "is_update": true
     },
     {
-      "id": "evt:BRK-B:2026-12-04:2",
+      "id": "evt:BRK-B:2026-12-04:3",
       "text": "Berkshire’s Stock After Buffett",
       "article_ids": [
         "144368108"
       ],
       "published_at": "2026-12-05T05:50:00+07:00",
       "is_update": true
-    },
-    {
-      "id": "evt:BRK-B:2026-12-04:3",
-      "text": "Berkshire Could “Fall 99% From Today” and Still Match the S&P 500 Since 1965, Says Josh Brown. Here’s Abel’s Problem",
-      "article_ids": [
-        "144368594"
-      ],
-      "published_at": "2026-12-05T04:54:52+07:00",
-      "is_update": true
     }
   ],
   "assessment": null,
-  "assessment_status": "unavailable",
-  "gaps": [
-    {
-      "code": "stale_collection",
-      "reason": "No recorded collection run on or before cutoff."
-    },
-    {
-      "code": "model_outage",
-      "reason": "Assessment model provider is currently unavailable."
-    }
-  ]
+  "assessment_status": "withheld",
+  "gaps": []
 }

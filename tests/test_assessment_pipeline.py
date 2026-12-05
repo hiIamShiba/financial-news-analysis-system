@@ -226,6 +226,69 @@ class AssessmentPipelineTests(unittest.TestCase):
                 else:
                     self.assertIsNone(bundle["assessment"])
 
+    def test_groq_429_retry_backup_rotation_and_secret_token_leakage(self):
+        import io
+        import os
+        import urllib.error
+        from unittest.mock import patch
+
+        bundle = build_bundle(_sample_market(), _sample_brief())
+        seen_keys = []
+        sleeps = []
+
+        def fake_http(prompt, *, model_id, api_key, timeout):
+            seen_keys.append(api_key)
+            if api_key == "primary-key":
+                raise urllib.error.HTTPError(
+                    url="https://api.groq.com/openai/v1/chat/completions",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={"Retry-After": "2"},
+                    fp=io.BytesIO(b"rate limit"),
+                )
+            return _valid_candidate(bundle), {"prompt_tokens": 50, "completion_tokens": 30, "total_tokens": 80}
+
+        with patch.dict(os.environ, {"GROQ_API_KEY": "primary-key", "GROQ_API_KEY_BACKUP": "backup-key"}):
+            res = generate_shadow_assessment(
+                bundle,
+                max_retries=1,
+                sleep_fn=sleeps.append,
+                http_fn=fake_http,
+            )
+        self.assertEqual(res["status"], "ok")
+        self.assertTrue(res["valid"])
+        self.assertEqual(seen_keys, ["primary-key", "primary-key", "backup-key"])
+        self.assertEqual(sleeps, [2])
+
+        # If all keys return 429, report rate_limited and sanitize public output
+        def always_429(*args, **kwargs):
+            raise urllib.error.HTTPError(
+                url="https://api.groq.com/openai/v1/chat/completions",
+                code=429,
+                msg="Too Many Requests",
+                hdrs={"Retry-After": "12"},
+                fp=io.BytesIO(b"rate limit"),
+            )
+
+        with patch.dict(os.environ, {"GROQ_API_KEY": "only-key"}, clear=False):
+            rl = generate_shadow_assessment(
+                bundle,
+                api_key="only-key",
+                max_retries=0,
+                sleep_fn=lambda _: None,
+                http_fn=always_429,
+            )
+        self.assertEqual(rl["status"], "rate_limited")
+        self.assertEqual(rl["retry_after_seconds"], 12)
+        bundle["shadow"] = rl
+        public = to_public_bundle(bundle, allow_public_stance=True)
+        self.assertEqual(public["assessment_status"], "unavailable")
+        self.assertIsNone(public["assessment"])
+
+        # Secret token leakage detection catches Groq key prefixes in string values
+        fake_gsk = "gsk_" + "A" * 24
+        self.assertTrue(find_shadow_leakage({"note": f"leaked {fake_gsk}"}))
+
 
 if __name__ == "__main__":
     unittest.main()

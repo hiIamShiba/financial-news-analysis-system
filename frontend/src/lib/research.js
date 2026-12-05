@@ -178,6 +178,20 @@ export function citationHref(evidenceId, observations = []) {
   return isPrice ? `#obs-${id}` : `#article-${id}`;
 }
 
+export function safeExternalUrl(rawUrl) {
+  const text = String(rawUrl ?? '').trim();
+  if (!text) return null;
+  try {
+    const parsed = new URL(text);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export function formatSentimentSummary(sentiment) {
   if (!sentiment) return 'Stored sentiment · Provenance unknown';
   if (typeof sentiment === 'string') return `Stored sentiment · ${sentiment} (model provenance unknown)`;

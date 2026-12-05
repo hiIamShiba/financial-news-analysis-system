@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "bundle_id": "GOOGL-2026-12-03-5f416e02bdd1",
-  "ticker": "GOOGL",
+  "bundle_id": "MSFT-2026-12-03-97e5076a931d",
+  "ticker": "MSFT",
   "session_date": "2026-12-03",
   "issued_at": "2026-12-04T08:17:00+07:00",
   "cutoff": "2026-12-04T08:17:00+07:00",
@@ -9,340 +9,383 @@
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
   "revisions": {
-    "market_revision": "fixture-2026-12-04",
-    "snapshot_revision": "3ba104ac9bce",
-    "input_revision_hash": "5f416e02bdd1"
+    "market_revision": "yfinance:2026-12-03",
+    "snapshot_revision": "312555818ed7",
+    "input_revision_hash": "97e5076a931d"
   },
   "market": {
-    "ticker": "GOOGL",
+    "ticker": "MSFT",
     "session_date": "2026-12-03",
     "as_of": "2026-12-03T20:17:00-05:00",
     "status": "ok",
     "observations": [
       {
-        "id": "px:GOOGL:2026-10-26:close",
+        "id": "px:MSFT:2026-10-15:close",
+        "observed_at": "2026-10-15T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-15",
+        "close": 539.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-16:close",
+        "observed_at": "2026-10-16T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-16",
+        "close": 529.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 533.52002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 531.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 532.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 521.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 524.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-26:close",
         "observed_at": "2026-10-26T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-26",
-        "close": 179.7,
+        "close": 532.599976,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-10-27:close",
+        "id": "px:MSFT:2026-10-27:close",
         "observed_at": "2026-10-27T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-27",
-        "close": 180.63,
+        "close": 531.330017,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-10-28:close",
+        "id": "px:MSFT:2026-10-28:close",
         "observed_at": "2026-10-28T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-28",
-        "close": 181.56,
+        "close": 531.01001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-10-29:close",
+        "id": "px:MSFT:2026-10-29:close",
         "observed_at": "2026-10-29T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-29",
-        "close": 182.49,
+        "close": 530.140015,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-10-30:close",
+        "id": "px:MSFT:2026-10-30:close",
         "observed_at": "2026-10-30T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-30",
-        "close": 183.42,
+        "close": 521.909973,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-02:close",
+        "id": "px:MSFT:2026-11-02:close",
         "observed_at": "2026-11-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-02",
-        "close": 184.35,
+        "close": 507.119995,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-03:close",
+        "id": "px:MSFT:2026-11-03:close",
         "observed_at": "2026-11-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-03",
-        "close": 185.28,
+        "close": 520.98999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-04:close",
+        "id": "px:MSFT:2026-11-04:close",
         "observed_at": "2026-11-04T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-04",
-        "close": 178.16,
+        "close": 555.799988,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-05:close",
+        "id": "px:MSFT:2026-11-05:close",
         "observed_at": "2026-11-05T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-05",
-        "close": 179.09,
+        "close": 535.929993,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-06:close",
+        "id": "px:MSFT:2026-11-06:close",
         "observed_at": "2026-11-06T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-06",
-        "close": 180.02,
+        "close": 530.609985,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-09:close",
+        "id": "px:MSFT:2026-11-09:close",
         "observed_at": "2026-11-09T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-09",
-        "close": 180.95,
+        "close": 545.179993,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-10:close",
+        "id": "px:MSFT:2026-11-10:close",
         "observed_at": "2026-11-10T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-10",
-        "close": 181.88,
+        "close": 533.159973,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-11:close",
+        "id": "px:MSFT:2026-11-11:close",
         "observed_at": "2026-11-11T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-11",
-        "close": 182.81,
+        "close": 521.130005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-12:close",
+        "id": "px:MSFT:2026-11-12:close",
         "observed_at": "2026-11-12T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-12",
-        "close": 183.74,
+        "close": 523.0,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-13:close",
+        "id": "px:MSFT:2026-11-13:close",
         "observed_at": "2026-11-13T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-13",
-        "close": 176.62,
+        "close": 523.880005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-16:close",
+        "id": "px:MSFT:2026-11-16:close",
         "observed_at": "2026-11-16T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-16",
-        "close": 177.55,
+        "close": 517.98999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-17:close",
+        "id": "px:MSFT:2026-11-17:close",
         "observed_at": "2026-11-17T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-17",
-        "close": 178.48,
+        "close": 506.23999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-18:close",
+        "id": "px:MSFT:2026-11-18:close",
         "observed_at": "2026-11-18T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-18",
-        "close": 179.41,
+        "close": 508.290009,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-19:close",
+        "id": "px:MSFT:2026-11-19:close",
         "observed_at": "2026-11-19T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-19",
-        "close": 180.34,
+        "close": 498.299988,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-20:close",
+        "id": "px:MSFT:2026-11-20:close",
         "observed_at": "2026-11-20T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-20",
-        "close": 181.27,
+        "close": 484.519989,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-23:close",
+        "id": "px:MSFT:2026-11-23:close",
         "observed_at": "2026-11-23T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-23",
-        "close": 182.2,
+        "close": 492.5,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-24:close",
+        "id": "px:MSFT:2026-11-24:close",
         "observed_at": "2026-11-24T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-24",
-        "close": 175.08,
+        "close": 496.130005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-25:close",
+        "id": "px:MSFT:2026-11-25:close",
         "observed_at": "2026-11-25T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-25",
-        "close": 176.01,
+        "close": 489.929993,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-27:close",
+        "id": "px:MSFT:2026-11-27:close",
         "observed_at": "2026-11-27T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-27",
-        "close": 176.94,
+        "close": 492.850006,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-11-30:close",
+        "id": "px:MSFT:2026-11-30:close",
         "observed_at": "2026-11-30T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-30",
-        "close": 177.87,
+        "close": 487.200012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-12-01:close",
+        "id": "px:MSFT:2026-12-01:close",
         "observed_at": "2026-12-01T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-01",
-        "close": 178.8,
+        "close": 475.459991,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-12-02:close",
+        "id": "px:MSFT:2026-12-02:close",
         "observed_at": "2026-12-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-02",
-        "close": 179.73,
+        "close": 476.540009,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:GOOGL:2026-12-03:close",
+        "id": "px:MSFT:2026-12-03:close",
         "observed_at": "2026-12-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-03",
-        "close": 180.66,
+        "close": 467.109985,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       }
     ],
     "returns": {
       "5": {
-        "pct": 2.641895,
-        "start_id": "px:GOOGL:2026-11-25:close",
-        "end_id": "px:GOOGL:2026-12-03:close"
+        "pct": -4.65781,
+        "start_id": "px:MSFT:2026-11-25:close",
+        "end_id": "px:MSFT:2026-12-03:close"
       },
       "20": {
-        "pct": 1.403233,
-        "start_id": "px:GOOGL:2026-11-04:close",
-        "end_id": "px:GOOGL:2026-12-03:close"
+        "pct": -15.95718,
+        "start_id": "px:MSFT:2026-11-04:close",
+        "end_id": "px:MSFT:2026-12-03:close"
       }
     },
     "gaps": [],
-    "revision": "fixture-2026-12-04"
+    "revision": "yfinance:2026-12-03"
   },
   "articles": [
-    {
-      "id": "144336068",
-      "title": "Twitch names former Google exec, Discord Chair Gilltett as CEO",
-      "summary": "Investing.com-- Live streaming platform Twitch said on Thursday it has named Stephen Gillett– a former Google executive who is currently chairman at Discord, as its new CEO.",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=7f43423d347d4bc0c888286b219f121803a0e5574c2f63c8fe8a371c8d73b792",
-      "published_at": "2026-12-04T07:27:30+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "GOOGL",
-        "AMZN"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "headline_match",
-        "method_version": "capped_news.v1",
-        "shared_article": true
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.953008,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article",
-        "company_implication": "Shared multi-company article (GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
-      }
-    },
     {
       "id": "144333520",
       "title": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
@@ -371,16 +414,43 @@
       }
     },
     {
-      "id": "144333528",
-      "title": "Google-recognized token rallies amid crypto's quantum crash",
-      "summary": "Quantum fears are reshaping the crypto leaderboard.",
+      "id": "144333521",
+      "title": "Microsoft Just Dropped 10% in a Month. Is It Time to Sell, or Load Up?",
+      "summary": "Key TakeawaysMicrosoft stock is down 10% in a month after a record on Nov. 4, as the AI trade came apart and Salesforce and ServiceNow fell on the same worry about seat-based software.",
       "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=22b14ef1b43ba2768d7568e36f1f344dd6c2aba2396a6a8ba24ddee9f6a53af0",
-      "published_at": "2026-12-04T06:04:00+07:00",
+      "url": "https://finnhub.io/api/news?id=a018d43eb4fb4f8c36918dc12b5de39c660a89a576841ebc90378f7d45ae709f",
+      "published_at": "2026-12-04T05:57:50+07:00",
       "first_observed_at": null,
       "availability_mode": "historical_reconstruction",
       "affected_tickers": [
-        "GOOGL"
+        "MSFT",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.473778,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144333522",
+      "title": "Microsoft (MSFT) Stock Sinks As Market Gains: What You Should Know",
+      "summary": "In the most recent trading session, Microsoft (MSFT) closed at $467.11, indicating a -1.98% shift from the previous trading day.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=ec3f59c3eb31349c05127c8983565a27e17c241ab546a42a6740453af2db9398",
+      "published_at": "2026-12-04T04:45:03+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
       ],
       "relevance": {
         "status": "explicit",
@@ -389,8 +459,8 @@
         "shared_article": false
       },
       "sentiment": {
-        "label": "Negative",
-        "score": 0.502645,
+        "label": "Positive",
+        "score": 0.498451,
         "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
         "scope": "whole_article"
       }
@@ -398,16 +468,7 @@
   ],
   "events": [
     {
-      "id": "evt:GOOGL:2026-12-03:1",
-      "text": "Twitch names former Google exec, Discord Chair Gilltett as CEO",
-      "article_ids": [
-        "144336068"
-      ],
-      "published_at": "2026-12-04T07:27:30+07:00",
-      "is_update": true
-    },
-    {
-      "id": "evt:GOOGL:2026-12-03:2",
+      "id": "evt:MSFT:2026-12-03:1",
       "text": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
       "article_ids": [
         "144333520"
@@ -416,25 +477,30 @@
       "is_update": true
     },
     {
-      "id": "evt:GOOGL:2026-12-03:3",
-      "text": "Google-recognized token rallies amid crypto's quantum crash",
+      "id": "evt:MSFT:2026-12-03:2",
+      "text": "Microsoft Just Dropped 10% in a Month. Is It Time to Sell, or Load Up?",
       "article_ids": [
-        "144333528"
+        "144333521"
       ],
-      "published_at": "2026-12-04T06:04:00+07:00",
+      "published_at": "2026-12-04T05:57:50+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-03:3",
+      "text": "Microsoft (MSFT) Stock Sinks As Market Gains: What You Should Know",
+      "article_ids": [
+        "144333522"
+      ],
+      "published_at": "2026-12-04T04:45:03+07:00",
       "is_update": true
     }
   ],
   "assessment": null,
-  "assessment_status": "unavailable",
+  "assessment_status": "withheld",
   "gaps": [
     {
       "code": "stale_collection",
       "reason": "No recorded collection run on or before cutoff."
-    },
-    {
-      "code": "model_outage",
-      "reason": "Assessment model provider is currently unavailable."
     }
   ]
 }

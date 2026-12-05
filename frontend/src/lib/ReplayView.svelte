@@ -1,4 +1,6 @@
 <script>
+  import { safeExternalUrl } from './research.js';
+
   const replay = __REPLAY__;
   const tickers = Object.keys(replay.coverage).sort();
   let ticker = $state(tickers[0]);
@@ -114,12 +116,15 @@
       <section class="sources">
         <h2>Source articles</h2>
         {#each selected as row (row.id)}
+          {@const safeLink = safeExternalUrl(row.link)}
           <article id={'article-' + row.id} tabindex="-1">
             <p class="metadata"><time datetime={row.pubDate}>{displayDate(row.pubDate)}</time> · {row.publisher}</p>
             <h3>{row.title}</h3>
             <p class="metadata sentiment">FinBERT sentiment &middot; <strong>{row.sentiment}</strong> ({Math.round(row.sentiment_score * 100)}% confidence)</p>
             <p>{row.summary}</p>
-            <a href={row.link}>Open article<span class="sr"> from {row.publisher}</span></a>
+            {#if safeLink}
+              <a href={safeLink} target="_blank" rel="noopener noreferrer">Open article<span class="sr"> from {row.publisher}</span></a>
+            {/if}
           </article>
         {/each}
       </section>

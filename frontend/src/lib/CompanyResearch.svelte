@@ -13,6 +13,7 @@
     formatSessionDate,
     resolveResearchPath,
     resolveSecurityFromCatalog,
+    safeExternalUrl,
   } from './research.js';
 
   const catalog = __SECURITIES__;
@@ -35,6 +36,8 @@
 
   let quoteState = $state('loading');
   let quoteData = $state(null);
+  let quoteCooldownSec = $state(0);
+  let quoteCooldownTimer = null;
 
   let sessionsIndex = $state.raw([]);
   let selectedSessionDate = $state('');
@@ -61,13 +64,33 @@
     window.history.replaceState(null, '', nextUrl);
   }
 
-  async function fetchLiveQuote(ticker) {
+  function startQuoteCooldown(seconds) {
+    const duration = Math.max(0, Math.ceil(Number(seconds) || 0));
+    if (quoteCooldownTimer) {
+      clearInterval(quoteCooldownTimer);
+      quoteCooldownTimer = null;
+    }
+    quoteCooldownSec = duration;
+    if (duration <= 0) return;
+    quoteCooldownTimer = setInterval(() => {
+      if (quoteCooldownSec <= 1) {
+        quoteCooldownSec = 0;
+        clearInterval(quoteCooldownTimer);
+        quoteCooldownTimer = null;
+      } else {
+        quoteCooldownSec -= 1;
+      }
+    }, 1000);
+  }
+
+  async function fetchLiveQuote(ticker, { manual = false } = {}) {
     const seq = ++quoteRequestSeq;
     quoteAbortController?.abort();
     const controller = new AbortController();
     quoteAbortController = controller;
     quoteState = 'loading';
     quoteData = null;
+    if (manual) startQuoteCooldown(30);
 
     try {
       const res = await fetch(`/api/quote?ticker=${encodeURIComponent(ticker)}`, {
@@ -76,6 +99,10 @@
       const payload = await res.json();
       if (seq !== quoteRequestSeq || controller.signal.aborted || ticker !== selectedTicker) return;
       quoteData = payload;
+      if (res.status === 429 || payload?.rate_limited) {
+        const retrySec = Number(payload?.retry_after_seconds) || 60;
+        if (retrySec > quoteCooldownSec) startQuoteCooldown(retrySec);
+      }
       quoteState = payload.status === 'ok' ? 'ready' : (payload.status || 'unavailable');
     } catch (err) {
       if (seq !== quoteRequestSeq || controller.signal.aborted || ticker !== selectedTicker) return;
@@ -159,6 +186,10 @@
     return () => {
       quoteAbortController?.abort();
       bundleAbortController?.abort();
+      if (quoteCooldownTimer) {
+        clearInterval(quoteCooldownTimer);
+        quoteCooldownTimer = null;
+      }
     };
   });
 
@@ -344,12 +375,19 @@
                 · <strong class="warn-text">Stale cached quote</strong>
               {/if}
             </p>
+            {#if quoteData.rate_limited && quoteData.notice}
+              <p class="warn-box quote-notice" role="status">{quoteData.notice}</p>
+            {/if}
           {:else}
             <div class="quote-figures">
               <span class="price quote-unavailable" id="live-price">Unavailable</span>
             </div>
             <p class="quote-meta" id="live-change">
-              Live headline quote is unavailable in this key-free or offline session.
+              {#if quoteData?.rate_limited && quoteData?.notice}
+                {quoteData.notice}
+              {:else}
+                Live headline quote is unavailable in this key-free or offline session.
+              {/if}
               {#if quoteData?.fetched_at}
                 Checked {formatEtTimestamp(quoteData.fetched_at)} · {formatMarketSessionLabel(quoteData.session)}.
               {/if}
@@ -359,9 +397,10 @@
         <button
           type="button"
           class="refresh-quote"
-          onclick={() => fetchLiveQuote(selectedTicker)}
+          disabled={quoteCooldownSec > 0 || quoteState === 'loading'}
+          onclick={() => fetchLiveQuote(selectedTicker, { manual: true })}
         >
-          Refresh quote
+          {quoteCooldownSec > 0 ? `Wait ${quoteCooldownSec}s` : 'Refresh quote'}
         </button>
       </div>
     </section>
@@ -593,14 +632,15 @@
         {#if eligibleArticles.length}
           <div id="stories">
             {#each eligibleArticles as art (art.id)}
+              {@const safeArtUrl = safeExternalUrl(art.url)}
               <details id={`article-${art.id}`} tabindex="-1">
                 <summary>{art.title}</summary>
                 <small>
                   {art.publisher} · {formatEtTimestamp(art.published_at)} · {formatSentimentSummary(art.sentiment)}
                 </small>
                 <p>{art.summary}</p>
-                {#if art.url}
-                  <a href={art.url} target="_blank" rel="noopener noreferrer">Open publisher source ↗</a>
+                {#if safeArtUrl}
+                  <a href={safeArtUrl} target="_blank" rel="noopener noreferrer">Open publisher source ↗</a>
                 {/if}
               </details>
             {/each}

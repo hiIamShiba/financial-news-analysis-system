@@ -3,20 +3,20 @@
   "ticker": "JPM",
   "revisions": [
     {
-      "recorded_at": "2026-12-06T01:43:44.333431+07:00",
-      "bundle_id": "JPM-2026-12-03-8ec59bcf1446",
+      "recorded_at": "2026-12-06T02:25:51.497952+07:00",
+      "bundle_id": "JPM-2026-12-03-e5f6bf4c0b6a",
       "session_date": "2026-12-03",
       "sessions": []
     },
     {
-      "recorded_at": "2026-12-06T01:46:15.533351+07:00",
-      "bundle_id": "JPM-2026-12-04-5f5a0cbbd279",
+      "recorded_at": "2026-12-06T02:33:38.066346+07:00",
+      "bundle_id": "JPM-2026-12-04-05b09b8b1f35",
       "session_date": "2026-12-04",
       "sessions": [
         {
           "session_date": "2026-12-03",
-          "bundle_id": "JPM-2026-12-03-8ec59bcf1446",
-          "path": "bundles/JPM-2026-12-03-8ec59bcf1446.json"
+          "bundle_id": "JPM-2026-12-03-e5f6bf4c0b6a",
+          "path": "bundles/JPM-2026-12-03-e5f6bf4c0b6a.json"
         }
       ]
     }

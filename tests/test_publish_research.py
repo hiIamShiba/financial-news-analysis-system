@@ -218,6 +218,52 @@ class PublishResearchTests(unittest.TestCase):
             self.assertTrue(tel["alerts"]["daily_budget_breached"])
             self.assertTrue((shad_dir / "telemetry" / "pipeline_runs.jsonl").is_file())
 
+    def test_batch_circuit_breaker_on_groq_rate_limit_preserves_remaining_briefs(self):
+        import io
+        import urllib.error
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            http_calls = []
+
+            def rate_limited_http(*args, **kwargs):
+                http_calls.append(1)
+                raise urllib.error.HTTPError(
+                    url="https://api.groq.com/openai/v1/chat/completions",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={"Retry-After": "5"},
+                    fp=io.BytesIO(b"rate limit"),
+                )
+
+            with patch("src.app.assessment_pipeline._call_groq_http", side_effect=rate_limited_http):
+                with patch("src.app.assessment_pipeline.time.sleep", return_value=None):
+                    batch = publish_research.publish_batch(
+                        tickers=["AAPL", "MSFT"],
+                        session_dates=["2026-12-03"],
+                        publish_dir=pub_dir,
+                        shadow_dir=shad_dir,
+                        market_fn=_market_fn,
+                        snapshot=_snapshot_data(),
+                        collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                        api_key="test-key",
+                        llm_delay_seconds=0.0,
+                        sleep_fn=lambda _: None,
+                    )
+
+            # First ticker trips circuit breaker; second ticker skips Groq completely while still publishing brief.
+            self.assertEqual(len(http_calls), 3)  # 1 initial + 2 retries on first ticker only
+            self.assertEqual(len(batch["results"]), 2)
+            self.assertEqual(batch["results"][0]["llm_calls"], 1)
+            self.assertEqual(batch["results"][1]["llm_calls"], 0)
+            for res in batch["results"]:
+                pub = json.loads(Path(res["public_bundle_path"]).read_text(encoding="utf-8"))
+                self.assertEqual(pub["assessment_status"], "unavailable")
+                self.assertTrue(any(g["code"] == "provider_rate_limited" for g in pub["gaps"]))
+                self.assertEqual(pub["market"]["status"], "ok")
+
 
 if __name__ == "__main__":
     unittest.main()

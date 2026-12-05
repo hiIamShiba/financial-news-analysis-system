@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "bundle_id": "META-2026-12-03-77f560e790cb",
-  "ticker": "META",
+  "bundle_id": "JNJ-2026-12-03-383b6a155ac3",
+  "ticker": "JNJ",
   "session_date": "2026-12-03",
   "issued_at": "2026-12-04T08:17:00+07:00",
   "cutoff": "2026-12-04T08:17:00+07:00",
@@ -9,417 +9,485 @@
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
   "revisions": {
-    "market_revision": "fixture-2026-12-04",
-    "snapshot_revision": "05cd190972ca",
-    "input_revision_hash": "77f560e790cb"
+    "market_revision": "yfinance:2026-12-03",
+    "snapshot_revision": "4a30b792aa46",
+    "input_revision_hash": "383b6a155ac3"
   },
   "market": {
-    "ticker": "META",
+    "ticker": "JNJ",
     "session_date": "2026-12-03",
     "as_of": "2026-12-03T20:17:00-05:00",
     "status": "ok",
     "observations": [
       {
-        "id": "px:META:2026-10-26:close",
+        "id": "px:JNJ:2026-10-15:close",
+        "observed_at": "2026-10-15T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-15",
+        "close": 253.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-16:close",
+        "observed_at": "2026-10-16T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-16",
+        "close": 255.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 253.789993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 259.359985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 257.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 267.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 263.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-26:close",
         "observed_at": "2026-10-26T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-26",
-        "close": 582.7,
+        "close": 266.299988,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-10-27:close",
+        "id": "px:JNJ:2026-10-27:close",
         "observed_at": "2026-10-27T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-27",
-        "close": 583.63,
+        "close": 268.730011,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-10-28:close",
+        "id": "px:JNJ:2026-10-28:close",
         "observed_at": "2026-10-28T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-28",
-        "close": 584.56,
+        "close": 271.040009,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-10-29:close",
+        "id": "px:JNJ:2026-10-29:close",
         "observed_at": "2026-10-29T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-29",
-        "close": 585.49,
+        "close": 275.200012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-10-30:close",
+        "id": "px:JNJ:2026-10-30:close",
         "observed_at": "2026-10-30T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-30",
-        "close": 586.42,
+        "close": 273.200012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-02:close",
+        "id": "px:JNJ:2026-11-02:close",
         "observed_at": "2026-11-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-02",
-        "close": 587.35,
+        "close": 270.559998,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-03:close",
+        "id": "px:JNJ:2026-11-03:close",
         "observed_at": "2026-11-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-03",
-        "close": 588.28,
+        "close": 266.170013,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-04:close",
+        "id": "px:JNJ:2026-11-04:close",
         "observed_at": "2026-11-04T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-04",
-        "close": 581.16,
+        "close": 276.320007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-05:close",
+        "id": "px:JNJ:2026-11-05:close",
         "observed_at": "2026-11-05T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-05",
-        "close": 582.09,
+        "close": 272.320007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-06:close",
+        "id": "px:JNJ:2026-11-06:close",
         "observed_at": "2026-11-06T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-06",
-        "close": 583.02,
+        "close": 276.220001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-09:close",
+        "id": "px:JNJ:2026-11-09:close",
         "observed_at": "2026-11-09T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-09",
-        "close": 583.95,
+        "close": 282.109985,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-10:close",
+        "id": "px:JNJ:2026-11-10:close",
         "observed_at": "2026-11-10T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-10",
-        "close": 584.88,
+        "close": 280.779999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-11:close",
+        "id": "px:JNJ:2026-11-11:close",
         "observed_at": "2026-11-11T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-11",
-        "close": 585.81,
+        "close": 280.410004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-12:close",
+        "id": "px:JNJ:2026-11-12:close",
         "observed_at": "2026-11-12T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-12",
-        "close": 586.74,
+        "close": 283.519989,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-13:close",
+        "id": "px:JNJ:2026-11-13:close",
         "observed_at": "2026-11-13T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-13",
-        "close": 579.62,
+        "close": 285.75,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-16:close",
+        "id": "px:JNJ:2026-11-16:close",
         "observed_at": "2026-11-16T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-16",
-        "close": 580.55,
+        "close": 282.549988,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-17:close",
+        "id": "px:JNJ:2026-11-17:close",
         "observed_at": "2026-11-17T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-17",
-        "close": 581.48,
+        "close": 278.700012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-18:close",
+        "id": "px:JNJ:2026-11-18:close",
         "observed_at": "2026-11-18T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-18",
-        "close": 582.41,
+        "close": 272.700012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-19:close",
+        "id": "px:JNJ:2026-11-19:close",
         "observed_at": "2026-11-19T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-19",
-        "close": 583.34,
+        "close": 267.140015,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-20:close",
+        "id": "px:JNJ:2026-11-20:close",
         "observed_at": "2026-11-20T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-20",
-        "close": 584.27,
+        "close": 270.470001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-23:close",
+        "id": "px:JNJ:2026-11-23:close",
         "observed_at": "2026-11-23T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-23",
-        "close": 585.2,
+        "close": 270.049988,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-24:close",
+        "id": "px:JNJ:2026-11-24:close",
         "observed_at": "2026-11-24T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-24",
-        "close": 578.08,
+        "close": 276.459991,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-25:close",
+        "id": "px:JNJ:2026-11-25:close",
         "observed_at": "2026-11-25T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-25",
-        "close": 579.01,
+        "close": 273.940002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-27:close",
+        "id": "px:JNJ:2026-11-27:close",
         "observed_at": "2026-11-27T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-27",
-        "close": 579.94,
+        "close": 275.51001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-11-30:close",
+        "id": "px:JNJ:2026-11-30:close",
         "observed_at": "2026-11-30T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-30",
-        "close": 580.87,
+        "close": 270.959991,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-12-01:close",
+        "id": "px:JNJ:2026-12-01:close",
         "observed_at": "2026-12-01T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-01",
-        "close": 581.8,
+        "close": 265.809998,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-12-02:close",
+        "id": "px:JNJ:2026-12-02:close",
         "observed_at": "2026-12-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-02",
-        "close": 582.73,
+        "close": 267.529999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:META:2026-12-03:close",
+        "id": "px:JNJ:2026-12-03:close",
         "observed_at": "2026-12-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-03",
-        "close": 583.66,
+        "close": 264.380005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       }
     ],
     "returns": {
       "5": {
-        "pct": 0.803095,
-        "start_id": "px:META:2026-11-25:close",
-        "end_id": "px:META:2026-12-03:close"
+        "pct": -3.489814,
+        "start_id": "px:JNJ:2026-11-25:close",
+        "end_id": "px:JNJ:2026-12-03:close"
       },
       "20": {
-        "pct": 0.430174,
-        "start_id": "px:META:2026-11-04:close",
-        "end_id": "px:META:2026-12-03:close"
+        "pct": -4.321078,
+        "start_id": "px:JNJ:2026-11-04:close",
+        "end_id": "px:JNJ:2026-12-03:close"
       }
     },
     "gaps": [],
-    "revision": "fixture-2026-12-04"
+    "revision": "yfinance:2026-12-03"
   },
   "articles": [
     {
-      "id": "144333537",
-      "title": "Meta Announces Quarterly Cash Dividend",
-      "summary": "The Meta Platforms, Inc. (Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on December 22, 2026 to stockholders of record as of the close of business on December 14, 2026.",
+      "id": "144333199",
+      "title": "What Makes Johnson & Johnson (JNJ) One of the Top Dow Jones Stocks in 2026?",
+      "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now, and Johnson & Johnson (NYSE:JNJ) ranked 10th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February. The rally […]",
       "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=f79251c83142908bee3194cb7215bc8ff8127703cafe89518ed2f033dd831653",
-      "published_at": "2026-12-04T06:00:00+07:00",
+      "url": "https://finnhub.io/api/news?id=df4325935740c4ab60e33c08fdd67a26be7244f27d314c23dc10cccee59feae2",
+      "published_at": "2026-12-04T04:23:39+07:00",
       "first_observed_at": null,
       "availability_mode": "historical_reconstruction",
       "affected_tickers": [
-        "META"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "summary_match",
-        "method_version": "capped_news.v1",
-        "shared_article": false
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.743485,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article"
-      }
-    },
-    {
-      "id": "144333543",
-      "title": "Meta Platforms (META) Stock Sinks As Market Gains: Here's Why",
-      "summary": "In the closing of the recent trading day, Meta Platforms (META) stood at $627.51, denoting a -2.91% move from the preceding trading day.",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=b87da06afcc95c2ba06d79591879ad8333cb1d8d2788dd31214016385c4c422d",
-      "published_at": "2026-12-04T04:45:03+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "META"
+        "JNJ"
       ],
       "relevance": {
         "status": "explicit",
         "reason": "headline_match",
         "method_version": "capped_news.v1",
         "shared_article": false
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.432467,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article"
-      }
-    },
-    {
-      "id": "144332775",
-      "title": "Meta Platforms (META) Nears Multibillion Dollar AI Chip Leasing Deals",
-      "summary": "Meta Platforms (NasdaqGS:META) is close to signing multi billion dollar agreements to lease AI chip capacity from Crux AI and Google Cloud. The proposed deals would secure hundreds of megawatts of compute power dedicated to Meta's next generation AI workloads. Crux AI, a venture backed by Alphabet and Blackstone, would become a key infrastructure supplier alongside Google Cloud in these arrangements. The planned multi billion dollar AI chip leasing deals through Crux AI and Google Cloud only...",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=e3976149cf11da6d18b7e8a572037cfb560eeb599cd845ceee43cd2250feee17",
-      "published_at": "2026-12-04T02:07:56+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "GOOGL",
-        "META"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "headline_match",
-        "method_version": "capped_news.v1",
-        "shared_article": true
       },
       "sentiment": {
         "label": "Positive",
-        "score": 0.834196,
+        "score": 0.877433,
         "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article",
-        "company_implication": "Shared multi-company article (GOOGL, META); stored sentiment reflects whole-article text rather than isolated company impact."
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144333200",
+      "title": "How Many Shares of Johnson & Johnson, Gilead Sciences or Merck Pay $1,000 a Month in Dividends?",
+      "summary": "Key TakeawaysAt today’s prices, $1,000 a month in dividends takes about 3,410 shares of Merck ($486,800), 2,239 shares of Johnson & Johnson ($591,900) or 3,659 shares of Gilead Sciences ($628,600). Merck is the cheapest route by about $141,800, but its dividend takes the biggest share of free cash flow of the three, 66%.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=80a9e028be00b5f95785f0ba4f659f3b4254c795ac9798066c4db5103dc907e6",
+      "published_at": "2026-12-04T04:20:51+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.81332,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144332828",
+      "title": "Johnson & Johnson Moves Closer to New Cancer Treatment",
+      "summary": "A promising treatment moves another step closer to patients.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d5a810d598c4e39f476251e926159ceb8ba88936d44823244d336d9286b0bfd5",
+      "published_at": "2026-12-04T01:02:52+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.925358,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
       }
     }
   ],
   "events": [
     {
-      "id": "evt:META:2026-12-03:1",
-      "text": "Meta Announces Quarterly Cash Dividend",
+      "id": "evt:JNJ:2026-12-03:1",
+      "text": "What Makes Johnson & Johnson (JNJ) One of the Top Dow Jones Stocks in 2026?",
       "article_ids": [
-        "144333537"
+        "144333199"
       ],
-      "published_at": "2026-12-04T06:00:00+07:00",
+      "published_at": "2026-12-04T04:23:39+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JNJ:2026-12-03:2",
+      "text": "How Many Shares of Johnson & Johnson, Gilead Sciences or Merck Pay $1,000 a Month in Dividends?",
+      "article_ids": [
+        "144333200"
+      ],
+      "published_at": "2026-12-04T04:20:51+07:00",
       "is_update": true
     },
     {
-      "id": "evt:META:2026-12-03:2",
-      "text": "Meta Platforms (META) Stock Sinks As Market Gains: Here's Why",
+      "id": "evt:JNJ:2026-12-03:3",
+      "text": "Johnson & Johnson Moves Closer to New Cancer Treatment",
       "article_ids": [
-        "144333543"
+        "144332828"
       ],
-      "published_at": "2026-12-04T04:45:03+07:00",
-      "is_update": true
-    },
-    {
-      "id": "evt:META:2026-12-03:3",
-      "text": "Meta Platforms (META) Nears Multibillion Dollar AI Chip Leasing Deals",
-      "article_ids": [
-        "144332775"
-      ],
-      "published_at": "2026-12-04T02:07:56+07:00",
+      "published_at": "2026-12-04T01:02:52+07:00",
       "is_update": true
     }
   ],
@@ -431,8 +499,8 @@
       "reason": "No recorded collection run on or before cutoff."
     },
     {
-      "code": "model_outage",
-      "reason": "Assessment model provider is currently unavailable."
+      "code": "provider_rate_limited",
+      "reason": "Assessment provider rate limit reached; showing market data and cited news brief while quota resets."
     }
   ]
 }

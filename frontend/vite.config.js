@@ -17,9 +17,18 @@ const FORBIDDEN_SHADOW_KEYS = new Set([
   'estimated_cost_usd',
 ]);
 const CREDENTIAL_PATTERNS = [
-  /FINNHUB_API_KEY/,
-  /GROQ_API_KEY/,
+  /FINNHUB_API_KEY(?:_BACKUP|S)?/,
+  /GROQ_API_KEY(?:_BACKUP|S)?/,
+  /\bgsk_[A-Za-z0-9]{20,}/,
 ];
+
+const STATIC_SECURITY_HEADERS = {
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+};
 
 function readSecuritiesCatalog() {
   const catalogPath = path.join(REPO_ROOT, 'data', 'reference', 'securities.json');
@@ -152,6 +161,10 @@ function registerDashboardMiddleware(middlewares) {
         res.end(JSON.stringify({ error: 'Quote handler failed.', status: 'unavailable' }));
       }
       return;
+    }
+
+    for (const [header, value] of Object.entries(STATIC_SECURITY_HEADERS)) {
+      res.setHeader(header, value);
     }
 
     const assetKey = pathname.startsWith('/') ? pathname.slice(1) : pathname;

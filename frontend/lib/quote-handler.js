@@ -4,6 +4,14 @@
  */
 
 const SPECIAL_MARKET_CLOSURES = new Set(['2025-01-09']);
+const MAX_TICKER_INPUT_LENGTH = 64;
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+};
 
 const nyFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York',
@@ -42,10 +50,6 @@ export function formatNyTimestamp(epochMs) {
   const p = getNyParts(epochMs);
   const pad = n => String(n).padStart(2, '0');
   return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}${p.offset}`;
-}
-
-function isoDateUtc(year, month, day) {
-  return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
 }
 
 function observedHoliday(year, month, day) {
@@ -93,13 +97,13 @@ function goodFriday(year) {
 export function getUsMarketHolidays(year) {
   const holidays = new Set([
     observedHoliday(year, 1, 1),
-    nthWeekday(year, 1, 1, 3),   // MLK Day (Monday = 1)
-    nthWeekday(year, 2, 1, 3),   // Presidents' Day
+    nthWeekday(year, 1, 1, 3),
+    nthWeekday(year, 2, 1, 3),
     goodFriday(year),
-    lastWeekday(year, 5, 1),     // Memorial Day
+    lastWeekday(year, 5, 1),
     observedHoliday(year, 7, 4),
-    nthWeekday(year, 9, 1, 1),   // Labor Day
-    nthWeekday(year, 11, 4, 4),  // Thanksgiving (Thursday = 4)
+    nthWeekday(year, 9, 1, 1),
+    nthWeekday(year, 11, 4, 4),
     observedHoliday(year, 12, 25),
   ]);
   if (year >= 2022) holidays.add(observedHoliday(year, 6, 19));
@@ -153,7 +157,7 @@ export function buildSecurityLookup(catalog) {
 export function resolveSecurity(lookup, query) {
   if (typeof query !== 'string') return null;
   const trimmed = query.trim();
-  if (!trimmed) return null;
+  if (!trimmed || trimmed.length > MAX_TICKER_INPUT_LENGTH) return null;
   return lookup.byKey.get(trimmed.toLowerCase()) ?? lookup.byKey.get(normalizeSymbolToken(trimmed).toLowerCase()) ?? null;
 }
 
@@ -181,6 +185,7 @@ function jsonResponse(body, status = 200, extraHeaders = {}) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS,
       ...extraHeaders,
     },
   });
@@ -202,19 +207,97 @@ function unavailablePayload(ticker, currency, fetchedAt, session) {
   };
 }
 
+function resolveFinnhubKeys(env) {
+  const keys = [];
+  const listRaw = env?.FINNHUB_API_KEYS;
+  if (typeof listRaw === 'string' && listRaw.trim()) {
+    for (const part of listRaw.split(',')) {
+      const cleaned = part.trim();
+      if (cleaned && !keys.includes(cleaned)) keys.push(cleaned);
+    }
+  }
+  for (const name of ['FINNHUB_API_KEY', 'FINNHUB_API_KEY_BACKUP']) {
+    const val = typeof env?.[name] === 'string' ? env[name].trim() : '';
+    if (val && !keys.includes(val)) keys.push(val);
+  }
+  return keys;
+}
+
+function getClientIp(request) {
+  const cfIp = request.headers?.get?.('cf-connecting-ip');
+  if (cfIp && cfIp.trim()) return cfIp.trim();
+  const xff = request.headers?.get?.('x-forwarded-for');
+  if (xff && xff.trim()) return xff.split(',')[0].trim() || 'local';
+  return 'local';
+}
+
+function isOriginAllowed(request, url, env) {
+  const origin = request.headers?.get?.('origin');
+  if (!origin) return true;
+  if (origin === url.origin) return true;
+  const allowedRaw = env?.ALLOWED_ORIGINS;
+  if (typeof allowedRaw === 'string' && allowedRaw.trim()) {
+    const allowed = allowedRaw.split(',').map(v => v.trim()).filter(Boolean);
+    if (allowed.includes(origin)) return true;
+  }
+  return false;
+}
+
+function parseRetryAfterSeconds(headerValue, fallbackSec = 60) {
+  const num = Number(headerValue);
+  if (Number.isFinite(num) && num > 0) return Math.min(300, Math.ceil(num));
+  return fallbackSec;
+}
+
 export function createQuoteHandler({
   securities,
   fetchImpl = globalThis.fetch,
   cacheTtlMs = 300_000,
-  rateLimitMax = 60,
+  rateLimitMax = 30,
   rateLimitWindowMs = 60_000,
+  perIpRateLimitMax = 20,
+  perIpWindowMs = 60_000,
+  upstreamCooldownMs = 60_000,
   timeoutMs = 5_000,
   nowFn = () => Date.now(),
 } = {}) {
   const lookup = buildSecurityLookup(securities);
   const coveredTickers = lookup.list.map(entry => entry.ticker);
   const cache = new Map();
+  const inFlight = new Map();
+  const ipHistory = new Map();
   let fetchHistory = [];
+  let upstreamCooldownUntilMs = 0;
+  let lastCooldownSec = Math.max(1, Math.ceil(upstreamCooldownMs / 1000));
+
+  function rateLimitedResponse({ cached, canonical, currency, fetchedAt, session, retryAfterSec, notice }) {
+    if (cached) {
+      return jsonResponse(
+        {
+          ...cached.payload,
+          fetched_at: fetchedAt,
+          session,
+          status: 'stale',
+          rate_limited: true,
+          retry_after_seconds: retryAfterSec,
+          notice,
+        },
+        200,
+        { 'X-Quote-Cache': 'STALE', 'Retry-After': String(retryAfterSec) },
+      );
+    }
+    return jsonResponse(
+      {
+        ...unavailablePayload(canonical, currency, fetchedAt, session),
+        rate_limited: true,
+        retry_after_seconds: retryAfterSec,
+        error: 'Live quote rate limit reached.',
+        notice,
+      },
+      429,
+      { 'Retry-After': String(retryAfterSec) },
+    );
+  }
 
   return async function handleQuoteRequest(request, env = {}) {
     const method = (request.method || 'GET').toUpperCase();
@@ -223,12 +306,19 @@ export function createQuoteHandler({
     }
 
     const url = new URL(request.url, 'http://localhost');
+    if (!isOriginAllowed(request, url, env)) {
+      return jsonResponse(
+        { error: 'Cross-origin requests are not allowed.', status: 'unavailable' },
+        403,
+      );
+    }
+
     const rawTicker = url.searchParams.get('ticker');
     const security = resolveSecurity(lookup, rawTicker);
     if (!security) {
       return jsonResponse(
         {
-          error: rawTicker ? `Unsupported ticker "${rawTicker}".` : 'Missing required "ticker" query parameter.',
+          error: rawTicker ? 'Unsupported ticker.' : 'Missing required "ticker" query parameter.',
           covered_tickers: coveredTickers,
           status: 'unavailable',
         },
@@ -243,12 +333,33 @@ export function createQuoteHandler({
     const session = detectMarketSession(nowMs);
     const cached = cache.get(canonical);
 
+    const clientIp = getClientIp(request);
+    const prevIpHits = (ipHistory.get(clientIp) || []).filter(ts => nowMs - ts < perIpWindowMs);
+    if (prevIpHits.length >= perIpRateLimitMax) {
+      const retryAfterSec = Math.max(1, Math.ceil((perIpWindowMs - (nowMs - prevIpHits[0])) / 1000));
+      ipHistory.set(clientIp, prevIpHits);
+      return rateLimitedResponse({
+        cached,
+        canonical,
+        currency,
+        fetchedAt,
+        session,
+        retryAfterSec,
+        notice: 'Too many live quote requests from this connection. Please wait before refreshing; the saved session close and news brief remain available.',
+      });
+    }
+    prevIpHits.push(nowMs);
+    ipHistory.set(clientIp, prevIpHits);
+
     if (cached && cacheTtlMs > 0 && nowMs - cached.cachedAtMs < cacheTtlMs) {
-      return jsonResponse(cached.payload, 200, { 'X-Quote-Cache': 'HIT' });
+      return jsonResponse(cached.payload, 200, {
+        'X-Quote-Cache': 'HIT',
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=900',
+      });
     }
 
-    const apiKey = env?.FINNHUB_API_KEY;
-    if (!apiKey) {
+    const apiKeys = resolveFinnhubKeys(env);
+    if (apiKeys.length === 0) {
       if (cached) {
         return jsonResponse(
           { ...cached.payload, fetched_at: fetchedAt, session, status: 'stale' },
@@ -259,73 +370,139 @@ export function createQuoteHandler({
       return jsonResponse(unavailablePayload(canonical, currency, fetchedAt, session), 200, { 'X-Quote-Cache': 'BYPASS' });
     }
 
+    if (nowMs < upstreamCooldownUntilMs) {
+      const retryAfterSec = Math.max(1, Math.ceil((upstreamCooldownUntilMs - nowMs) / 1000));
+      return rateLimitedResponse({
+        cached,
+        canonical,
+        currency,
+        fetchedAt,
+        session,
+        retryAfterSec,
+        notice: `Live quote provider is temporarily rate-limited. Wait ~${retryAfterSec}s before refreshing; the saved session close and news brief remain available.`,
+      });
+    }
+
     fetchHistory = fetchHistory.filter(ts => nowMs - ts < rateLimitWindowMs);
     if (fetchHistory.length >= rateLimitMax) {
       const retryAfterSec = Math.max(1, Math.ceil((rateLimitWindowMs - (nowMs - fetchHistory[0])) / 1000));
-      const payload = cached
-        ? { ...cached.payload, fetched_at: fetchedAt, session, status: 'stale', error: 'Rate limit exceeded.' }
-        : { ...unavailablePayload(canonical, currency, fetchedAt, session), error: 'Rate limit exceeded.' };
-      return jsonResponse(payload, 429, { 'Retry-After': String(retryAfterSec) });
-    }
-    fetchHistory.push(nowMs);
-
-    const providerSymbol = security.provider_symbols?.finnhub || canonical;
-    const upstreamUrl = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(providerSymbol)}`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(new Error('Quote upstream timeout')), timeoutMs);
-
-    try {
-      const upstreamRes = await fetchImpl(upstreamUrl, {
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-          'X-Finnhub-Token': apiKey,
-        },
-        signal: controller.signal,
-      });
-      if (!upstreamRes.ok) {
-        throw new Error(`Quote upstream returned HTTP ${upstreamRes.status}`);
-      }
-      const raw = await upstreamRes.json();
-      const price = Number(raw?.c);
-      const previousClose = Number(raw?.pc);
-      const move = computeDailyMove(raw?.c, raw?.pc);
-      if (move.status !== 'ok' || !(price > 0)) {
-        return jsonResponse(unavailablePayload(canonical, currency, fetchedAt, session), 200);
-      }
-
-      const rawEpochSec = Number(raw?.t);
-      const observedAt = Number.isFinite(rawEpochSec) && rawEpochSec > 0
-        ? formatNyTimestamp(rawEpochSec * 1000)
-        : fetchedAt;
-      const delayMinutes = Number.isFinite(raw?.delay_minutes) ? Number(raw.delay_minutes) : null;
-
-      const payload = {
-        ticker: canonical,
-        price: Number(price.toFixed(6)),
-        previous_close: Number(previousClose.toFixed(6)),
-        change: move.change,
-        change_pct: move.change_pct,
+      return rateLimitedResponse({
+        cached,
+        canonical,
         currency,
-        observed_at: observedAt,
-        fetched_at: fetchedAt,
+        fetchedAt,
         session,
-        delay_minutes: delayMinutes,
-        status: 'ok',
-      };
-      cache.set(canonical, { cachedAtMs: nowMs, payload });
-      return jsonResponse(payload, 200, { 'X-Quote-Cache': 'MISS' });
-    } catch {
-      if (cached) {
-        return jsonResponse(
-          { ...cached.payload, fetched_at: fetchedAt, session, status: 'stale' },
-          200,
-          { 'X-Quote-Cache': 'STALE' },
-        );
-      }
-      return jsonResponse(unavailablePayload(canonical, currency, fetchedAt, session), 200, { 'X-Quote-Cache': 'ERROR' });
-    } finally {
-      clearTimeout(timer);
+        retryAfterSec,
+        notice: `Live quote quota budget reached. Wait ~${retryAfterSec}s before refreshing; the saved session close and news brief remain available.`,
+      });
     }
+
+    // Single-flight deduplication: share one upstream fetch across concurrent misses for the same ticker.
+    if (!inFlight.has(canonical)) {
+      fetchHistory.push(nowMs);
+      const providerSymbol = security.provider_symbols?.finnhub || canonical;
+      const upstreamUrl = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(providerSymbol)}`;
+
+      const promise = (async () => {
+        let sawUpstream429 = false;
+        let cooldownSec = lastCooldownSec;
+
+        for (const apiKey of apiKeys) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(new Error('Quote upstream timeout')), timeoutMs);
+          try {
+            const upstreamRes = await fetchImpl(upstreamUrl, {
+              method: 'GET',
+              headers: {
+                Accept: 'application/json',
+                'X-Finnhub-Token': apiKey,
+              },
+              signal: controller.signal,
+            });
+            if (upstreamRes.status === 429) {
+              sawUpstream429 = true;
+              cooldownSec = parseRetryAfterSeconds(upstreamRes.headers?.get?.('retry-after'), lastCooldownSec);
+              continue;
+            }
+            if (!upstreamRes.ok) {
+              throw new Error(`Quote upstream returned HTTP ${upstreamRes.status}`);
+            }
+            const raw = await upstreamRes.json();
+            const price = Number(raw?.c);
+            const previousClose = Number(raw?.pc);
+            const move = computeDailyMove(raw?.c, raw?.pc);
+            if (move.status !== 'ok' || !(price > 0)) {
+              return { kind: 'unavailable' };
+            }
+
+            const rawEpochSec = Number(raw?.t);
+            const observedAt = Number.isFinite(rawEpochSec) && rawEpochSec > 0
+              ? formatNyTimestamp(rawEpochSec * 1000)
+              : fetchedAt;
+            const delayMinutes = Number.isFinite(raw?.delay_minutes) ? Number(raw.delay_minutes) : null;
+
+            const payload = {
+              ticker: canonical,
+              price: Number(price.toFixed(6)),
+              previous_close: Number(previousClose.toFixed(6)),
+              change: move.change,
+              change_pct: move.change_pct,
+              currency,
+              observed_at: observedAt,
+              fetched_at: fetchedAt,
+              session,
+              delay_minutes: delayMinutes,
+              status: 'ok',
+            };
+            cache.set(canonical, { cachedAtMs: nowMs, payload });
+            return { kind: 'ok', payload };
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+
+        if (sawUpstream429) {
+          lastCooldownSec = cooldownSec;
+          upstreamCooldownUntilMs = nowFn() + cooldownSec * 1000;
+          return { kind: 'rate_limited', retryAfterSec: cooldownSec };
+        }
+        return { kind: 'error' };
+      })().catch(() => ({ kind: 'error' }))
+        .finally(() => {
+          inFlight.delete(canonical);
+        });
+
+      inFlight.set(canonical, promise);
+    }
+
+    const result = await inFlight.get(canonical);
+    if (result.kind === 'ok') {
+      return jsonResponse(result.payload, 200, {
+        'X-Quote-Cache': 'MISS',
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=900',
+      });
+    }
+    if (result.kind === 'rate_limited') {
+      return rateLimitedResponse({
+        cached,
+        canonical,
+        currency,
+        fetchedAt,
+        session,
+        retryAfterSec: result.retryAfterSec,
+        notice: `Live quote provider rate limit reached. Wait ~${result.retryAfterSec}s before refreshing; the saved session close and news brief remain available.`,
+      });
+    }
+    if (result.kind === 'unavailable') {
+      return jsonResponse(unavailablePayload(canonical, currency, fetchedAt, session), 200);
+    }
+    if (cached) {
+      return jsonResponse(
+        { ...cached.payload, fetched_at: fetchedAt, session, status: 'stale' },
+        200,
+        { 'X-Quote-Cache': 'STALE' },
+      );
+    }
+    return jsonResponse(unavailablePayload(canonical, currency, fetchedAt, session), 200, { 'X-Quote-Cache': 'ERROR' });
   };
 }

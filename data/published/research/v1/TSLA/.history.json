@@ -3,20 +3,20 @@
   "ticker": "TSLA",
   "revisions": [
     {
-      "recorded_at": "2026-12-06T01:43:40.708384+07:00",
-      "bundle_id": "TSLA-2026-12-03-853f9cc7d192",
+      "recorded_at": "2026-12-06T02:23:32.597590+07:00",
+      "bundle_id": "TSLA-2026-12-03-2f28f712ad65",
       "session_date": "2026-12-03",
       "sessions": []
     },
     {
-      "recorded_at": "2026-12-06T01:46:13.459829+07:00",
-      "bundle_id": "TSLA-2026-12-04-7f9b3ac0504d",
+      "recorded_at": "2026-12-06T02:31:36.841587+07:00",
+      "bundle_id": "TSLA-2026-12-04-c3451116eae5",
       "session_date": "2026-12-04",
       "sessions": [
         {
           "session_date": "2026-12-03",
-          "bundle_id": "TSLA-2026-12-03-853f9cc7d192",
-          "path": "bundles/TSLA-2026-12-03-853f9cc7d192.json"
+          "bundle_id": "TSLA-2026-12-03-2f28f712ad65",
+          "path": "bundles/TSLA-2026-12-03-2f28f712ad65.json"
         }
       ]
     }

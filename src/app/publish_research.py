@@ -254,6 +254,7 @@ def publish_ticker_session(
     api_key: str | None = None,
     allow_public_stance: bool = False,
     market_fixtures_dir: Path | str | None = None,
+    skip_llm_reason: str | None = None,
 ) -> dict:
     """Publish one immutable ticker/session bundle atomically with idempotency and lockfile guard."""
     canonical_ticker = ticker.strip().upper()
@@ -335,15 +336,42 @@ def publish_ticker_session(
                 "abstention_reasons": [g["code"] for g in existing_public.get("gaps", [])],
             }
 
-        shadow_result = generate_shadow_assessment(
-            bundle,
-            llm_client=llm_client,
-            model_id=model_id,
-            api_key=api_key,
-        )
+        if skip_llm_reason:
+            shadow_result = {
+                "status": "rate_limited",
+                "error": skip_llm_reason,
+                "valid": False,
+                "candidate": None,
+                "validated": None,
+                "validation_errors": ["provider_rate_limited"],
+                "provenance": {
+                    "model_provider": "groq",
+                    "model_id": model_id,
+                    "latency_ms": 0.0,
+                    "token_usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+                    "estimated_cost_usd": 0.0,
+                },
+            }
+        else:
+            shadow_result = generate_shadow_assessment(
+                bundle,
+                llm_client=llm_client,
+                model_id=model_id,
+                api_key=api_key,
+            )
         bundle["shadow"] = shadow_result
 
-        if shadow_result["status"] == "outage":
+        if shadow_result["status"] == "rate_limited":
+            bundle["gaps"].append({
+                "code": "provider_rate_limited",
+                "reason": (
+                    "Assessment provider rate limit reached; showing market data and cited news "
+                    "brief while quota resets."
+                ),
+            })
+            bundle["assessment_status"] = "unavailable"
+            bundle["assessment"] = None
+        elif shadow_result["status"] == "outage":
             bundle["gaps"].append({
                 "code": "model_outage",
                 "reason": "Assessment model provider is currently unavailable.",
@@ -394,6 +422,8 @@ def publish_ticker_session(
         if validated.get("stance") == "Insufficient evidence":
             abstention_reasons.extend(g["code"] for g in public_bundle.get("gaps", []))
             abstention_reasons.extend(shadow_result.get("validation_errors") or [])
+        elif shadow_result["status"] == "rate_limited":
+            abstention_reasons.append("provider_rate_limited")
         elif shadow_result["status"] == "outage":
             abstention_reasons.append("model_outage")
 
@@ -410,12 +440,13 @@ def publish_ticker_session(
             "shadow_stance": validated.get("stance"),
             "market_latency_ms": market_latency_ms,
             "market_error": market_error,
-            "llm_calls": 1,
+            "llm_calls": 0 if skip_llm_reason else 1,
             "llm_latency_ms": float(prov.get("latency_ms") or 0.0),
             "token_usage": prov.get("token_usage") or {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
             "estimated_cost_usd": float(prov.get("estimated_cost_usd") or 0.0),
             "valid_report": bool(shadow_result.get("valid")),
             "llm_outage": shadow_result["status"] == "outage",
+            "llm_rate_limited": shadow_result["status"] == "rate_limited",
             "abstention_reasons": sorted(set(abstention_reasons)),
         }
     finally:
@@ -533,6 +564,9 @@ def publish_batch(
     allow_public_stance: bool = False,
     daily_budget_usd: float = 5.0,
     market_fixtures_dir: Path | str | None = None,
+    llm_delay_seconds: float = 2.5,
+    market_delay_seconds: float = 0.3,
+    sleep_fn=time.sleep,
 ) -> dict:
     """Publish a batch of ticker/session bundles and record run telemetry."""
     target_tickers = tuple(t.strip().upper() for t in (tickers or _load_tracked_tickers()))
@@ -576,9 +610,22 @@ def publish_batch(
                 if v.get("revisions") or v.get("correction") or str(v.get("pubDate") or "")[:10] >= min_window_date
             }
 
+    llm_circuit_open_reason: str | None = None
+    first_live_llm_done = False
+
     for session_date_str in target_dates:
         for ticker in target_tickers:
             try:
+                if (
+                    first_live_llm_done
+                    and llm_circuit_open_reason is None
+                    and llm_client is None
+                    and llm_delay_seconds > 0
+                ):
+                    sleep_fn(llm_delay_seconds)
+                if market_provider == "yfinance" and market_fn is None and market_delay_seconds > 0 and results:
+                    sleep_fn(market_delay_seconds)
+
                 res = publish_ticker_session(
                     ticker,
                     session_date_str,
@@ -596,9 +643,16 @@ def publish_batch(
                     api_key=api_key,
                     allow_public_stance=allow_public_stance,
                     market_fixtures_dir=market_fixtures_dir,
+                    skip_llm_reason=llm_circuit_open_reason,
                 )
                 results.append(res)
                 covered_tickers.add(ticker)
+                if res.get("llm_calls") and not res.get("cache_hit"):
+                    first_live_llm_done = True
+                if res.get("llm_rate_limited") and llm_circuit_open_reason is None:
+                    llm_circuit_open_reason = (
+                        "Skipped after upstream assessment provider rate limit tripped batch circuit breaker."
+                    )
                 market_latencies.append(float(res.get("market_latency_ms") or 0.0))
                 if res.get("market_error"):
                     provider_failures.append({
@@ -607,7 +661,14 @@ def publish_batch(
                         "provider": "market",
                         "error": res["market_error"],
                     })
-                if res.get("llm_outage"):
+                if res.get("llm_rate_limited"):
+                    provider_failures.append({
+                        "ticker": ticker,
+                        "session_date": session_date_str,
+                        "provider": "groq",
+                        "error": "provider_rate_limited",
+                    })
+                elif res.get("llm_outage"):
                     provider_failures.append({
                         "ticker": ticker,
                         "session_date": session_date_str,
@@ -683,6 +744,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model-id", default=DEFAULT_GROQ_MODEL, help="Groq model ID.")
     parser.add_argument("--allow-public-stance", action="store_true", help="Publish validated stances publicly.")
     parser.add_argument("--daily-budget-usd", type=float, default=5.0, help="Daily LLM budget alert threshold.")
+    parser.add_argument("--llm-delay-seconds", type=float, default=2.5, help="Delay between live Groq calls.")
     args = parser.parse_args(argv)
 
     summary = publish_batch(
@@ -698,6 +760,7 @@ def main(argv: list[str] | None = None) -> int:
         model_id=args.model_id,
         allow_public_stance=args.allow_public_stance,
         daily_budget_usd=args.daily_budget_usd,
+        llm_delay_seconds=args.llm_delay_seconds,
     )
     print(json.dumps(summary["telemetry"], indent=2))
     return 0

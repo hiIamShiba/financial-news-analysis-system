@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "bundle_id": "MSFT-2026-12-03-9ef96e57c212",
-  "ticker": "MSFT",
+  "bundle_id": "AAPL-2026-12-03-d0892d94e20c",
+  "ticker": "AAPL",
   "session_date": "2026-12-03",
   "issued_at": "2026-12-04T08:17:00+07:00",
   "cutoff": "2026-12-04T08:17:00+07:00",
@@ -9,378 +9,394 @@
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
   "revisions": {
-    "market_revision": "fixture-2026-12-04",
-    "snapshot_revision": "312555818ed7",
-    "input_revision_hash": "9ef96e57c212"
+    "market_revision": "yfinance:2026-12-03",
+    "snapshot_revision": "533c92032c43",
+    "input_revision_hash": "d0892d94e20c"
   },
   "market": {
-    "ticker": "MSFT",
+    "ticker": "AAPL",
     "session_date": "2026-12-03",
     "as_of": "2026-12-03T20:17:00-05:00",
     "status": "ok",
     "observations": [
       {
-        "id": "px:MSFT:2026-10-26:close",
+        "id": "px:AAPL:2026-10-15:close",
+        "observed_at": "2026-10-15T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-15",
+        "close": 342.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-16:close",
+        "observed_at": "2026-10-16T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-16",
+        "close": 343.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 342.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 339.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 343.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 348.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 347.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-26:close",
         "observed_at": "2026-10-26T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-26",
-        "close": 422.7,
+        "close": 343.910004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-10-27:close",
+        "id": "px:AAPL:2026-10-27:close",
         "observed_at": "2026-10-27T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-27",
-        "close": 423.63,
+        "close": 347.100006,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-10-28:close",
+        "id": "px:AAPL:2026-10-28:close",
         "observed_at": "2026-10-28T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-28",
-        "close": 424.56,
+        "close": 343.829987,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-10-29:close",
+        "id": "px:AAPL:2026-10-29:close",
         "observed_at": "2026-10-29T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-29",
-        "close": 425.49,
+        "close": 348.910004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-10-30:close",
+        "id": "px:AAPL:2026-10-30:close",
         "observed_at": "2026-10-30T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-30",
-        "close": 426.42,
+        "close": 344.630005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-02:close",
+        "id": "px:AAPL:2026-11-02:close",
         "observed_at": "2026-11-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-02",
-        "close": 427.35,
+        "close": 338.320007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-03:close",
+        "id": "px:AAPL:2026-11-03:close",
         "observed_at": "2026-11-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-03",
-        "close": 428.28,
+        "close": 331.899994,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-04:close",
+        "id": "px:AAPL:2026-11-04:close",
         "observed_at": "2026-11-04T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-04",
-        "close": 421.16,
+        "close": 349.51001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-05:close",
+        "id": "px:AAPL:2026-11-05:close",
         "observed_at": "2026-11-05T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-05",
-        "close": 422.09,
+        "close": 344.170013,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-06:close",
+        "id": "px:AAPL:2026-11-06:close",
         "observed_at": "2026-11-06T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-06",
-        "close": 423.02,
+        "close": 342.369995,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-09:close",
+        "id": "px:AAPL:2026-11-09:close",
         "observed_at": "2026-11-09T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-09",
-        "close": 423.95,
+        "close": 350.690002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-10:close",
+        "id": "px:AAPL:2026-11-10:close",
         "observed_at": "2026-11-10T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-10",
-        "close": 424.88,
+        "close": 348.51001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-11:close",
+        "id": "px:AAPL:2026-11-11:close",
         "observed_at": "2026-11-11T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-11",
-        "close": 425.81,
+        "close": 355.630005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-12:close",
+        "id": "px:AAPL:2026-11-12:close",
         "observed_at": "2026-11-12T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-12",
-        "close": 426.74,
+        "close": 354.880005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-13:close",
+        "id": "px:AAPL:2026-11-13:close",
         "observed_at": "2026-11-13T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-13",
-        "close": 419.62,
+        "close": 356.269989,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-16:close",
+        "id": "px:AAPL:2026-11-16:close",
         "observed_at": "2026-11-16T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-16",
-        "close": 420.55,
+        "close": 352.779999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-17:close",
+        "id": "px:AAPL:2026-11-17:close",
         "observed_at": "2026-11-17T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-17",
-        "close": 421.48,
+        "close": 351.910004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-18:close",
+        "id": "px:AAPL:2026-11-18:close",
         "observed_at": "2026-11-18T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-18",
-        "close": 422.41,
+        "close": 352.450012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-19:close",
+        "id": "px:AAPL:2026-11-19:close",
         "observed_at": "2026-11-19T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-19",
-        "close": 423.34,
+        "close": 349.209991,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-20:close",
+        "id": "px:AAPL:2026-11-20:close",
         "observed_at": "2026-11-20T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-20",
-        "close": 424.27,
+        "close": 342.559998,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-23:close",
+        "id": "px:AAPL:2026-11-23:close",
         "observed_at": "2026-11-23T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-23",
-        "close": 425.2,
+        "close": 349.079987,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-24:close",
+        "id": "px:AAPL:2026-11-24:close",
         "observed_at": "2026-11-24T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-24",
-        "close": 418.08,
+        "close": 354.070007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-25:close",
+        "id": "px:AAPL:2026-11-25:close",
         "observed_at": "2026-11-25T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-25",
-        "close": 419.01,
+        "close": 355.579987,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-27:close",
+        "id": "px:AAPL:2026-11-27:close",
         "observed_at": "2026-11-27T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-27",
-        "close": 419.94,
+        "close": 358.540009,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-11-30:close",
+        "id": "px:AAPL:2026-11-30:close",
         "observed_at": "2026-11-30T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-30",
-        "close": 420.87,
+        "close": 354.0,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-12-01:close",
+        "id": "px:AAPL:2026-12-01:close",
         "observed_at": "2026-12-01T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-01",
-        "close": 421.8,
+        "close": 351.190002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-12-02:close",
+        "id": "px:AAPL:2026-12-02:close",
         "observed_at": "2026-12-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-02",
-        "close": 422.73,
+        "close": 350.950012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:MSFT:2026-12-03:close",
+        "id": "px:AAPL:2026-12-03:close",
         "observed_at": "2026-12-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-03",
-        "close": 423.66,
+        "close": 346.850006,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       }
     ],
     "returns": {
       "5": {
-        "pct": 1.109759,
-        "start_id": "px:MSFT:2026-11-25:close",
-        "end_id": "px:MSFT:2026-12-03:close"
+        "pct": -2.455138,
+        "start_id": "px:AAPL:2026-11-25:close",
+        "end_id": "px:AAPL:2026-12-03:close"
       },
       "20": {
-        "pct": 0.593599,
-        "start_id": "px:MSFT:2026-11-04:close",
-        "end_id": "px:MSFT:2026-12-03:close"
+        "pct": -0.761067,
+        "start_id": "px:AAPL:2026-11-04:close",
+        "end_id": "px:AAPL:2026-12-03:close"
       }
     },
     "gaps": [],
-    "revision": "fixture-2026-12-04"
+    "revision": "yfinance:2026-12-03"
   },
   "articles": [
     {
-      "id": "144333520",
-      "title": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
-      "summary": "SendTech introduces three free email deliverability tools to help businesses discover whether their emails are reaching prospects, identify hidden infrastructure issues and prepare their outbound sales strategies for 2027.DELRAY BEACH, FL / ACCESS Newswire / December 3, 2026 / As email providers like Google and Microsoft strengthen their spam filters and sender requirements, getting sales emails into prospects' inboxes is becoming increasingly challenging.",
+      "id": "144333105",
+      "title": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
+      "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now and Apple Inc. (NASDAQ:AAPL) ranked 6th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February. The rally since then […]",
       "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=ff8f55d9e57683c8071705845a4a6411992dd5ec55760b4d9c3e2f9a24dda0d5",
-      "published_at": "2026-12-04T06:12:00+07:00",
+      "url": "https://finnhub.io/api/news?id=8cf4b08d35d1543430f7ae9577a90e28e06e9527e1e9a3157b6cec2a51f57efc",
+      "published_at": "2026-12-04T04:31:49+07:00",
       "first_observed_at": null,
       "availability_mode": "historical_reconstruction",
       "affected_tickers": [
-        "MSFT",
-        "GOOGL"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "headline_match",
-        "method_version": "capped_news.v1",
-        "shared_article": true
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.741424,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article",
-        "company_implication": "Shared multi-company article (MSFT, GOOGL); stored sentiment reflects whole-article text rather than isolated company impact."
-      }
-    },
-    {
-      "id": "144333521",
-      "title": "Microsoft Just Dropped 10% in a Month. Is It Time to Sell, or Load Up?",
-      "summary": "Key TakeawaysMicrosoft stock is down 10% in a month after a record on Nov. 4, as the AI trade came apart and Salesforce and ServiceNow fell on the same worry about seat-based software.",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=a018d43eb4fb4f8c36918dc12b5de39c660a89a576841ebc90378f7d45ae709f",
-      "published_at": "2026-12-04T05:57:50+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "MSFT",
-        "AMZN"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "headline_match",
-        "method_version": "capped_news.v1",
-        "shared_article": true
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.473778,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article",
-        "company_implication": "Shared multi-company article (MSFT, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
-      }
-    },
-    {
-      "id": "144333522",
-      "title": "Microsoft (MSFT) Stock Sinks As Market Gains: What You Should Know",
-      "summary": "In the most recent trading session, Microsoft (MSFT) closed at $467.11, indicating a -1.98% shift from the previous trading day.",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=ec3f59c3eb31349c05127c8983565a27e17c241ab546a42a6740453af2db9398",
-      "published_at": "2026-12-04T04:45:03+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "MSFT"
+        "AAPL"
       ],
       "relevance": {
         "status": "explicit",
@@ -390,7 +406,60 @@
       },
       "sentiment": {
         "label": "Positive",
-        "score": 0.498451,
+        "score": 0.770348,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144333107",
+      "title": "Mark Cuban Once Picked Up Warren Buffett’s Dairy Queen Tab: ‘Nothing Was Better Than Eating Ice Cream and Talking About Everything’",
+      "summary": "Quick Read Warren Buffett’s daily routine reportedly includes Diet Coke and breakfast at McDonald’s, reflecting his famously consistent eating habits. His investment portfolio looks different: Berkshire Hathaway holds major stakes in companies including Apple, American Express, Coca-Cola and Alphabet. Have...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=00e93ab746a9962c07eb409b5ddf0036096e1cfe6892d3d7550e9914c91362fa",
+      "published_at": "2026-12-04T02:30:05+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "GOOGL",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.838916,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, GOOGL, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144332737",
+      "title": "Apple's HomeView Could Lift Shrinking Wearables, Evercore Says",
+      "summary": "Wearables sales fell 8% last quarter to $8.3 billion",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=02a26e6f08497eaf85057e9872b174eb7da7466e79670fa2e04f73ceae399521",
+      "published_at": "2026-12-04T00:59:34+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.793166,
         "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
         "scope": "whole_article"
       }
@@ -398,43 +467,39 @@
   ],
   "events": [
     {
-      "id": "evt:MSFT:2026-12-03:1",
-      "text": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
+      "id": "evt:AAPL:2026-12-03:1",
+      "text": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
       "article_ids": [
-        "144333520"
+        "144333105"
       ],
-      "published_at": "2026-12-04T06:12:00+07:00",
+      "published_at": "2026-12-04T04:31:49+07:00",
       "is_update": true
     },
     {
-      "id": "evt:MSFT:2026-12-03:2",
-      "text": "Microsoft Just Dropped 10% in a Month. Is It Time to Sell, or Load Up?",
+      "id": "evt:AAPL:2026-12-03:2",
+      "text": "Mark Cuban Once Picked Up Warren Buffett’s Dairy Queen Tab: ‘Nothing Was Better Than Eating Ice Cream and Talking About Everything’",
       "article_ids": [
-        "144333521"
+        "144333107"
       ],
-      "published_at": "2026-12-04T05:57:50+07:00",
+      "published_at": "2026-12-04T02:30:05+07:00",
       "is_update": true
     },
     {
-      "id": "evt:MSFT:2026-12-03:3",
-      "text": "Microsoft (MSFT) Stock Sinks As Market Gains: What You Should Know",
+      "id": "evt:AAPL:2026-12-03:3",
+      "text": "Apple's HomeView Could Lift Shrinking Wearables, Evercore Says",
       "article_ids": [
-        "144333522"
+        "144332737"
       ],
-      "published_at": "2026-12-04T04:45:03+07:00",
+      "published_at": "2026-12-04T00:59:34+07:00",
       "is_update": true
     }
   ],
   "assessment": null,
-  "assessment_status": "unavailable",
+  "assessment_status": "withheld",
   "gaps": [
     {
       "code": "stale_collection",
       "reason": "No recorded collection run on or before cutoff."
-    },
-    {
-      "code": "model_outage",
-      "reason": "Assessment model provider is currently unavailable."
     }
   ]
 }

@@ -3,20 +3,20 @@
   "ticker": "AMZN",
   "revisions": [
     {
-      "recorded_at": "2026-12-06T01:43:19.736845+07:00",
-      "bundle_id": "AMZN-2026-12-03-08a6d0c94234",
+      "recorded_at": "2026-12-06T02:22:03.219144+07:00",
+      "bundle_id": "AMZN-2026-12-03-1ea0f5a75029",
       "session_date": "2026-12-03",
       "sessions": []
     },
     {
-      "recorded_at": "2026-12-06T01:45:57.428982+07:00",
-      "bundle_id": "AMZN-2026-12-04-769f639aad72",
+      "recorded_at": "2026-12-06T02:29:56.385182+07:00",
+      "bundle_id": "AMZN-2026-12-04-14a015a41e8f",
       "session_date": "2026-12-04",
       "sessions": [
         {
           "session_date": "2026-12-03",
-          "bundle_id": "AMZN-2026-12-03-08a6d0c94234",
-          "path": "bundles/AMZN-2026-12-03-08a6d0c94234.json"
+          "bundle_id": "AMZN-2026-12-03-1ea0f5a75029",
+          "path": "bundles/AMZN-2026-12-03-1ea0f5a75029.json"
         }
       ]
     }

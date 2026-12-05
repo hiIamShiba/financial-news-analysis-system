@@ -51,22 +51,18 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: replay-dist
-          path: dist
-      - name: Download Pages Functions if present
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: pages-functions
-          path: functions
-      - name: Deploy tested assets to Cloudflare Pages
+          path: frontend/dist
+      - name: Deploy tested assets and Pages Functions to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4.170.0'
+          workingDirectory: frontend
           command: pages deploy dist --project-name financial-news-replay --branch main --commit-hash ${{ github.sha }}
       - name: Verify production files
         shell: bash
@@ -76,13 +72,16 @@ jobs:
           for attempt in {1..12}; do
             verified=true
             while IFS= read -r -d '' file; do
-              path=${file#dist/}
-              if [[ "$path" == index.html ]]; then path=""; fi
+              path=${file#frontend/dist/}
+              case "$path" in
+                _headers|_redirects|_routes.json) continue ;;
+                index.html) path="" ;;
+              esac
               if ! curl --fail --silent --show-error --max-time 15 "$base/$path?revision=$GITHUB_SHA" | cmp --silent "$file" -; then
                 verified=false
                 break
               fi
-            done < <(find dist -type f -print0)
+            done < <(find frontend/dist -type f -print0)
             if [[ "$verified" == true ]]; then exit 0; fi
             sleep 5
           done

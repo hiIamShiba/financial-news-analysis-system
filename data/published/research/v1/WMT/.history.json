@@ -3,20 +3,20 @@
   "ticker": "WMT",
   "revisions": [
     {
-      "recorded_at": "2026-12-06T01:43:45.968152+07:00",
-      "bundle_id": "WMT-2026-12-03-fd0cfbb98bf0",
+      "recorded_at": "2026-12-06T02:25:53.976051+07:00",
+      "bundle_id": "WMT-2026-12-03-978257c34ecf",
       "session_date": "2026-12-03",
       "sessions": []
     },
     {
-      "recorded_at": "2026-12-06T01:46:16.238942+07:00",
-      "bundle_id": "WMT-2026-12-04-486f516a336d",
+      "recorded_at": "2026-12-06T02:33:39.241188+07:00",
+      "bundle_id": "WMT-2026-12-04-b033f654107b",
       "session_date": "2026-12-04",
       "sessions": [
         {
           "session_date": "2026-12-03",
-          "bundle_id": "WMT-2026-12-03-fd0cfbb98bf0",
-          "path": "bundles/WMT-2026-12-03-fd0cfbb98bf0.json"
+          "bundle_id": "WMT-2026-12-03-978257c34ecf",
+          "path": "bundles/WMT-2026-12-03-978257c34ecf.json"
         }
       ]
     }

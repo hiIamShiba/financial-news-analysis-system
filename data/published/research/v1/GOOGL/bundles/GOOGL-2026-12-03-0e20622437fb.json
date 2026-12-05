@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "bundle_id": "PG-2026-12-03-87d69a806c5a",
-  "ticker": "PG",
+  "bundle_id": "GOOGL-2026-12-03-0e20622437fb",
+  "ticker": "GOOGL",
   "session_date": "2026-12-03",
   "issued_at": "2026-12-04T08:17:00+07:00",
   "cutoff": "2026-12-04T08:17:00+07:00",
@@ -9,324 +9,448 @@
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
   "revisions": {
-    "market_revision": "fixture-2026-12-04",
-    "snapshot_revision": "a766675c94d1",
-    "input_revision_hash": "87d69a806c5a"
+    "market_revision": "yfinance:2026-12-03",
+    "snapshot_revision": "3ba104ac9bce",
+    "input_revision_hash": "0e20622437fb"
   },
   "market": {
-    "ticker": "PG",
+    "ticker": "GOOGL",
     "session_date": "2026-12-03",
     "as_of": "2026-12-03T20:17:00-05:00",
     "status": "ok",
     "observations": [
       {
-        "id": "px:PG:2026-10-26:close",
+        "id": "px:GOOGL:2026-10-15:close",
+        "observed_at": "2026-10-15T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-15",
+        "close": 349.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-16:close",
+        "observed_at": "2026-10-16T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-16",
+        "close": 340.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 344.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 340.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 334.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 324.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 320.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-26:close",
         "observed_at": "2026-10-26T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-26",
-        "close": 168.7,
+        "close": 316.799988,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-10-27:close",
+        "id": "px:GOOGL:2026-10-27:close",
         "observed_at": "2026-10-27T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-27",
-        "close": 170.2,
+        "close": 320.579987,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-10-28:close",
+        "id": "px:GOOGL:2026-10-28:close",
         "observed_at": "2026-10-28T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-28",
-        "close": 171.7,
+        "close": 324.890015,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-10-29:close",
+        "id": "px:GOOGL:2026-10-29:close",
         "observed_at": "2026-10-29T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-29",
-        "close": 173.2,
+        "close": 283.820007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-10-30:close",
+        "id": "px:GOOGL:2026-10-30:close",
         "observed_at": "2026-10-30T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-30",
-        "close": 174.7,
+        "close": 279.839996,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-02:close",
+        "id": "px:GOOGL:2026-11-02:close",
         "observed_at": "2026-11-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-02",
-        "close": 176.2,
+        "close": 278.98999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-03:close",
+        "id": "px:GOOGL:2026-11-03:close",
         "observed_at": "2026-11-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-03",
-        "close": 177.7,
+        "close": 280.029999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-04:close",
+        "id": "px:GOOGL:2026-11-04:close",
         "observed_at": "2026-11-04T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-04",
-        "close": 171.15,
+        "close": 288.929993,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-05:close",
+        "id": "px:GOOGL:2026-11-05:close",
         "observed_at": "2026-11-05T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-05",
-        "close": 172.65,
+        "close": 282.570007,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-06:close",
+        "id": "px:GOOGL:2026-11-06:close",
         "observed_at": "2026-11-06T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-06",
-        "close": 174.15,
+        "close": 284.779999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-09:close",
+        "id": "px:GOOGL:2026-11-09:close",
         "observed_at": "2026-11-09T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-09",
-        "close": 175.65,
+        "close": 288.149994,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-10:close",
+        "id": "px:GOOGL:2026-11-10:close",
         "observed_at": "2026-11-10T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-10",
-        "close": 177.15,
+        "close": 287.380005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-11:close",
+        "id": "px:GOOGL:2026-11-11:close",
         "observed_at": "2026-11-11T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-11",
-        "close": 178.65,
+        "close": 293.450012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-12:close",
+        "id": "px:GOOGL:2026-11-12:close",
         "observed_at": "2026-11-12T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-12",
-        "close": 180.15,
+        "close": 298.700012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-13:close",
+        "id": "px:GOOGL:2026-11-13:close",
         "observed_at": "2026-11-13T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-13",
-        "close": 173.6,
+        "close": 295.769989,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-16:close",
+        "id": "px:GOOGL:2026-11-16:close",
         "observed_at": "2026-11-16T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-16",
-        "close": 175.1,
+        "close": 283.720001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-17:close",
+        "id": "px:GOOGL:2026-11-17:close",
         "observed_at": "2026-11-17T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-17",
-        "close": 176.6,
+        "close": 280.200012,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-18:close",
+        "id": "px:GOOGL:2026-11-18:close",
         "observed_at": "2026-11-18T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-18",
-        "close": 178.1,
+        "close": 282.440002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-19:close",
+        "id": "px:GOOGL:2026-11-19:close",
         "observed_at": "2026-11-19T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-19",
-        "close": 179.6,
+        "close": 272.660004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-20:close",
+        "id": "px:GOOGL:2026-11-20:close",
         "observed_at": "2026-11-20T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-20",
-        "close": 181.1,
+        "close": 265.290009,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-23:close",
+        "id": "px:GOOGL:2026-11-23:close",
         "observed_at": "2026-11-23T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-23",
-        "close": 182.6,
+        "close": 282.100006,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-24:close",
+        "id": "px:GOOGL:2026-11-24:close",
         "observed_at": "2026-11-24T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-24",
-        "close": 176.05,
+        "close": 279.049988,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-25:close",
+        "id": "px:GOOGL:2026-11-25:close",
         "observed_at": "2026-11-25T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-25",
-        "close": 177.55,
+        "close": 273.100006,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-27:close",
+        "id": "px:GOOGL:2026-11-27:close",
         "observed_at": "2026-11-27T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-27",
-        "close": 179.05,
+        "close": 274.959991,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-11-30:close",
+        "id": "px:GOOGL:2026-11-30:close",
         "observed_at": "2026-11-30T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-30",
-        "close": 180.55,
+        "close": 295.160004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-12-01:close",
+        "id": "px:GOOGL:2026-12-01:close",
         "observed_at": "2026-12-01T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-01",
-        "close": 182.05,
+        "close": 299.980011,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-12-02:close",
+        "id": "px:GOOGL:2026-12-02:close",
         "observed_at": "2026-12-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-02",
-        "close": 183.55,
+        "close": 291.630005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:PG:2026-12-03:close",
+        "id": "px:GOOGL:2026-12-03:close",
         "observed_at": "2026-12-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-03",
-        "close": 185.05,
+        "close": 291.709991,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       }
     ],
     "returns": {
       "5": {
-        "pct": 4.224162,
-        "start_id": "px:PG:2026-11-25:close",
-        "end_id": "px:PG:2026-12-03:close"
+        "pct": 6.814348,
+        "start_id": "px:GOOGL:2026-11-25:close",
+        "end_id": "px:GOOGL:2026-12-03:close"
       },
       "20": {
-        "pct": 8.121531,
-        "start_id": "px:PG:2026-11-04:close",
-        "end_id": "px:PG:2026-12-03:close"
+        "pct": 0.96217,
+        "start_id": "px:GOOGL:2026-11-04:close",
+        "end_id": "px:GOOGL:2026-12-03:close"
       }
     },
     "gaps": [],
-    "revision": "fixture-2026-12-04"
+    "revision": "yfinance:2026-12-03"
   },
   "articles": [
     {
-      "id": "144333587",
-      "title": "Terry Smith Is Cutting Big Tech. Why Is He Still Betting on Procter and Gamble (PG)?",
-      "summary": "We just published Terry Smith Is Fleeing Big Tech—and Betting on These 10 Stocks, and The Procter & Gamble Company (NYSE:PG) ranked 10th on this list. At the Fundsmith shareholder meeting in February 2026, he described the approach in three steps: “Only invest in good companies, try not to overpay, try and do nothing.” The […]",
+      "id": "144336068",
+      "title": "Twitch names former Google exec, Discord Chair Gilltett as CEO",
+      "summary": "Investing.com-- Live streaming platform Twitch said on Thursday it has named Stephen Gillett– a former Google executive who is currently chairman at Discord, as its new CEO.",
       "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=73f1c4e0f60e0252ece5fbbe2bb363442aecca0033a7cac4ae75e6f50e0a5576",
-      "published_at": "2026-12-04T06:12:02+07:00",
+      "url": "https://finnhub.io/api/news?id=7f43423d347d4bc0c888286b219f121803a0e5574c2f63c8fe8a371c8d73b792",
+      "published_at": "2026-12-04T07:27:30+07:00",
       "first_observed_at": null,
       "availability_mode": "historical_reconstruction",
       "affected_tickers": [
-        "PG"
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.953008,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144333520",
+      "title": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
+      "summary": "SendTech introduces three free email deliverability tools to help businesses discover whether their emails are reaching prospects, identify hidden infrastructure issues and prepare their outbound sales strategies for 2027.DELRAY BEACH, FL / ACCESS Newswire / December 3, 2026 / As email providers like Google and Microsoft strengthen their spam filters and sender requirements, getting sales emails into prospects' inboxes is becoming increasingly challenging.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=ff8f55d9e57683c8071705845a4a6411992dd5ec55760b4d9c3e2f9a24dda0d5",
+      "published_at": "2026-12-04T06:12:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.741424,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144333528",
+      "title": "Google-recognized token rallies amid crypto's quantum crash",
+      "summary": "Quantum fears are reshaping the crypto leaderboard.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=22b14ef1b43ba2768d7568e36f1f344dd6c2aba2396a6a8ba24ddee9f6a53af0",
+      "published_at": "2026-12-04T06:04:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL"
       ],
       "relevance": {
         "status": "explicit",
@@ -335,58 +459,8 @@
         "shared_article": false
       },
       "sentiment": {
-        "label": "Neutral",
-        "score": 0.925656,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article"
-      }
-    },
-    {
-      "id": "144364813",
-      "title": "Santa rally ahead? A top quant’s 3 stocks to buy now",
-      "summary": "Stocks are kicking off December in the green, but is this bounce sustainable? Mackenzie Investments’ Head of Global Quantitative Equity, Arup Datta, joins Caroline Woods to reveal why he’s betting on a year-end Santa rally and why he still sees upside heading into 2027. He also breaks down the 3 specific stocks his quantitative models are flagging right now across energy, staples, and tech: PBF Energy (PBF), Procter & Gamble (PG), and Hewlett Packard Enterprise (HPE).",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=cbbb3596e1e42b47704ca077d4b84f34633bf6e849bdc9d222caa60324c8b0fc",
-      "published_at": "2026-12-04T04:20:59+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "PG"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "summary_match",
-        "method_version": "capped_news.v1",
-        "shared_article": false
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.84681,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article"
-      }
-    },
-    {
-      "id": "144300351",
-      "title": "Procter & Gamble Sees Share Gains, but CFO Warns Against Reading Too Much Into U.S. Sales",
-      "summary": "Procter & Gamble (NYSE:PG) is seeing early signs that its restructuring and targeted product interventions are helping stabilize market share, but its chief financial officer cautioned against extrapolating recent strong U.S. sales data. At a Morgan Stanley conference, CFO Andre Schulten said t",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=43806d69eb6a50334a86ec42a82efcae485d0f5664c833b88a059777e4681cc0",
-      "published_at": "2026-12-03T00:13:30+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "PG"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "headline_match",
-        "method_version": "capped_news.v1",
-        "shared_article": false
-      },
-      "sentiment": {
-        "label": "Positive",
-        "score": 0.761363,
+        "label": "Negative",
+        "score": 0.502645,
         "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
         "scope": "whole_article"
       }
@@ -394,43 +468,39 @@
   ],
   "events": [
     {
-      "id": "evt:PG:2026-12-03:1",
-      "text": "Terry Smith Is Cutting Big Tech. Why Is He Still Betting on Procter and Gamble (PG)?",
+      "id": "evt:GOOGL:2026-12-03:1",
+      "text": "Twitch names former Google exec, Discord Chair Gilltett as CEO",
       "article_ids": [
-        "144333587"
+        "144336068"
       ],
-      "published_at": "2026-12-04T06:12:02+07:00",
+      "published_at": "2026-12-04T07:27:30+07:00",
       "is_update": true
     },
     {
-      "id": "evt:PG:2026-12-03:2",
-      "text": "Santa rally ahead? A top quant’s 3 stocks to buy now",
+      "id": "evt:GOOGL:2026-12-03:2",
+      "text": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
       "article_ids": [
-        "144364813"
+        "144333520"
       ],
-      "published_at": "2026-12-04T04:20:59+07:00",
+      "published_at": "2026-12-04T06:12:00+07:00",
       "is_update": true
     },
     {
-      "id": "evt:PG:2026-12-03:3",
-      "text": "Procter & Gamble Sees Share Gains, but CFO Warns Against Reading Too Much Into U.S. Sales",
+      "id": "evt:GOOGL:2026-12-03:3",
+      "text": "Google-recognized token rallies amid crypto's quantum crash",
       "article_ids": [
-        "144300351"
+        "144333528"
       ],
-      "published_at": "2026-12-03T00:13:30+07:00",
+      "published_at": "2026-12-04T06:04:00+07:00",
       "is_update": true
     }
   ],
   "assessment": null,
-  "assessment_status": "unavailable",
+  "assessment_status": "withheld",
   "gaps": [
     {
       "code": "stale_collection",
       "reason": "No recorded collection run on or before cutoff."
-    },
-    {
-      "code": "model_outage",
-      "reason": "Assessment model provider is currently unavailable."
     }
   ]
 }

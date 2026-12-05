@@ -30,6 +30,9 @@ test('quote endpoint computes 100 -> 102.50 before rounding, plus down and flat 
       { FINNHUB_API_KEY: 'secret-token-never-echoed' },
     );
     assert.equal(res.status, 200);
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(res.headers.get('x-frame-options'), 'DENY');
+    assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
     const body = await res.json();
     assert.deepEqual(Object.keys(body).sort(), [
       'change', 'change_pct', 'currency', 'delay_minutes', 'fetched_at',
@@ -46,7 +49,7 @@ test('quote endpoint computes 100 -> 102.50 before rounding, plus down and flat 
   }
 });
 
-test('quote endpoint rejects unknown tickers with 400 and normalizes aliases without credential leakage', async () => {
+test('quote endpoint rejects unknown/oversized tickers with 400 without reflection and normalizes aliases', async () => {
   const seenUrls = [];
   const seenHeaders = [];
   const handler = createQuoteHandler({
@@ -59,18 +62,27 @@ test('quote endpoint rejects unknown tickers with 400 and normalizes aliases wit
     },
   });
 
+  const xssAttempt = '<script>alert(1)</script>';
   const badRes = await handler(
-    new Request('http://localhost/api/quote?ticker=UNKNOWN'),
+    new Request(`http://localhost/api/quote?ticker=${encodeURIComponent(xssAttempt)}`),
     { FINNHUB_API_KEY: 'top-secret-key' },
   );
   assert.equal(badRes.status, 400);
   const badBody = await badRes.json();
   assert.equal(badBody.status, 'unavailable');
   assert.equal(badBody.covered_tickers.length, 15);
+  assert.ok(!JSON.stringify(badBody).includes('script'));
   assert.ok(!JSON.stringify(badBody).includes('top-secret-key'));
 
+  const oversized = 'A'.repeat(200);
+  const bigRes = await handler(
+    new Request(`http://localhost/api/quote?ticker=${oversized}`),
+    { FINNHUB_API_KEY: 'top-secret-key' },
+  );
+  assert.equal(bigRes.status, 400);
+
   const aliasRes = await handler(
-    new Request('http://localhost/api/quote?ticker=BRK.B'),
+    new Request('http://localhost/api/quote?ticker=BRK.B&cb=ignore-me'),
     { FINNHUB_API_KEY: 'top-secret-key' },
   );
   assert.equal(aliasRes.status, 200);
@@ -81,13 +93,132 @@ test('quote endpoint rejects unknown tickers with 400 and normalizes aliases wit
   assert.ok(!seenUrls[0].includes('top-secret-key'));
   assert.equal(seenHeaders[0]['X-Finnhub-Token'], 'top-secret-key');
 
-  // Subsequent BRK-B hits the same normalized cache without calling upstream again.
+  // Subsequent BRK-B with cache-busting param hits the same normalized cache without calling upstream again.
   const cachedRes = await handler(
-    new Request('http://localhost/api/quote?ticker=BRK-B'),
+    new Request('http://localhost/api/quote?ticker=BRK-B&cb=99999'),
     { FINNHUB_API_KEY: 'top-secret-key' },
   );
   assert.equal(cachedRes.status, 200);
+  assert.equal(cachedRes.headers.get('x-quote-cache'), 'HIT');
   assert.equal(seenUrls.length, 1);
+});
+
+test('quote endpoint blocks cross-origin abuse with 403 and enforces per-IP limits & single-flight dedup', async () => {
+  let upstreamCalls = 0;
+  let releaseUpstream;
+  const gate = new Promise(resolve => { releaseUpstream = resolve; });
+
+  const handler = createQuoteHandler({
+    securities,
+    nowFn: () => REGULAR_MS,
+    perIpRateLimitMax: 5,
+    fetchImpl: async () => {
+      upstreamCalls++;
+      await gate;
+      return new Response(JSON.stringify({ c: 150, pc: 148, t: Math.floor(REGULAR_MS / 1000) }), { status: 200 });
+    },
+  });
+
+  // Cross-origin request rejected
+  const crossRes = await handler(
+    new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+      headers: { Origin: 'https://evil.attacker' },
+    }),
+    { FINNHUB_API_KEY: 'k' },
+  );
+  assert.equal(crossRes.status, 403);
+  assert.equal(crossRes.headers.get('access-control-allow-origin'), null);
+
+  // 4 concurrent same-origin misses from different IPs share 1 upstream call
+  const pList = [1, 2, 3, 4].map(i =>
+    handler(
+      new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+        headers: { Origin: 'https://example.pages.dev', 'CF-Connecting-IP': `198.51.100.${i}` },
+      }),
+      { FINNHUB_API_KEY: 'k' },
+    ),
+  );
+  releaseUpstream();
+  const responses = await Promise.all(pList);
+  assert.equal(upstreamCalls, 1);
+  for (const res of responses) {
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).price, 150);
+  }
+
+  // Per-IP limiter blocks burst from a single IP (perIpRateLimitMax=5)
+  for (let i = 0; i < 5; i++) {
+    const r = await handler(
+      new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+        headers: { 'CF-Connecting-IP': '203.0.113.9' },
+      }),
+      { FINNHUB_API_KEY: 'k' },
+    );
+    assert.equal(r.status, 200);
+  }
+  const blocked = await handler(
+    new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+      headers: { 'CF-Connecting-IP': '203.0.113.9' },
+    }),
+    { FINNHUB_API_KEY: 'k' },
+  );
+  assert.equal(blocked.status, 200);
+  const blockedBody = await blocked.json();
+  assert.equal(blockedBody.status, 'stale');
+  assert.equal(blockedBody.rate_limited, true);
+  assert.match(blockedBody.notice, /Too many live quote requests/);
+});
+
+test('quote endpoint rotates backup keys on 429 and enters cooldown when all keys are rate-limited', async () => {
+  let now = REGULAR_MS;
+  const seenKeys = [];
+  let force429 = false;
+
+  const handler = createQuoteHandler({
+    securities,
+    nowFn: () => now,
+    cacheTtlMs: 300_000,
+    fetchImpl: async (_url, init) => {
+      const key = init.headers['X-Finnhub-Token'];
+      seenKeys.push(key);
+      if (key === 'primary-key' || force429) {
+        return new Response('rate limit', { status: 429, headers: { 'Retry-After': '45' } });
+      }
+      return new Response(JSON.stringify({ c: 210, pc: 200, t: Math.floor(now / 1000) }), { status: 200 });
+    },
+  });
+
+  // Primary 429 automatically rotates to backup key
+  const okRes = await handler(
+    new Request('http://localhost/api/quote?ticker=AAPL'),
+    { FINNHUB_API_KEY: 'primary-key', FINNHUB_API_KEY_BACKUP: 'backup-key' },
+  );
+  assert.equal(okRes.status, 200);
+  assert.deepEqual(seenKeys, ['primary-key', 'backup-key']);
+  const okBody = await okRes.json();
+  assert.equal(okBody.price, 210);
+
+  // When all keys return 429 on MSFT (uncached), return 429 with Retry-After and friendly notice
+  force429 = true;
+  const msft429 = await handler(
+    new Request('http://localhost/api/quote?ticker=MSFT'),
+    { FINNHUB_API_KEY: 'primary-key', FINNHUB_API_KEY_BACKUP: 'backup-key' },
+  );
+  assert.equal(msft429.status, 429);
+  assert.equal(msft429.headers.get('retry-after'), '45');
+  const msftBody = await msft429.json();
+  assert.equal(msftBody.rate_limited, true);
+  assert.equal(msftBody.retry_after_seconds, 45);
+  assert.match(msftBody.notice, /rate limit reached/i);
+
+  // Subsequent request during cooldown does NOT call upstream Finnhub again
+  const callsBefore = seenKeys.length;
+  const nvdaCooldown = await handler(
+    new Request('http://localhost/api/quote?ticker=NVDA'),
+    { FINNHUB_API_KEY: 'primary-key', FINNHUB_API_KEY_BACKUP: 'backup-key' },
+  );
+  assert.equal(nvdaCooldown.status, 429);
+  assert.equal(seenKeys.length, callsBefore);
 });
 
 test('quote endpoint isolates cache by ticker, enforces rate limits, and handles nonpositive pc & timeouts', async () => {
@@ -101,6 +232,7 @@ test('quote endpoint isolates cache by ticker, enforces rate limits, and handles
     cacheTtlMs: 300_000,
     rateLimitMax: 2,
     rateLimitWindowMs: 60_000,
+    perIpRateLimitMax: 20,
     timeoutMs: 50,
     fetchImpl: async (url, init) => {
       fetchCount++;

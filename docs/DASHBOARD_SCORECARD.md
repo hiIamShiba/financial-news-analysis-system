@@ -1,6 +1,6 @@
 # Ticker Research Dashboard — Release Scorecard
 
-**Evaluated at:** 2026-12-05 18:46:29Z  
+**Evaluated at:** 2026-12-05 19:34:01Z  
 **Engineering Complete:** YES (offline brief selection, bundle assembly, validator, atomic publication, rollback, telemetry, and evaluation harness implemented and tested)  
 **Public Stance Approved:** PENDING — awaiting 60 prospective sessions and full Gate A human adjudication; public stance stays withheld
 
@@ -18,8 +18,8 @@
 | Citation failures | 0 | 0 |
 | Shadow/credential leakage | 0 | 0 |
 
-- **Stance coverage:** `{"Consider buying": 0, "Wait": 0, "Avoid buying": 0, "Insufficient evidence": 0, "withheld": 0, "unavailable": 30}`
-- **Abstention reasons:** `{"stale_collection": 30, "model_outage": 30}`
+- **Stance coverage:** `{"Consider buying": 0, "Wait": 0, "Avoid buying": 0, "Insufficient evidence": 0, "withheld": 19, "unavailable": 11}`
+- **Abstention reasons:** `{"stale_collection": 15, "provider_rate_limited": 11}`
 
 ### Human Adjudication
 

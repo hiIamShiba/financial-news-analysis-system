@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "bundle_id": "TSLA-2026-12-03-853f9cc7d192",
-  "ticker": "TSLA",
+  "bundle_id": "WMT-2026-12-03-978257c34ecf",
+  "ticker": "WMT",
   "session_date": "2026-12-03",
   "issued_at": "2026-12-04T08:17:00+07:00",
   "cutoff": "2026-12-04T08:17:00+07:00",
@@ -9,324 +9,444 @@
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
   "revisions": {
-    "market_revision": "fixture-2026-12-04",
-    "snapshot_revision": "85406384ee76",
-    "input_revision_hash": "853f9cc7d192"
+    "market_revision": "yfinance:2026-12-03",
+    "snapshot_revision": "67cc6a6be358",
+    "input_revision_hash": "978257c34ecf"
   },
   "market": {
-    "ticker": "TSLA",
+    "ticker": "WMT",
     "session_date": "2026-12-03",
     "as_of": "2026-12-03T20:17:00-05:00",
     "status": "ok",
     "observations": [
       {
-        "id": "px:TSLA:2026-10-26:close",
+        "id": "px:WMT:2026-10-15:close",
+        "observed_at": "2026-10-15T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-15",
+        "close": 117.870003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-16:close",
+        "observed_at": "2026-10-16T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-16",
+        "close": 118.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 118.699997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 117.849998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 117.800003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 121.120003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 119.889999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-26:close",
         "observed_at": "2026-10-26T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-26",
-        "close": 342.7,
+        "close": 120.290001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-10-27:close",
+        "id": "px:WMT:2026-10-27:close",
         "observed_at": "2026-10-27T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-27",
-        "close": 344.2,
+        "close": 119.32,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-10-28:close",
+        "id": "px:WMT:2026-10-28:close",
         "observed_at": "2026-10-28T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-28",
-        "close": 345.7,
+        "close": 118.769997,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-10-29:close",
+        "id": "px:WMT:2026-10-29:close",
         "observed_at": "2026-10-29T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-29",
-        "close": 347.2,
+        "close": 121.25,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-10-30:close",
+        "id": "px:WMT:2026-10-30:close",
         "observed_at": "2026-10-30T16:00:00-04:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-10-30",
-        "close": 348.7,
+        "close": 123.510002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-02:close",
+        "id": "px:WMT:2026-11-02:close",
         "observed_at": "2026-11-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-02",
-        "close": 350.2,
+        "close": 127.690002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-03:close",
+        "id": "px:WMT:2026-11-03:close",
         "observed_at": "2026-11-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-03",
-        "close": 351.7,
+        "close": 124.860001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-04:close",
+        "id": "px:WMT:2026-11-04:close",
         "observed_at": "2026-11-04T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-04",
-        "close": 345.15,
+        "close": 129.169998,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-05:close",
+        "id": "px:WMT:2026-11-05:close",
         "observed_at": "2026-11-05T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-05",
-        "close": 346.65,
+        "close": 127.720001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-06:close",
+        "id": "px:WMT:2026-11-06:close",
         "observed_at": "2026-11-06T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-06",
-        "close": 348.15,
+        "close": 125.519997,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-09:close",
+        "id": "px:WMT:2026-11-09:close",
         "observed_at": "2026-11-09T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-09",
-        "close": 349.65,
+        "close": 125.660004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-10:close",
+        "id": "px:WMT:2026-11-10:close",
         "observed_at": "2026-11-10T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-10",
-        "close": 351.15,
+        "close": 125.550003,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-11:close",
+        "id": "px:WMT:2026-11-11:close",
         "observed_at": "2026-11-11T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-11",
-        "close": 352.65,
+        "close": 125.669998,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-12:close",
+        "id": "px:WMT:2026-11-12:close",
         "observed_at": "2026-11-12T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-12",
-        "close": 354.15,
+        "close": 126.190002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-13:close",
+        "id": "px:WMT:2026-11-13:close",
         "observed_at": "2026-11-13T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-13",
-        "close": 347.6,
+        "close": 128.089996,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-16:close",
+        "id": "px:WMT:2026-11-16:close",
         "observed_at": "2026-11-16T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-16",
-        "close": 349.1,
+        "close": 128.410004,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-17:close",
+        "id": "px:WMT:2026-11-17:close",
         "observed_at": "2026-11-17T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-17",
-        "close": 350.6,
+        "close": 127.519997,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-18:close",
+        "id": "px:WMT:2026-11-18:close",
         "observed_at": "2026-11-18T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-18",
-        "close": 352.1,
+        "close": 127.360001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-19:close",
+        "id": "px:WMT:2026-11-19:close",
         "observed_at": "2026-11-19T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-19",
-        "close": 353.6,
+        "close": 126.040001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-20:close",
+        "id": "px:WMT:2026-11-20:close",
         "observed_at": "2026-11-20T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-20",
-        "close": 355.1,
+        "close": 127.949997,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-23:close",
+        "id": "px:WMT:2026-11-23:close",
         "observed_at": "2026-11-23T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-23",
-        "close": 356.6,
+        "close": 129.580002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-24:close",
+        "id": "px:WMT:2026-11-24:close",
         "observed_at": "2026-11-24T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-24",
-        "close": 350.05,
+        "close": 132.309998,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-25:close",
+        "id": "px:WMT:2026-11-25:close",
         "observed_at": "2026-11-25T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-25",
-        "close": 351.55,
+        "close": 131.940002,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-27:close",
+        "id": "px:WMT:2026-11-27:close",
         "observed_at": "2026-11-27T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-27",
-        "close": 353.05,
+        "close": 133.130005,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-11-30:close",
+        "id": "px:WMT:2026-11-30:close",
         "observed_at": "2026-11-30T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-11-30",
-        "close": 354.55,
+        "close": 130.029999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-12-01:close",
+        "id": "px:WMT:2026-12-01:close",
         "observed_at": "2026-12-01T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-01",
-        "close": 356.05,
+        "close": 127.349998,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-12-02:close",
+        "id": "px:WMT:2026-12-02:close",
         "observed_at": "2026-12-02T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-02",
-        "close": 357.55,
+        "close": 126.639999,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       },
       {
-        "id": "px:TSLA:2026-12-03:close",
+        "id": "px:WMT:2026-12-03:close",
         "observed_at": "2026-12-03T16:00:00-05:00",
         "fetched_at": "2026-12-03T20:17:00-05:00",
         "session_date": "2026-12-03",
-        "close": 359.05,
+        "close": 126.040001,
         "currency": "USD",
         "basis": "split_adjusted_close",
-        "provider": "fixture"
+        "provider": "yfinance"
       }
     ],
     "returns": {
       "5": {
-        "pct": 2.133409,
-        "start_id": "px:TSLA:2026-11-25:close",
-        "end_id": "px:TSLA:2026-12-03:close"
+        "pct": -4.47173,
+        "start_id": "px:WMT:2026-11-25:close",
+        "end_id": "px:WMT:2026-12-03:close"
       },
       "20": {
-        "pct": 4.027235,
-        "start_id": "px:TSLA:2026-11-04:close",
-        "end_id": "px:TSLA:2026-12-03:close"
+        "pct": -2.423161,
+        "start_id": "px:WMT:2026-11-04:close",
+        "end_id": "px:WMT:2026-12-03:close"
       }
     },
     "gaps": [],
-    "revision": "fixture-2026-12-04"
+    "revision": "yfinance:2026-12-03"
   },
   "articles": [
     {
-      "id": "144363092",
-      "title": "SpaceX Investors Could Lose Big in Elon Musk’s Tesla Merger, Warns Analyst: ‘They Have No Say’",
-      "summary": "GLJ Research&#39;s Gordon Johnson warns a potential SpaceX merger could dilute the latter&#39;s shareholders significantly.",
-      "publisher": "Benzinga",
-      "url": "https://finnhub.io/api/news?id=ec43d2dc6cf1276c8da3cc1825271aed33a1e9f1672d3e4f378ef837093b2ac3",
-      "published_at": "2026-12-04T07:18:40+07:00",
+      "id": "144333201",
+      "title": "The Walt Disney Company Board Appoints Doug McMillon as New Director",
+      "summary": "BURBANK, Calif., December 03, 2026--The Walt Disney Company (NYSE: DIS) Board of Directors announced today that it has appointed Doug McMillon, former President and Chief Executive Officer of Walmart Inc., as a new director. McMillon’s appointment is effective February 2, 2027.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=fedba42915d61fe201f5dfa76691184f2c054a4c2a7332048bed2b57ed3a4755",
+      "published_at": "2026-12-04T04:15:00+07:00",
       "first_observed_at": null,
       "availability_mode": "historical_reconstruction",
       "affected_tickers": [
-        "TSLA"
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.913495,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144332219",
+      "title": "Taco Bell parent Yum Brands hires a chief AI officer",
+      "summary": "Former Walmart data officer Harshil Patel becomes one of just a few CAIOs in the restaurant industry.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6917fa0b3b7406654cb0d9436bf49c30522f75309a7fbbd7c04add29638cfd4e",
+      "published_at": "2026-12-04T00:25:54+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.958412,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144332218",
+      "title": "Walmart (WMT) Adds Four Texas Clubs As Mexico AI Store Rollout Expands",
+      "summary": "Walmart (NasdaqGS:WMT) is expanding Sam's Club in Texas with four new clubs and extensive upgrades to existing sites. The Texas build out adds new membership warehouse capacity in the retailer's largest U.S. state presence and supports local hiring. Walmex is rolling out next generation AI powered stores in Mexico that integrate data driven operations with omnichannel shopping features. These Sam's Club Texas projects and Walmex AI store launches are part of a broader shift in Walmart's...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=476d787c1d6c817659ca6769894753abde793af1c3db908eeb6236dc5498e23a",
+      "published_at": "2026-12-04T00:12:49+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
       ],
       "relevance": {
         "status": "explicit",
@@ -336,57 +456,7 @@
       },
       "sentiment": {
         "label": "Positive",
-        "score": 0.403395,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article"
-      }
-    },
-    {
-      "id": "144334439",
-      "title": "No Rush On Tesla Cybercab Sales Until Remote Tools Are Ready To Get It Out Of Jams, Says Elon Musk",
-      "summary": "“The reason we're a little bit slow on, say, selling Cybercab is that there's no steering wheel and pedals. If it gets in a jam, there's not an easy manual override to get it out of a jam,” Musk said.",
-      "publisher": "Yahoo",
-      "url": "https://finnhub.io/api/news?id=7bcd5f611a0f927f9e0c0e01482582b7b995ee6730bc91ff49566e7c543cedc6",
-      "published_at": "2026-12-04T06:52:52+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "TSLA"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "headline_match",
-        "method_version": "capped_news.v1",
-        "shared_article": false
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.825086,
-        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
-        "scope": "whole_article"
-      }
-    },
-    {
-      "id": "144363328",
-      "title": "Elon Musk Needles MKBHD on Head-Shaving Bet, Says Tesla Will Sell ‘a Few’ Cybercabs in December: Crypto Punters Aren’t Convinced",
-      "summary": "Elon Musk took a dig on Thursday, December 3, at tech YouTuber Marques Brownlee&#39;s head-shaving bet after the Tesla Inc. CEO confirmed selling &#34;a few&#34; Cybercabs in December.",
-      "publisher": "Benzinga",
-      "url": "https://finnhub.io/api/news?id=b6e8659c7be127cfdabdd63cf9dfcfa2203ba4344b8107a6a2089ffa00129d80",
-      "published_at": "2026-12-04T06:30:55+07:00",
-      "first_observed_at": null,
-      "availability_mode": "historical_reconstruction",
-      "affected_tickers": [
-        "TSLA"
-      ],
-      "relevance": {
-        "status": "explicit",
-        "reason": "headline_match",
-        "method_version": "capped_news.v1",
-        "shared_article": false
-      },
-      "sentiment": {
-        "label": "Neutral",
-        "score": 0.80486,
+        "score": 0.879428,
         "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
         "scope": "whole_article"
       }
@@ -394,30 +464,30 @@
   ],
   "events": [
     {
-      "id": "evt:TSLA:2026-12-03:1",
-      "text": "SpaceX Investors Could Lose Big in Elon Musk’s Tesla Merger, Warns Analyst: ‘They Have No Say’",
+      "id": "evt:WMT:2026-12-03:1",
+      "text": "The Walt Disney Company Board Appoints Doug McMillon as New Director",
       "article_ids": [
-        "144363092"
+        "144333201"
       ],
-      "published_at": "2026-12-04T07:18:40+07:00",
-      "is_update": true
+      "published_at": "2026-12-04T04:15:00+07:00",
+      "is_update": false
     },
     {
-      "id": "evt:TSLA:2026-12-03:2",
-      "text": "No Rush On Tesla Cybercab Sales Until Remote Tools Are Ready To Get It Out Of Jams, Says Elon Musk",
+      "id": "evt:WMT:2026-12-03:2",
+      "text": "Taco Bell parent Yum Brands hires a chief AI officer",
       "article_ids": [
-        "144334439"
+        "144332219"
       ],
-      "published_at": "2026-12-04T06:52:52+07:00",
-      "is_update": true
+      "published_at": "2026-12-04T00:25:54+07:00",
+      "is_update": false
     },
     {
-      "id": "evt:TSLA:2026-12-03:3",
-      "text": "Elon Musk Needles MKBHD on Head-Shaving Bet, Says Tesla Will Sell ‘a Few’ Cybercabs in December: Crypto Punters Aren’t Convinced",
+      "id": "evt:WMT:2026-12-03:3",
+      "text": "Walmart (WMT) Adds Four Texas Clubs As Mexico AI Store Rollout Expands",
       "article_ids": [
-        "144363328"
+        "144332218"
       ],
-      "published_at": "2026-12-04T06:30:55+07:00",
+      "published_at": "2026-12-04T00:12:49+07:00",
       "is_update": true
     }
   ],
@@ -429,8 +499,8 @@
       "reason": "No recorded collection run on or before cutoff."
     },
     {
-      "code": "model_outage",
-      "reason": "Assessment model provider is currently unavailable."
+      "code": "provider_rate_limited",
+      "reason": "Assessment provider rate limit reached; showing market data and cited news brief while quota resets."
     }
   ]
 }
