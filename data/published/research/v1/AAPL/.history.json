@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "AAPL",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:40:45.806164+07:00",
+      "bundle_id": "AAPL-2026-12-03-e61b49faf78e",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:43:53.197307+07:00",
+      "bundle_id": "AAPL-2026-12-04-2d1e19d32dbc",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "AAPL-2026-12-03-e61b49faf78e",
+          "path": "bundles/AAPL-2026-12-03-e61b49faf78e.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-03-e61b49faf78e",
+  "ticker": "AAPL",
+  "session_date": "2026-12-03",
+  "issued_at": "2026-12-04T08:17:00+07:00",
+  "cutoff": "2026-12-04T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "533c92032c43",
+    "input_revision_hash": "e61b49faf78e"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-03",
+    "as_of": "2026-12-03T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 235.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 237.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 238.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 240.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 241.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 243.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 244.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 238.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 239.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 241.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 242.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 244.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 245.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 247.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 240.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 242.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 243.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 245.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 246.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 248.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 249.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 243.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 246.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 247.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 249.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 250.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 252.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 3.066857,
+        "start_id": "px:AAPL:2026-11-25:close",
+        "end_id": "px:AAPL:2026-12-03:close"
+      },
+      "20": {
+        "pct": 5.836658,
+        "start_id": "px:AAPL:2026-11-04:close",
+        "end_id": "px:AAPL:2026-12-03:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144333105",
+      "title": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
+      "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now and Apple Inc. (NASDAQ:AAPL) ranked 6th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February. The rally since then […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=8cf4b08d35d1543430f7ae9577a90e28e06e9527e1e9a3157b6cec2a51f57efc",
+      "published_at": "2026-12-04T04:31:49+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.770348,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144333107",
+      "title": "Mark Cuban Once Picked Up Warren Buffett’s Dairy Queen Tab: ‘Nothing Was Better Than Eating Ice Cream and Talking About Everything’",
+      "summary": "Quick Read Warren Buffett’s daily routine reportedly includes Diet Coke and breakfast at McDonald’s, reflecting his famously consistent eating habits. His investment portfolio looks different: Berkshire Hathaway holds major stakes in companies including Apple, American Express, Coca-Cola and Alphabet. Have...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=00e93ab746a9962c07eb409b5ddf0036096e1cfe6892d3d7550e9914c91362fa",
+      "published_at": "2026-12-04T02:30:05+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "GOOGL",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.838916,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, GOOGL, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144332737",
+      "title": "Apple's HomeView Could Lift Shrinking Wearables, Evercore Says",
+      "summary": "Wearables sales fell 8% last quarter to $8.3 billion",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=02a26e6f08497eaf85057e9872b174eb7da7466e79670fa2e04f73ceae399521",
+      "published_at": "2026-12-04T00:59:34+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.793166,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-03:1",
+      "text": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
+      "article_ids": [
+        "144333105"
+      ],
+      "published_at": "2026-12-04T04:31:49+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-03:2",
+      "text": "Mark Cuban Once Picked Up Warren Buffett’s Dairy Queen Tab: ‘Nothing Was Better Than Eating Ice Cream and Talking About Everything’",
+      "article_ids": [
+        "144333107"
+      ],
+      "published_at": "2026-12-04T02:30:05+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-03:3",
+      "text": "Apple's HomeView Could Lift Shrinking Wearables, Evercore Says",
+      "article_ids": [
+        "144332737"
+      ],
+      "published_at": "2026-12-04T00:59:34+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

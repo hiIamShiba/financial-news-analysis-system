@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "TSLA",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:43:40.708384+07:00",
+      "bundle_id": "TSLA-2026-12-03-853f9cc7d192",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:46:13.459829+07:00",
+      "bundle_id": "TSLA-2026-12-04-7f9b3ac0504d",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "TSLA-2026-12-03-853f9cc7d192",
+          "path": "bundles/TSLA-2026-12-03-853f9cc7d192.json"
+        }
+      ]
+    }
+  ]
+}

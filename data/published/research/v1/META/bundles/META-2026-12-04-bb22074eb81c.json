@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "bundle_id": "META-2026-12-04-bb22074eb81c",
+  "ticker": "META",
+  "session_date": "2026-12-04",
+  "issued_at": "2026-12-05T08:17:00+07:00",
+  "cutoff": "2026-12-05T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "f3b904318497",
+    "input_revision_hash": "bb22074eb81c"
+  },
+  "market": {
+    "ticker": "META",
+    "session_date": "2026-12-04",
+    "as_of": "2026-12-04T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:META:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 582.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 583.63,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 584.56,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 585.49,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 586.42,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 587.35,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 588.28,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 581.16,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 582.09,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 583.02,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 583.95,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 584.88,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 585.81,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 586.74,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 579.62,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 580.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 581.48,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 582.41,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 583.34,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 584.27,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 585.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 578.08,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 579.01,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 579.94,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 580.87,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 581.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 582.73,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 583.66,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:META:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 576.54,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.586268,
+        "start_id": "px:META:2026-11-27:close",
+        "end_id": "px:META:2026-12-04:close"
+      },
+      "20": {
+        "pct": -0.953461,
+        "start_id": "px:META:2026-11-05:close",
+        "end_id": "px:META:2026-12-04:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144364842",
+      "title": "Could Meta Take On the iPhone? Its CTO Says He’d Consider a Phone-Like Device",
+      "summary": "Meta's CTO just admitted he'd consider building a phone, and the company already has a failed Facebook handset in its past. What would it take to challenge Apple, and what could it cost shareholders?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=00983a0210516b0dde0604424292d239b8a0832ba88e46e0a090f4c2a7383f23",
+      "published_at": "2026-12-05T02:22:06+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.589686,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144364884",
+      "title": "Is Meta Platforms (META) Reasonable After Its Multibillion AI Push?",
+      "summary": "Meta Platforms has delivered a powerful multi year share price run. With the stock recently around US$627.51 and fresh AI and regulatory headlines in the mix, the key question is how well that price lines up with the cash the business can produce. Over the past 3 years the share price has gained 94.0%. That places significant emphasis on whether Meta's underlying cash generation can continue to support that kind of move. New multi billion dollar commitments and negotiations around AI chip...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=46f21e43ebe45514dff689d4bc617e4e1fe665a81c2473dc92844b9cdbfbda5d",
+      "published_at": "2026-12-05T02:15:36+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.889746,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144364885",
+      "title": "Meta Stocks Rise 2.11% as Barclays Backs $880 Target on AI Revenue",
+      "summary": "Barclays sees Meta's newer AI businesses topping $116 billion, or 24% of revenue, by 2030, even as AI chip names tumble.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=1634618d783ba0ac48a4a70b147098f201400f075859e409d1ad5448856c398a",
+      "published_at": "2026-12-05T02:09:25+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.837662,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:META:2026-12-04:1",
+      "text": "Could Meta Take On the iPhone? Its CTO Says He’d Consider a Phone-Like Device",
+      "article_ids": [
+        "144364842"
+      ],
+      "published_at": "2026-12-05T02:22:06+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-04:2",
+      "text": "Is Meta Platforms (META) Reasonable After Its Multibillion AI Push?",
+      "article_ids": [
+        "144364884"
+      ],
+      "published_at": "2026-12-05T02:15:36+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-04:3",
+      "text": "Meta Stocks Rise 2.11% as Barclays Backs $880 Target on AI Revenue",
+      "article_ids": [
+        "144364885"
+      ],
+      "published_at": "2026-12-05T02:09:25+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

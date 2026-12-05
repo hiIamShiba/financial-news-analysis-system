@@ -37,6 +37,14 @@ jobs:
           path: frontend/dist/
           if-no-files-found: error
           retention-days: 7
+      - name: Save Pages Functions for /api/quote
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-functions
+          path: frontend/functions/
+          if-no-files-found: ignore
+          retention-days: 7
 
   publish:
     needs: [public-replay, offline-checks]
@@ -47,6 +55,12 @@ jobs:
         with:
           name: replay-dist
           path: dist
+      - name: Download Pages Functions if present
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pages-functions
+          path: functions
       - name: Deploy tested assets to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
@@ -104,6 +118,10 @@ jobs:
       - name: Verify snapshot article ID parity
         run: |
           python -c "from src.ingestion.snapshot import read_snapshot as load; raw = load('data/raw/bert_news_db.json'); processed = load('data/processed/news_with_sentiment.json'); assert raw.keys() == processed.keys(), 'Article IDs differ'; print(len(raw), 'matching article IDs')"
+
+      - name: Verify zero shadow or credential leakage in public artifacts
+        run: |
+          python -c "import json, pathlib; from src.app.assessment_pipeline import find_shadow_leakage; roots = [pathlib.Path('data/fixtures/reports'), pathlib.Path('data/published')]; files = [p for r in roots if r.exists() for p in r.rglob('*.json')]; leaks = {str(p): find_shadow_leakage(json.loads(p.read_text(encoding='utf-8'))) for p in files}; bad = {k: v for k, v in leaks.items() if v}; assert not bad, f'Shadow/credential leakage: {bad}'; print('Checked', len(files), 'public report JSON files')"
 
       - name: Run offline unit tests
         run: |

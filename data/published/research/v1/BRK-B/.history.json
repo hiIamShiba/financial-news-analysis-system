@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "BRK-B",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:43:41.533184+07:00",
+      "bundle_id": "BRK-B-2026-12-03-c851eeeb8bc2",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:46:14.046651+07:00",
+      "bundle_id": "BRK-B-2026-12-04-8ec022482f76",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "BRK-B-2026-12-03-c851eeeb8bc2",
+          "path": "bundles/BRK-B-2026-12-03-c851eeeb8bc2.json"
+        }
+      ]
+    }
+  ]
+}

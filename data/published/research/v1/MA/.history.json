@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "MA",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:43:47.598969+07:00",
+      "bundle_id": "MA-2026-12-03-6a2ea6f24d2a",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:46:17.153088+07:00",
+      "bundle_id": "MA-2026-12-04-a883bbeafe1c",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "MA-2026-12-03-6a2ea6f24d2a",
+          "path": "bundles/MA-2026-12-03-6a2ea6f24d2a.json"
+        }
+      ]
+    }
+  ]
+}

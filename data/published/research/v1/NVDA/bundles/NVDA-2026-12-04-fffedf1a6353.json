@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "bundle_id": "NVDA-2026-12-04-fffedf1a6353",
+  "ticker": "NVDA",
+  "session_date": "2026-12-04",
+  "issued_at": "2026-12-05T08:17:00+07:00",
+  "cutoff": "2026-12-05T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "9de41e5d4383",
+    "input_revision_hash": "fffedf1a6353"
+  },
+  "market": {
+    "ticker": "NVDA",
+    "session_date": "2026-12-04",
+    "as_of": "2026-12-04T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:NVDA:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 169.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 171.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 172.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 174.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 175.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 177.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 178.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 172.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 173.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 175.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 176.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 178.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 179.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 181.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 174.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 176.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 177.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 179.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 180.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 182.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 183.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 177.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 178.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 180.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 181.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 183.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 184.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 186.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:NVDA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 179.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.305471,
+        "start_id": "px:NVDA:2026-11-27:close",
+        "end_id": "px:NVDA:2026-12-04:close"
+      },
+      "20": {
+        "pct": 3.368845,
+        "start_id": "px:NVDA:2026-11-05:close",
+        "end_id": "px:NVDA:2026-12-04:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144368866",
+      "title": "NVDA Stock Drops After-Hours: Nvidia’s Jensen Huang On Another Capitol Hill Hot Seat Next Week",
+      "summary": "Nvidia CEO Jensen Huang is scheduled to attend a closed-door classified House Intelligence Committee session on December 10.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=2778508ad43a85992c85ada42c8bc8f94766f5d4c219583ddfc271107da6f8af",
+      "published_at": "2026-12-05T07:51:22+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.883595,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144368867",
+      "title": "Nvidia Says No Issues In Older Earnings Reports, Yet ‘Material Weaknesses’ Hold Up Q3 Filing",
+      "summary": "The company said in a filing with the Securities and Exchange Commission on Friday that it will now be filing its report for the quarter ended October 25 within the five-calendar-day extension period.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=fad13944588ef8068e3d33cf60f3c06a6199a9dffb50b3b2167ca8100cd9eeeb",
+      "published_at": "2026-12-05T07:37:41+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.935002,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144368864",
+      "title": "Jensen Huang said 'I do not recall' 138 times in Nvidia spy-probe testimony",
+      "summary": "House lawmakers say the Nvidia CEO showed \"willful blindness\" to his role in national security.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=2c524bf019d413527aef79321f6f37239d0231c628d0028970f18fe41cbb540d",
+      "published_at": "2026-12-05T07:26:08+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.814687,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:NVDA:2026-12-04:1",
+      "text": "NVDA Stock Drops After-Hours: Nvidia’s Jensen Huang On Another Capitol Hill Hot Seat Next Week",
+      "article_ids": [
+        "144368866"
+      ],
+      "published_at": "2026-12-05T07:51:22+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:NVDA:2026-12-04:2",
+      "text": "Nvidia Says No Issues In Older Earnings Reports, Yet ‘Material Weaknesses’ Hold Up Q3 Filing",
+      "article_ids": [
+        "144368867"
+      ],
+      "published_at": "2026-12-05T07:37:41+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:NVDA:2026-12-04:3",
+      "text": "Jensen Huang said 'I do not recall' 138 times in Nvidia spy-probe testimony",
+      "article_ids": [
+        "144368864"
+      ],
+      "published_at": "2026-12-05T07:26:08+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

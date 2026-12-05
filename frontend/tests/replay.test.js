@@ -7,7 +7,7 @@ import { JSDOM } from 'jsdom';
 test('built Pages replay filters headlines, citations, and publisher links together', async () => {
   const dist = new URL('../dist/', import.meta.url);
   const html = await readFile(new URL('index.html', dist), 'utf8');
-  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://replay.example/' });
+  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'http://replay.test/?view=replay' });
   const { document, Event } = dom.window;
   try {
     const script = document.querySelector('script[type="module"]').getAttribute('src');

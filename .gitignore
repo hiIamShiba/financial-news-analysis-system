@@ -224,3 +224,7 @@ chroma_db/
 myenv/
 model/
 /.finnhub-cache/
+data/shadow/
+!frontend/lib/
+!frontend/src/lib/
+

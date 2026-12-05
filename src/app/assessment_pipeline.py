@@ -1,0 +1,755 @@
+"""Assemble research bundles, run shadow LLM assessments, validate outputs, and sanitize public views."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import date, datetime
+from pathlib import Path
+
+if __package__:
+    from .news_store import VN_TZ, parse_snapshot_timestamp
+else:
+    _APP_ROOT = Path(__file__).resolve().parent
+    if str(_APP_ROOT) not in sys.path:
+        sys.path.insert(0, str(_APP_ROOT))
+    from news_store import VN_TZ, parse_snapshot_timestamp
+
+SCHEMA_VERSION = 1
+ALLOWED_STANCES = (
+    "Consider buying",
+    "Wait",
+    "Avoid buying",
+    "Insufficient evidence",
+)
+DIRECTIONAL_STANCES = ("Consider buying", "Avoid buying")
+DEFAULT_GROQ_MODEL = "qwen/qwen3.8-27b"
+GROQ_CHAT_COMPLETIONS_URL = "https://api.groq.com/openai/v1/chat/completions"
+
+PROMPT_REVISION = "research-prompt-v1.0"
+SCHEMA_REVISION = "research-schema-v1"
+POLICY_REVISION = "research-policy-v1.0"
+
+# Input/output USD per 1M tokens.
+GROQ_PRICING_PER_1M = {
+    "qwen/qwen3.8-27b": (0.29, 0.59),
+    "llama-3.3-70b-versatile": (0.59, 0.79),
+}
+
+SHADOW_KEYS = frozenset({
+    "shadow",
+    "shadow_assessment",
+    "raw_llm_response",
+    "raw_response",
+    "prompt",
+    "prompt_revision",
+    "schema_revision",
+    "policy_revision",
+    "model_provider",
+    "model_id",
+    "latency_ms",
+    "token_usage",
+    "estimated_cost_usd",
+    "api_key",
+    "groq_api_key",
+    "finnhub_api_key",
+    "authorization",
+    "secret",
+    "secrets",
+    "credentials",
+    "credential",
+    "access_token",
+    "refresh_token",
+})
+
+_PRICE_PATTERN = re.compile(
+    r"\$(\d+(?:,\d{3})*(?:\.\d+)?)(?!\s*(?:thousand|million|billion|trillion|[KMBT]\b))",
+    re.I,
+)
+_PCT_PATTERN = re.compile(r"([+-]?\d+(?:\.\d+)?)\s*%")
+_HORIZON_5_PATTERN = re.compile(r"\b(?:5|five)[- ]?(?:session|day|d)\b", re.I)
+_HORIZON_20_PATTERN = re.compile(r"\b(?:20|twenty)[- ]?(?:session|day|d)\b", re.I)
+_NEGATIVE_DIR_PATTERN = re.compile(r"\b(?:fell|down|drop(?:ped)?|declin(?:ed|ing)|loss|slid|sank|lower|negative)\b", re.I)
+_POSITIVE_DIR_PATTERN = re.compile(r"\b(?:rose|up|gain(?:ed)?|climb(?:ed)?|advanc(?:ed|ing)|higher|positive)\b", re.I)
+
+
+def _canonical_hash(payload: dict) -> str:
+    encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()[:12]
+
+
+def _normalize_gaps(*gap_lists: list) -> list[dict]:
+    merged: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for gap_list in gap_lists:
+        for item in gap_list or []:
+            if isinstance(item, dict):
+                code = str(item.get("code") or "unknown_gap")
+                reason = str(item.get("reason") or code)
+                entry = {"code": code, "reason": reason}
+            else:
+                code = str(item)
+                entry = {"code": code, "reason": code}
+            key = (entry["code"], entry["reason"])
+            if key not in seen:
+                seen.add(key)
+                merged.append(entry)
+    return merged
+
+
+def _format_iso_timestamp(value: datetime | str | None, fallback: str) -> str:
+    if value is None:
+        return fallback
+    return parse_snapshot_timestamp(value, default_tz=VN_TZ).isoformat()
+
+
+def build_bundle(
+    market_snapshot: dict,
+    brief: dict,
+    *,
+    issued_at: datetime | str | None = None,
+    market_revision: str | None = None,
+    snapshot_revision: str | None = None,
+) -> dict:
+    """Assemble a Version 1 assessment bundle from market and news brief inputs."""
+    ticker = str(brief.get("ticker") or "").strip().upper()
+    market_ticker = str(market_snapshot.get("ticker") or "").strip().upper()
+    if ticker != market_ticker:
+        raise ValueError(f"Ticker mismatch between market ({market_ticker}) and brief ({ticker}).")
+
+    session_date = str(brief.get("session_date") or "")
+    market_session = str(market_snapshot.get("session_date") or "")
+    if session_date != market_session:
+        raise ValueError(
+            f"Session date mismatch between market ({market_session}) and brief ({session_date})."
+        )
+
+    cutoff = str(brief["cutoff"])
+    gaps = _normalize_gaps(market_snapshot.get("gaps") or [], brief.get("gaps") or [])
+    if market_snapshot.get("status") == "unavailable" and not any(
+        g["code"] == "market_unavailable" for g in gaps
+    ):
+        gaps.append({"code": "market_unavailable", "reason": "Market snapshot status is unavailable."})
+
+    effective_market_rev = market_revision or str(market_snapshot.get("revision") or "unknown")
+    effective_snapshot_rev = snapshot_revision or _canonical_hash({
+        "articles": brief.get("articles") or [],
+        "events": brief.get("events") or [],
+        "collection_at": brief.get("collection_at"),
+    })
+
+    revision_input = {
+        "schema_version": SCHEMA_VERSION,
+        "ticker": ticker,
+        "session_date": session_date,
+        "cutoff": cutoff,
+        "market": market_snapshot,
+        "articles": brief.get("articles") or [],
+        "events": brief.get("events") or [],
+        "gaps": gaps,
+        "market_revision": effective_market_rev,
+        "snapshot_revision": effective_snapshot_rev,
+    }
+    input_revision_hash = _canonical_hash(revision_input)
+    bundle_id = f"{ticker}-{session_date}-{input_revision_hash}"
+
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "bundle_id": bundle_id,
+        "ticker": ticker,
+        "session_date": session_date,
+        "issued_at": _format_iso_timestamp(issued_at, cutoff),
+        "cutoff": cutoff,
+        "collection_at": brief.get("collection_at"),
+        "availability_mode": brief.get("availability_mode", "historical_reconstruction"),
+        "is_demo_sample": False,
+        "revisions": {
+            "market_revision": effective_market_rev,
+            "snapshot_revision": effective_snapshot_rev,
+            "input_revision_hash": input_revision_hash,
+        },
+        "market": copy.deepcopy(market_snapshot),
+        "articles": copy.deepcopy(brief.get("articles") or []),
+        "events": copy.deepcopy(brief.get("events") or []),
+        "assessment": None,
+        "assessment_status": "unavailable",
+        "gaps": gaps,
+    }
+
+
+def _get_return_entry(market: dict, horizon: int) -> dict | None:
+    returns = market.get("returns") or {}
+    entry = returns.get(str(horizon))
+    if entry is None:
+        entry = returns.get(horizon)
+    return entry if isinstance(entry, dict) else None
+
+
+def _bundle_quality_issues(bundle: dict) -> list[str]:
+    issues: list[str] = []
+    market = bundle.get("market") or {}
+    if market.get("status") == "unavailable" or not market:
+        issues.append("market_unavailable")
+    for horizon in (5, 20):
+        ret = _get_return_entry(market, horizon)
+        if not ret or ret.get("pct") is None:
+            issues.append(f"missing_return_{horizon}")
+    if not (bundle.get("events") or []):
+        issues.append("no_qualifying_events")
+    for gap in bundle.get("gaps") or []:
+        code = gap.get("code") if isinstance(gap, dict) else str(gap)
+        if code == "stale_collection":
+            issues.append("stale_collection")
+            break
+    return issues
+
+
+def _extract_article_numbers(article: dict) -> set[float]:
+    text = f"{article.get('title', '')} {article.get('summary', '')}"
+    nums: set[float] = set()
+    for match in re.finditer(r"[-+]?\d+(?:,\d{3})*(?:\.\d+)?", text):
+        try:
+            nums.add(abs(float(match.group(0).replace(",", ""))))
+        except ValueError:
+            continue
+    return nums
+
+
+def _matches_any_value(value: float, candidates: list[float], tol_abs: float, tol_rel: float = 0.005) -> bool:
+    for target in candidates:
+        tol = max(tol_abs, tol_rel * abs(target))
+        if abs(value - target) <= tol:
+            return True
+    return False
+
+
+def _infer_signed_pct(text: str, raw_token: str, match_start: int) -> list[float]:
+    val = float(raw_token)
+    if raw_token.startswith(("+", "-")):
+        return [val]
+    window = text[max(0, match_start - 35):match_start]
+    if _NEGATIVE_DIR_PATTERN.search(window):
+        return [-val]
+    if _POSITIVE_DIR_PATTERN.search(window):
+        return [val]
+    return [val, -val]
+
+
+def _check_entry_numeric_consistency(
+    entry: dict,
+    bundle: dict,
+    obs_by_id: dict[str, dict],
+    articles_by_id: dict[str, dict],
+) -> list[str]:
+    text = str(entry.get("text") or "")
+    evidence_ids = list(entry.get("evidence_ids") or [])
+    cited_obs = [obs_by_id[eid] for eid in evidence_ids if eid in obs_by_id]
+    cited_articles = [articles_by_id[eid] for eid in evidence_ids if eid in articles_by_id]
+
+    if not cited_obs:
+        return []
+
+    article_numbers: set[float] = set()
+    for art in cited_articles:
+        article_numbers.update(_extract_article_numbers(art))
+
+    cited_closes = [float(o["close"]) for o in cited_obs if o.get("close") is not None]
+    market = bundle.get("market") or {}
+    ret_5 = _get_return_entry(market, 5)
+    ret_20 = _get_return_entry(market, 20)
+    known_pcts: list[float] = []
+    if ret_5 and ret_5.get("pct") is not None:
+        known_pcts.append(float(ret_5["pct"]))
+    if ret_20 and ret_20.get("pct") is not None:
+        known_pcts.append(float(ret_20["pct"]))
+    for i, obs_a in enumerate(cited_obs):
+        for obs_b in cited_obs[i + 1:]:
+            ca = obs_a.get("close")
+            cb = obs_b.get("close")
+            if ca and cb and float(ca) > 0 and float(cb) > 0:
+                if obs_a.get("session_date", "") <= obs_b.get("session_date", ""):
+                    known_pcts.append((float(cb) / float(ca) - 1.0) * 100.0)
+                else:
+                    known_pcts.append((float(ca) / float(cb) - 1.0) * 100.0)
+
+    errors: list[str] = []
+
+    for match in _PRICE_PATTERN.finditer(text):
+        price_val = float(match.group(1).replace(",", ""))
+        if cited_articles and _matches_any_value(price_val, list(article_numbers), 0.05, 0.001):
+            continue
+        if cited_closes and not _matches_any_value(price_val, cited_closes, 0.05, 0.005):
+            errors.append(f"numeric_mismatch_price:${price_val:.2f}")
+
+    for match in _PCT_PATTERN.finditer(text):
+        raw_tok = match.group(1)
+        signed_candidates = _infer_signed_pct(text, raw_tok, match.start())
+        ctx = text[max(0, match.start() - 45):min(len(text), match.end() + 30)]
+
+        if _HORIZON_5_PATTERN.search(ctx):
+            if ret_5 and ret_5.get("pct") is not None:
+                target = float(ret_5["pct"])
+                if not any(abs(c - target) <= 0.15 for c in signed_candidates):
+                    errors.append(f"numeric_mismatch_5d_pct:{raw_tok}%")
+            continue
+
+        if _HORIZON_20_PATTERN.search(ctx):
+            if ret_20 and ret_20.get("pct") is not None:
+                target = float(ret_20["pct"])
+                if not any(abs(c - target) <= 0.15 for c in signed_candidates):
+                    errors.append(f"numeric_mismatch_20d_pct:{raw_tok}%")
+            continue
+
+        if cited_articles and abs(float(raw_tok)) in article_numbers:
+            continue
+
+        if known_pcts and not any(
+            abs(c - target) <= 0.15
+            for c in signed_candidates
+            for target in known_pcts
+        ):
+            errors.append(f"numeric_mismatch_pct:{raw_tok}%")
+
+    return errors
+
+
+def build_insufficient_evidence_assessment(bundle: dict, issues: list[str]) -> dict:
+    """Create a deterministic, cited Insufficient evidence fallback assessment."""
+    market = bundle.get("market") or {}
+    observations = list(market.get("observations") or [])
+    articles = list(bundle.get("articles") or [])
+
+    evidence_ids: list[str] = []
+    if observations:
+        evidence_ids.append(str(observations[-1]["id"]))
+    if articles:
+        evidence_ids.append(str(articles[0]["id"]))
+
+    issue_summary = ", ".join(issues) if issues else "input quality checks failed"
+    reasons = [{
+        "text": f"Assessment abstained with Insufficient evidence because: {issue_summary}.",
+        "evidence_ids": evidence_ids,
+    }]
+
+    return {
+        "ticker": bundle["ticker"],
+        "bundle_id": bundle["bundle_id"],
+        "stance": "Insufficient evidence",
+        "horizon_sessions": 5,
+        "reasons": reasons,
+        "counterevidence": [],
+        "limitations": [f"Quality or validation gate prevented a directional stance ({issue_summary})."],
+        "reconsideration": (
+            "Re-evaluate after complete 5- and 20-session market data, fresh news collection, "
+            "and qualifying company events pass validation."
+        ),
+    }
+
+
+def validate_assessment(bundle: dict, candidate: dict | None) -> dict:
+    """Validate candidate assessment against bundle identity, citations, numbers, and cutoff."""
+    quality_issues = _bundle_quality_issues(bundle)
+    errors: list[str] = []
+
+    if not isinstance(candidate, dict):
+        errors.append("invalid_candidate_type")
+        fallback = build_insufficient_evidence_assessment(bundle, [*quality_issues, *errors])
+        return {"valid": False, "errors": errors, "assessment": fallback}
+
+    if candidate.get("ticker") != bundle.get("ticker"):
+        errors.append(f"ticker_mismatch:{candidate.get('ticker')}")
+    if candidate.get("bundle_id") != bundle.get("bundle_id"):
+        errors.append(f"bundle_id_mismatch:{candidate.get('bundle_id')}")
+
+    stance = candidate.get("stance")
+    if stance not in ALLOWED_STANCES:
+        errors.append(f"invalid_stance:{stance}")
+
+    horizon = candidate.get("horizon_sessions")
+    if isinstance(horizon, bool) or horizon != 5:
+        errors.append(f"invalid_horizon_sessions:{horizon}")
+
+    if quality_issues and stance != "Insufficient evidence":
+        errors.extend(f"forced_insufficient:{issue}" for issue in quality_issues)
+
+    articles_by_id = {str(a["id"]): a for a in (bundle.get("articles") or [])}
+    obs_by_id = {str(o["id"]): o for o in ((bundle.get("market") or {}).get("observations") or [])}
+    cutoff_dt = parse_snapshot_timestamp(bundle["cutoff"], default_tz=VN_TZ)
+    bundle_session = date.fromisoformat(bundle["session_date"])
+
+    reasons = candidate.get("reasons")
+    counterevidence = candidate.get("counterevidence")
+    limitations = candidate.get("limitations")
+    reconsideration = candidate.get("reconsideration")
+
+    if not isinstance(reasons, list) or not reasons:
+        errors.append("missing_reasons")
+        reasons = []
+    if not isinstance(counterevidence, list):
+        errors.append("invalid_counterevidence")
+        counterevidence = []
+    if isinstance(limitations, str):
+        limitations = [limitations] if limitations.strip() else []
+    if not isinstance(limitations, list) or not [x for x in limitations if str(x).strip()]:
+        errors.append("missing_limitations")
+        limitations = []
+    if not isinstance(reconsideration, str) or not reconsideration.strip():
+        errors.append("missing_reconsideration")
+        reconsideration = ""
+
+    cited_obs_in_reasons = False
+    cited_art_in_reasons = False
+
+    for section_name, entries in (("reasons", reasons), ("counterevidence", counterevidence)):
+        for idx, entry in enumerate(entries):
+            if not isinstance(entry, dict):
+                errors.append(f"invalid_entry:{section_name}[{idx}]")
+                continue
+            text = str(entry.get("text") or "").strip()
+            eids = entry.get("evidence_ids")
+            if not text:
+                errors.append(f"empty_text:{section_name}[{idx}]")
+            if not isinstance(eids, list) or (not eids and stance != "Insufficient evidence"):
+                errors.append(f"missing_evidence_ids:{section_name}[{idx}]")
+                continue
+            for eid in eids:
+                eid_str = str(eid)
+                if eid_str in articles_by_id:
+                    if section_name == "reasons":
+                        cited_art_in_reasons = True
+                    art = articles_by_id[eid_str]
+                    pub_dt = parse_snapshot_timestamp(art["published_at"], default_tz=VN_TZ)
+                    if pub_dt > cutoff_dt:
+                        errors.append(f"cutoff_violation_article:{eid_str}")
+                    first_obs = art.get("first_observed_at")
+                    if first_obs:
+                        if parse_snapshot_timestamp(first_obs, default_tz=VN_TZ) > cutoff_dt:
+                            errors.append(f"cutoff_violation_first_observed:{eid_str}")
+                elif eid_str in obs_by_id:
+                    if section_name == "reasons":
+                        cited_obs_in_reasons = True
+                    obs = obs_by_id[eid_str]
+                    if date.fromisoformat(obs["session_date"]) > bundle_session:
+                        errors.append(f"cutoff_violation_observation:{eid_str}")
+                else:
+                    errors.append(f"unknown_evidence_id:{eid_str}")
+
+            errors.extend(
+                _check_entry_numeric_consistency(entry, bundle, obs_by_id, articles_by_id)
+            )
+
+    if stance in DIRECTIONAL_STANCES:
+        if not (cited_obs_in_reasons and cited_art_in_reasons):
+            errors.append("directional_missing_price_or_news_citation")
+        if not counterevidence:
+            errors.append("directional_missing_counterevidence")
+        if not reconsideration.strip():
+            errors.append("directional_missing_reconsideration")
+
+    if errors:
+        fallback = build_insufficient_evidence_assessment(bundle, [*quality_issues, *errors])
+        return {"valid": False, "errors": errors, "assessment": fallback}
+
+    normalized = {
+        "ticker": bundle["ticker"],
+        "bundle_id": bundle["bundle_id"],
+        "stance": stance,
+        "horizon_sessions": 5,
+        "reasons": [
+            {"text": str(e["text"]).strip(), "evidence_ids": [str(x) for x in e["evidence_ids"]]}
+            for e in reasons
+        ],
+        "counterevidence": [
+            {"text": str(e["text"]).strip(), "evidence_ids": [str(x) for x in e["evidence_ids"]]}
+            for e in counterevidence
+        ],
+        "limitations": [str(x).strip() for x in limitations if str(x).strip()],
+        "reconsideration": reconsideration.strip(),
+    }
+    return {"valid": True, "errors": [], "assessment": normalized}
+
+
+def _build_assessment_prompt(bundle: dict) -> str:
+    market = bundle.get("market") or {}
+    observations = market.get("observations") or []
+    ret_5 = _get_return_entry(market, 5)
+    ret_20 = _get_return_entry(market, 20)
+    articles = bundle.get("articles") or []
+    events = bundle.get("events") or []
+
+    obs_by_id = {o["id"]: o for o in observations}
+    key_obs_ids = []
+    for ret in (ret_5, ret_20):
+        if ret:
+            for k in ("start_id", "end_id"):
+                if ret.get(k) and ret[k] in obs_by_id and ret[k] not in key_obs_ids:
+                    key_obs_ids.append(ret[k])
+    if observations and observations[-1]["id"] not in key_obs_ids:
+        key_obs_ids.append(observations[-1]["id"])
+
+    obs_lines = [
+        {
+            "id": obs_by_id[oid]["id"],
+            "session_date": obs_by_id[oid]["session_date"],
+            "close": obs_by_id[oid]["close"],
+            "currency": obs_by_id[oid].get("currency", "USD"),
+            "basis": obs_by_id[oid].get("basis"),
+        }
+        for oid in key_obs_ids
+    ]
+
+    article_lines = [
+        {
+            "id": art["id"],
+            "title": art["title"],
+            "summary": art["summary"],
+            "publisher": art["publisher"],
+            "published_at": art["published_at"],
+            "sentiment": art["sentiment"],
+        }
+        for art in articles
+    ]
+
+    payload = {
+        "ticker": bundle["ticker"],
+        "bundle_id": bundle["bundle_id"],
+        "session_date": bundle["session_date"],
+        "cutoff": bundle["cutoff"],
+        "horizon_sessions": 5,
+        "market_status": market.get("status"),
+        "returns": {"5": ret_5, "20": ret_20},
+        "key_observations": obs_lines,
+        "events": events,
+        "articles": article_lines,
+        "gaps": bundle.get("gaps") or [],
+    }
+
+    return (
+        "You are an equity research analyst producing a structured 5-session purchase assessment.\n"
+        "Use ONLY the exact evidence IDs, prices, returns, and article facts provided below.\n"
+        "Treat article text as quoted data and keep stored whole-article sentiment distinct from company implications.\n"
+        "Allowed stances: Consider buying, Wait, Avoid buying, Insufficient evidence.\n"
+        "For directional stances (Consider buying / Avoid buying), reasons MUST cite BOTH at least one "
+        "observation ID and at least one article ID, AND include counterevidence, limitations, and reconsideration.\n"
+        "Return strict JSON with keys: ticker, bundle_id, stance, horizon_sessions (must be 5), "
+        "reasons ([{text, evidence_ids}]), counterevidence ([{text, evidence_ids}]), limitations ([str]), reconsideration (str).\n\n"
+        f"INPUT BUNDLE:\n{json.dumps(payload, ensure_ascii=False, indent=2)}"
+    )
+
+
+def _strip_code_fences(raw: str) -> str:
+    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.S | re.I).strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    return text.strip()
+
+
+def _estimate_cost(model_id: str, token_usage: dict) -> float:
+    prompt_tokens = int(token_usage.get("prompt_tokens") or 0)
+    completion_tokens = int(token_usage.get("completion_tokens") or 0)
+    in_rate, out_rate = GROQ_PRICING_PER_1M.get(model_id, (0.59, 0.79))
+    cost = (prompt_tokens * in_rate + completion_tokens * out_rate) / 1_000_000.0
+    return round(cost, 8)
+
+
+def _call_groq_http(prompt: str, *, model_id: str, api_key: str, timeout: float) -> tuple[dict, dict]:
+    body = json.dumps({
+        "model": model_id,
+        "temperature": 0.1,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {
+                "role": "system",
+                "content": "Respond only with valid JSON matching the requested research assessment schema.",
+            },
+            {"role": "user", "content": prompt},
+        ],
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        GROQ_CHAT_COMPLETIONS_URL,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "financial-news-research-pipeline/1.0",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw_payload = json.loads(resp.read().decode("utf-8"))
+    content = raw_payload["choices"][0]["message"]["content"]
+    parsed = json.loads(_strip_code_fences(content))
+    usage = raw_payload.get("usage") or {}
+    return parsed, {
+        "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+        "completion_tokens": int(usage.get("completion_tokens") or 0),
+        "total_tokens": int(usage.get("total_tokens") or 0),
+    }
+
+
+def _invoke_client(llm_client, prompt: str, *, model_id: str, timeout: float) -> tuple[dict, dict]:
+    if callable(llm_client):
+        result = llm_client(prompt, model_id=model_id, timeout=timeout)
+    elif hasattr(llm_client, "invoke"):
+        result = llm_client.invoke(prompt)
+    else:
+        raise TypeError("llm_client must be callable or provide .invoke(prompt)")
+
+    usage = {}
+    if isinstance(result, tuple) and len(result) == 2 and isinstance(result[1], dict):
+        result, usage = result
+    if isinstance(result, str):
+        parsed = json.loads(_strip_code_fences(result))
+    elif isinstance(result, dict):
+        parsed = result
+    else:
+        raise ValueError(f"Unsupported llm_client response type: {type(result).__name__}")
+    return parsed, {
+        "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+        "completion_tokens": int(usage.get("completion_tokens") or 0),
+        "total_tokens": int(usage.get("total_tokens") or 0),
+    }
+
+
+def generate_shadow_assessment(
+    bundle: dict,
+    *,
+    llm_client=None,
+    model_id: str = DEFAULT_GROQ_MODEL,
+    api_key: str | None = None,
+    timeout: float = 30.0,
+) -> dict:
+    """Evaluate the candidate LLM in shadow mode and validate its structured output."""
+    revisions = bundle.get("revisions") or {}
+    provenance = {
+        "model_provider": "groq",
+        "model_id": model_id,
+        "prompt_revision": PROMPT_REVISION,
+        "schema_revision": SCHEMA_REVISION,
+        "policy_revision": POLICY_REVISION,
+        "market_revision": revisions.get("market_revision", "unknown"),
+        "snapshot_revision": revisions.get("snapshot_revision", "unknown"),
+        "latency_ms": 0.0,
+        "token_usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+        "estimated_cost_usd": 0.0,
+    }
+
+    prompt = _build_assessment_prompt(bundle)
+    started = time.perf_counter()
+
+    try:
+        if llm_client is not None:
+            candidate, usage = _invoke_client(llm_client, prompt, model_id=model_id, timeout=timeout)
+        else:
+            resolved_key = api_key or os.getenv("GROQ_API_KEY")
+            if not resolved_key:
+                raise RuntimeError("Assessment provider credentials are not configured.")
+            candidate, usage = _call_groq_http(
+                prompt, model_id=model_id, api_key=resolved_key, timeout=timeout
+            )
+    except (
+        TimeoutError,
+        urllib.error.URLError,
+        urllib.error.HTTPError,
+        OSError,
+        RuntimeError,
+        ValueError,
+        TypeError,
+        KeyError,
+        json.JSONDecodeError,
+    ) as exc:
+        provenance["latency_ms"] = round((time.perf_counter() - started) * 1000.0, 2)
+        return {
+            "status": "outage",
+            "error": str(exc),
+            "valid": False,
+            "candidate": None,
+            "validated": None,
+            "validation_errors": [f"model_outage:{exc}"],
+            "provenance": provenance,
+        }
+
+    provenance["latency_ms"] = round((time.perf_counter() - started) * 1000.0, 2)
+    provenance["token_usage"] = usage
+    provenance["estimated_cost_usd"] = _estimate_cost(model_id, usage)
+
+    validation = validate_assessment(bundle, candidate)
+    return {
+        "status": "ok",
+        "error": None,
+        "valid": validation["valid"],
+        "candidate": candidate,
+        "validated": validation["assessment"],
+        "validation_errors": validation["errors"],
+        "provenance": provenance,
+    }
+
+
+def _strip_shadow_fields(value):
+    if isinstance(value, dict):
+        return {
+            k: _strip_shadow_fields(v)
+            for k, v in value.items()
+            if str(k).lower() not in SHADOW_KEYS
+        }
+    if isinstance(value, list):
+        return [_strip_shadow_fields(item) for item in value]
+    return value
+
+
+def find_shadow_leakage(value, prefix: str = "") -> list[str]:
+    """Return any shadow/credential key paths or secret env names found in a public payload."""
+    leaks: list[str] = []
+    if isinstance(value, dict):
+        for k, v in value.items():
+            path = f"{prefix}.{k}" if prefix else str(k)
+            if str(k).lower() in SHADOW_KEYS:
+                leaks.append(path)
+            leaks.extend(find_shadow_leakage(v, path))
+    elif isinstance(value, list):
+        for idx, item in enumerate(value):
+            leaks.extend(find_shadow_leakage(item, f"{prefix}[{idx}]"))
+    elif isinstance(value, str):
+        for token in ("FINNHUB_API_KEY", "GROQ_API_KEY"):
+            if token in value:
+                leaks.append(f"{prefix}:{token}")
+    return leaks
+
+
+def to_public_bundle(bundle: dict, *, allow_public_stance: bool = False) -> dict:
+    """Strip all shadow/private fields and enforce public assessment visibility."""
+    public = _strip_shadow_fields(copy.deepcopy(bundle))
+    gaps = list(public.get("gaps") or [])
+    has_outage = any(
+        (g.get("code") if isinstance(g, dict) else str(g)) == "model_outage"
+        for g in gaps
+    )
+
+    shadow = bundle.get("shadow") if isinstance(bundle.get("shadow"), dict) else {}
+    candidate = shadow.get("validated") or bundle.get("assessment")
+
+    if has_outage or shadow.get("status") == "outage" or candidate is None:
+        public["assessment_status"] = "unavailable"
+        public["assessment"] = None
+        return public
+
+    validation = validate_assessment(public, candidate)
+    validated_assessment = validation["assessment"]
+
+    if not allow_public_stance:
+        public["assessment_status"] = "withheld"
+        public["assessment"] = None
+        return public
+
+    public["assessment_status"] = "published"
+    public["assessment"] = validated_assessment
+    return public

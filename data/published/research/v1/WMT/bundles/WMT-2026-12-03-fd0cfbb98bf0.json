@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "bundle_id": "WMT-2026-12-03-fd0cfbb98bf0",
+  "ticker": "WMT",
+  "session_date": "2026-12-03",
+  "issued_at": "2026-12-04T08:17:00+07:00",
+  "cutoff": "2026-12-04T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "67cc6a6be358",
+    "input_revision_hash": "fd0cfbb98bf0"
+  },
+  "market": {
+    "ticker": "WMT",
+    "session_date": "2026-12-03",
+    "as_of": "2026-12-03T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:WMT:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 89.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 90.63,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 91.56,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 92.49,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 93.42,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 94.35,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 95.28,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 88.16,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 89.09,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 90.02,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 90.95,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 91.88,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 92.81,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 93.74,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 86.62,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 87.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 88.48,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 89.41,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 90.34,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 91.27,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 92.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 85.08,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 86.01,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 86.94,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 87.87,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 88.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 89.73,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:WMT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 90.66,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 5.406348,
+        "start_id": "px:WMT:2026-11-25:close",
+        "end_id": "px:WMT:2026-12-03:close"
+      },
+      "20": {
+        "pct": 2.835753,
+        "start_id": "px:WMT:2026-11-04:close",
+        "end_id": "px:WMT:2026-12-03:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144333201",
+      "title": "The Walt Disney Company Board Appoints Doug McMillon as New Director",
+      "summary": "BURBANK, Calif., December 03, 2026--The Walt Disney Company (NYSE: DIS) Board of Directors announced today that it has appointed Doug McMillon, former President and Chief Executive Officer of Walmart Inc., as a new director. McMillon’s appointment is effective February 2, 2027.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=fedba42915d61fe201f5dfa76691184f2c054a4c2a7332048bed2b57ed3a4755",
+      "published_at": "2026-12-04T04:15:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.913495,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144332219",
+      "title": "Taco Bell parent Yum Brands hires a chief AI officer",
+      "summary": "Former Walmart data officer Harshil Patel becomes one of just a few CAIOs in the restaurant industry.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6917fa0b3b7406654cb0d9436bf49c30522f75309a7fbbd7c04add29638cfd4e",
+      "published_at": "2026-12-04T00:25:54+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.958412,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144332218",
+      "title": "Walmart (WMT) Adds Four Texas Clubs As Mexico AI Store Rollout Expands",
+      "summary": "Walmart (NasdaqGS:WMT) is expanding Sam's Club in Texas with four new clubs and extensive upgrades to existing sites. The Texas build out adds new membership warehouse capacity in the retailer's largest U.S. state presence and supports local hiring. Walmex is rolling out next generation AI powered stores in Mexico that integrate data driven operations with omnichannel shopping features. These Sam's Club Texas projects and Walmex AI store launches are part of a broader shift in Walmart's...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=476d787c1d6c817659ca6769894753abde793af1c3db908eeb6236dc5498e23a",
+      "published_at": "2026-12-04T00:12:49+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.879428,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:WMT:2026-12-03:1",
+      "text": "The Walt Disney Company Board Appoints Doug McMillon as New Director",
+      "article_ids": [
+        "144333201"
+      ],
+      "published_at": "2026-12-04T04:15:00+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:WMT:2026-12-03:2",
+      "text": "Taco Bell parent Yum Brands hires a chief AI officer",
+      "article_ids": [
+        "144332219"
+      ],
+      "published_at": "2026-12-04T00:25:54+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:WMT:2026-12-03:3",
+      "text": "Walmart (WMT) Adds Four Texas Clubs As Mexico AI Store Rollout Expands",
+      "article_ids": [
+        "144332218"
+      ],
+      "published_at": "2026-12-04T00:12:49+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

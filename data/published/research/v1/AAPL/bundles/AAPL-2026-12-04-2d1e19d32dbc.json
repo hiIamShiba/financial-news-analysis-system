@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-04-2d1e19d32dbc",
+  "ticker": "AAPL",
+  "session_date": "2026-12-04",
+  "issued_at": "2026-12-05T08:17:00+07:00",
+  "cutoff": "2026-12-05T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "602bf4b7d8a4",
+    "input_revision_hash": "2d1e19d32dbc"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-04",
+    "as_of": "2026-12-04T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 235.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 237.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 238.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 240.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 241.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 243.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 244.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 238.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 239.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 241.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 242.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 244.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 245.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 247.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 240.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 242.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 243.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 245.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 246.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 248.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 249.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 243.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 246.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 247.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 249.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 250.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 252.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 245.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.223532,
+        "start_id": "px:AAPL:2026-11-27:close",
+        "end_id": "px:AAPL:2026-12-04:close"
+      },
+      "20": {
+        "pct": 2.44106,
+        "start_id": "px:AAPL:2026-11-05:close",
+        "end_id": "px:AAPL:2026-12-04:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144368586",
+      "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
+      "summary": "Buffett learned to see Apple as a business whose customers he could understand.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=3638f5dac488ed2e6b9ac926daff041f8a5273b634874b4e44f5b796a9729cc2",
+      "published_at": "2026-12-05T07:42:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.460147,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144365157",
+      "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+      "summary": "Following the Oracle of Omaha’s passing at 96, the capital-efficiency rule behind Berkshire Hathaway’s huge Apple bet still rings true in today's AI-driven market.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=fbb27ca243311025e916cbb94d7abe7d1e88da3dfd79fcb49b179150a587ec2b",
+      "published_at": "2026-12-05T03:30:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.572315,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144365156",
+      "title": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+      "summary": "A former Apple executive is helping reshape Meta's ambitions.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6e70783877ecce41b89b02e81175e794f9bcc943ce07d549bdc72a19e5b4b9e3",
+      "published_at": "2026-12-05T03:16:19+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.547456,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-04:1",
+      "text": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
+      "article_ids": [
+        "144368586"
+      ],
+      "published_at": "2026-12-05T07:42:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-04:2",
+      "text": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+      "article_ids": [
+        "144365157"
+      ],
+      "published_at": "2026-12-05T03:30:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-04:3",
+      "text": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+      "article_ids": [
+        "144365156"
+      ],
+      "published_at": "2026-12-05T03:16:19+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

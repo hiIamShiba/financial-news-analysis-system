@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-04-5610683ac969",
+  "ticker": "MSFT",
+  "session_date": "2026-12-04",
+  "issued_at": "2026-12-05T08:17:00+07:00",
+  "cutoff": "2026-12-05T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "c9e4308fbd72",
+    "input_revision_hash": "5610683ac969"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-04",
+    "as_of": "2026-12-04T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 422.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 423.63,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 424.56,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 425.49,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 426.42,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 427.35,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 428.28,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 421.16,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 422.09,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 423.02,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 423.95,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 424.88,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 425.81,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 426.74,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 419.62,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 420.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 421.48,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 422.41,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 423.34,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 424.27,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 425.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 418.08,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 419.01,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 419.94,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 420.87,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 421.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 422.73,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 423.66,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 416.54,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.809639,
+        "start_id": "px:MSFT:2026-11-27:close",
+        "end_id": "px:MSFT:2026-12-04:close"
+      },
+      "20": {
+        "pct": -1.314885,
+        "start_id": "px:MSFT:2026-11-05:close",
+        "end_id": "px:MSFT:2026-12-04:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144365529",
+      "title": "OpenAI's miss exposes the AI trade's concentration problem",
+      "summary": "Stocks are selling off on a report that OpenAI's annualized revenue stalled at $50 billion, nearly 20% below its own target. Deirdre Bosa explains why a noisy, unaudited run-rate number can still rattle the entire market: Microsoft, Oracle, Amazon, and the neoclouds are spending hundreds of billions as \"AI landlords,\" and roughly a third of the hyperscaler backlog is rented by one private tenant, OpenAI.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e03e8dd4b271370f50575c2d1f9bd387b167d5f50dbbba5efdfc5b889999ad25",
+      "published_at": "2026-12-05T05:11:48+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.728997,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144365532",
+      "title": "If AI Slows, Trump’s Top Economist Says US Growth “Would Be Slightly Negative.” Nvidia Carries That Weight",
+      "summary": "Key TakeawaysNational Economic Council director Kevin Hassett said Friday that US GDP growth “would be slightly negative” if AI slows, the same day the November jobs report showed a loss of 6,000 jobs. Much of that AI spending comes from Microsoft, Amazon and Meta and goes to Nvidia, so Nvidia’s sales now concern the White House as well as investors.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e1c7b9be292c576a59df24f35f04cefd2d2d482f24398c1252d4cd31e1a9ff65",
+      "published_at": "2026-12-05T04:53:50+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "AMZN",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.868186,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, AMZN, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144365179",
+      "title": "Microsoft’s (MSFT) Cloud Momentum Appears Priced In for 2027",
+      "summary": "Microsoft’s (MSFT) strong cloud momentum appears adequately priced heading into 2027. Shares of the software and cloud services giant have recovered from their early-2026 lows, which were driven by fears of artificial intelligence (AI) disruption. Microsoft’s strong cloud growth and Azure performance have now persuaded investors that the company will navigate the AI transition well, even if legacy Windows sales continue to come under pressure. However, Microsoft has still underperformed the Nasd",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=02e14137653d71f8c3b0294af4d43b9fb0a11186c0181756ef3bf56237305a8f",
+      "published_at": "2026-12-05T04:16:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.626478,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-04:1",
+      "text": "OpenAI's miss exposes the AI trade's concentration problem",
+      "article_ids": [
+        "144365529"
+      ],
+      "published_at": "2026-12-05T05:11:48+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-04:2",
+      "text": "If AI Slows, Trump’s Top Economist Says US Growth “Would Be Slightly Negative.” Nvidia Carries That Weight",
+      "article_ids": [
+        "144365532"
+      ],
+      "published_at": "2026-12-05T04:53:50+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:MSFT:2026-12-04:3",
+      "text": "Microsoft’s (MSFT) Cloud Momentum Appears Priced In for 2027",
+      "article_ids": [
+        "144365179"
+      ],
+      "published_at": "2026-12-05T04:16:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

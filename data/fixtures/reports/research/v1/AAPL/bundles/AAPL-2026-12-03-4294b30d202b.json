@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-03-4294b30d202b",
+  "ticker": "AAPL",
+  "session_date": "2026-12-03",
+  "issued_at": "2026-12-04T08:20:00+07:00",
+  "cutoff": "2026-12-04T08:17:00+07:00",
+  "collection_at": "2026-12-04T08:17:00+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-market-2026-12-03",
+    "snapshot_revision": "b517c39f5e36",
+    "input_revision_hash": "4294b30d202b"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-03",
+    "as_of": "2026-12-04T08:17:00+07:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-04",
+        "close": 232.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-05",
+        "close": 233.4,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-06",
+        "close": 231.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-09",
+        "close": 234.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-10",
+        "close": 235.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-11",
+        "close": 234.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-12",
+        "close": 236.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-13",
+        "close": 237.4,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-16",
+        "close": 236.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-17",
+        "close": 238.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-18",
+        "close": 239.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-19",
+        "close": 238.4,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-20",
+        "close": 240.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-23",
+        "close": 241.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-24",
+        "close": 240.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-25",
+        "close": 242.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-27",
+        "close": 240.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-11-30",
+        "close": 243.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-12-01",
+        "close": 242.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-12-02",
+        "close": 245.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T08:17:00+07:00",
+        "session_date": "2026-12-03",
+        "close": 248.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.44,
+        "start_id": "px:AAPL:2026-11-25:close",
+        "end_id": "px:AAPL:2026-12-03:close"
+      },
+      "20": {
+        "pct": 6.85,
+        "start_id": "px:AAPL:2026-11-04:close",
+        "end_id": "px:AAPL:2026-12-03:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-market-2026-12-03"
+  },
+  "articles": [
+    {
+      "id": "144332092",
+      "title": "Apple Is Facing Another ‘Crackgate.’ Is Its $5 Trillion Valuation Beginning to Crack, Too?",
+      "summary": "Apple's first foldable is shipping with bubbling screens, sticking hinges, and stores that have run out of parts. With the stock priced for flawless execution, one upcoming earnings report could reveal how much the repair mess really costs.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d9a333546ca70a5ce583f3a72884bf8d7fbd8c6d3e16812b2e3b21b8c308d9a8",
+      "published_at": "2026-12-03T23:15:23+07:00",
+      "first_observed_at": "2026-12-04T08:17:00+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.62487,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144331230",
+      "title": "Apple Faces Costly Problem With Its Most Expensive iPhone",
+      "summary": "The tech giant's ambitious smartphone launch faces another setback.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=0cdc1cbee562819e236536008bd562ec8a584e532cd21c1fff6385ce87dde8e2",
+      "published_at": "2026-12-03T22:52:30+07:00",
+      "first_observed_at": "2026-12-04T08:17:00+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.469001,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144331233",
+      "title": "Apple’s iPhone Duo Narrows Early Sales Gap With Samsung’s Galaxy Z Fold8 Series",
+      "summary": "Apple (NASDAQ:AAPL) is closing the gap with Samsung (USOTC:SSNHZ) in the foldable smartphone market, with its iPhone Duo coming within 2% of the combined sales of Samsung’s Galaxy Z Fold8 and Z Fold8 Ultra during their respective first three weeks of availability. According to data from Counterpoint Research’s Global Smartphone Weekly Tracker dated 1 December 2026, Apple’s foldable smartphone overtook Samsung’s two-model series in weekly sales during its third week on the market.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=60fc9ad13c0ab1bcdc6f14169a840712e35017b1cc1c981ba55f3950d5a601af",
+      "published_at": "2026-12-03T21:56:50+07:00",
+      "first_observed_at": "2026-12-04T08:17:00+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.584923,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144331232",
+      "title": "Apple, Google, Microsoft Urge Encryption Overhaul Over AI Threat",
+      "summary": "Apple (NASDAQ:AAPL), Alphabet (NASDAQ:GOOGL) and Microsoft (NASDAQ:MSFT) joined five other technology companies Wednesday in urging businesses to upgrade their encryption following AI discoveries that could threaten the security of the internet. Shares of cybersecurity companies surged Thursday morning, while prediction...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=ee4a333c3396d5186b1dc66b1e79dfcf4377f887b790e8159142944354deabce",
+      "published_at": "2026-12-03T22:19:28+07:00",
+      "first_observed_at": "2026-12-04T08:17:00+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.896873,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, GOOGL); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-03:1",
+      "text": "Apple Is Facing Another Crackgate Over Foldable iPhone Duo Display Issues",
+      "article_ids": [
+        "144332092",
+        "144331230"
+      ],
+      "published_at": "2026-12-03T23:15:23+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:AAPL:2026-12-03:2",
+      "text": "Apple, Google, Microsoft Urge Encryption Overhaul Over AI Threat",
+      "article_ids": [
+        "144331232"
+      ],
+      "published_at": "2026-12-03T22:19:28+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:AAPL:2026-12-03:3",
+      "text": "Apple iPhone Duo Narrows Early Sales Gap With Samsung Galaxy Z Fold8 Series",
+      "article_ids": [
+        "144331233"
+      ],
+      "published_at": "2026-12-03T21:56:50+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "withheld",
+  "gaps": []
+}

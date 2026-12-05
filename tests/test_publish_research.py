@@ -1,0 +1,223 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from src.app import publish_research
+from src.app.assessment_pipeline import find_shadow_leakage
+
+
+def _market_fn(ticker, session_date, as_of):
+    dates = [f"2026-11-{d:02d}" for d in range(10, 31)]
+    observations = [
+        {
+            "id": f"px:{ticker}:{d}:close",
+            "observed_at": f"{d}T16:00:00-05:00",
+            "fetched_at": as_of,
+            "session_date": d,
+            "close": round(150.0 + idx, 2),
+            "currency": "USD",
+            "basis": "split_adjusted_close",
+            "provider": "fixture",
+        }
+        for idx, d in enumerate(dates)
+    ]
+    observations[-1]["id"] = f"px:{ticker}:{session_date}:close"
+    observations[-1]["session_date"] = session_date
+    observations[-1]["observed_at"] = f"{session_date}T16:00:00-05:00"
+    observations[-1]["close"] = 180.00
+    s5 = observations[-6]
+    s20 = observations[0]
+    return {
+        "ticker": ticker,
+        "session_date": session_date,
+        "as_of": as_of,
+        "status": "ok",
+        "observations": observations,
+        "returns": {
+            "5": {"pct": round((180.0 / s5["close"] - 1.0) * 100.0, 2), "start_id": s5["id"], "end_id": observations[-1]["id"]},
+            "20": {"pct": round((180.0 / s20["close"] - 1.0) * 100.0, 2), "start_id": s20["id"], "end_id": observations[-1]["id"]},
+        },
+        "gaps": [],
+        "revision": "test-mkt-1",
+    }
+
+
+def _snapshot_data():
+    return {
+        "art-03": {
+            "title": "Apple unveils foldable prototype in Asia",
+            "summary": "Apple tested supply chain capacity for foldable screens.",
+            "pubDate": "2026-12-03 21:00:00",
+            "publisher": "Yahoo",
+            "link": "https://example.com/03",
+            "affected_tickers": ["AAPL"],
+            "sentiment": "Positive",
+            "sentiment_score": 0.85,
+            "sentiment_model": "finbert-v1",
+            "first_observed_at": "2026-12-04T08:00:00+07:00",
+        },
+        "art-04": {
+            "title": "Apple foldable update clarifies launch timeline",
+            "summary": "Apple confirmed Q2 launch timing.",
+            "pubDate": "2026-12-04 21:00:00",
+            "publisher": "Yahoo",
+            "link": "https://example.com/04",
+            "affected_tickers": ["AAPL"],
+            "sentiment": "Positive",
+            "sentiment_score": 0.90,
+            "sentiment_model": "finbert-v1",
+            "first_observed_at": "2026-12-05T08:00:00+07:00",
+        },
+    }
+
+
+def _fake_llm_factory(calls_counter):
+    def _client(prompt, model_id, timeout):
+        calls_counter.append(model_id)
+        payload = json.loads(prompt.split("INPUT BUNDLE:\n", 1)[1])
+        obs_id = payload["key_observations"][-1]["id"]
+        art_id = payload["articles"][0]["id"]
+        return (
+            {
+                "ticker": payload["ticker"],
+                "bundle_id": payload["bundle_id"],
+                "stance": "Wait",
+                "horizon_sessions": 5,
+                "reasons": [
+                    {
+                        "text": "Closed at $180.00 while launch details remain mixed.",
+                        "evidence_ids": [obs_id, art_id],
+                    }
+                ],
+                "counterevidence": [
+                    {
+                        "text": "Positive sentiment supports upside if demand holds.",
+                        "evidence_ids": [art_id],
+                    }
+                ],
+                "limitations": ["Headline excerpt only."],
+                "reconsideration": "Revisit after launch pricing is disclosed.",
+            },
+            {"prompt_tokens": 120, "completion_tokens": 60, "total_tokens": 180},
+        )
+    return _client
+
+
+class PublishResearchTests(unittest.TestCase):
+    def test_idempotent_publish_preserves_bundle_and_skips_repeat_llm(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            calls = []
+            llm = _fake_llm_factory(calls)
+
+            first = publish_research.publish_ticker_session(
+                "AAPL",
+                "2026-12-03",
+                "2026-12-04T08:17:00+07:00",
+                publish_dir=pub_dir,
+                shadow_dir=shad_dir,
+                market_fn=_market_fn,
+                snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_client=llm,
+                allow_public_stance=False,
+            )
+            self.assertEqual(first["status"], "published")
+            self.assertEqual(first["assessment_status"], "withheld")
+            self.assertEqual(len(calls), 1)
+
+            index_bytes = (pub_dir / "research" / "v1" / "AAPL" / "index.json").read_bytes()
+            bundle_bytes = Path(first["public_bundle_path"]).read_bytes()
+            self.assertEqual(find_shadow_leakage(json.loads(bundle_bytes)), [])
+
+            second = publish_research.publish_ticker_session(
+                "AAPL",
+                "2026-12-03",
+                "2026-12-04T08:17:00+07:00",
+                publish_dir=pub_dir,
+                shadow_dir=shad_dir,
+                market_fn=_market_fn,
+                snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_client=llm,
+                allow_public_stance=False,
+            )
+            self.assertEqual(second["status"], "cached")
+            self.assertTrue(second["cache_hit"])
+            self.assertEqual(len(calls), 1)
+            self.assertEqual((pub_dir / "research" / "v1" / "AAPL" / "index.json").read_bytes(), index_bytes)
+            self.assertEqual(Path(first["public_bundle_path"]).read_bytes(), bundle_bytes)
+
+    def test_lockfile_guard_and_rollback_and_partial_failure_safety(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            calls = []
+            llm = _fake_llm_factory(calls)
+
+            # Publish day 1
+            r1 = publish_research.publish_ticker_session(
+                "AAPL", "2026-12-03", "2026-12-04T08:17:00+07:00",
+                publish_dir=pub_dir, shadow_dir=shad_dir,
+                market_fn=_market_fn, snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_client=llm,
+            )
+            # Publish day 2
+            r2 = publish_research.publish_ticker_session(
+                "AAPL", "2026-12-04", "2026-12-05T08:17:00+07:00",
+                publish_dir=pub_dir, shadow_dir=shad_dir,
+                market_fn=_market_fn, snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-05T08:17:00+07:00"},
+                llm_client=llm,
+            )
+            idx_path = pub_dir / "research" / "v1" / "AAPL" / "index.json"
+            self.assertEqual(len(json.loads(idx_path.read_text())["sessions"]), 2)
+
+            # Lockfile prevents concurrent write
+            lock_path = shad_dir / "locks" / "AAPL_2026-12-04.lock"
+            lock_path.parent.mkdir(parents=True, exist_ok=True)
+            lock_path.write_text("busy", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                publish_research.publish_ticker_session(
+                    "AAPL", "2026-12-04", "2026-12-05T08:17:00+07:00",
+                    publish_dir=pub_dir, shadow_dir=shad_dir,
+                    market_fn=_market_fn, snapshot=_snapshot_data(),
+                    collection_status={"status": "ok", "collection_at": "2026-12-05T08:17:00+07:00"},
+                    llm_client=llm,
+                )
+            lock_path.unlink()
+
+            # Rollback restores previous index while keeping immutable bundles
+            publish_research.rollback_ticker(pub_dir, "AAPL")
+            rolled = json.loads(idx_path.read_text())
+            self.assertEqual([s["bundle_id"] for s in rolled["sessions"]], [r1["bundle_id"]])
+            self.assertTrue(Path(r2["public_bundle_path"]).is_file())
+
+    def test_batch_telemetry_and_budget_alert(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            calls = []
+            batch = publish_research.publish_batch(
+                tickers=["AAPL"],
+                session_dates=["2026-12-03", "2026-12-04"],
+                publish_dir=pub_dir,
+                shadow_dir=shad_dir,
+                market_fn=_market_fn,
+                snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-05T18:00:00+07:00"},
+                llm_client=_fake_llm_factory(calls),
+                daily_budget_usd=0.00001,
+            )
+            tel = batch["telemetry"]
+            self.assertEqual(tel["covered_tickers"], ["AAPL"])
+            self.assertEqual(tel["llm_calls"], 2)
+            self.assertTrue(tel["alerts"]["daily_budget_breached"])
+            self.assertTrue((shad_dir / "telemetry" / "pipeline_runs.jsonl").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "bundle_id": "BRK-B-2026-12-03-c851eeeb8bc2",
+  "ticker": "BRK-B",
+  "session_date": "2026-12-03",
+  "issued_at": "2026-12-04T08:17:00+07:00",
+  "cutoff": "2026-12-04T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "a303bf8dd95f",
+    "input_revision_hash": "c851eeeb8bc2"
+  },
+  "market": {
+    "ticker": "BRK-B",
+    "session_date": "2026-12-03",
+    "as_of": "2026-12-03T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:BRK-B:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 465.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 466.63,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 467.56,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 468.49,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 469.42,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 470.35,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 471.28,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 464.16,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 465.09,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 466.02,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 466.95,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 467.88,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 468.81,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 469.74,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 462.62,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 463.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 464.48,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 465.41,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 466.34,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 467.27,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 468.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 461.08,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 462.01,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 462.94,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 463.87,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 464.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 465.73,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:BRK-B:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 466.66,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 1.006472,
+        "start_id": "px:BRK-B:2026-11-25:close",
+        "end_id": "px:BRK-B:2026-12-03:close"
+      },
+      "20": {
+        "pct": 0.538607,
+        "start_id": "px:BRK-B:2026-11-04:close",
+        "end_id": "px:BRK-B:2026-12-03:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144338742",
+      "title": "How Warren Buffett Painstakingly Super-Steeled Berkshire Hathaway to Thrive Long After the Greatest Investor Ever Stopped Investing",
+      "summary": "Buffett died Dec. 1 with the handoff already finished. Here are the specific things he did, over decades, so that Berkshire would not need him.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=796079225ddec92f215e8cde0f48876f5a9a5d104f4f8bbe2635d2a107066d75",
+      "published_at": "2026-12-04T07:26:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.688479,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144337234",
+      "title": "Timeline: The deals that defined Berkshire under Warren Buffett",
+      "summary": "Warren Buffett, who died Tuesday at 96, never allowed the praise that others showered upon him to distract from his failures. Over the course of six decades, Berkshire Hathaway made many errors, starting with the early textile mill bet that Buffett called “the dumbest stock I ever bought.” The winners more than made up for it. A dollar invested in Berkshire Hathaway at the end of 1964 was worth about $61,000 by 2025, against $462 for the S&P 500. Below are the deals that defined his career, incl",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=401378f7ef54f8bfd7cdb8c05a1d7710fc4e0d5c4d4fa62eb8c4de4213c74d12",
+      "published_at": "2026-12-04T06:31:48+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.863568,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144338747",
+      "title": "In 1939, Warren Buffett’s Grandfather Gave His Son $1,000 in an Envelope and Told Him Not to Invest It. In 1970, Buffett Found His Aunt’s Letter and Her $1,000 in a Safe-Deposit Box, and Berkshire Held $377 Billion in Cash at Its Last Count Before He Died",
+      "summary": "In 1939 Ernest Buffett gave his son $1,000 in an envelope and told him not to invest it. His grandson Warren printed the letter 72 years later and ran Berkshire Hathaway by a larger version of the same rule.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4e0f23fd80be354b92b65e662136dcbfdd7619d865f66aea4fe7428abd71cb8d",
+      "published_at": "2026-12-04T04:52:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.951078,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:BRK-B:2026-12-03:1",
+      "text": "How Warren Buffett Painstakingly Super-Steeled Berkshire Hathaway to Thrive Long After the Greatest Investor Ever Stopped Investing",
+      "article_ids": [
+        "144338742"
+      ],
+      "published_at": "2026-12-04T07:26:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:BRK-B:2026-12-03:2",
+      "text": "Timeline: The deals that defined Berkshire under Warren Buffett",
+      "article_ids": [
+        "144337234"
+      ],
+      "published_at": "2026-12-04T06:31:48+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:BRK-B:2026-12-03:3",
+      "text": "In 1939, Warren Buffett’s Grandfather Gave His Son $1,000 in an Envelope and Told Him Not to Invest It. In 1970, Buffett Found His Aunt’s Letter and Her $1,000 in a Safe-Deposit Box, and Berkshire Held $377 Billion in Cash at Its Last Count Before He Died",
+      "article_ids": [
+        "144338747"
+      ],
+      "published_at": "2026-12-04T04:52:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

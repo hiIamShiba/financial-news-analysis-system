@@ -8,7 +8,7 @@ The [product specification](TICKER_DASHBOARD_SPEC.md) defines the company page a
 | --- | --- | --- |
 | Latest quote | Finnhub | Agent 1 fetches the latest price, previous regular close and provider timestamp server-side. Calculate the daily change from those prices and display the observation time and known delay. Confirm the feed's public display terms before launch. |
 | Historical price chart | Yahoo Finance via `yfinance` for development | Agent 1 computes five- and twenty-session returns from a consistent series of split-adjusted closes. Freeze the same dated observations for Agent 2. Select the public history feed after verifying display and redistribution rights, feed delay and split handling. |
-| Purchase assessment | Meta Llama 3.3 70B via Groq, model ID `llama-3.3-70b-versatile` | Agent 2 evaluates this first candidate in shadow mode using the chart's frozen price history, relevant article passages and stored BERT labels. Record the provider and model ID with each result. Public stances require both the factual and forward-performance gates below. |
+| Purchase assessment | Qwen 3.8 27B via Groq, model ID `qwen/qwen3.8-27b` (replacing retired `llama-3.3-70b-versatile`) | Agent 2 evaluates this first candidate in shadow mode using the chart's frozen price history, relevant article passages and stored BERT labels. Record the provider and model ID with each result. Public stances require both the factual and forward-performance gates below. |
 
 ## Implementation sequence
 

@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "bundle_id": "TSLA-2026-12-03-853f9cc7d192",
+  "ticker": "TSLA",
+  "session_date": "2026-12-03",
+  "issued_at": "2026-12-04T08:17:00+07:00",
+  "cutoff": "2026-12-04T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "85406384ee76",
+    "input_revision_hash": "853f9cc7d192"
+  },
+  "market": {
+    "ticker": "TSLA",
+    "session_date": "2026-12-03",
+    "as_of": "2026-12-03T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:TSLA:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 342.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 344.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 345.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 347.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 348.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 350.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 351.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 345.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 346.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 348.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 349.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 351.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 352.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 354.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 347.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 349.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 350.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 352.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 353.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 355.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 356.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 350.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 351.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 353.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 354.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 356.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 357.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:TSLA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 359.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.133409,
+        "start_id": "px:TSLA:2026-11-25:close",
+        "end_id": "px:TSLA:2026-12-03:close"
+      },
+      "20": {
+        "pct": 4.027235,
+        "start_id": "px:TSLA:2026-11-04:close",
+        "end_id": "px:TSLA:2026-12-03:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144363092",
+      "title": "SpaceX Investors Could Lose Big in Elon Musk’s Tesla Merger, Warns Analyst: ‘They Have No Say’",
+      "summary": "GLJ Research&#39;s Gordon Johnson warns a potential SpaceX merger could dilute the latter&#39;s shareholders significantly.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=ec43d2dc6cf1276c8da3cc1825271aed33a1e9f1672d3e4f378ef837093b2ac3",
+      "published_at": "2026-12-04T07:18:40+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.403395,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144334439",
+      "title": "No Rush On Tesla Cybercab Sales Until Remote Tools Are Ready To Get It Out Of Jams, Says Elon Musk",
+      "summary": "“The reason we're a little bit slow on, say, selling Cybercab is that there's no steering wheel and pedals. If it gets in a jam, there's not an easy manual override to get it out of a jam,” Musk said.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7bcd5f611a0f927f9e0c0e01482582b7b995ee6730bc91ff49566e7c543cedc6",
+      "published_at": "2026-12-04T06:52:52+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.825086,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144363328",
+      "title": "Elon Musk Needles MKBHD on Head-Shaving Bet, Says Tesla Will Sell ‘a Few’ Cybercabs in December: Crypto Punters Aren’t Convinced",
+      "summary": "Elon Musk took a dig on Thursday, December 3, at tech YouTuber Marques Brownlee&#39;s head-shaving bet after the Tesla Inc. CEO confirmed selling &#34;a few&#34; Cybercabs in December.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=b6e8659c7be127cfdabdd63cf9dfcfa2203ba4344b8107a6a2089ffa00129d80",
+      "published_at": "2026-12-04T06:30:55+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.80486,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:TSLA:2026-12-03:1",
+      "text": "SpaceX Investors Could Lose Big in Elon Musk’s Tesla Merger, Warns Analyst: ‘They Have No Say’",
+      "article_ids": [
+        "144363092"
+      ],
+      "published_at": "2026-12-04T07:18:40+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-03:2",
+      "text": "No Rush On Tesla Cybercab Sales Until Remote Tools Are Ready To Get It Out Of Jams, Says Elon Musk",
+      "article_ids": [
+        "144334439"
+      ],
+      "published_at": "2026-12-04T06:52:52+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-03:3",
+      "text": "Elon Musk Needles MKBHD on Head-Shaving Bet, Says Tesla Will Sell ‘a Few’ Cybercabs in December: Crypto Punters Aren’t Convinced",
+      "article_ids": [
+        "144363328"
+      ],
+      "published_at": "2026-12-04T06:30:55+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

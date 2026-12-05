@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JNJ-2026-12-04-f72380b7007f",
+  "ticker": "JNJ",
+  "session_date": "2026-12-04",
+  "issued_at": "2026-12-05T08:17:00+07:00",
+  "cutoff": "2026-12-05T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "996c9602ae37",
+    "input_revision_hash": "f72380b7007f"
+  },
+  "market": {
+    "ticker": "JNJ",
+    "session_date": "2026-12-04",
+    "as_of": "2026-12-04T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JNJ:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 153.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 155.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 156.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 158.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 159.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 161.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 162.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 156.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 157.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 159.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 160.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 162.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 163.65,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 165.15,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 158.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 160.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 161.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 163.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 164.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 166.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 167.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 161.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 162.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 164.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 165.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 167.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 168.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 170.05,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:JNJ:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-04T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 163.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.335264,
+        "start_id": "px:JNJ:2026-11-27:close",
+        "end_id": "px:JNJ:2026-12-04:close"
+      },
+      "20": {
+        "pct": 3.710752,
+        "start_id": "px:JNJ:2026-11-05:close",
+        "end_id": "px:JNJ:2026-12-04:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144360627",
+      "title": "Jim Cramer: “If You Don’t Own J&J, You Should Own J&J.” Its FDA Wins Help Explain Why",
+      "summary": "Key TakeawaysJim Cramer said on Dec. 1 that anyone who doesn’t own Johnson & Johnson should.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=cb4ba2ab341fb6bb6eb9519743c2ab6376053f3fb3110b077c9fe4f1c3600394",
+      "published_at": "2026-12-04T19:15:03+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ",
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.688268,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (JNJ, LLY); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144363649",
+      "title": "Boston Scientific wins FDA approval for IVL catheter to challenge J&J",
+      "summary": "Leerink analysts see Seismiq 4CE as “a potentially underappreciated source of upside” for Boston Scientific.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=349607b25e00e7cbce4433917a953b70621d1157bc4a781478ffb8cb4f7da124",
+      "published_at": "2026-12-04T16:36:56+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.789125,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144333199",
+      "title": "What Makes Johnson & Johnson (JNJ) One of the Top Dow Jones Stocks in 2026?",
+      "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now, and Johnson & Johnson (NYSE:JNJ) ranked 10th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February. The rally […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=df4325935740c4ab60e33c08fdd67a26be7244f27d314c23dc10cccee59feae2",
+      "published_at": "2026-12-04T04:23:39+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.877433,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JNJ:2026-12-04:1",
+      "text": "Jim Cramer: “If You Don’t Own J&J, You Should Own J&J.” Its FDA Wins Help Explain Why",
+      "article_ids": [
+        "144360627"
+      ],
+      "published_at": "2026-12-04T19:15:03+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JNJ:2026-12-04:2",
+      "text": "Boston Scientific wins FDA approval for IVL catheter to challenge J&J",
+      "article_ids": [
+        "144363649"
+      ],
+      "published_at": "2026-12-04T16:36:56+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JNJ:2026-12-04:3",
+      "text": "What Makes Johnson & Johnson (JNJ) One of the Top Dow Jones Stocks in 2026?",
+      "article_ids": [
+        "144333199"
+      ],
+      "published_at": "2026-12-04T04:23:39+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

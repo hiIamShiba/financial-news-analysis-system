@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "MSFT",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:40:52.550814+07:00",
+      "bundle_id": "MSFT-2026-12-03-9ef96e57c212",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:44:00.721644+07:00",
+      "bundle_id": "MSFT-2026-12-04-5610683ac969",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "MSFT-2026-12-03-9ef96e57c212",
+          "path": "bundles/MSFT-2026-12-03-9ef96e57c212.json"
+        }
+      ]
+    }
+  ]
+}

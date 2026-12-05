@@ -1,0 +1,1807 @@
+{
+  "schema_version": 1,
+  "revision": "fixture-2026-12-04",
+  "trading_days": [
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "tickers": {
+    "AAPL": [
+      {
+        "session_date": "2026-10-26",
+        "close": 235.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 237.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 238.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 240.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 241.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 243.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 244.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 238.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 239.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 241.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 242.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 244.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 245.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 247.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 240.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 242.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 243.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 245.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 246.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 248.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 249.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 243.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 244.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 246.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 247.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 249.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 250.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 252.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 245.5
+      }
+    ],
+    "MSFT": [
+      {
+        "session_date": "2026-10-26",
+        "close": 422.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 423.63
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 424.56
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 425.49
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 426.42
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 427.35
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 428.28
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 421.16
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 422.09
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 423.02
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 423.95
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 424.88
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 425.81
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 426.74
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 419.62
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 420.55
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 421.48
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 422.41
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 423.34
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 424.27
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 425.2
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 418.08
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 419.01
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 419.94
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 420.87
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 421.8
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 422.73
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 423.66
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 416.54
+      }
+    ],
+    "NVDA": [
+      {
+        "session_date": "2026-10-26",
+        "close": 169.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 171.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 172.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 174.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 175.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 177.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 178.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 172.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 173.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 175.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 176.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 178.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 179.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 181.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 174.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 176.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 177.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 179.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 180.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 182.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 183.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 177.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 178.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 180.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 181.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 183.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 184.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 186.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 179.5
+      }
+    ],
+    "GOOGL": [
+      {
+        "session_date": "2026-10-26",
+        "close": 179.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 180.63
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 181.56
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 182.49
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 183.42
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 184.35
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 185.28
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 178.16
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 179.09
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 180.02
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 180.95
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 181.88
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 182.81
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 183.74
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 176.62
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 177.55
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 178.48
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 179.41
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 180.34
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 181.27
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 182.2
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 175.08
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 176.01
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 176.94
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 177.87
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 178.8
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 179.73
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 180.66
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 173.54
+      }
+    ],
+    "AMZN": [
+      {
+        "session_date": "2026-10-26",
+        "close": 209.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 211.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 212.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 214.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 215.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 217.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 218.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 212.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 213.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 215.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 216.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 218.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 219.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 221.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 214.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 216.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 217.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 219.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 220.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 222.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 223.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 217.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 218.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 220.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 221.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 223.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 224.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 226.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 219.5
+      }
+    ],
+    "META": [
+      {
+        "session_date": "2026-10-26",
+        "close": 582.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 583.63
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 584.56
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 585.49
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 586.42
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 587.35
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 588.28
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 581.16
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 582.09
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 583.02
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 583.95
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 584.88
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 585.81
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 586.74
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 579.62
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 580.55
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 581.48
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 582.41
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 583.34
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 584.27
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 585.2
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 578.08
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 579.01
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 579.94
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 580.87
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 581.8
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 582.73
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 583.66
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 576.54
+      }
+    ],
+    "TSLA": [
+      {
+        "session_date": "2026-10-26",
+        "close": 342.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 344.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 345.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 347.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 348.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 350.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 351.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 345.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 346.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 348.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 349.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 351.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 352.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 354.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 347.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 349.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 350.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 352.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 353.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 355.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 356.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 350.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 351.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 353.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 354.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 356.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 357.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 359.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 352.5
+      }
+    ],
+    "BRK-B": [
+      {
+        "session_date": "2026-10-26",
+        "close": 465.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 466.63
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 467.56
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 468.49
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 469.42
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 470.35
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 471.28
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 464.16
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 465.09
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 466.02
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 466.95
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 467.88
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 468.81
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 469.74
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 462.62
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 463.55
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 464.48
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 465.41
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 466.34
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 467.27
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 468.2
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 461.08
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 462.01
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 462.94
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 463.87
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 464.8
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 465.73
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 466.66
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 459.54
+      }
+    ],
+    "LLY": [
+      {
+        "session_date": "2026-10-26",
+        "close": 809.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 811.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 812.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 814.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 815.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 817.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 818.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 812.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 813.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 815.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 816.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 818.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 819.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 821.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 814.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 816.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 817.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 819.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 820.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 822.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 823.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 817.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 818.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 820.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 821.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 823.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 824.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 826.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 819.5
+      }
+    ],
+    "V": [
+      {
+        "session_date": "2026-10-26",
+        "close": 305.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 306.63
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 307.56
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 308.49
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 309.42
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 310.35
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 311.28
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 304.16
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 305.09
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 306.02
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 306.95
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 307.88
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 308.81
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 309.74
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 302.62
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 303.55
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 304.48
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 305.41
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 306.34
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 307.27
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 308.2
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 301.08
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 302.01
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 302.94
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 303.87
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 304.8
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 305.73
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 306.66
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 299.54
+      }
+    ],
+    "JPM": [
+      {
+        "session_date": "2026-10-26",
+        "close": 239.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 241.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 242.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 244.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 245.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 247.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 248.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 242.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 243.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 245.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 246.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 248.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 249.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 251.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 244.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 246.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 247.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 249.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 250.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 252.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 253.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 247.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 248.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 250.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 251.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 253.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 254.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 256.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 249.5
+      }
+    ],
+    "WMT": [
+      {
+        "session_date": "2026-10-26",
+        "close": 89.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 90.63
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 91.56
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 92.49
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 93.42
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 94.35
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 95.28
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 88.16
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 89.09
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 90.02
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 90.95
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 91.88
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 92.81
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 93.74
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 86.62
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 87.55
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 88.48
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 89.41
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 90.34
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 91.27
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 92.2
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 85.08
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 86.01
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 86.94
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 87.87
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 88.8
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 89.73
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 90.66
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 83.54
+      }
+    ],
+    "JNJ": [
+      {
+        "session_date": "2026-10-26",
+        "close": 153.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 155.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 156.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 158.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 159.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 161.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 162.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 156.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 157.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 159.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 160.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 162.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 163.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 165.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 158.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 160.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 161.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 163.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 164.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 166.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 167.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 161.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 162.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 164.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 165.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 167.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 168.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 170.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 163.5
+      }
+    ],
+    "MA": [
+      {
+        "session_date": "2026-10-26",
+        "close": 515.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 516.63
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 517.56
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 518.49
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 519.42
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 520.35
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 521.28
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 514.16
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 515.09
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 516.02
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 516.95
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 517.88
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 518.81
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 519.74
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 512.62
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 513.55
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 514.48
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 515.41
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 516.34
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 517.27
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 518.2
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 511.08
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 512.01
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 512.94
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 513.87
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 514.8
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 515.73
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 516.66
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 509.54
+      }
+    ],
+    "PG": [
+      {
+        "session_date": "2026-10-26",
+        "close": 168.7
+      },
+      {
+        "session_date": "2026-10-27",
+        "close": 170.2
+      },
+      {
+        "session_date": "2026-10-28",
+        "close": 171.7
+      },
+      {
+        "session_date": "2026-10-29",
+        "close": 173.2
+      },
+      {
+        "session_date": "2026-10-30",
+        "close": 174.7
+      },
+      {
+        "session_date": "2026-11-02",
+        "close": 176.2
+      },
+      {
+        "session_date": "2026-11-03",
+        "close": 177.7
+      },
+      {
+        "session_date": "2026-11-04",
+        "close": 171.15
+      },
+      {
+        "session_date": "2026-11-05",
+        "close": 172.65
+      },
+      {
+        "session_date": "2026-11-06",
+        "close": 174.15
+      },
+      {
+        "session_date": "2026-11-09",
+        "close": 175.65
+      },
+      {
+        "session_date": "2026-11-10",
+        "close": 177.15
+      },
+      {
+        "session_date": "2026-11-11",
+        "close": 178.65
+      },
+      {
+        "session_date": "2026-11-12",
+        "close": 180.15
+      },
+      {
+        "session_date": "2026-11-13",
+        "close": 173.6
+      },
+      {
+        "session_date": "2026-11-16",
+        "close": 175.1
+      },
+      {
+        "session_date": "2026-11-17",
+        "close": 176.6
+      },
+      {
+        "session_date": "2026-11-18",
+        "close": 178.1
+      },
+      {
+        "session_date": "2026-11-19",
+        "close": 179.6
+      },
+      {
+        "session_date": "2026-11-20",
+        "close": 181.1
+      },
+      {
+        "session_date": "2026-11-23",
+        "close": 182.6
+      },
+      {
+        "session_date": "2026-11-24",
+        "close": 176.05
+      },
+      {
+        "session_date": "2026-11-25",
+        "close": 177.55
+      },
+      {
+        "session_date": "2026-11-27",
+        "close": 179.05
+      },
+      {
+        "session_date": "2026-11-30",
+        "close": 180.55
+      },
+      {
+        "session_date": "2026-12-01",
+        "close": 182.05
+      },
+      {
+        "session_date": "2026-12-02",
+        "close": 183.55
+      },
+      {
+        "session_date": "2026-12-03",
+        "close": 185.05
+      },
+      {
+        "session_date": "2026-12-04",
+        "close": 178.5
+      }
+    ]
+  }
+}

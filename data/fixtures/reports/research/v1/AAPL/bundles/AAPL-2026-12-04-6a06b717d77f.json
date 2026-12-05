@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-04-6a06b717d77f",
+  "ticker": "AAPL",
+  "session_date": "2026-12-04",
+  "issued_at": "2026-12-05T16:10:00+07:00",
+  "cutoff": "2026-12-05T16:08:07+07:00",
+  "collection_at": "2026-12-05T16:08:07+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-market-2026-12-04",
+    "snapshot_revision": "0fd86d3892ab",
+    "input_revision_hash": "6a06b717d77f"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-04",
+    "as_of": "2026-12-05T16:08:07+07:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-05",
+        "close": 233.4,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-06",
+        "close": 231.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-09",
+        "close": 234.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-10",
+        "close": 235.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-11",
+        "close": 234.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-12",
+        "close": 236.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-13",
+        "close": 237.4,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-16",
+        "close": 236.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-17",
+        "close": 238.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-18",
+        "close": 239.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-19",
+        "close": 238.4,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-20",
+        "close": 240.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-23",
+        "close": 241.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-24",
+        "close": 240.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-25",
+        "close": 242.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-27",
+        "close": 240.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-30",
+        "close": 243.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-01",
+        "close": 242.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-02",
+        "close": 245.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-03",
+        "close": 248.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-04",
+        "close": 250.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 4.17,
+        "start_id": "px:AAPL:2026-11-27:close",
+        "end_id": "px:AAPL:2026-12-04:close"
+      },
+      "20": {
+        "pct": 7.11,
+        "start_id": "px:AAPL:2026-11-05:close",
+        "end_id": "px:AAPL:2026-12-04:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-market-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144364843",
+      "title": "Apple Stocks Move Higher While AI Chip Names Slide on OpenAI Report",
+      "summary": "Apple's record September quarter and holiday guidance give investors an AI story with far less exposure to infrastructure bills.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e99bf12dabc085a1b405479faceebd445aafc469f3900efa76e4535682b6f9a4",
+      "published_at": "2026-12-05T01:46:03+07:00",
+      "first_observed_at": "2026-12-05T16:08:07+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.908821,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144364163",
+      "title": "Why Is Apple the Only $5 Trillion Company on the Planet?",
+      "summary": "Nvidia's sales doubled while Apple's grew 12%, yet Apple now wears the crown. Here is what investors appear to be paying for.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f90a8ed9a54d77dc42ae716318e666032b6b0c22ba21fb06b7248c173d5fdb88",
+      "published_at": "2026-12-04T23:57:02+07:00",
+      "first_observed_at": "2026-12-05T16:08:07+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.874153,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144360287",
+      "title": "Apple Stocks Fall 1.43% as November App Store Growth Slows to 6%",
+      "summary": "Evercore ISI data show gaming dragging App Store revenue, though non-gaming categories grew 21% year over year.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d820b1593bebfe6ca5f6508e9fb45af37097c4ce8c3e090cb2a75b0667257663",
+      "published_at": "2026-12-04T19:13:20+07:00",
+      "first_observed_at": "2026-12-05T16:08:07+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.402204,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-04:1",
+      "text": "Apple Stocks Move Higher While AI Chip Names Slide on OpenAI Report",
+      "article_ids": [
+        "144364843"
+      ],
+      "published_at": "2026-12-05T01:46:03+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-04:2",
+      "text": "Why Is Apple the Only  Trillion Company on the Planet?",
+      "article_ids": [
+        "144364163"
+      ],
+      "published_at": "2026-12-04T23:57:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-04:3",
+      "text": "Apple Stocks Fall 1.43% as November App Store Growth Slows to 6%",
+      "article_ids": [
+        "144360287"
+      ],
+      "published_at": "2026-12-04T19:13:20+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "withheld",
+  "gaps": []
+}

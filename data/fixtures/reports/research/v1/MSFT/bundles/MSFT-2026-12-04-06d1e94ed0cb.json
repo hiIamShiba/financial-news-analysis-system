@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-04-06d1e94ed0cb",
+  "ticker": "MSFT",
+  "session_date": "2026-12-04",
+  "issued_at": "2026-12-05T16:10:00+07:00",
+  "cutoff": "2026-12-05T16:08:07+07:00",
+  "collection_at": "2026-12-05T16:08:07+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": true,
+  "revisions": {
+    "market_revision": "fixture-market-2026-12-04",
+    "snapshot_revision": "e533816395a0",
+    "input_revision_hash": "06d1e94ed0cb"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-04",
+    "as_of": "2026-12-05T16:08:07+07:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-05",
+        "close": 420.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-06",
+        "close": 419.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-09",
+        "close": 421.3,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-10",
+        "close": 422.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-11",
+        "close": 424.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-12",
+        "close": 423.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-13",
+        "close": 425.6,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-16",
+        "close": 424.9,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-17",
+        "close": 426.4,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-18",
+        "close": 427.1,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-19",
+        "close": 426.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-20",
+        "close": 428.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-23",
+        "close": 429.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-24",
+        "close": 428.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-25",
+        "close": 429.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-27",
+        "close": 430.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-11-30",
+        "close": 428.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-01",
+        "close": 431.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-02",
+        "close": 434.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-03",
+        "close": 435.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-05T16:08:07+07:00",
+        "session_date": "2026-12-04",
+        "close": 433.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.7,
+        "start_id": "px:MSFT:2026-11-27:close",
+        "end_id": "px:MSFT:2026-12-04:close"
+      },
+      "20": {
+        "pct": 3.07,
+        "start_id": "px:MSFT:2026-11-05:close",
+        "end_id": "px:MSFT:2026-12-04:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-market-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144364166",
+      "title": "Microsoft Raised Its Dividend Nearly 8%. These 3 Tech Stocks Keep Paying More",
+      "summary": "Each of these dividend payers spends well under half its free cash flow on payouts, yet each faces a threat that could shrink future raises. Which risk worries income investors most: shrinking phone sales, AI eating consulting, or runaway data center spending?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=de8379083be2eb888e7d7dfbb79fc86b8e65698f8a5919c092ba953941d8429e",
+      "published_at": "2026-12-04T23:17:34+07:00",
+      "first_observed_at": "2026-12-05T16:08:07+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.658589,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144364191",
+      "title": "Azure Acceleration Validates Microsoft’s (MSFT) AI Capex Strategy",
+      "summary": "Invesco Distributors, Inc., an investment management firm, released its third-quarter 2026 investor letter for “Invesco Main Street Fund”. The letter can be downloaded here. The Fund’s Class A shares returned 2.50% at net asset value (NAV) in the third quarter of 2026 compared to 2.30% for the S&P 500 Index. Favorable stock selection in industrials, […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=0fdb4332b49b5acb90e44e7b9c6e824dad19bfa700692f92e7c77d042f2a7087",
+      "published_at": "2026-12-04T22:55:32+07:00",
+      "first_observed_at": "2026-12-05T16:08:07+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.93928,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144364192",
+      "title": "Microsoft Stock Was Dodging the AI Selloff. Not Anymore.",
+      "summary": "OpenAI is trailing its internal fourth-quarter revenue targets, a report says. Shares of Microsoft, Oracle, and CoreWeave fell.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f824ad8af824803d12d35c2a3aec79af87d6f9123d9f254affd47d1735bba895",
+      "published_at": "2026-12-04T22:45:00+07:00",
+      "first_observed_at": "2026-12-05T16:08:07+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.632108,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-04:1",
+      "text": "Microsoft Raised Its Dividend Nearly 8% Amid Data Center Spending Debate",
+      "article_ids": [
+        "144364166"
+      ],
+      "published_at": "2026-12-04T23:17:34+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:MSFT:2026-12-04:2",
+      "text": "Azure Acceleration Validates Microsoft AI Capex Strategy",
+      "article_ids": [
+        "144364191"
+      ],
+      "published_at": "2026-12-04T22:55:32+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:MSFT:2026-12-04:3",
+      "text": "Microsoft Stock Pulls Back on OpenAI Revenue Shortfall Report",
+      "article_ids": [
+        "144364192"
+      ],
+      "published_at": "2026-12-04T22:45:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-04-06d1e94ed0cb",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "MSFT closed at .00 on 2026-12-04 (#obs-px:MSFT:2026-12-04:close), leaving a 5-session gain of +0.70% and a 20-session gain of +3.07%, while shares pulled back on reports OpenAI is trailing Q4 revenue targets (#article-144364192).",
+        "evidence_ids": [
+          "px:MSFT:2026-12-04:close",
+          "px:MSFT:2026-11-27:close",
+          "px:MSFT:2026-11-05:close",
+          "144364192"
+        ]
+      },
+      {
+        "text": "Stored coverage presents mixed signals: institutional commentary points to Azure acceleration (#article-144364191), whereas shared dividend coverage flags data-center spending pressure (#article-144364166).",
+        "evidence_ids": [
+          "144364191",
+          "144364166"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "A nearly 8% dividend increase backed by free cash flow and positive Azure cloud momentum support long-term fundamentals despite near-term AI partner volatility (#article-144364191, #article-144364166).",
+        "evidence_ids": [
+          "144364191",
+          "144364166"
+        ]
+      }
+    ],
+    "limitations": [
+      "Article 144364166 is shared across AAPL and MSFT, so its stored Negative FinBERT label (0.6586) reflects whole-article text rather than MSFT-only impact.",
+      "Headline and summary excerpts do not quantify OpenAI revenue variance or Azure margin guidance."
+    ],
+    "reconsideration": "Re-evaluate if Microsoft or OpenAI issues concrete Q4 revenue guidance or if MSFT closes decisively above .00 or breaks below .00 on volume."
+  },
+  "assessment_status": "published",
+  "gaps": [],
+  "subsequent_outcome": {
+    "status": "pending",
+    "horizon_sessions": 5,
+    "entry_session": "2026-12-07",
+    "maturity_session": "2026-12-11",
+    "return_pct": null,
+    "note": "Offline demo sample; 5-session horizon enters at the first regular open after publication and has not yet matured."
+  }
+}

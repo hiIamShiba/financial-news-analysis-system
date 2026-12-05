@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-03-5f416e02bdd1",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-03",
+  "issued_at": "2026-12-04T08:17:00+07:00",
+  "cutoff": "2026-12-04T08:17:00+07:00",
+  "collection_at": null,
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "revisions": {
+    "market_revision": "fixture-2026-12-04",
+    "snapshot_revision": "3ba104ac9bce",
+    "input_revision_hash": "5f416e02bdd1"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-03",
+    "as_of": "2026-12-03T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 179.7,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 180.63,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 181.56,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 182.49,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 183.42,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 184.35,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 185.28,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 178.16,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 179.09,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 180.02,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 180.95,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 181.88,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 182.81,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 183.74,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 176.62,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 177.55,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 178.48,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 179.41,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 180.34,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 181.27,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 182.2,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 175.08,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 176.01,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 176.94,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 177.87,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 178.8,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 179.73,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-03T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 180.66,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "fixture"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.641895,
+        "start_id": "px:GOOGL:2026-11-25:close",
+        "end_id": "px:GOOGL:2026-12-03:close"
+      },
+      "20": {
+        "pct": 1.403233,
+        "start_id": "px:GOOGL:2026-11-04:close",
+        "end_id": "px:GOOGL:2026-12-03:close"
+      }
+    },
+    "gaps": [],
+    "revision": "fixture-2026-12-04"
+  },
+  "articles": [
+    {
+      "id": "144336068",
+      "title": "Twitch names former Google exec, Discord Chair Gilltett as CEO",
+      "summary": "Investing.com-- Live streaming platform Twitch said on Thursday it has named Stephen Gillett– a former Google executive who is currently chairman at Discord, as its new CEO.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7f43423d347d4bc0c888286b219f121803a0e5574c2f63c8fe8a371c8d73b792",
+      "published_at": "2026-12-04T07:27:30+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.953008,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144333520",
+      "title": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
+      "summary": "SendTech introduces three free email deliverability tools to help businesses discover whether their emails are reaching prospects, identify hidden infrastructure issues and prepare their outbound sales strategies for 2027.DELRAY BEACH, FL / ACCESS Newswire / December 3, 2026 / As email providers like Google and Microsoft strengthen their spam filters and sender requirements, getting sales emails into prospects' inboxes is becoming increasingly challenging.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=ff8f55d9e57683c8071705845a4a6411992dd5ec55760b4d9c3e2f9a24dda0d5",
+      "published_at": "2026-12-04T06:12:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.741424,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144333528",
+      "title": "Google-recognized token rallies amid crypto's quantum crash",
+      "summary": "Quantum fears are reshaping the crypto leaderboard.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=22b14ef1b43ba2768d7568e36f1f344dd6c2aba2396a6a8ba24ddee9f6a53af0",
+      "published_at": "2026-12-04T06:04:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.502645,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-03:1",
+      "text": "Twitch names former Google exec, Discord Chair Gilltett as CEO",
+      "article_ids": [
+        "144336068"
+      ],
+      "published_at": "2026-12-04T07:27:30+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-03:2",
+      "text": "SendTech Launches Three Free Email Deliverability Tools to Test Inbox Placement Across Google and Microsoft",
+      "article_ids": [
+        "144333520"
+      ],
+      "published_at": "2026-12-04T06:12:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-03:3",
+      "text": "Google-recognized token rallies amid crypto's quantum crash",
+      "article_ids": [
+        "144333528"
+      ],
+      "published_at": "2026-12-04T06:04:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "No recorded collection run on or before cutoff."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

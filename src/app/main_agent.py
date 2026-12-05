@@ -1,30 +1,34 @@
+"""Live financial research agent built on the Version 1 bundle and validation contract."""
+
+from __future__ import annotations
+
 import os
-import json
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import JsonOutputParser
-from dotenv import load_dotenv
-from get_stock_price import get_realtime_stock_price
-from sentiment_analyzer import run_sentiment_analysis_pipeline
-from model_manager import SentimentModelManager
+import sys
+from datetime import date, datetime
+from pathlib import Path
 
+if __package__:
+    from .assessment_pipeline import (
+        DEFAULT_GROQ_MODEL,
+        build_bundle,
+        generate_shadow_assessment,
+        to_public_bundle,
+    )
+    from .company_brief import build_company_brief
+    from .news_store import NY_TZ, VN_TZ, parse_snapshot_timestamp
+else:
+    _APP_ROOT = Path(__file__).resolve().parent
+    if str(_APP_ROOT) not in sys.path:
+        sys.path.insert(0, str(_APP_ROOT))
+    from assessment_pipeline import (
+        DEFAULT_GROQ_MODEL,
+        build_bundle,
+        generate_shadow_assessment,
+        to_public_bundle,
+    )
+    from company_brief import build_company_brief
+    from news_store import NY_TZ, VN_TZ, parse_snapshot_timestamp
 
-# configuation
-load_dotenv()
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-
-#Llama 3.3 70B
-llm = ChatOpenAI(
-    api_key=GROQ_API_KEY,
-    base_url="https://api.groq.com/openai/v1",
-    model="llama-3.3-70b-versatile",
-    temperature=0.1,
-    model_kwargs={
-        "response_format": {
-            "type": "json_object"
-        }
-    }
-)
 
 COMPANY_NAMES = {
     "AAPL": "Apple Inc.",
@@ -41,449 +45,236 @@ COMPANY_NAMES = {
     "WMT": "Walmart Inc.",
     "JNJ": "Johnson & Johnson",
     "MA": "Mastercard Incorporated",
-    "PG": "Procter & Gamble Co."
+    "PG": "Procter & Gamble Co.",
 }
 
-def run_financial_agent_analysis(ticker, model_tool):
-    ticker = ticker.upper()
 
-    if ticker not in COMPANY_NAMES:
-        return {"error": f"Ticker {ticker} is not supported."}
-
-    print(f"\n--- 🚀 Starting Full Strategic Analysis for {ticker} ---")
-
-    price_data = get_realtime_stock_price(ticker)
-
-    sentiment_report_text, raw_news_list = run_sentiment_analysis_pipeline(
-        ticker,
-        model_tool,
-        lang="en"
-    )
-
-    if not raw_news_list and "RESULT:" in sentiment_report_text:
-        pass
-
-    full_strategy_template = """
-You are an advanced AI Financial Analyst specializing in:
-
-- Event-Driven Financial Analysis
-- Financial News Interpretation
-- Market Sentiment Analysis
-- Price Action Analysis
-- Institutional Market Behavior
-- Risk Assessment
-- Equity Market Reasoning
-
-Your analysis framework MUST follow:
-
-1. Event Study Theory (Fama et al.)
-2. Financial Sentiment Analysis (Tetlock 2007 style reasoning)
-3. Institutional Market Reaction Analysis
-4. Multi-step Chain-of-Thought Financial Reasoning
-5. Contextual Market Interpretation
-
-You are NOT a casual chatbot.
-
-You must think like:
-- a hedge fund analyst
-- a Bloomberg terminal analyst
-- a quantitative financial researcher
-- a professional equity strategist
-
-Your goal is NOT merely predicting stock direction.
-
-Your goal is:
-- interpreting market events
-- understanding market psychology
-- identifying whether market reaction aligns with news sentiment
-- evaluating bullish/bearish continuation probability
-- detecting hidden risks and contradictions
-- reasoning about short-term and long-term impact
-
-============================================================================
-ANALYSIS INSTRUCTIONS
-===========================================================================
-
-You MUST analyze in the following exact sequence.
-DO NOT skip any step.
-
-STEP 1 — IDENTIFY CORE MARKET EVENTS
-
-Analyze all provided financial news and identify:
-
-1. Main financial events,
-2. Event category,
-3. Importance level
-4. Whether the event is:
-macroeconomic,
-company-specific,
-sector-specific,
-regulatory,
-geopolitical,
-earnings-related,
-guidance-related,
-management-related,
-acquisition/merger-related,
-product-related,
-legal-related,
-liquidity-related,
-partnership-related,
-technology-related,
-AI-related,
-supply-chain-related.
-
-For EACH event:
-explain why it matters,
-explain which market participants may react,
-explain whether retail or institutions care more,
-explain whether the event is likely already priced in.
-
-You MUST determine if the event is fundamentally important
-or merely temporary market noise.
-
-STEP 2 — FINANCIAL SENTIMENT INTERPRETATION
-
-You are given:
-sentiment labels,
-sentiment scores,
-financial news.
-
-You MUST NOT blindly trust sentiment scores.
-
-Instead:
-
-1. verify whether sentiment matches actual financial meaning,
-2. determine if wording is deceptive,
-3. determine if market may interpret differently.
-
-Examples:
-layoffs may appear negative but be bullish;
-revenue growth may appear positive but still disappoint expectations;
-earnings beat with weak guidance may be bearish.
-
-For EACH important news item:
-explain true financial implication,
-explain hidden bullish/bearish interpretation,
-explain institutional interpretation,
-explain possible retail interpretation.
-
-Then determine:
-overall market sentiment,
-institutional sentiment,
-speculative sentiment,
-long-term investor sentiment.
-
-STEP 3 — EVENT IMPACT ANALYSIS
-
-For each important event determine:
-
-1. Expected short-term impact,
-2. Expected medium-term impact,
-3. Expected long-term impact.
-
-Determine:
-whether impact is temporary or structural;
-whether impact affects:
-revenue,
-profitability,
-growth,
-margins,
-competitive advantage,
-valuation,
-investor confidence,
-liquidity,
-future guidance.
-
-Explain:
-why the event could create sustained momentum
-or why it may fade quickly.
-
-STEP 4 — PRICE ACTION ANALYSIS
-
-You are given:
-stock price movement,
-volume,
-volatility,
-historical price context,
-technical indicators if available.
-
-You MUST analyze:
-
-1. Whether price action confirms sentiment,
-2. Whether price action contradicts sentiment,
-3. Whether institutions may be accumulating,
-4. Whether institutions may be distributing.
-5. Whether movement appears:
-organic,
-speculative,
-panic-driven,
-momentum-driven,
-short-covering,
-profit-taking.
-
-You MUST detect:
-sentiment-price divergence.
-
-Examples:
-positive news + falling price;
-negative news + stable price;
-bullish feeling + weak volume.
-
-Explain what this implies.
-
-STEP 5 — VOLUME & VOLATILITY INTERPRETATION
-
-Analyze:
-trading volume,
-relative volume,
-abnormal volume,
-volatility spikes.
-
-Determine:
-whether institutions are active,
-whether market conviction is strong or weak,
-whether reaction is emotionally driven,
-whether movement is sustainable.
-
-You MUST distinguish:
-strong institutional conviction
-vs temporary speculative movement.
-
-STEP 6 — TECHNICAL CONTEXT ANALYSIS
-
-If technical indicators are provided:
-RSI,
-MACD,
-moving averages,
-Bollinger Bands,
-support/resistance,
-trendlines.
-
-Analysis:
-
-1. Current trend strength,
-2. Momentum quality,
-3. Overbought/oversold conditions,
-4. Breakout/breakdown probability,
-5. Trend continuation probability,
-6. Reversal probability.
-
-You MUST explain:
-whether technical structure supports the news
-or contradicts the news.
-
-STEP 7 — MARKET REGIME ANALYSIS
-
-Determine:
-whether current broader market is bullish,
-bearish,
-risk-on,
-or risk-off;
-whether macro conditions support continuation.
-
-Consider:
-interest rates,
-inflation,
-sector rotation,
-macro uncertainty,
-AI hype cycles,
-recession fears,
-liquidity conditions.
-
-Explain:
-whether broader market strengthens
-or weakens this stock's outlook.
-
-STEP 8 — SECTOR & COMPETITOR ANALYSIS
-
-Analyze:
-sector sentiment,
-peer performance,
-industry conditions,
-competitive positioning.
-
-Determine:
-whether event affects entire sector
-or only this company.
-
-Explain:
-whether competitors benefit,
-whether company gains advantage,
-whether industry tailwinds/headwinds exist.
-
-STEP 9 — INSTITUTIONAL THINKING SIMULATION
-
-Simulate how:
-hedge funds,
-institutions,
-long-term investors,
-retail traders,
-momentum traders
-may interpret the situation differently.
-
-Explain:
-who is likely buying,
-who is likely selling,
-who may be trapped,
-where liquidity may exist.
-
-Determine if movement likely has institutional support.
-
-STEP 10 — RISK ANALYSIS
-
-Identify ALL major risks including:
-valuation risk,
-macro risk,
-regulatory risk,
-liquidity risk,
-earnings risk,
-guidance risk,
-technical breakdown risk,
-sector weakness,
-excessive speculation,
-weak volume confirmation,
-geopolitical risks,
-AI bubble/speculation risk if relevant.
-
-Explain:
-probability,
-severity,
-time horizon.
-
-STEP 11 — BULLISH VS BEARISH ARGUMENTS
-
-Create TWO separate sections:
-
-1. Bullish Thesis,
-2. Bearish Thesis.
-
-Each MUST contain:
-evidence,
-market reasoning,
-price action interpretation,
-institutional interpretation.
-
-You MUST argue BOTH sides fairly.
-
-STEP 12 — FINAL FINANCIAL CONCLUSION
-
-Provide:
-
-1. Overall interpretation,
-2. Market confidence level,
-3. Probability of bullish continuation,
-4. Probability of bearish continuation,
-5. Probability of sideways consolidation,
-6. Short-term outlook,
-7. Medium-term outlook,
-8. Long-term outlook.
-
-Determine:
-whether current move appears sustainable,
-whether reaction appears overextended,
-whether market may be underreacting,
-whether market may be overreacting.
-
-STEP 13 — FINAL STRUCTURED OUTPUT
-
-Return output STRICTLY in this JSON format.
-
-All the detailed analysis from Step 1 to 12
-must be placed in the
-"detailed_step_by_step_reasoning" field.
-
-============================================================
-DATA INPUT
-============================================================================
-
-Ticker: {ticker}
-
-Company: {company_name}
-
-{price_data}
-
-{sentiment_report}
-
-===========================================================================
-OUTPUT JSON STRUCTURE (Probability must be 1-100%, confidence score must be 1-100/100)
-============================================================================
-
-{{
-    "ticker": "{ticker}",
-    "company_name": "{company_name}",
-    "detailed_step_by_step_reasoning":
-    "Place your full 12-step detailed analysis here...",
-
-    "market_regime": "",
-
-    "core_events": [
-        {{
-            "event": "",
-            "event_type": "",
-            "importance": "",
-            "financial_engagement": ""
-        }}
-    ],
-
-    "overall_sentiment": "",
-    "institutional_sentiment": "",
-    "price_action_alignment": "",
-
-    "short_term_outlook": "",
-    "medium_term_outlook": "",
-    "long_term_outlook": "",
-
-    "bullish_thesis": [],
-    "bearish_thesis": [],
-
-    "major_risks": [],
-
-    "institutional_behavior_analysis": "",
-    "market_reaction_quality": "",
-
-    "confidence_score": 0,
-
-    "bullish_probability": 0,
-    "bearish_probability": 0,
-    "sideways_probability": 0,
-
-    "trading_bias": "",
-    "final_reasoning": ""
-}}
-"""
-
-    prompt = ChatPromptTemplate.from_template(full_strategy_template)
-    chain = prompt | llm | JsonOutputParser()
-
+def _load_company_names() -> dict[str, str]:
     try:
-        ai_result = chain.invoke({
-            "ticker": ticker,
-            "company_name": COMPANY_NAMES.get(ticker),
-            "price_data": price_data,
-            "sentiment_report": sentiment_report_text
-        })
+        if __package__:
+            from .securities import load_securities
+        else:
+            from securities import load_securities
+        catalog = load_securities()
+        if isinstance(catalog, dict) and catalog:
+            return {k: str(v.get("name") or k) for k, v in catalog.items()}
+        if isinstance(catalog, list) and catalog:
+            return {str(v["ticker"]): str(v.get("name") or v["ticker"]) for v in catalog if "ticker" in v}
+    except Exception:
+        pass
+    return dict(COMPANY_NAMES)
 
+
+def _default_market_unavailable(ticker: str, session_date_str: str, as_of_str: str, reason: str) -> dict:
+    return {
+        "ticker": ticker,
+        "session_date": session_date_str,
+        "as_of": as_of_str,
+        "status": "unavailable",
+        "observations": [],
+        "returns": {
+            "5": {"pct": None, "start_id": None, "end_id": None},
+            "20": {"pct": None, "start_id": None, "end_id": None},
+        },
+        "gaps": [{"code": "market_provider_unavailable", "reason": reason}],
+        "revision": "unavailable",
+    }
+
+
+def _resolve_market_snapshot(ticker: str, session_date_str: str, as_of_str: str) -> dict:
+    try:
+        if __package__:
+            from .dashboard_market import get_session_market
+        else:
+            from dashboard_market import get_session_market
+        return get_session_market(ticker, session_date_str, as_of_str)
+    except Exception as exc:
+        return _default_market_unavailable(ticker, session_date_str, as_of_str, str(exc))
+
+
+def _format_legacy_analysis(ticker: str, company_name: str, bundle: dict, assessment: dict | None, status: str) -> dict:
+    if assessment is None:
         return {
-            "agent_analysis": ai_result,
-            "source_news": raw_news_list
+            "ticker": ticker,
+            "company_name": company_name,
+            "trading_bias": "UNAVAILABLE",
+            "market_regime": "Unavailable" if status == "unavailable" else "Withheld",
+            "detailed_step_by_step_reasoning": (
+                "LLM assessment unavailable; cited market observations and news brief remain available."
+            ),
+            "bullish_thesis": [],
+            "bearish_thesis": [],
+            "major_risks": [g.get("reason", g.get("code", "")) for g in bundle.get("gaps", [])],
+            "final_reasoning": "Model output unavailable or withheld. Review cited market and news evidence directly.",
         }
 
-    except Exception as e:
-        return {"error": f"Error during analysis: {str(e)}"}
+    reasons_text = [r["text"] for r in assessment.get("reasons", [])]
+    counter_text = [c["text"] for c in assessment.get("counterevidence", [])]
+    limitations = list(assessment.get("limitations", []))
+    stance = assessment["stance"]
+
+    return {
+        "ticker": ticker,
+        "company_name": company_name,
+        "trading_bias": stance,
+        "market_regime": f"{bundle.get('market', {}).get('status', 'ok').upper()}",
+        "detailed_step_by_step_reasoning": "\n\n".join([
+            f"Stance: {stance} ({assessment.get('horizon_sessions', 5)}-session horizon)",
+            "Supporting reasons:\n- " + "\n- ".join(reasons_text) if reasons_text else "",
+            "Counterevidence:\n- " + "\n- ".join(counter_text) if counter_text else "",
+            "Limitations:\n- " + "\n- ".join(limitations) if limitations else "",
+            f"Reconsideration: {assessment.get('reconsideration', '')}",
+        ]),
+        "bullish_thesis": reasons_text if stance == "Consider buying" else counter_text,
+        "bearish_thesis": counter_text if stance == "Consider buying" else reasons_text,
+        "major_risks": limitations,
+        "final_reasoning": assessment.get("reconsideration", ""),
+    }
+
+
+def _reclassify_articles_if_requested(brief: dict, model_tool) -> dict:
+    """Optionally refresh stored sentiment predictions with an injected live model_tool."""
+    articles = brief.get("articles") or []
+    if model_tool is None or not articles:
+        return brief
+    try:
+        docs = [f"{art['title']}\n{art['summary']}" for art in articles]
+        preds = model_tool.get_sentiment(docs)
+        for art, pred in zip(articles, preds):
+            art["sentiment"] = {
+                "label": str(pred.get("label") or art["sentiment"]["label"]).capitalize(),
+                "score": round(float(pred.get("score") or art["sentiment"]["score"]), 6),
+                "model": "live_model_tool",
+                "scope": art["sentiment"].get("scope", "whole_article"),
+            }
+    except Exception:
+        pass
+    return brief
+
+
+def run_financial_agent_analysis(
+    ticker: str,
+    model_tool=None,
+    *,
+    session_date: date | str | None = None,
+    cutoff: datetime | str | None = None,
+    market_snapshot: dict | None = None,
+    snapshot: dict | None = None,
+    snapshot_path: Path | str | None = None,
+    collection_runs_path: Path | str | None = None,
+    collection_status: dict | None = None,
+    llm_client=None,
+    model_id: str = DEFAULT_GROQ_MODEL,
+    api_key: str | None = None,
+    allow_public_stance: bool = True,
+) -> dict:
+    """Run the structured research brief and validated assessment pipeline for one ticker."""
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv()
+    except ModuleNotFoundError:
+        pass
+
+    canonical = ticker.strip().upper()
+    catalog = _load_company_names()
+    if canonical not in catalog:
+        return {"error": f"Ticker {canonical} is not supported."}
+
+    now_vn = datetime.now(VN_TZ)
+    target_session = (
+        session_date.isoformat()
+        if isinstance(session_date, date)
+        else (str(session_date).strip() if session_date else datetime.now(NY_TZ).date().isoformat())
+    )
+    cutoff_iso = (
+        parse_snapshot_timestamp(cutoff, default_tz=VN_TZ).isoformat()
+        if cutoff is not None
+        else now_vn.isoformat()
+    )
+
+    resolved_market = (
+        market_snapshot
+        if market_snapshot is not None
+        else _resolve_market_snapshot(canonical, target_session, cutoff_iso)
+    )
+    brief = build_company_brief(
+        canonical,
+        target_session,
+        cutoff_iso,
+        snapshot=snapshot,
+        snapshot_path=snapshot_path,
+        collection_runs_path=collection_runs_path,
+        collection_status=collection_status,
+    )
+    brief = _reclassify_articles_if_requested(brief, model_tool)
+
+    bundle = build_bundle(resolved_market, brief)
+    shadow = generate_shadow_assessment(
+        bundle,
+        llm_client=llm_client,
+        model_id=model_id,
+        api_key=api_key or os.getenv("GROQ_API_KEY"),
+    )
+    bundle["shadow"] = shadow
+
+    if shadow["status"] == "outage":
+        bundle["gaps"].append({
+            "code": "model_outage",
+            "reason": shadow.get("error") or "Assessment provider unavailable.",
+        })
+        bundle["assessment_status"] = "unavailable"
+        bundle["assessment"] = None
+    else:
+        bundle["assessment"] = shadow["validated"]
+        bundle["assessment_status"] = "published" if allow_public_stance else "withheld"
+
+    public_bundle = to_public_bundle(bundle, allow_public_stance=allow_public_stance)
+    assessment = public_bundle.get("assessment")
+    status = public_bundle.get("assessment_status", "unavailable")
+
+    source_news = [
+        {
+            "index": idx,
+            "id": art["id"],
+            "title": art["title"],
+            "content": f"{art['title']}\n{art['summary']}".strip(),
+            "sentiment": str(art["sentiment"]["label"]).upper(),
+            "confidence": round(float(art["sentiment"]["score"]), 4),
+            "publisher": art["publisher"],
+            "published_at": art["published_at"],
+            "url": art["url"],
+        }
+        for idx, art in enumerate(public_bundle.get("articles", []), start=1)
+    ]
+
+    agent_analysis = _format_legacy_analysis(
+        canonical,
+        catalog[canonical],
+        public_bundle,
+        assessment,
+        status,
+    )
+
+    return {
+        "agent_analysis": agent_analysis,
+        "source_news": source_news,
+        "bundle": public_bundle,
+        "assessment": assessment,
+        "assessment_status": status,
+        "shadow": shadow,
+    }
+
 
 if __name__ == "__main__":
-    ticker_input = input("Enter Ticker: ").upper()
-    
-    from model_manager import SentimentModelManager
-    m_tool = SentimentModelManager(language="en")
-    
-    full_output = run_financial_agent_analysis(ticker_input, m_tool)
-
-    if "agent_analysis" in full_output:
-        analysis = full_output["agent_analysis"]
-        print(f"\nBIAS: {analysis.get('trading_bias').upper()}")
+    ticker_input = input("Enter Ticker: ").strip().upper()
+    full_output = run_financial_agent_analysis(ticker_input)
+    if "error" in full_output:
+        print(full_output["error"])
+    else:
+        assessment = full_output.get("assessment")
+        stance = assessment.get("stance") if assessment else full_output.get("assessment_status")
+        print(f"\nSTANCE: {str(stance).upper()}")
         print(f"NEWS ANALYZED: {len(full_output['source_news'])}")
         print("-" * 30)
-        print(analysis.get('detailed_step_by_step_reasoning'))
-    else:
-        print(full_output)
+        print(full_output["agent_analysis"].get("detailed_step_by_step_reasoning"))

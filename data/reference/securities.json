@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "securities": [
+    {
+      "ticker": "AAPL",
+      "aliases": ["Apple", "Apple Inc", "Apple Inc."],
+      "name": "Apple Inc.",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "AAPL",
+        "yfinance": "AAPL"
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "aliases": ["Microsoft", "Microsoft Corp", "Microsoft Corporation"],
+      "name": "Microsoft Corporation",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "MSFT",
+        "yfinance": "MSFT"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "aliases": ["NVIDIA", "Nvidia", "NVIDIA Corp"],
+      "name": "NVIDIA Corporation",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "NVDA",
+        "yfinance": "NVDA"
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "aliases": ["GOOG", "Google", "Alphabet", "Alphabet Inc"],
+      "name": "Alphabet Inc.",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "GOOGL",
+        "yfinance": "GOOGL"
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "aliases": ["Amazon", "Amazon.com", "Amazon.com Inc"],
+      "name": "Amazon.com Inc.",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "AMZN",
+        "yfinance": "AMZN"
+      }
+    },
+    {
+      "ticker": "META",
+      "aliases": ["Facebook", "FB", "Meta Platforms", "Meta"],
+      "name": "Meta Platforms, Inc.",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "META",
+        "yfinance": "META"
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "aliases": ["Tesla", "Tesla Motors", "Tesla Inc"],
+      "name": "Tesla, Inc.",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "TSLA",
+        "yfinance": "TSLA"
+      }
+    },
+    {
+      "ticker": "BRK-B",
+      "aliases": ["BRK.B", "BRK/B", "Berkshire Hathaway", "Berkshire"],
+      "name": "Berkshire Hathaway Inc.",
+      "exchange": "NYSE",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "BRK.B",
+        "yfinance": "BRK-B"
+      }
+    },
+    {
+      "ticker": "LLY",
+      "aliases": ["Eli Lilly", "Lilly", "Eli Lilly and Company"],
+      "name": "Eli Lilly and Company",
+      "exchange": "NYSE",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "LLY",
+        "yfinance": "LLY"
+      }
+    },
+    {
+      "ticker": "V",
+      "aliases": ["Visa", "Visa Inc"],
+      "name": "Visa Inc.",
+      "exchange": "NYSE",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "V",
+        "yfinance": "V"
+      }
+    },
+    {
+      "ticker": "JPM",
+      "aliases": ["JPMorgan", "JP Morgan", "JPMorgan Chase"],
+      "name": "JPMorgan Chase & Co.",
+      "exchange": "NYSE",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "JPM",
+        "yfinance": "JPM"
+      }
+    },
+    {
+      "ticker": "WMT",
+      "aliases": ["Walmart", "Wal-Mart", "Walmart Inc"],
+      "name": "Walmart Inc.",
+      "exchange": "NASDAQ",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "WMT",
+        "yfinance": "WMT"
+      }
+    },
+    {
+      "ticker": "JNJ",
+      "aliases": ["J&J", "Johnson & Johnson", "Johnson and Johnson"],
+      "name": "Johnson & Johnson",
+      "exchange": "NYSE",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "JNJ",
+        "yfinance": "JNJ"
+      }
+    },
+    {
+      "ticker": "MA",
+      "aliases": ["Mastercard", "MasterCard", "Mastercard Incorporated"],
+      "name": "Mastercard Incorporated",
+      "exchange": "NYSE",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "MA",
+        "yfinance": "MA"
+      }
+    },
+    {
+      "ticker": "PG",
+      "aliases": ["P&G", "Procter & Gamble", "Procter and Gamble"],
+      "name": "Procter & Gamble Co.",
+      "exchange": "NYSE",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "provider_symbols": {
+        "finnhub": "PG",
+        "yfinance": "PG"
+      }
+    }
+  ]
+}

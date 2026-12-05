@@ -1,0 +1,55 @@
+# Ticker Research Dashboard — Release & Operations Record
+
+This document covers Agent 2's news selection, assessment validation, atomic publication, rollback, telemetry, and evaluation deliverables for the Ticker Research Dashboard.
+
+## 1. Release Status & Public Stance Policy
+
+- **Engineering Complete:** Yes. The point-in-time brief selector (`src/app/company_brief.py`), assessment validator (`src/app/assessment_pipeline.py`), idempotent publisher and rollback (`src/app/publish_research.py`), CLI/Streamlit adapters (`src/app/main_agent.py`, `src/app/live_ui.py`), CI checks, and Gate A/B evaluator (`evaluation/dashboard_eval.py`) are implemented and tested offline.
+- **Public Stance Approved:** **PENDING**. Public purchase stances remain `withheld` (`assessment_status: "withheld"`, `assessment: null`) until Gate A human claim adjudication and Gate B's 60-session prospective forward paper run both pass. See [DASHBOARD_SCORECARD.md](DASHBOARD_SCORECARD.md).
+
+## 2. First Handoff Report Fixtures (`data/fixtures/reports/research/v1/`)
+
+Key-free Version 1 contract fixtures built from real December 2026 articles in `data/processed/news_with_sentiment.2026-12.json` and `px:{TICKER}:{YYYY-MM-DD}:close` observation IDs:
+
+| Ticker | Sessions | Purpose |
+| --- | --- | --- |
+| `AAPL` | `2026-12-04`, `2026-12-03` | Two-session replay with a day-2 material update (`144364843`, `144364163`, `144360287`), `assessment_status: "withheld"`, `assessment: null`. |
+| `MSFT` | `2026-12-04` | Offline demo sample (`is_demo_sample: true`, `assessment_status: "published"`) with a validated `Wait` stance citing `#obs-...` and `#article-...` evidence IDs, counterevidence, limitations, reconsideration, and separate `subsequent_outcome`. |
+| `BRK-B` | `2026-12-04` | Quiet-week empty-news degraded bundle (`articles: []`, `events: []`, `assessment_status: "unavailable"`, gap `no_qualifying_events`). |
+| `NVDA` | `2026-12-04` | Model-outage degraded bundle (`market`, `articles`, and `events` populated and cited; `assessment_status: "unavailable"`, gap `model_outage`). |
+
+## 3. Publication, Rollback, and Shadow Isolation
+
+- **Shadow isolation:** Private LLM responses, prompt/schema/policy revisions, token usage, cost estimates, and withheld shadow stances are written only under `data/shadow/` (ignored in `.gitignore`). Public artifacts under `data/published/research/v1/` are passed through `to_public_bundle` and `find_shadow_leakage` before atomic `os.replace`.
+- **Idempotent publication:** `bundle_id` is deterministically derived from `(ticker, session_date, input_revision_hash)`. Re-running `publish_ticker_session` with identical inputs skips the LLM call and leaves both the immutable bundle and `index.json` untouched.
+- **Lockfile & partial-failure safety:** `publish_ticker_session` acquires `data/shadow/locks/{ticker}_{session_date}.lock` before processing. Validation, leakage, or bundle-write errors abort before touching `index.json`.
+- **Rollback:** `rollback_ticker(publish_dir, ticker, target_bundle_id=None)` atomically restores the prior `index.json` release (or targets a specific immutable `bundle_id`) without deleting immutable `bundles/*.json` artifacts.
+- **Telemetry:** `publish_batch` appends per-run metrics to `data/shadow/telemetry/pipeline_runs.jsonl` (covered tickers, missing sessions, provider latency and failures, cache hits, LLM token usage and daily cost, invalid reports, abstention reasons, and `missed_scheduled_run` / `daily_budget_breached` alerts).
+
+## 4. Reproducible Commands
+
+```powershell
+# Run Agent 2 offline test suite + replay & news store regression tests
+.\.venv\Scripts\python.exe -m unittest tests/test_company_brief.py tests/test_assessment_pipeline.py tests/test_publish_research.py tests/test_dashboard_eval.py tests/test_news_store.py tests/test_replay_ui.py -v
+
+# Regenerate the dated Gate A / Gate B scorecard against the v1 fixtures
+.\.venv\Scripts\python.exe evaluation/dashboard_eval.py --publish-dir data/fixtures/reports --scorecard docs/DASHBOARD_SCORECARD.md
+
+# Publish idempotent bundles for a session date (public stances withheld by default)
+.\.venv\Scripts\python.exe src/app/publish_research.py --dates 2026-12-04 --market-provider fixture --publish-dir data/published --shadow-dir data/shadow
+```
+
+## 5. CI & Scheduled Workflows
+
+- `.github/workflows/ci.yml`:
+  - `offline-checks` verifies Python AST syntax across `src/`, `evaluation/`, `tests/`, snapshot article ID parity, zero shadow/credential leakage across `data/fixtures/reports` and `data/published`, and runs `python -m unittest discover -s tests -p "test_*.py" -v`.
+  - `public-replay` and `publish` upload and deploy `frontend/dist/` alongside `frontend/functions/` (when present) to Cloudflare Pages.
+- `.github/workflows/collect-news.yml`:
+  - Runs an idempotent post-collection publication step with public stances withheld and stages only `data/published/research/v1` (never `data/shadow/`).
+
+## 6. Integrated Verification Summary (Recorded Inputs)
+
+- **Published snapshot staging:** Generated 30 public bundles across all 15 covered tickers for `2026-12-03` and `2026-12-04` in `data/published/research/v1/` using recorded market fixtures and the tracked processed news archive (`GROQ_API_KEY` unset -> graceful `unavailable` / `model_outage` degradation with full market + cited brief panels preserved). Verified repeat-run idempotency (`cache_hits: 4`, `llm_calls: 0` on `AAPL` & `MSFT`) and atomic `rollback_ticker` restoration in a temporary directory.
+- **Offline suites:** `85/85` Python `unittest` cases passed, `51` Python modules parsed, `123,517` raw/processed article IDs matched, `69` public report JSON files passed `find_shadow_leakage` with `0` leaks, and `frontend` production build + `8/8` Node/JSDOM tests passed.
+- **Gate A / Gate B status:** `30/30` Gate A automated checks passed on `data/published/`; Gate A human adjudication (`0/100` claims) and Gate B forward paper run (`0/60` prospective sessions) remain **PENDING**, so public purchase stances stay withheld.
+- **Cached p95 latency (`vite preview`):** `p50 = 70.69 ms`, **`p95 = 97.12 ms`**, `p99 = 104.85 ms` over 100 warm-cache loads of `/?ticker=AAPL&date=2026-12-04` on `Chrome/158.0.8127.108` (`127.0.0.1` loopback, HTTP cache enabled; target `< 2000 ms`). All checks exercised recorded inputs/fixtures rather than live external provider APIs.

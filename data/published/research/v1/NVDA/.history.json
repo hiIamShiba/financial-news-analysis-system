@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "NVDA",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:42:51.205062+07:00",
+      "bundle_id": "NVDA-2026-12-03-7a8dbbdad8d1",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:45:39.760039+07:00",
+      "bundle_id": "NVDA-2026-12-04-fffedf1a6353",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "NVDA-2026-12-03-7a8dbbdad8d1",
+          "path": "bundles/NVDA-2026-12-03-7a8dbbdad8d1.json"
+        }
+      ]
+    }
+  ]
+}

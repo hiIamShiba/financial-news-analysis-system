@@ -35,10 +35,20 @@ jobs:
           python -m pip install transformers==4.46.3
       - name: Update sentiment snapshot
         run: python src/ingestion/sentiment_inference.py --published --report .finnhub-cache/run-report.json --history data/raw/collection_runs.jsonl --github-summary
+      - name: Publish idempotent research bundles (public stances withheld)
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          SESSION_DATE=$(cat data/raw/finnhub_through.txt | tr -d '[:space:]')
+          python src/app/publish_research.py --dates "$SESSION_DATE" --market-provider yfinance --publish-dir data/published --shadow-dir data/shadow
       - name: Save snapshots together
         id: save
         run: |
           git add 'data/raw/bert_news_db*.json' data/raw/finnhub_through.txt 'data/processed/news_with_sentiment*.json'
+          if [ -d data/published/research/v1 ]; then
+            git add data/published/research/v1
+          fi
           if git diff --cached --quiet; then
             echo "snapshots_changed=false" >> "$GITHUB_OUTPUT"
           else

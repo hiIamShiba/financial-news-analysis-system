@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "GOOGL",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:43:01.721761+07:00",
+      "bundle_id": "GOOGL-2026-12-03-5f416e02bdd1",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:45:46.104222+07:00",
+      "bundle_id": "GOOGL-2026-12-04-e024b4079d6b",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "GOOGL-2026-12-03-5f416e02bdd1",
+          "path": "bundles/GOOGL-2026-12-03-5f416e02bdd1.json"
+        }
+      ]
+    }
+  ]
+}

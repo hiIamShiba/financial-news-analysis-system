@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "LLY",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:43:42.308059+07:00",
+      "bundle_id": "LLY-2026-12-03-909cad047278",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:46:14.532544+07:00",
+      "bundle_id": "LLY-2026-12-04-f7b7e541eed4",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "LLY-2026-12-03-909cad047278",
+          "path": "bundles/LLY-2026-12-03-909cad047278.json"
+        }
+      ]
+    }
+  ]
+}

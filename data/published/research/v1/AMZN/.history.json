@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ticker": "AMZN",
+  "revisions": [
+    {
+      "recorded_at": "2026-12-06T01:43:19.736845+07:00",
+      "bundle_id": "AMZN-2026-12-03-08a6d0c94234",
+      "session_date": "2026-12-03",
+      "sessions": []
+    },
+    {
+      "recorded_at": "2026-12-06T01:45:57.428982+07:00",
+      "bundle_id": "AMZN-2026-12-04-769f639aad72",
+      "session_date": "2026-12-04",
+      "sessions": [
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "AMZN-2026-12-03-08a6d0c94234",
+          "path": "bundles/AMZN-2026-12-03-08a6d0c94234.json"
+        }
+      ]
+    }
+  ]
+}
