@@ -495,3 +495,57 @@ test('dashboard sanitizes unsafe external URLs, enforces quote cooldown on 429, 
     dom.window.close();
   }
 });
+
+test('non-demo published assessment renders dynamic Gate A/B pending and verified badges', async () => {
+  const fixtures = buildResearchFixtures();
+  const pendingBundle = structuredClone(fixtures['/research/v1/AAPL/sessions/2026-12-04.json']);
+  pendingBundle.is_demo_sample = false;
+  pendingBundle.gate_status = 'pending';
+
+  const verifiedBundle = structuredClone(fixtures['/research/v1/AAPL/sessions/2026-12-03.json']);
+  verifiedBundle.is_demo_sample = false;
+  verifiedBundle.gate_status = 'verified';
+
+  fixtures['/research/v1/AAPL/sessions/2026-12-04.json'] = pendingBundle;
+  fixtures['/research/v1/AAPL/sessions/2026-12-03.json'] = verifiedBundle;
+
+  const badgeFetch = async rawUrl => {
+    const u = new URL(String(rawUrl), 'http://dashboard.test');
+    if (u.pathname === '/api/quote') {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          ticker: 'AAPL', price: 102.5, previous_close: 100, change: 2.5, change_pct: 2.5,
+          currency: 'USD', observed_at: '2026-12-04T15:59:00-05:00', fetched_at: '2026-12-04T16:00:00-05:00',
+          session: 'regular', delay_minutes: 0, status: 'ok',
+        }),
+      };
+    }
+    if (Object.hasOwn(fixtures, u.pathname)) {
+      return { ok: true, status: 200, json: async () => fixtures[u.pathname] };
+    }
+    return { ok: false, status: 404, json: async () => ({ error: 'Not found' }) };
+  };
+
+  const dom = await mountBuiltDashboard('http://dashboard.test/?ticker=AAPL&date=2026-12-04', badgeFetch);
+  try {
+    const { document, Event } = dom.window;
+    const pendingBadge = document.querySelector('.gate-badge.gate-pending');
+    assert.ok(pendingBadge);
+    assert.match(pendingBadge.textContent, /Research preview · Gate A\/B pending/);
+    assert.equal(document.querySelector('.gate-badge.gate-verified'), null);
+
+    const daySel = document.getElementById('session-date');
+    daySel.value = '2026-12-03';
+    daySel.dispatchEvent(new Event('change', { bubbles: true }));
+    await flushUi();
+
+    const verifiedBadge = document.querySelector('.gate-badge.gate-verified');
+    assert.ok(verifiedBadge);
+    assert.match(verifiedBadge.textContent, /Verified · Gate A & B passed/);
+    assert.equal(document.querySelector('.gate-badge.gate-pending'), null);
+  } finally {
+    dom.window.close();
+  }
+});

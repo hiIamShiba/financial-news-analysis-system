@@ -253,6 +253,7 @@ def publish_ticker_session(
     model_id: str = DEFAULT_GROQ_MODEL,
     api_key: str | None = None,
     allow_public_stance: bool = False,
+    gate_verified: bool = False,
     market_fixtures_dir: Path | str | None = None,
     skip_llm_reason: str | None = None,
 ) -> dict:
@@ -314,27 +315,40 @@ def publish_ticker_session(
             None,
         )
 
+        expected_gate_status = "verified" if gate_verified else "pending"
         if matching_entry is not None and public_bundle_path.is_file():
             existing_public = json.loads(public_bundle_path.read_text(encoding="utf-8"))
-            return {
-                "status": "cached",
-                "cache_hit": True,
-                "ticker": canonical_ticker,
-                "session_date": session_date_str,
-                "bundle_id": bundle_id,
-                "public_bundle_path": str(public_bundle_path),
-                "index_path": str(index_path),
-                "assessment_status": existing_public.get("assessment_status"),
-                "stance": (existing_public.get("assessment") or {}).get("stance"),
-                "market_latency_ms": market_latency_ms,
-                "market_error": market_error,
-                "llm_calls": 0,
-                "llm_latency_ms": 0.0,
-                "token_usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
-                "estimated_cost_usd": 0.0,
-                "valid_report": True,
-                "abstention_reasons": [g["code"] for g in existing_public.get("gaps", [])],
-            }
+            existing_status = existing_public.get("assessment_status")
+            existing_gate = existing_public.get("gate_status", "pending")
+            policy_matches = (
+                existing_gate == expected_gate_status
+                and (
+                    (allow_public_stance and existing_status == "published")
+                    or (not allow_public_stance and existing_status == "withheld")
+                    or (existing_status == "unavailable" and skip_llm_reason is not None)
+                )
+            )
+            if policy_matches:
+                return {
+                    "status": "cached",
+                    "cache_hit": True,
+                    "ticker": canonical_ticker,
+                    "session_date": session_date_str,
+                    "bundle_id": bundle_id,
+                    "public_bundle_path": str(public_bundle_path),
+                    "index_path": str(index_path),
+                    "assessment_status": existing_status,
+                    "gate_status": existing_gate,
+                    "stance": (existing_public.get("assessment") or {}).get("stance"),
+                    "market_latency_ms": market_latency_ms,
+                    "market_error": market_error,
+                    "llm_calls": 0,
+                    "llm_latency_ms": 0.0,
+                    "token_usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+                    "estimated_cost_usd": 0.0,
+                    "valid_report": True,
+                    "abstention_reasons": [g["code"] for g in existing_public.get("gaps", [])],
+                }
 
         if skip_llm_reason:
             shadow_result = {
@@ -382,7 +396,11 @@ def publish_ticker_session(
             bundle["assessment"] = shadow_result["validated"]
             bundle["assessment_status"] = "published" if allow_public_stance else "withheld"
 
-        public_bundle = to_public_bundle(bundle, allow_public_stance=allow_public_stance)
+        public_bundle = to_public_bundle(
+            bundle,
+            allow_public_stance=allow_public_stance,
+            gate_verified=gate_verified,
+        )
         verify_public_bundle(public_bundle)
 
         next_sessions = _build_next_sessions(
@@ -437,6 +455,7 @@ def publish_ticker_session(
             "public_bundle_path": str(public_bundle_path),
             "index_path": str(index_path),
             "assessment_status": public_bundle["assessment_status"],
+            "gate_status": public_bundle["gate_status"],
             "shadow_stance": validated.get("stance"),
             "market_latency_ms": market_latency_ms,
             "market_error": market_error,
@@ -562,6 +581,7 @@ def publish_batch(
     model_id: str = DEFAULT_GROQ_MODEL,
     api_key: str | None = None,
     allow_public_stance: bool = False,
+    gate_verified: bool = False,
     daily_budget_usd: float = 5.0,
     market_fixtures_dir: Path | str | None = None,
     llm_delay_seconds: float = 2.5,
@@ -642,6 +662,7 @@ def publish_batch(
                     model_id=model_id,
                     api_key=api_key,
                     allow_public_stance=allow_public_stance,
+                    gate_verified=gate_verified,
                     market_fixtures_dir=market_fixtures_dir,
                     skip_llm_reason=llm_circuit_open_reason,
                 )
@@ -743,6 +764,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--collection-runs", default=str(COLLECTION_RUNS_PATH), help="Collection telemetry path.")
     parser.add_argument("--model-id", default=DEFAULT_GROQ_MODEL, help="Groq model ID.")
     parser.add_argument("--allow-public-stance", action="store_true", help="Publish validated stances publicly.")
+    parser.add_argument(
+        "--gate-verified",
+        action="store_true",
+        help="Mark published assessments as verified after Gate A and Gate B pass.",
+    )
     parser.add_argument("--daily-budget-usd", type=float, default=5.0, help="Daily LLM budget alert threshold.")
     parser.add_argument("--llm-delay-seconds", type=float, default=2.5, help="Delay between live Groq calls.")
     args = parser.parse_args(argv)
@@ -759,6 +785,7 @@ def main(argv: list[str] | None = None) -> int:
         collection_runs_path=args.collection_runs,
         model_id=args.model_id,
         allow_public_stance=args.allow_public_stance,
+        gate_verified=args.gate_verified,
         daily_budget_usd=args.daily_budget_usd,
         llm_delay_seconds=args.llm_delay_seconds,
     )

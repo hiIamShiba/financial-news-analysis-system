@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "b548179ae344",
@@ -495,12 +496,44 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "unavailable",
-  "gaps": [
-    {
-      "code": "provider_rate_limited",
-      "reason": "Assessment provider rate limit reached; showing market data and cited news brief while quota resets."
-    }
-  ]
+  "assessment": {
+    "ticker": "MA",
+    "bundle_id": "MA-2026-12-04-dcaeb76888a8",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock is trading near its 5-session low (close of 668.06 vs 666.96 five sessions ago) with minimal 5-day momentum (+0.16%), suggesting a potential entry point. Recent news highlights a US$16b share buyback and higher dividend, which supports the thesis that the stock may be below fair value relative to its capital returns.",
+        "evidence_ids": [
+          "px:MA:2026-12-04:close",
+          "px:MA:2026-11-27:close",
+          "144364922"
+        ]
+      },
+      {
+        "text": "Mastercard's strategic focus on high-growth services and fintech partnerships differentiates it from competitors and supports long-term cash flow generation, aligning with the positive sentiment in comparative analysis articles.",
+        "evidence_ids": [
+          "144365260",
+          "px:MA:2026-12-04:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The article discussing fair value carries a negative whole-article sentiment score (0.56), potentially indicating skepticism about whether the current price is fully supported by profitability metrics. Additionally, legal notices regarding record preservation in Syria introduce potential compliance or reputational risks, although the sentiment is neutral.",
+        "evidence_ids": [
+          "144364922",
+          "144364914"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return is nearly flat (+0.16%), providing limited momentum confirmation for a short-term buy.",
+      "Sentiment scores are derived from whole-article text, which may not accurately isolate Mastercard-specific implications in multi-company articles.",
+      "The legal notice regarding Syria is a neutral event but could have long-term tail risks not quantified in the current data."
+    ],
+    "reconsideration": "Reconsider the stance if the stock breaks below the 20-session low of 655.92, indicating a breakdown in support. Also, reassess if the US$16b buyback is delayed or reduced, or if legal proceedings in Syria result in significant financial penalties or operational restrictions."
+  },
+  "assessment_status": "published",
+  "gaps": []
 }

@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "15a1399faec5",
@@ -499,7 +500,48 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-04-f6aa479ad757",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock has experienced significant recent volatility and underperformance, with a 5-session return of -8.69% and a 20-session return of -16.03%, indicating strong downward momentum that may not have fully stabilized.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-27:close",
+          "px:MSFT:2026-12-04:close",
+          "px:MSFT:2026-11-05:close"
+        ]
+      },
+      {
+        "text": "Market sentiment is currently rattled by concerns over AI concentration, specifically OpenAI's revenue miss, which poses a risk to Microsoft's status as a major 'AI landlord' with significant backlog exposure to a single private tenant.",
+        "evidence_ids": [
+          "144365529"
+        ]
+      },
+      {
+        "text": "Macro risks are elevated as US growth is projected to be slightly negative if AI spending slows, a scenario that directly impacts Microsoft's capital expenditure and revenue streams tied to AI infrastructure.",
+        "evidence_ids": [
+          "144365532"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Microsoft's cloud momentum and Azure performance are viewed as adequately priced for 2027, suggesting the company has successfully navigated early AI disruption fears and maintains strong fundamental growth drivers.",
+        "evidence_ids": [
+          "144365179"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are shared multi-company pieces, so the stored sentiment scores reflect the whole article rather than isolated company-specific impacts.",
+      "The 5-session horizon is short-term and may not capture the full realization of the 'priced in' cloud momentum mentioned in the analysis.",
+      "The OpenAI revenue figure cited is described as a noisy, unaudited run-rate, which introduces uncertainty into the severity of the concentration risk."
+    ],
+    "reconsideration": "Reconsider the stance if the stock stabilizes and shows a reversal in the 5-session trend, or if new data confirms that Microsoft's cloud backlog is diversifying away from single-tenant concentration risks."
+  },
+  "assessment_status": "published",
   "gaps": []
 }

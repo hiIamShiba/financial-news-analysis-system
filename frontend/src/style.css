@@ -192,6 +192,24 @@ svg { width: 100%; height: 130px; display: block; margin: 12px 0 6px; }
   font-size: .78rem;
   font-weight: 650;
 }
+.gate-badge {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: .78rem;
+  font-weight: 650;
+}
+.gate-pending {
+  background: #fdf6e4;
+  border: 1px solid #d4a72c;
+  color: #6b4c00;
+}
+.gate-verified {
+  background: #dff3e4;
+  border: 1px solid #2d7a47;
+  color: #164b29;
+}
 .assessment p, .desk-main .brief p { line-height: 1.55; }
 .assessment-block { margin-top: 14px; }
 .evidence-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 8px; }

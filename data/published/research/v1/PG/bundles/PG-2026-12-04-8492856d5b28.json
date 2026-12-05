@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "32787cae75c3",
@@ -491,12 +492,47 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "unavailable",
-  "gaps": [
-    {
-      "code": "provider_rate_limited",
-      "reason": "Assessment provider rate limit reached; showing market data and cited news brief while quota resets."
-    }
-  ]
+  "assessment": {
+    "ticker": "PG",
+    "bundle_id": "PG-2026-12-04-8492856d5b28",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock has already appreciated 5.25% over the last 20 sessions, reaching a close of $175.88, which may limit near-term upside potential relative to the starting price of $167.10.",
+        "evidence_ids": [
+          "px:PG:2026-11-05:close",
+          "px:PG:2026-12-04:close"
+        ]
+      },
+      {
+        "text": "Recent analysis suggests that P&G stock is not cheaper on next year's profit, indicating that current valuation may not offer a significant discount despite recent operational improvements.",
+        "evidence_ids": [
+          "144365271"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Procter & Gamble is pursuing a broad transformation including automation and AI-driven productivity, with a plan to generate $10 billion in productivity savings over four years, which could support future earnings growth.",
+        "evidence_ids": [
+          "144364932"
+        ]
+      },
+      {
+        "text": "The company's long-running dividend consistency and reinvestment into brands, including the Thorne acquisition, provide a stable foundation for long-term value creation.",
+        "evidence_ids": [
+          "144364932"
+        ]
+      }
+    ],
+    "limitations": [
+      "The article regarding P&G's valuation (144365271) provides a summary but lacks detailed financial metrics or specific forward-looking estimates to fully assess the 'no cheaper' claim.",
+      "The positive sentiment regarding automation savings (144364932) is based on management's plan, and the actual realization of $10 billion in savings over four years is subject to execution risk.",
+      "The NYSE Tree Lighting article (144365581) is neutral and informational, providing no direct financial insight into P&G's performance or outlook."
+    ],
+    "reconsideration": "Reconsider a 'Consider buying' stance if P&G demonstrates tangible progress in achieving its $10 billion productivity savings target or if the stock pulls back to a valuation level that reflects a clearer discount to next year's earnings."
+  },
+  "assessment_status": "published",
+  "gaps": []
 }

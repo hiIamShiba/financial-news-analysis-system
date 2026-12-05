@@ -70,7 +70,7 @@ SHADOW_KEYS = frozenset({
 })
 
 _PRICE_PATTERN = re.compile(
-    r"\$(\d+(?:,\d{3})*(?:\.\d+)?)(?!\s*(?:thousand|million|billion|trillion|[KMBT]\b))",
+    r"\$(\d+(?:,\d{3})*(?:\.\d+)?)(?!(?:\d|[.,]\d))(?!\s*(?:thousand|million|billion|trillion|[kmbt]n?\b))",
     re.I,
 )
 _PCT_PATTERN = re.compile(r"([+-]?\d+(?:\.\d+)?)\s*%")
@@ -170,6 +170,7 @@ def build_bundle(
         "collection_at": brief.get("collection_at"),
         "availability_mode": brief.get("availability_mode", "historical_reconstruction"),
         "is_demo_sample": False,
+        "gate_status": "pending",
         "revisions": {
             "market_revision": effective_market_rev,
             "snapshot_revision": effective_snapshot_rev,
@@ -261,6 +262,13 @@ def _check_entry_numeric_consistency(
         article_numbers.update(_extract_article_numbers(art))
 
     cited_closes = [float(o["close"]) for o in cited_obs if o.get("close") is not None]
+    cited_price_values = list(cited_closes)
+    for i, obs_a in enumerate(cited_obs):
+        for obs_b in cited_obs[i + 1:]:
+            ca = obs_a.get("close")
+            cb = obs_b.get("close")
+            if ca is not None and cb is not None:
+                cited_price_values.append(abs(float(cb) - float(ca)))
     market = bundle.get("market") or {}
     ret_5 = _get_return_entry(market, 5)
     ret_20 = _get_return_entry(market, 20)
@@ -285,7 +293,7 @@ def _check_entry_numeric_consistency(
         price_val = float(match.group(1).replace(",", ""))
         if cited_articles and _matches_any_value(price_val, list(article_numbers), 0.05, 0.001):
             continue
-        if cited_closes and not _matches_any_value(price_val, cited_closes, 0.05, 0.005):
+        if cited_price_values and not _matches_any_value(price_val, cited_price_values, 0.05, 0.005):
             errors.append(f"numeric_mismatch_price:${price_val:.2f}")
 
     for match in _PCT_PATTERN.finditer(text):
@@ -332,7 +340,10 @@ def build_insufficient_evidence_assessment(bundle: dict, issues: list[str]) -> d
     if articles:
         evidence_ids.append(str(articles[0]["id"]))
 
-    issue_summary = ", ".join(issues) if issues else "input quality checks failed"
+    issue_codes = list(
+        dict.fromkeys(str(i).split(":", 1)[0] for i in (issues or []) if str(i).strip())
+    )
+    issue_summary = ", ".join(issue_codes) if issue_codes else "input quality checks failed"
     reasons = [{
         "text": f"Assessment abstained with Insufficient evidence because: {issue_summary}.",
         "evidence_ids": evidence_ids,
@@ -517,6 +528,15 @@ def _build_assessment_prompt(bundle: dict) -> str:
         for art in articles
     ]
 
+    event_lines = [
+        {
+            "text": evt.get("text"),
+            "article_ids": evt.get("article_ids") or [],
+            "published_at": evt.get("published_at"),
+        }
+        for evt in events
+    ]
+
     payload = {
         "ticker": bundle["ticker"],
         "bundle_id": bundle["bundle_id"],
@@ -526,7 +546,7 @@ def _build_assessment_prompt(bundle: dict) -> str:
         "market_status": market.get("status"),
         "returns": {"5": ret_5, "20": ret_20},
         "key_observations": obs_lines,
-        "events": events,
+        "events": event_lines,
         "articles": article_lines,
         "gaps": bundle.get("gaps") or [],
     }
@@ -664,7 +684,7 @@ def _call_groq_with_resilience(
                 if exc.code == 429:
                     last_retry_after = _parse_retry_after_seconds(exc.headers, default_sec=15)
                     if attempt < max_retries:
-                        sleep_fn(min(30, last_retry_after))
+                        sleep_fn(min(60, last_retry_after))
                         continue
                     break  # Rotate to next backup key if available.
                 raise
@@ -826,9 +846,15 @@ def find_shadow_leakage(value, prefix: str = "") -> list[str]:
     return leaks
 
 
-def to_public_bundle(bundle: dict, *, allow_public_stance: bool = False) -> dict:
+def to_public_bundle(
+    bundle: dict,
+    *,
+    allow_public_stance: bool = False,
+    gate_verified: bool = False,
+) -> dict:
     """Strip all shadow/private fields and enforce public assessment visibility."""
     public = _strip_shadow_fields(copy.deepcopy(bundle))
+    public["gate_status"] = "verified" if gate_verified else "pending"
     gaps = list(public.get("gaps") or [])
     has_outage = any(
         (g.get("code") if isinstance(g, dict) else str(g)) in ("model_outage", "provider_rate_limited")

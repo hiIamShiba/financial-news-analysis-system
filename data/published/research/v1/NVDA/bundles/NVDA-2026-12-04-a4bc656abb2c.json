@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "944ddb69984f",
@@ -491,7 +492,43 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "NVDA",
+    "bundle_id": "NVDA-2026-12-04-a4bc656abb2c",
+    "stance": "Avoid buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock has experienced significant negative momentum, declining 7.76% over the last 5 sessions and 23.56% over the last 20 sessions, indicating sustained selling pressure.",
+        "evidence_ids": [
+          "px:NVDA:2026-11-27:close",
+          "px:NVDA:2026-12-04:close",
+          "px:NVDA:2026-11-05:close"
+        ]
+      },
+      {
+        "text": "Recent disclosures regarding accounting control 'material weaknesses' and an internal probe into senior leadership have introduced significant governance and operational risks that undermine investor confidence in the company's internal controls.",
+        "evidence_ids": [
+          "144373216",
+          "144370668"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Management is actively addressing export control and chip tracking concerns by deploying new technology to monitor 100K GPUs, which may mitigate some regulatory and smuggling-related risks.",
+        "evidence_ids": [
+          "144373215"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are dated 2026-12-05, which is after the session date of 2026-12-04, meaning this information was not available to the market at the time of the assessment cutoff.",
+      "The sentiment scores for the articles are neutral, which may not fully capture the negative implications of the governance disclosures for a 5-session horizon.",
+      "No specific financial data (revenue, earnings) is provided to assess the fundamental impact of the control weaknesses."
+    ],
+    "reconsideration": "Reconsider if the internal probe concludes without major executive departures or if the accounting control weaknesses are remediated quickly, potentially stabilizing the stock price."
+  },
+  "assessment_status": "published",
   "gaps": []
 }

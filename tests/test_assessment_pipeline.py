@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from src.app.assessment_pipeline import (
+    _build_assessment_prompt,
     build_bundle,
     find_shadow_leakage,
     generate_shadow_assessment,
@@ -288,6 +289,68 @@ class AssessmentPipelineTests(unittest.TestCase):
         # Secret token leakage detection catches Groq key prefixes in string values
         fake_gsk = "gsk_" + "A" * 24
         self.assertTrue(find_shadow_leakage({"note": f"leaked {fake_gsk}"}))
+
+    def test_price_delta_tolerance_prompt_omits_evt_id_and_gate_status(self):
+        bundle = build_bundle(_sample_market(), _sample_brief())
+        self.assertEqual(bundle["gate_status"], "pending")
+
+        # Prompt events omit evt:... IDs so the LLM cannot cite them.
+        prompt = _build_assessment_prompt(bundle)
+        payload = json.loads(prompt.split("INPUT BUNDLE:\n", 1)[1])
+        self.assertEqual(len(payload["events"]), 1)
+        self.assertNotIn("id", payload["events"][0])
+
+        # Dollar delta between two cited observations (e.g. $250.00 - $215.00 = $35.00) is accepted.
+        start_obs = bundle["market"]["observations"][-6]
+        end_obs = bundle["market"]["observations"][-1]
+        delta = round(float(end_obs["close"]) - float(start_obs["close"]), 2)
+        cand_delta = _valid_candidate(bundle)
+        cand_delta["reasons"][0]["text"] = (
+            f"Rose ${delta:.2f} from ${start_obs['close']:.2f} to ${end_obs['close']:.2f} "
+            "while services beat by 6%."
+        )
+        cand_delta["reasons"][0]["evidence_ids"] = [start_obs["id"], end_obs["id"], "art-1"]
+        res_delta = validate_assessment(bundle, cand_delta)
+        self.assertTrue(res_delta["valid"], res_delta["errors"])
+
+        # Unbacked dollar figure still fails numeric consistency check.
+        cand_bad = copy.deepcopy(cand_delta)
+        cand_bad["reasons"][0]["text"] = "Jumped $99.00 over the week."
+        res_bad = validate_assessment(bundle, cand_bad)
+        self.assertFalse(res_bad["valid"])
+        self.assertTrue(any(e.startswith("numeric_mismatch_price") for e in res_bad["errors"]))
+
+        # gate_status switches cleanly between pending and verified on to_public_bundle.
+        bundle["shadow"] = {"status": "ok", "validated": res_delta["assessment"]}
+        pub_pending = to_public_bundle(bundle, allow_public_stance=True, gate_verified=False)
+        self.assertEqual(pub_pending["assessment_status"], "published")
+        self.assertEqual(pub_pending["gate_status"], "pending")
+
+        pub_verified = to_public_bundle(bundle, allow_public_stance=True, gate_verified=True)
+        self.assertEqual(pub_verified["assessment_status"], "published")
+        self.assertEqual(pub_verified["gate_status"], "verified")
+
+        # Scale amounts ($116 billion, $4.2 billion, US$2.4b, $302.5M) must not backtrack into partial numbers.
+        cand_scale = _valid_candidate(bundle)
+        ret5_pct = bundle["market"]["returns"]["5"]["pct"]
+        cand_scale["reasons"][0]["text"] = (
+            f"Closed at $250.00 (+{ret5_pct:.2f}%) with $116 billion AI upside, $4.2 billion capex, "
+            "US$2.4b acquisitions, and $302.5M commitments while services beat by 6%."
+        )
+        res_scale = validate_assessment(bundle, cand_scale)
+        self.assertTrue(res_scale["valid"], res_scale["errors"])
+
+        # Fallback from numeric_mismatch_price must pass re-validation cleanly without raising in verify_public_bundle.
+        from src.app.publish_research import verify_public_bundle
+
+        res_mismatch = validate_assessment(bundle, cand_bad)
+        self.assertFalse(res_mismatch["valid"])
+        self.assertEqual(res_mismatch["assessment"]["stance"], "Insufficient evidence")
+        bundle_fallback = copy.deepcopy(bundle)
+        bundle_fallback["shadow"] = {"status": "ok", "validated": res_mismatch["assessment"]}
+        pub_fallback = to_public_bundle(bundle_fallback, allow_public_stance=True, gate_verified=False)
+        verify_public_bundle(pub_fallback)
+        self.assertEqual(pub_fallback["assessment"]["stance"], "Insufficient evidence")
 
 
 if __name__ == "__main__":

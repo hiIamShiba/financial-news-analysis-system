@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "cfc95fd61747",
@@ -493,12 +494,47 @@
       "is_update": false
     }
   ],
-  "assessment": null,
-  "assessment_status": "unavailable",
-  "gaps": [
-    {
-      "code": "provider_rate_limited",
-      "reason": "Assessment provider rate limit reached; showing market data and cited news brief while quota resets."
-    }
-  ]
+  "assessment": {
+    "ticker": "JNJ",
+    "bundle_id": "JNJ-2026-12-04-51584ce94001",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock has experienced a 2.62% decline over the last 5 sessions, indicating recent downward momentum that may not have fully stabilized.",
+        "evidence_ids": [
+          "px:JNJ:2026-11-27:close",
+          "px:JNJ:2026-12-04:close"
+        ]
+      },
+      {
+        "text": "While Jim Cramer's commentary suggests J&J is a strong holding due to FDA wins, the article is a multi-company piece with neutral whole-article sentiment, limiting its specific directional weight for JNJ alone.",
+        "evidence_ids": [
+          "144360627"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Boston Scientific received FDA approval for an IVL catheter specifically designed to challenge J&J, representing a direct competitive threat to J&J's market position in that segment.",
+        "evidence_ids": [
+          "144363649"
+        ]
+      },
+      {
+        "text": "J&J is ranked only 10th on a list of top Dow Jones stocks, suggesting it may not be the strongest performer or value proposition within the index compared to peers.",
+        "evidence_ids": [
+          "144333199"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are summaries and do not contain detailed financial metrics or specific FDA win details for JNJ.",
+      "The sentiment score for the Cramer article is neutral and applies to the whole article, not just JNJ.",
+      "No specific guidance on the magnitude of revenue impact from the Boston Scientific competitive entry is available."
+    ],
+    "reconsideration": "Reconsider if JNJ announces specific countermeasures to the Boston Scientific IVL catheter or if the 5-session downward trend reverses with positive volume."
+  },
+  "assessment_status": "published",
+  "gaps": []
 }

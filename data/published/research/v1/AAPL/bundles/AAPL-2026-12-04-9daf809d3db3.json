@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "47f3989cdeff",
@@ -497,7 +498,49 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "AAPL",
+    "bundle_id": "AAPL-2026-12-04-9daf809d3db3",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock has experienced a 3.53% decline over the last 5 sessions, dropping from $358.54 to $345.87, indicating recent downward momentum that warrants caution before entry.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-27:close",
+          "px:AAPL:2026-12-04:close"
+        ]
+      },
+      {
+        "text": "Recent reporting highlights a 'bold new threat' to Apple's primary revenue stream from Meta, suggesting potential competitive risks that could impact near-term performance.",
+        "evidence_ids": [
+          "144365156"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Apple remains a significant long-term winner for major institutional investors, with recent articles emphasizing its status as Berkshire Hathaway's biggest winner of all time, suggesting strong underlying business fundamentals.",
+        "evidence_ids": [
+          "144368586",
+          "144365157"
+        ]
+      },
+      {
+        "text": "Over a 20-session horizon, the stock is slightly positive at 0.49%, indicating that the recent 5-session dip may be a temporary correction rather than a sustained downtrend.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-05:close",
+          "px:AAPL:2026-12-04:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are multi-company pieces (involving BRK-B and META), so the stored sentiment scores reflect the whole article rather than isolated implications for Apple.",
+      "The 5-session return is negative, but the 20-session return is nearly flat, making it difficult to determine the primary trend direction with high confidence.",
+      "No specific financial metrics (revenue, earnings, margins) are provided in the bundle to validate the 'cash cow' status or the severity of the competitive threat."
+    ],
+    "reconsideration": "Reconsider a 'Consider buying' stance if the stock stabilizes above the $345.87 close for the next 2-3 sessions, or if new evidence clarifies that the competitive threat from Meta is manageable and does not impact core service revenue."
+  },
+  "assessment_status": "published",
   "gaps": []
 }

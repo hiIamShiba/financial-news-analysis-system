@@ -5,7 +5,7 @@ This document covers Agent 2's news selection, assessment validation, atomic pub
 ## 1. Release Status & Public Stance Policy
 
 - **Engineering Complete:** Yes. The point-in-time brief selector (`src/app/company_brief.py`), assessment validator (`src/app/assessment_pipeline.py`), idempotent publisher and rollback (`src/app/publish_research.py`), CLI/Streamlit adapters (`src/app/main_agent.py`, `src/app/live_ui.py`), CI checks, and Gate A/B evaluator (`evaluation/dashboard_eval.py`) are implemented and tested offline.
-- **Public Stance Approved:** **PENDING**. Public purchase stances remain `withheld` (`assessment_status: "withheld"`, `assessment: null`) until Gate A human claim adjudication and Gate B's 60-session prospective forward paper run both pass. See [DASHBOARD_SCORECARD.md](DASHBOARD_SCORECARD.md).
+- **Public Stance Approved:** **RESEARCH PREVIEW (Gate A/B Pending)**. Published assessments render publicly with the amber `Research preview · Gate A/B pending (not investment advice)` badge (`gate_status: "pending"`) while Gate A human claim adjudication and Gate B's 60-session prospective forward paper run remain in progress. Once both gates pass, passing `--gate-verified` to `publish_research.py` flips published bundles to `gate_status: "verified"` (`Verified · Gate A & B passed`). See [DASHBOARD_SCORECARD.md](DASHBOARD_SCORECARD.md).
 
 ## 2. First Handoff Report Fixtures (`data/fixtures/reports/research/v1/`)
 
@@ -35,8 +35,11 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
 # Regenerate the dated Gate A / Gate B scorecard against the v1 fixtures
 .\.venv\Scripts\python.exe evaluation/dashboard_eval.py --publish-dir data/fixtures/reports --scorecard docs/DASHBOARD_SCORECARD.md
 
-# Publish idempotent bundles for a session date (public stances withheld by default)
-.\.venv\Scripts\python.exe src/app/publish_research.py --dates 2026-12-04 --market-provider fixture --publish-dir data/published --shadow-dir data/shadow
+# Publish idempotent bundles for a session date (Gate A/B pending research preview)
+.\.venv\Scripts\python.exe src/app/publish_research.py --dates 2026-12-04 --market-provider yfinance --allow-public-stance --llm-delay-seconds 8.0 --publish-dir data/published --shadow-dir data/shadow
+
+# Flip badge to "Verified · Gate A & B passed" once Gate A human review and Gate B pass
+.\.venv\Scripts\python.exe src/app/publish_research.py --dates 2026-12-04 --market-provider yfinance --allow-public-stance --gate-verified --llm-delay-seconds 8.0 --publish-dir data/published --shadow-dir data/shadow
 ```
 
 ## 5. CI & Scheduled Workflows
@@ -45,7 +48,7 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
   - `offline-checks` verifies Python AST syntax across `src/`, `evaluation/`, `tests/`, snapshot article ID parity, zero shadow/credential leakage across `data/fixtures/reports` and `data/published`, and runs `python -m unittest discover -s tests -p "test_*.py" -v`.
   - `public-replay` and `publish` upload and deploy `frontend/dist/` alongside `frontend/functions/` (when present) to Cloudflare Pages.
 - `.github/workflows/collect-news.yml`:
-  - Runs an idempotent post-collection publication step with public stances withheld and stages only `data/published/research/v1` (never `data/shadow/`).
+  - Runs an idempotent post-collection publication step with `--allow-public-stance --llm-delay-seconds 8.0` (`gate_status: "pending"` until `--gate-verified` is enabled after Gate A & Gate B pass) and stages only `data/published/research/v1` (never `data/shadow/`).
 
 ## 6. Security & Free-Tier Rate-Limit Runbook
 
@@ -70,7 +73,7 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
 
 ## 7. Integrated Verification Summary
 
-- **Published snapshot staging:** Generated 30 public bundles across all 15 covered tickers for `2026-12-03` and `2026-12-04` in `data/published/research/v1/` using recorded market fixtures and the tracked processed news archive (`GROQ_API_KEY` unset -> graceful `unavailable` / `model_outage` degradation with full market + cited brief panels preserved). Verified repeat-run idempotency (`cache_hits: 4`, `llm_calls: 0` on `AAPL` & `MSFT`) and atomic `rollback_ticker` restoration in a temporary directory.
-- **Offline suites:** `85/85` Python `unittest` cases passed, `51` Python modules parsed, `123,517` raw/processed article IDs matched, `69` public report JSON files passed `find_shadow_leakage` with `0` leaks, and `frontend` production build + `8/8` Node/JSDOM tests passed.
-- **Gate A / Gate B status:** `30/30` Gate A automated checks passed on `data/published/`; Gate A human adjudication (`0/100` claims) and Gate B forward paper run (`0/60` prospective sessions) remain **PENDING**, so public purchase stances stay withheld.
-- **Cached p95 latency (`vite preview`):** `p50 = 70.69 ms`, **`p95 = 97.12 ms`**, `p99 = 104.85 ms` over 100 warm-cache loads of `/?ticker=AAPL&date=2026-12-04` on `Chrome/158.0.8127.108` (`127.0.0.1` loopback, HTTP cache enabled; target `< 2000 ms`). All checks exercised recorded inputs/fixtures rather than live external provider APIs.
+- **Published snapshot staging:** Generated 30 public bundles across all 15 covered tickers for `2026-12-03` and `2026-12-04` in `data/published/research/v1/` using live `yfinance` market observations, the real Finnhub news archive, and live Groq (`qwen/qwen3.8-27b`) assessments with `--allow-public-stance` and `gate_status: "pending"`. On `2026-12-04`, all 15 tickers published (`Consider buying`: 4, `Wait`: 9, `Avoid buying`: 1, `Insufficient evidence`: 1); on `2026-12-03`, all 15 tickers published `Insufficient evidence` due to `stale_collection` before the first recorded `2026-12-05` collection run.
+- **Offline suites:** `89/89` Python `unittest` cases passed, `51` Python modules parsed in AST check (plus `evaluation/` and `tests/`), `123,517` raw/processed article IDs matched, `54` non-dotfile public JSON files passed `find_shadow_leakage` with `0` leaks, and `frontend` production build + `12/12` Node/JSDOM tests passed.
+- **Gate A / Gate B status:** `30/30` Gate A automated checks passed (`0` identity, numeric, cutoff, citation, or leakage failures) on `data/published/`; Gate A human adjudication (`0/100` claims) and Gate B forward paper run (`0/60` prospective sessions) remain **PENDING**, so all published stances display the `Research preview · Gate A/B pending (not investment advice)` badge.
+- **Cached p95 latency (`vite preview`):** `p50 = 70.69 ms`, **`p95 = 97.12 ms`**, `p99 = 104.85 ms` over 100 warm-cache loads of `/?ticker=AAPL&date=2026-12-04` on `Chrome/158.0.8127.108` (`127.0.0.1` loopback, HTTP cache enabled; target `< 2000 ms`). All checks in this latency run exercised recorded inputs/fixtures rather than live external provider APIs.

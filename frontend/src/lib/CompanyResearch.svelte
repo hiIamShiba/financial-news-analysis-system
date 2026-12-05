@@ -522,6 +522,10 @@
           {:else}
             {#if bundleData.is_demo_sample}
               <p class="demo-badge">Sample demo assessment · illustrative offline fixture</p>
+            {:else if bundleData.gate_status === 'verified'}
+              <p class="gate-badge gate-verified">Verified · Gate A &amp; B passed</p>
+            {:else}
+              <p class="gate-badge gate-pending">Research preview · Gate A/B pending (not investment advice)</p>
             {/if}
             <h2 id="stance">{bundleData.assessment.stance}</h2>
             <small>Horizon: {bundleData.assessment.horizon_sessions} trading sessions</small>

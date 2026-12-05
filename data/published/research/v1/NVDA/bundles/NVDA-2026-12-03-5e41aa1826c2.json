@@ -8,6 +8,7 @@
   "collection_at": null,
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-03",
     "snapshot_revision": "5d28b26caa84",
@@ -491,8 +492,39 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "NVDA",
+    "bundle_id": "NVDA-2026-12-03-5e41aa1826c2",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The provided evidence bundle contains no fundamental financial data, earnings reports, or specific operational metrics required to make a directional buy or avoid decision. The available articles focus on peripheral topics such as prediction markets regarding CEO tenure, a general market review mentioning Senate questioning, and on-chain trading costs, none of which provide sufficient quantitative basis for a 5-session equity assessment.",
+        "evidence_ids": [
+          "144339818",
+          "144339819",
+          "144336684"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "While the 20-session return is significantly negative (-24.76%), indicating a recent downtrend, the 5-session return is slightly positive (+0.85%), suggesting potential short-term stabilization. However, without fundamental context, this price action alone is insufficient to override the lack of core financial evidence.",
+        "evidence_ids": [
+          "px:NVDA:2026-11-04:close",
+          "px:NVDA:2026-11-25:close",
+          "px:NVDA:2026-12-03:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "No fundamental financial statements or earnings data provided in the bundle.",
+      "Articles focus on non-core topics (prediction markets, on-chain trading costs) rather than direct company performance.",
+      "The 'stale_collection' gap indicates no recent data collection run, potentially limiting the recency and completeness of the dataset."
+    ],
+    "reconsideration": "Reassess if new fundamental data, earnings reports, or detailed analyst notes regarding NVDA's operational performance and guidance are added to the bundle."
+  },
+  "assessment_status": "published",
   "gaps": [
     {
       "code": "stale_collection",

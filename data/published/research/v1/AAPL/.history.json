@@ -3,20 +3,20 @@
   "ticker": "AAPL",
   "revisions": [
     {
-      "recorded_at": "2026-12-06T02:19:27.705870+07:00",
-      "bundle_id": "AAPL-2026-12-03-d0892d94e20c",
-      "session_date": "2026-12-03",
+      "recorded_at": "2026-12-06T03:32:52.526211+07:00",
+      "bundle_id": "AAPL-2026-12-04-9daf809d3db3",
+      "session_date": "2026-12-04",
       "sessions": []
     },
     {
-      "recorded_at": "2026-12-06T02:26:13.928919+07:00",
-      "bundle_id": "AAPL-2026-12-04-9daf809d3db3",
-      "session_date": "2026-12-04",
+      "recorded_at": "2026-12-06T03:47:29.637135+07:00",
+      "bundle_id": "AAPL-2026-12-03-d0892d94e20c",
+      "session_date": "2026-12-03",
       "sessions": [
         {
-          "session_date": "2026-12-03",
-          "bundle_id": "AAPL-2026-12-03-d0892d94e20c",
-          "path": "bundles/AAPL-2026-12-03-d0892d94e20c.json"
+          "session_date": "2026-12-04",
+          "bundle_id": "AAPL-2026-12-04-9daf809d3db3",
+          "path": "bundles/AAPL-2026-12-04-9daf809d3db3.json"
         }
       ]
     }

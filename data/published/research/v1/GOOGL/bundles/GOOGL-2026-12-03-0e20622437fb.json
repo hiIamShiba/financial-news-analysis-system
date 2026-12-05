@@ -8,6 +8,7 @@
   "collection_at": null,
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-03",
     "snapshot_revision": "3ba104ac9bce",
@@ -495,8 +496,39 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "GOOGL",
+    "bundle_id": "GOOGL-2026-12-03-0e20622437fb",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The provided evidence bundle lacks sufficient company-specific fundamental or operational data to support a directional stance. The available articles are either neutral, multi-company, or focused on peripheral topics (e.g., a former executive's new role, email deliverability tools, and a crypto token), none of which provide actionable insight into Google's near-term financial performance or strategic direction.",
+        "evidence_ids": [
+          "144336068",
+          "144333520",
+          "144333528"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "While the 5-session price return is positive at 6.81%, this is a backward-looking metric and does not constitute forward-looking evidence of fundamental strength. The 20-session return is nearly flat (0.96%), suggesting a lack of sustained momentum.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-25:close",
+          "px:GOOGL:2026-12-03:close",
+          "px:GOOGL:2026-11-04:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "No recorded collection run on or before the specified cutoff, indicating potential data staleness.",
+      "Stored sentiment scores reflect whole-article text rather than isolated company impact, limiting their utility for single-ticker analysis.",
+      "The provided articles do not contain direct financial metrics, earnings data, or strategic announcements specific to Google's core business."
+    ],
+    "reconsideration": "Reassess if new, company-specific fundamental data or strategic announcements are collected and verified prior to the next trading session."
+  },
+  "assessment_status": "published",
   "gaps": [
     {
       "code": "stale_collection",

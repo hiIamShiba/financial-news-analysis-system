@@ -261,8 +261,65 @@ class PublishResearchTests(unittest.TestCase):
             for res in batch["results"]:
                 pub = json.loads(Path(res["public_bundle_path"]).read_text(encoding="utf-8"))
                 self.assertEqual(pub["assessment_status"], "unavailable")
+                self.assertEqual(pub["gate_status"], "pending")
                 self.assertTrue(any(g["code"] == "provider_rate_limited" for g in pub["gaps"]))
                 self.assertEqual(pub["market"]["status"], "ok")
+
+    def test_public_stance_gate_verified_flag_and_unavailable_retry_cache_policy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            calls = []
+            llm = _fake_llm_factory(calls)
+
+            # 1. Previously unavailable (rate-limited) bundle is retried when skip_llm_reason is None.
+            skipped = publish_research.publish_ticker_session(
+                "AAPL", "2026-12-03", "2026-12-04T08:17:00+07:00",
+                publish_dir=pub_dir, shadow_dir=shad_dir,
+                market_fn=_market_fn, snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_client=llm, allow_public_stance=True, skip_llm_reason="rate_limit",
+            )
+            self.assertEqual(skipped["assessment_status"], "unavailable")
+            self.assertEqual(skipped["gate_status"], "pending")
+            self.assertEqual(len(calls), 0)
+
+            pending_pub = publish_research.publish_ticker_session(
+                "AAPL", "2026-12-03", "2026-12-04T08:17:00+07:00",
+                publish_dir=pub_dir, shadow_dir=shad_dir,
+                market_fn=_market_fn, snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_client=llm, allow_public_stance=True, gate_verified=False,
+            )
+            self.assertEqual(pending_pub["status"], "published")
+            self.assertEqual(pending_pub["assessment_status"], "published")
+            self.assertEqual(pending_pub["gate_status"], "pending")
+            self.assertEqual(len(calls), 1)
+
+            # 2. Same policy hits cache.
+            cached = publish_research.publish_ticker_session(
+                "AAPL", "2026-12-03", "2026-12-04T08:17:00+07:00",
+                publish_dir=pub_dir, shadow_dir=shad_dir,
+                market_fn=_market_fn, snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_client=llm, allow_public_stance=True, gate_verified=False,
+            )
+            self.assertEqual(cached["status"], "cached")
+            self.assertEqual(cached["gate_status"], "pending")
+            self.assertEqual(len(calls), 1)
+
+            # 3. Flipping gate_verified=True updates gate_status cleanly.
+            verified = publish_research.publish_ticker_session(
+                "AAPL", "2026-12-03", "2026-12-04T08:17:00+07:00",
+                publish_dir=pub_dir, shadow_dir=shad_dir,
+                market_fn=_market_fn, snapshot=_snapshot_data(),
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_client=llm, allow_public_stance=True, gate_verified=True,
+            )
+            self.assertEqual(verified["status"], "published")
+            self.assertEqual(verified["gate_status"], "verified")
+            pub_payload = json.loads(Path(verified["public_bundle_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(pub_payload["gate_status"], "verified")
 
 
 if __name__ == "__main__":

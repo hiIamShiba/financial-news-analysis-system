@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "196d4743550e",
@@ -491,7 +492,43 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "LLY",
+    "bundle_id": "LLY-2026-12-04-bbca49edac26",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session horizon (ending 2026-12-11) encompasses the December 7 Innovation Day, a significant upcoming catalyst where management must address a $4.2 billion deal bill and R&D strategy. Entering a position immediately prior to a major corporate event with high capital allocation implications introduces unnecessary event risk.",
+        "evidence_ids": [
+          "144364273",
+          "px:LLY:2026-12-04:close"
+        ]
+      },
+      {
+        "text": "While the stock has shown positive momentum with a 2.28% return over the last 5 sessions and 4.35% over 20 sessions, the valuation is described as 'rich' with threats from price erosion and a crowded GLP-1 race. The potential for a $10,000 stake to be 'barely above water' by 2030 in one scenario suggests limited upside protection at current price levels.",
+        "evidence_ids": [
+          "144364272",
+          "px:LLY:2026-11-05:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "New data for Jaypirca and Inluriyo suggests potential shifts in treatment standards in hematology and breast cancer, which could support the thesis that the stock is 6% below fair value. The 90-day return of 21% and 1-year TSR of 37.9% indicate strong underlying momentum that might continue if the Innovation Day is well-received.",
+        "evidence_ids": [
+          "144365247",
+          "px:LLY:2026-11-27:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session horizon is too short to fully capture the long-term value of the new cancer data mentioned in article 144365247.",
+      "The specific outcomes of the December 7 Innovation Day are unknown and represent a binary event risk.",
+      "Sentiment scores for articles 144364272 and 144364273 are positive, but the text of 144364272 highlights significant downside risks, creating a mixed signal."
+    ],
+    "reconsideration": "Reconsider a 'Consider buying' stance if the December 7 Innovation Day results are released and demonstrate a clear path to managing the $4.2 billion deal bill without diluting shareholder value, or if post-event price action confirms the '6% below fair value' thesis from article 144365247."
+  },
+  "assessment_status": "published",
   "gaps": []
 }

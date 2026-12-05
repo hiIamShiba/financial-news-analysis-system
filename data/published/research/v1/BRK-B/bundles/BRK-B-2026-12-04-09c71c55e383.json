@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "286168c7fde9",
@@ -493,7 +494,49 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "BRK-B",
+    "bundle_id": "BRK-B-2026-12-04-09c71c55e383",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "UBS maintains a positive outlook on Berkshire Hathaway following the death of Warren Buffett, suggesting continued institutional confidence and potential upside in the stock.",
+        "evidence_ids": [
+          "144371441",
+          "px:BRK-B:2026-12-04:close"
+        ]
+      },
+      {
+        "text": "Analysts describe BRK as an appealing conservative investment option, supported by the company's strong historical performance, such as the Apple position which has been a major winner.",
+        "evidence_ids": [
+          "144368108",
+          "144368586"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The article from UBS carries a negative whole-article sentiment score (0.786386), which may reflect concerns about the transition period or specific risks associated with the post-Buffett era, despite the positive stance on the stock.",
+        "evidence_ids": [
+          "144371441"
+        ]
+      },
+      {
+        "text": "The 5-session return is minimal (0.199734%), indicating short-term price stagnation or lack of immediate momentum despite the positive analyst commentary.",
+        "evidence_ids": [
+          "px:BRK-B:2026-11-27:close",
+          "px:BRK-B:2026-12-04:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The sentiment for article 144371441 is labeled 'Negative' for the whole article, which conflicts with the summary's mention of 'upside', requiring careful interpretation of the model's output versus the textual summary.",
+      "Article 144368586 is a shared multi-company article (AAPL, BRK-B), so the positive sentiment may not be exclusively attributable to BRK-B's standalone performance.",
+      "The 5-session horizon is very short-term, and the provided returns show negligible movement, making it difficult to assess immediate directional bias based solely on price action."
+    ],
+    "reconsideration": "Reconsider the stance if the negative sentiment in the UBS report reflects a downgrade in valuation metrics or if the 'quiet change' in share buybacks mentioned in the summary proves to be a reduction in capital return to shareholders. Additionally, monitor if the conservative investment thesis holds up against broader market volatility in the next 5 sessions."
+  },
+  "assessment_status": "published",
   "gaps": []
 }

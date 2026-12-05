@@ -8,6 +8,7 @@
   "collection_at": "2026-12-05T16:08:07.950777+07:00",
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-04",
     "snapshot_revision": "2b8468e77855",
@@ -493,7 +494,51 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "META",
+    "bundle_id": "META-2026-12-04-69290c873438",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Barclays has issued a bullish $880 price target, projecting that Meta's AI businesses will generate over $116 billion in revenue by 2030, representing 24% of total revenue. This significant upside potential from AI monetization supports a positive outlook for the next 5 sessions.",
+        "evidence_ids": [
+          "144364885",
+          "px:META:2026-12-04:close"
+        ]
+      },
+      {
+        "text": "The stock has demonstrated strong momentum over the past 20 sessions with a 3.41% gain, and the recent 5-session dip of 0.52% appears to be a minor consolidation rather than a trend reversal, given the positive analyst sentiment and AI-driven growth narrative.",
+        "evidence_ids": [
+          "144364884",
+          "px:META:2026-11-05:close",
+          "px:META:2026-11-27:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The stock has experienced a 0.52% decline over the last 5 sessions, indicating short-term weakness or profit-taking that could persist in the immediate term.",
+        "evidence_ids": [
+          "px:META:2026-11-27:close",
+          "px:META:2026-12-04:close"
+        ]
+      },
+      {
+        "text": "Meta's CTO has expressed interest in building a phone-like device, which could lead to significant capital expenditure and distract from core AI initiatives, potentially impacting near-term margins or shareholder returns.",
+        "evidence_ids": [
+          "144364842",
+          "px:META:2026-12-04:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session horizon is very short-term and may not capture the full impact of long-term AI revenue projections.",
+      "Sentiment scores are based on whole-article text and may not isolate specific company-specific risks or opportunities accurately.",
+      "The potential for a new hardware venture (phone) is speculative and lacks concrete financial modeling in the provided evidence."
+    ],
+    "reconsideration": "Reconsider the stance if the stock breaks below the 20-session low of $605.08 or if new regulatory headlines negatively impact AI chip negotiations, as these could undermine the bullish AI revenue thesis."
+  },
+  "assessment_status": "published",
   "gaps": []
 }

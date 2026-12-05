@@ -8,6 +8,7 @@
   "collection_at": null,
   "availability_mode": "historical_reconstruction",
   "is_demo_sample": false,
+  "gate_status": "pending",
   "revisions": {
     "market_revision": "yfinance:2026-12-03",
     "snapshot_revision": "a303bf8dd95f",
@@ -491,8 +492,40 @@
       "is_update": true
     }
   ],
-  "assessment": null,
-  "assessment_status": "withheld",
+  "assessment": {
+    "ticker": "BRK-B",
+    "bundle_id": "BRK-B-2026-12-03-69e3fa54a84e",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The provided evidence consists primarily of retrospective historical narratives and obituaries regarding Warren Buffett's death and legacy, rather than forward-looking financial data, earnings reports, or operational metrics necessary to assess a 5-session trading horizon. While the articles confirm the company's historical success and cash position, they do not provide actionable signals for short-term price direction.",
+        "evidence_ids": [
+          "144338742",
+          "144337234",
+          "144338747",
+          "px:BRK-B:2026-12-03:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return is slightly negative (-0.84%), and the 20-session return is also negative (-0.80%), indicating mild recent underperformance relative to the start of the period. However, this price action is not accompanied by specific fundamental news in the provided bundle that would justify a directional trade.",
+        "evidence_ids": [
+          "px:BRK-B:2026-11-25:close",
+          "px:BRK-B:2026-12-03:close",
+          "px:BRK-B:2026-11-04:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The articles are retrospective in nature, focusing on historical deals and legacy rather than current operational status or future guidance.",
+      "There is no specific financial data (revenue, earnings, cash flow) provided for the current period, only a historical mention of $377 billion in cash.",
+      "The 'stale_collection' gap indicates no recent data collection run, which may limit the freshness of the available market context."
+    ],
+    "reconsideration": "Reconsider if new forward-looking financial reports, management commentary on post-Buffett strategy, or significant operational updates are released that provide specific catalysts for the next 5 sessions."
+  },
+  "assessment_status": "published",
   "gaps": [
     {
       "code": "stale_collection",
