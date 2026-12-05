@@ -2,6 +2,14 @@
 
 The [product specification](TICKER_DASHBOARD_SPEC.md) defines the company page and decision contract. Ship the market and news experience first. Release the purchase assessment after two separate checks establish that its explanations are supported and that acting on its stance has shown value on unseen dates.
 
+## Starting providers and assessment model
+
+| Component | Starting choice | Implementation and release decision |
+| --- | --- | --- |
+| Latest quote | Finnhub | Agent 1 fetches the latest price, previous regular close and provider timestamp server-side. Calculate the daily change from those prices and display the observation time and known delay. Confirm the feed's public display terms before launch. |
+| Historical price chart | Yahoo Finance via `yfinance` for development | Agent 1 computes five- and twenty-session returns from a consistent series of split-adjusted closes. Freeze the same dated observations for Agent 2. Select the public history feed after verifying display and redistribution rights, feed delay and split handling. |
+| Purchase assessment | Meta Llama 3.3 70B via Groq, model ID `llama-3.3-70b-versatile` | Agent 2 evaluates this first candidate in shadow mode using the chart's frozen price history, relevant article passages and stored BERT labels. Record the provider and model ID with each result. Public stances require both the factual and forward-performance gates below. |
+
 ## Implementation sequence
 
 For parallel implementation, give one agent [the company page and market data assignment](DASHBOARD_AGENT_1.md) and the other [the news, assessments and publication assignment](DASHBOARD_AGENT_2.md). Both can start on the same revision. The interface below is their starting agreement.
