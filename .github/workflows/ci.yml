@@ -76,8 +76,10 @@ jobs:
               case "$path" in
                 _headers|_redirects|_routes.json) continue ;;
                 index.html) path="" ;;
+                */index.html) path="${path%index.html}" ;;
               esac
-              if ! curl --fail --silent --show-error --max-time 15 "$base/$path?revision=$GITHUB_SHA" | cmp --silent "$file" -; then
+              if ! curl --fail --location --silent --show-error --max-time 15 "$base/$path?revision=$GITHUB_SHA" | cmp --silent "$file" -; then
+                echo "Mismatch on $path (attempt $attempt)" >&2
                 verified=false
                 break
               fi
