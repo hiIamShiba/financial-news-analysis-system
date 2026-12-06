@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MA-2026-12-06-32909d8bcf6d",
+  "ticker": "MA",
+  "session_date": "2026-12-06",
+  "issued_at": "2026-12-07T08:17:00+07:00",
+  "cutoff": "2026-12-07T08:17:00+07:00",
+  "collection_at": "2026-12-06T15:54:26.373892+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-06",
+    "snapshot_revision": "d272c52096a9",
+    "input_revision_hash": "32909d8bcf6d"
+  },
+  "market": {
+    "ticker": "MA",
+    "session_date": "2026-12-06",
+    "as_of": "2026-12-06T20:17:00-05:00",
+    "status": "stale",
+    "observations": [
+      {
+        "id": "px:MA:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 616.400024,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 620.419983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 622.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 633.210022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 623.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 613.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 609.849976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 610.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 635.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 638.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 658.099976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 647.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 672.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 655.919983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 652.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 655.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 658.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 660.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 652.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 661.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 661.710022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 645.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 643.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 626.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 625.590027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 635.47998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 647.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 659.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 666.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 663.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 661.419983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 672.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 666.830017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 668.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.164924,
+        "start_id": "px:MA:2026-11-27:close",
+        "end_id": "px:MA:2026-12-04:close"
+      },
+      "20": {
+        "pct": 1.850838,
+        "start_id": "px:MA:2026-11-05:close",
+        "end_id": "px:MA:2026-12-04:close"
+      }
+    },
+    "gaps": [
+      {
+        "code": "weekend",
+        "field": "session_date",
+        "reason": "2026-12-06 falls on a weekend when US markets are closed."
+      }
+    ],
+    "revision": "yfinance:2026-12-06"
+  },
+  "articles": [
+    {
+      "id": "144389326",
+      "title": "CME vs. Mastercard: Which Financial Stock Is a Better Buy for 2027?",
+      "summary": "Mastercard's four-party network and CME's derivatives marketplace pull in very different directions, and their numbers tell a split story worth weighing before 2027.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=98ed48e90491a57987e25a95ac3c4af65574c2995c2499cfb267f3c5ea6d7e27",
+      "published_at": "2026-12-05T21:32:58+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.427436,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144388192",
+      "title": "Mastercard (NYSE:MA): Strong Growth Meets a High-Quality Technical Setup",
+      "summary": "Mastercard (MA) clears ChartMill’s strong growth stock technical setup screen with top fundamentals, but valuation remains a key risk.",
+      "publisher": "ChartMill",
+      "url": "https://finnhub.io/api/news?id=017e29e6d60fb889a4799e87c8c9260e08d20fd9d1bfa22f7217b5bde353dd57",
+      "published_at": "2026-12-05T20:10:46+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.762825,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144387931",
+      "title": "What Is Mastercard No Longer Telling You?",
+      "summary": "Mastercard shares cost about 34 times the company's earnings over the past year, against about 22 times for the S&P 500. A buyer at that price is paying for years of strong growth, so it matters where management says that growth will come from. On calls in January and October 2025, management pointed to the more than $11 trillion still paid in cash and checks around the world. On its October 2026 call, management no longer emphasized that figure and talked instead about AI shopping agents and st",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b7a54bdef58afac83ffb866c367c7794be0c23fbd5917c2659b8ba87e79b0ed4",
+      "published_at": "2026-12-05T18:02:59+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.734867,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MA:2026-12-06:1",
+      "text": "CME vs. Mastercard: Which Financial Stock Is a Better Buy for 2027?",
+      "article_ids": [
+        "144389326"
+      ],
+      "published_at": "2026-12-05T21:32:58+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MA:2026-12-06:2",
+      "text": "Mastercard (NYSE:MA): Strong Growth Meets a High-Quality Technical Setup",
+      "article_ids": [
+        "144388192"
+      ],
+      "published_at": "2026-12-05T20:10:46+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MA:2026-12-06:3",
+      "text": "What Is Mastercard No Longer Telling You?",
+      "article_ids": [
+        "144387931"
+      ],
+      "published_at": "2026-12-05T18:02:59+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "weekend",
+      "reason": "2026-12-06 falls on a weekend when US markets are closed."
+    },
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

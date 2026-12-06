@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "bundle_id": "BRK-B-2026-12-06-a43a11e333b1",
+  "ticker": "BRK-B",
+  "session_date": "2026-12-06",
+  "issued_at": "2026-12-07T08:17:00+07:00",
+  "cutoff": "2026-12-07T08:17:00+07:00",
+  "collection_at": "2026-12-06T15:54:26.373892+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-06",
+    "snapshot_revision": "14c263b2fb4a",
+    "input_revision_hash": "a43a11e333b1"
+  },
+  "market": {
+    "ticker": "BRK-B",
+    "session_date": "2026-12-06",
+    "as_of": "2026-12-06T20:17:00-05:00",
+    "status": "stale",
+    "observations": [
+      {
+        "id": "px:BRK-B:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 532.22998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 539.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 538.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 546.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 542.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 548.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 542.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 540.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 541.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 542.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 556.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 557.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 579.090027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 572.330017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 570.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 575.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 583.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 588.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 589.830017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 592.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 592.849976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 586.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 574.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 572.039978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 570.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 572.359985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 577.210022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 579.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 580.789978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 574.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 573.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 575.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 574.460022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 581.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.199734,
+        "start_id": "px:BRK-B:2026-11-27:close",
+        "end_id": "px:BRK-B:2026-12-04:close"
+      },
+      "20": {
+        "pct": 1.680848,
+        "start_id": "px:BRK-B:2026-11-05:close",
+        "end_id": "px:BRK-B:2026-12-04:close"
+      }
+    },
+    "gaps": [
+      {
+        "code": "weekend",
+        "field": "session_date",
+        "reason": "2026-12-06 falls on a weekend when US markets are closed."
+      }
+    ],
+    "revision": "yfinance:2026-12-06"
+  },
+  "articles": [
+    {
+      "id": "144366152",
+      "title": "Japan Has a Lot of Value, This Fund Manager Says. Where He’s Investing.",
+      "summary": "The Hennessy Japan fund’s manager says investments by Berkshire Hathaway and Big Tech show the value in Japanese firms.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a4f52fb1f31027368fd7a77979bb49db5e62978f3c24fd3bcbc330f7203be246",
+      "published_at": "2026-12-06T04:40:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.847111,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144389811",
+      "title": "EXCLUSIVE: Should You Copy Warren Buffett's $4.9 Billion Put-Selling Trade? An Expert Says No",
+      "summary": "Quick Read Warren Buffett reportedly generated $4.9 billion by selling put options, a strategy that allowed Berkshire Hathaway to collect premiums while agreeing to buy stocks at predetermined prices if they fell. The approach can generate income, but it carries...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=056ec54f5a2b4140c026855b357bb51181e65adae14cca6a124b53989f35e3dc",
+      "published_at": "2026-12-05T18:45:05+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.441444,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144387337",
+      "title": "In 1967, Berkshire Paid A 10 Cents a Share Dividend. Buffett Later Called It “A Bad Dream” and Refused To Ever Do It Again. 59 Years Later, His 38.4% Voting Bloc Is Being Given Away and an Analyst Sees an Opening for Berkshire To Start Paying Dividends",
+      "summary": "Buffett guarded Berkshire's no-dividend stance with a voting bloc far bigger than his ownership stake. As that power moves to four foundations, a $377 billion cash pile and one analyst's warning raise a question Greg Abel may not be able to dodge.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=3b29ed5b19567576fd1c983dfdf91b1c45c5bae294b073a395e5125ca21a5ced",
+      "published_at": "2026-12-05T17:24:21+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.778584,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:BRK-B:2026-12-06:1",
+      "text": "Japan Has a Lot of Value, This Fund Manager Says. Where He’s Investing.",
+      "article_ids": [
+        "144366152"
+      ],
+      "published_at": "2026-12-06T04:40:00+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:BRK-B:2026-12-06:2",
+      "text": "EXCLUSIVE: Should You Copy Warren Buffett's $4.9 Billion Put-Selling Trade? An Expert Says No",
+      "article_ids": [
+        "144389811"
+      ],
+      "published_at": "2026-12-05T18:45:05+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:BRK-B:2026-12-06:3",
+      "text": "In 1967, Berkshire Paid A 10 Cents a Share Dividend. Buffett Later Called It “A Bad Dream” and Refused To Ever Do It Again. 59 Years Later, His 38.4% Voting Bloc Is Being Given Away and an Analyst Sees an Opening for Berkshire To Start Paying Dividends",
+      "article_ids": [
+        "144387337"
+      ],
+      "published_at": "2026-12-05T17:24:21+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "weekend",
+      "reason": "2026-12-06 falls on a weekend when US markets are closed."
+    },
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

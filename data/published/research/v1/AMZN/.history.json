@@ -19,6 +19,23 @@
           "path": "bundles/AMZN-2026-12-04-14a015a41e8f.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-06T15:57:15.270902+07:00",
+      "bundle_id": "AMZN-2026-12-06-a460d98bbf92",
+      "session_date": "2026-12-06",
+      "sessions": [
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "AMZN-2026-12-04-14a015a41e8f",
+          "path": "bundles/AMZN-2026-12-04-14a015a41e8f.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "AMZN-2026-12-03-1ea0f5a75029",
+          "path": "bundles/AMZN-2026-12-03-1ea0f5a75029.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-06-ea0eab1a1512",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-06",
+  "issued_at": "2026-12-07T08:17:00+07:00",
+  "cutoff": "2026-12-07T08:17:00+07:00",
+  "collection_at": "2026-12-06T15:54:26.373892+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-06",
+    "snapshot_revision": "f2126bf72a43",
+    "input_revision_hash": "ea0eab1a1512"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-06",
+    "as_of": "2026-12-06T20:17:00-05:00",
+    "status": "stale",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 344.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 340.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 334.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 324.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 320.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 316.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 320.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 324.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 283.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 279.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 278.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 280.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 288.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 282.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 284.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 288.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 287.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 293.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 298.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 295.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 283.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 280.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 282.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 272.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 265.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 282.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 279.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 274.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 295.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 299.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 291.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 291.709991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 285.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 3.793288,
+        "start_id": "px:GOOGL:2026-11-27:close",
+        "end_id": "px:GOOGL:2026-12-04:close"
+      },
+      "20": {
+        "pct": 0.997986,
+        "start_id": "px:GOOGL:2026-11-05:close",
+        "end_id": "px:GOOGL:2026-12-04:close"
+      }
+    },
+    "gaps": [
+      {
+        "code": "weekend",
+        "field": "session_date",
+        "reason": "2026-12-06 falls on a weekend when US markets are closed."
+      }
+    ],
+    "revision": "yfinance:2026-12-06"
+  },
+  "articles": [
+    {
+      "id": "144392030",
+      "title": "Apple, Google and Microsoft issue a rare warning on encryption",
+      "summary": "Eight tech giants, rivals on almost everything, just backed an urgent U.S. push to replace the encryption that guards your bank logins.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=238fc1b238cf6ae048f4307d3a6f3a96c36facd125fd09bc72cf2a1a02890ce9",
+      "published_at": "2026-12-06T09:03:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.672224,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144391388",
+      "title": "Constellation’s Google Deal Is Large. The First Added Power Is Still Years Away",
+      "summary": "Our list of the 10 Most Popular Utility Stocks Among Hedge Funds Heading into 2027 ranks Constellation Energy Corporation (NASDAQ:CEG) sixth. Meeting new electricity demand requires substations, transmission connections and dependable generation in the right places. Customer commitments and regulatory cost recovery determine whether that construction also produces attractive shareholder returns. We screened U.S. exchange-listed […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=57155bd4d9fa0a817381740354d2733160caad2504d0a4a103540bbdc1800fab",
+      "published_at": "2026-12-06T07:45:10+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.600091,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144389768",
+      "title": "Musk Says Robotaxi Is “Coming Soon” to Las Vegas and Arizona. Waymo Already Drives Phoenix",
+      "summary": "Key TakeawaysTesla CEO Elon Musk said at Thursday’s annual meeting that robotaxi service is “coming soon” to Las Vegas and Arizona, and Tesla says it now has over 1,000 Cybercabs in Texas. Alphabet’s Waymo has sold driverless rides in Phoenix since 2020, and Las Vegas already has three public driverless services, none of them Tesla’s.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=5aa0e234adc7eddb9490ae59dcdbe023729710b1a8a88026c393bbf4fbf73ae4",
+      "published_at": "2026-12-06T06:20:24+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.920866,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-06:1",
+      "text": "Apple, Google and Microsoft issue a rare warning on encryption",
+      "article_ids": [
+        "144392030"
+      ],
+      "published_at": "2026-12-06T09:03:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-06:2",
+      "text": "Constellation’s Google Deal Is Large. The First Added Power Is Still Years Away",
+      "article_ids": [
+        "144391388"
+      ],
+      "published_at": "2026-12-06T07:45:10+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-06:3",
+      "text": "Musk Says Robotaxi Is “Coming Soon” to Las Vegas and Arizona. Waymo Already Drives Phoenix",
+      "article_ids": [
+        "144389768"
+      ],
+      "published_at": "2026-12-06T06:20:24+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "weekend",
+      "reason": "2026-12-06 falls on a weekend when US markets are closed."
+    },
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

@@ -19,6 +19,23 @@
           "path": "bundles/AAPL-2026-12-04-9daf809d3db3.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-06T15:54:32.552918+07:00",
+      "bundle_id": "AAPL-2026-12-06-ea4c8fa6ba6c",
+      "session_date": "2026-12-06",
+      "sessions": [
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "AAPL-2026-12-04-9daf809d3db3",
+          "path": "bundles/AAPL-2026-12-04-9daf809d3db3.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "AAPL-2026-12-03-d0892d94e20c",
+          "path": "bundles/AAPL-2026-12-03-d0892d94e20c.json"
+        }
+      ]
     }
   ]
 }

@@ -19,6 +19,23 @@
           "path": "bundles/MSFT-2026-12-04-f6aa479ad757.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-06T15:54:48.196290+07:00",
+      "bundle_id": "MSFT-2026-12-06-00220959bc7e",
+      "session_date": "2026-12-06",
+      "sessions": [
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "MSFT-2026-12-04-f6aa479ad757",
+          "path": "bundles/MSFT-2026-12-04-f6aa479ad757.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "MSFT-2026-12-03-97e5076a931d",
+          "path": "bundles/MSFT-2026-12-03-97e5076a931d.json"
+        }
+      ]
     }
   ]
 }

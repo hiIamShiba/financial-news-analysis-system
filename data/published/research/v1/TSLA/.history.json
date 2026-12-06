@@ -19,6 +19,23 @@
           "path": "bundles/TSLA-2026-12-04-c3451116eae5.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-06T15:57:55.838516+07:00",
+      "bundle_id": "TSLA-2026-12-06-9f2369509b34",
+      "session_date": "2026-12-06",
+      "sessions": [
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "TSLA-2026-12-04-c3451116eae5",
+          "path": "bundles/TSLA-2026-12-04-c3451116eae5.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "TSLA-2026-12-03-2f28f712ad65",
+          "path": "bundles/TSLA-2026-12-03-2f28f712ad65.json"
+        }
+      ]
     }
   ]
 }

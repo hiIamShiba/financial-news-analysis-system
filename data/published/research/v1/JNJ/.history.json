@@ -19,6 +19,23 @@
           "path": "bundles/JNJ-2026-12-04-51584ce94001.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-06T15:58:51.655552+07:00",
+      "bundle_id": "JNJ-2026-12-06-0e3a14da14c7",
+      "session_date": "2026-12-06",
+      "sessions": [
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "JNJ-2026-12-04-51584ce94001",
+          "path": "bundles/JNJ-2026-12-04-51584ce94001.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "JNJ-2026-12-03-383b6a155ac3",
+          "path": "bundles/JNJ-2026-12-03-383b6a155ac3.json"
+        }
+      ]
     }
   ]
 }

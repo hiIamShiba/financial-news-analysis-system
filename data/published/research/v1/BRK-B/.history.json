@@ -19,6 +19,23 @@
           "path": "bundles/BRK-B-2026-12-04-09c71c55e383.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-06T15:58:05.104142+07:00",
+      "bundle_id": "BRK-B-2026-12-06-a43a11e333b1",
+      "session_date": "2026-12-06",
+      "sessions": [
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "BRK-B-2026-12-04-09c71c55e383",
+          "path": "bundles/BRK-B-2026-12-04-09c71c55e383.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "BRK-B-2026-12-03-69e3fa54a84e",
+          "path": "bundles/BRK-B-2026-12-03-69e3fa54a84e.json"
+        }
+      ]
     }
   ]
 }
