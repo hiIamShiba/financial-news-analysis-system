@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AMZN-2026-12-07-3d489c78c784",
+  "ticker": "AMZN",
+  "session_date": "2026-12-07",
+  "issued_at": "2026-12-08T08:17:00+07:00",
+  "cutoff": "2026-12-08T08:17:00+07:00",
+  "collection_at": "2026-12-07T16:54:06.592844+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-07",
+    "snapshot_revision": "175ca9fd35da",
+    "input_revision_hash": "3d489c78c784"
+  },
+  "market": {
+    "ticker": "AMZN",
+    "session_date": "2026-12-07",
+    "as_of": "2026-12-07T20:17:00-05:00",
+    "status": "partial",
+    "observations": [
+      {
+        "id": "px:AMZN:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 262.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 262.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 262.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 250.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 248.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 249.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 253.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 254.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 243.789993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 240.350006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 245.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 250.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 266.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 260.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 259.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 266.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 270.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 267.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 266.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 257.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 257.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 267.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 257.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 246.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 255.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 252.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 254.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 258.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 262.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 262.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 258.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 254.520004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": null,
+        "start_id": null,
+        "end_id": null
+      },
+      "20": {
+        "pct": null,
+        "start_id": null,
+        "end_id": null
+      }
+    },
+    "gaps": [
+      {
+        "code": "missing_session_bar",
+        "field": "observations",
+        "reason": "No closing observation recorded for trading session 2026-12-07."
+      },
+      {
+        "code": "missing_session_bar",
+        "field": "returns.5",
+        "reason": "Missing closing observation for 2026-12-07; cannot compute 5-session return."
+      },
+      {
+        "code": "missing_session_bar",
+        "field": "returns.20",
+        "reason": "Missing closing observation for 2026-12-07; cannot compute 20-session return."
+      }
+    ],
+    "revision": "yfinance:2026-12-07"
+  },
+  "articles": [
+    {
+      "id": "144396836",
+      "title": "Space42 and Amazon Leo Establish Low Earth Orbit Broadband Services in the UAE",
+      "summary": "ABU DHABI, United Arab Emirates, Dec. 07, 2026 (GLOBE NEWSWIRE) -- Space42 (ADX: SPACE42), the UAE-based AI-powered SpaceTech company with global reach, and Amazon Leo today announced an agreement to deliver high-capacity low Earth orbit broadband in the UAE. Services are expected to be available in Q4 2027.Under the agreement, Space42 will deliver Space42 Connect, powered by Amazon Leo, the company's new broadband service for public sector, enterprise, and residential customers across the UAE.A",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=8c160c9deca6232e734ff3123e0f0ef5bb9939ea205424b0ac7275b1d03e39cb",
+      "published_at": "2026-12-07T13:33:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.809774,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144394759",
+      "title": "Amazon Could Scrap NYC Warehouse Plans Over Mamdani's Bill. Bill Ackman: 'This Would Be Bad'",
+      "summary": "Quick Read Billionaire investor Bill Ackman is warning that Amazon could pull back from New York City if Mayor Zohran Mamdani’s proposed Delivery Protection Act passes without changes. Amazon has paused plans for new warehouses in Queens and the Bronx,...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=cb141a1c14bcff7f00df6cae39f53c6f8b007567954805c9de8b5f52b19a7c06",
+      "published_at": "2026-12-07T07:30:06+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.837993,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144393809",
+      "title": "Walmart Says Instant Checkout Converted at “Roughly a Third” the Rate of Its Site. Amazon Was Right to Block Bots",
+      "summary": "Key TakeawaysWalmart found that ChatGPT’s Instant Checkout converted at roughly a third of the rate of its own site, with smaller baskets. That supports Amazon and eBay keeping outside shopping bots off their sites, where shoppers see the ads and extras that pay the bills.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=9fa80fe16479a795a52e29c0ba5e1cf1e46240265f880dd4587cd41cf2d5d46d",
+      "published_at": "2026-12-07T06:05:21+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN",
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.927819,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, WMT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AMZN:2026-12-07:1",
+      "text": "Space42 and Amazon Leo Establish Low Earth Orbit Broadband Services in the UAE",
+      "article_ids": [
+        "144396836"
+      ],
+      "published_at": "2026-12-07T13:33:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-07:2",
+      "text": "Amazon Could Scrap NYC Warehouse Plans Over Mamdani's Bill. Bill Ackman: 'This Would Be Bad'",
+      "article_ids": [
+        "144394759"
+      ],
+      "published_at": "2026-12-07T07:30:06+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-07:3",
+      "text": "Walmart Says Instant Checkout Converted at “Roughly a Third” the Rate of Its Site. Amazon Was Right to Block Bots",
+      "article_ids": [
+        "144393809"
+      ],
+      "published_at": "2026-12-07T06:05:21+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "missing_session_bar",
+      "reason": "No closing observation recorded for trading session 2026-12-07."
+    },
+    {
+      "code": "missing_session_bar",
+      "reason": "Missing closing observation for 2026-12-07; cannot compute 5-session return."
+    },
+    {
+      "code": "missing_session_bar",
+      "reason": "Missing closing observation for 2026-12-07; cannot compute 20-session return."
+    },
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}
