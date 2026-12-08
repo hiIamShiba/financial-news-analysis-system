@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-08-648756ad88bc",
+  "ticker": "MSFT",
+  "session_date": "2026-12-08",
+  "issued_at": "2026-12-09T08:17:00+07:00",
+  "cutoff": "2026-12-09T08:17:00+07:00",
+  "collection_at": "2026-12-08T18:55:37.929303+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-08",
+    "snapshot_revision": "295dd2bdd999",
+    "input_revision_hash": "648756ad88bc"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-08",
+    "as_of": "2026-12-08T20:17:00-05:00",
+    "status": "partial",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 531.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 532.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 521.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 524.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 532.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 531.330017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 531.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 530.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 521.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 507.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 520.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 555.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 535.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 530.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 545.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-08T20:17:00-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": null,
+        "start_id": null,
+        "end_id": null
+      },
+      "20": {
+        "pct": null,
+        "start_id": null,
+        "end_id": null
+      }
+    },
+    "gaps": [
+      {
+        "code": "missing_session_bar",
+        "field": "observations",
+        "reason": "No closing observation recorded for trading session 2026-12-08."
+      },
+      {
+        "code": "missing_session_bar",
+        "field": "returns.5",
+        "reason": "Missing closing observation for 2026-12-08; cannot compute 5-session return."
+      },
+      {
+        "code": "missing_session_bar",
+        "field": "returns.20",
+        "reason": "Missing closing observation for 2026-12-08; cannot compute 20-session return."
+      }
+    ],
+    "revision": "yfinance:2026-12-08"
+  },
+  "articles": [
+    {
+      "id": "144414339",
+      "title": "Update: Amazon.com, Microsoft Cloud Services Placed Under European Commission 'Big Tech' Rules",
+      "summary": "(Updates with AWS's response in the sixth paragraph.) Amazon.com (AMZN) and Microsoft (MSFT) have",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=20a186e2f0133eb2fc6e4d0d81c0d639d4848e767f33c02d3252fa9185ca728b",
+      "published_at": "2026-12-08T16:51:11+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.849952,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144414340",
+      "title": "Amazon.com, Microsoft Cloud Services Placed Under European Commission \"Big Tech\" Rules",
+      "summary": "Amazon.com (AMZN) and Microsoft (MSFT) have been designated as cloud services \"gatekeepers\" and will",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=60e2fd688edcb652e79836d7ff47d1895e4c86bec524d599f15904f13f92dac9",
+      "published_at": "2026-12-08T16:12:33+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.858429,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144413887",
+      "title": "IT sure Joins PSG-backed Be-Cloud and QualityHosting Group, Strengthening Microsoft Cloud and AI Capabilities Across Europe",
+      "summary": "NEU-ULM, Germany & GELNHAUSEN, Germany, December 08, 2026--The Be-Cloud and QualityHosting Group (the \"Group\"), a leading provider of cloud and managed services to small and medium-sized businesses (\"SMBs\") and IT partners across Europe, today announced that IT sure, a German specialist in Microsoft Cloud and AI solutions, has joined the platform.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e3911c75f657bc06e4d0bd4f84c225d60ce01c2e0a72cdd36df81d8a9ffc588d",
+      "published_at": "2026-12-08T14:00:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.820304,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-08:1",
+      "text": "Update: Amazon.com, Microsoft Cloud Services Placed Under European Commission 'Big Tech' Rules",
+      "article_ids": [
+        "144414339"
+      ],
+      "published_at": "2026-12-08T16:51:11+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-08:2",
+      "text": "Amazon.com, Microsoft Cloud Services Placed Under European Commission \"Big Tech\" Rules",
+      "article_ids": [
+        "144414340"
+      ],
+      "published_at": "2026-12-08T16:12:33+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-08:3",
+      "text": "IT sure Joins PSG-backed Be-Cloud and QualityHosting Group, Strengthening Microsoft Cloud and AI Capabilities Across Europe",
+      "article_ids": [
+        "144413887"
+      ],
+      "published_at": "2026-12-08T14:00:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "missing_session_bar",
+      "reason": "No closing observation recorded for trading session 2026-12-08."
+    },
+    {
+      "code": "missing_session_bar",
+      "reason": "Missing closing observation for 2026-12-08; cannot compute 5-session return."
+    },
+    {
+      "code": "missing_session_bar",
+      "reason": "Missing closing observation for 2026-12-08; cannot compute 20-session return."
+    },
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    },
+    {
+      "code": "model_outage",
+      "reason": "Assessment model provider is currently unavailable."
+    }
+  ]
+}

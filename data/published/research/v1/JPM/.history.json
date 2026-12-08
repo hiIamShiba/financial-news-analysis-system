@@ -58,6 +58,33 @@
           "path": "bundles/JPM-2026-12-03-e5f6bf4c0b6a.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-08T19:00:23.147020+07:00",
+      "bundle_id": "JPM-2026-12-08-da4c3a2b06ea",
+      "session_date": "2026-12-08",
+      "sessions": [
+        {
+          "session_date": "2026-12-07",
+          "bundle_id": "JPM-2026-12-07-15de68023742",
+          "path": "bundles/JPM-2026-12-07-15de68023742.json"
+        },
+        {
+          "session_date": "2026-12-06",
+          "bundle_id": "JPM-2026-12-06-dddc8ece1390",
+          "path": "bundles/JPM-2026-12-06-dddc8ece1390.json"
+        },
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "JPM-2026-12-04-05b09b8b1f35",
+          "path": "bundles/JPM-2026-12-04-05b09b8b1f35.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "JPM-2026-12-03-e5f6bf4c0b6a",
+          "path": "bundles/JPM-2026-12-03-e5f6bf4c0b6a.json"
+        }
+      ]
     }
   ]
 }
