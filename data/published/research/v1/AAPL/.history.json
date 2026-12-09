@@ -85,6 +85,38 @@
           "path": "bundles/AAPL-2026-12-03-d0892d94e20c.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-09T19:51:08.233246+07:00",
+      "bundle_id": "AAPL-2026-12-09-a924722fbc12",
+      "session_date": "2026-12-09",
+      "sessions": [
+        {
+          "session_date": "2026-12-08",
+          "bundle_id": "AAPL-2026-12-08-87b71669b1a6",
+          "path": "bundles/AAPL-2026-12-08-87b71669b1a6.json"
+        },
+        {
+          "session_date": "2026-12-07",
+          "bundle_id": "AAPL-2026-12-07-a4ee1d5b8afb",
+          "path": "bundles/AAPL-2026-12-07-a4ee1d5b8afb.json"
+        },
+        {
+          "session_date": "2026-12-06",
+          "bundle_id": "AAPL-2026-12-06-ea4c8fa6ba6c",
+          "path": "bundles/AAPL-2026-12-06-ea4c8fa6ba6c.json"
+        },
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "AAPL-2026-12-04-9daf809d3db3",
+          "path": "bundles/AAPL-2026-12-04-9daf809d3db3.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "AAPL-2026-12-03-d0892d94e20c",
+          "path": "bundles/AAPL-2026-12-03-d0892d94e20c.json"
+        }
+      ]
     }
   ]
 }

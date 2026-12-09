@@ -85,6 +85,38 @@
           "path": "bundles/MSFT-2026-12-03-97e5076a931d.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-09T19:51:27.076721+07:00",
+      "bundle_id": "MSFT-2026-12-09-fa33a9d23573",
+      "session_date": "2026-12-09",
+      "sessions": [
+        {
+          "session_date": "2026-12-08",
+          "bundle_id": "MSFT-2026-12-08-648756ad88bc",
+          "path": "bundles/MSFT-2026-12-08-648756ad88bc.json"
+        },
+        {
+          "session_date": "2026-12-07",
+          "bundle_id": "MSFT-2026-12-07-e7ad7dba292e",
+          "path": "bundles/MSFT-2026-12-07-e7ad7dba292e.json"
+        },
+        {
+          "session_date": "2026-12-06",
+          "bundle_id": "MSFT-2026-12-06-00220959bc7e",
+          "path": "bundles/MSFT-2026-12-06-00220959bc7e.json"
+        },
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "MSFT-2026-12-04-f6aa479ad757",
+          "path": "bundles/MSFT-2026-12-04-f6aa479ad757.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "MSFT-2026-12-03-97e5076a931d",
+          "path": "bundles/MSFT-2026-12-03-97e5076a931d.json"
+        }
+      ]
     }
   ]
 }
