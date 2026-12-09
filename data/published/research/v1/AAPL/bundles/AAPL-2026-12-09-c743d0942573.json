@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-09-c743d0942573",
+  "ticker": "AAPL",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-10T08:17:00+07:00",
+  "cutoff": "2026-12-10T08:17:00+07:00",
+  "collection_at": "2026-12-09T19:51:01.812143+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "2c3f54165683",
+    "input_revision_hash": "c743d0942573"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-09T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 343.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 348.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 347.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 343.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 347.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 343.829987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 348.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 344.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 338.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 331.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 349.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 344.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 342.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 350.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 348.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 355.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 354.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 356.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 352.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 351.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 352.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 349.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 342.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 349.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 354.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 355.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 358.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 351.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 350.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 346.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 345.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-12-07",
+        "close": 349.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-12-08",
+        "close": 354.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-09T20:17:00-05:00",
+        "session_date": "2026-12-09",
+        "close": 352.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.33908,
+        "start_id": "px:AAPL:2026-12-02:close",
+        "end_id": "px:AAPL:2026-12-09:close"
+      },
+      "20": {
+        "pct": 1.041578,
+        "start_id": "px:AAPL:2026-11-10:close",
+        "end_id": "px:AAPL:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144460518",
+      "title": "Apple Stock And AI Infrastructure Leaders Worth A Closer Look",
+      "summary": "Wild swings in Asian tech shares, pressure on Nvidia and fresh questions around Tesla have pulled big U.S. technology leaders like Microsoft and Apple into sharper focus. Some investors see risk, while others see a reset that could reshape where the next leg of returns comes from. This article unpacks three large cap tech stocks exposed to that news flow and explains why each one may deserve a closer look right now. The three stocks covered below are only a small sample, and the full screen...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=db28bd0355330ba5998d8ce5ba335c9fa8e1298122dcd6ef61cadea5257b6118",
+      "published_at": "2026-12-09T17:08:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.426947,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, NVDA, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144444714",
+      "title": "NVDA Stock Could Follow Apple’s Playbook, Gene Munster Says — Even 85% Sales Growth May Not Ease 2028 Fears",
+      "summary": "Analyst Gene Munster said that Nvidia could earn an Apple-like valuation if customers return for faster chips in five years.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=949e12f37105a35e0a91f9d4bd00e9c320e39f796b9e1dff4d421698b209b069",
+      "published_at": "2026-12-09T14:26:49+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.87071,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, NVDA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144436560",
+      "title": "Zacks Value Investor Highlights: Berkshire Hathaway, and Apple",
+      "summary": "Berkshire Hathaway, and Apple have been highlighted in this Value Investor article.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d01798a4f02bfc8d8e833ec9002141588960d3a8e181b595d9c86792a1c8df8b",
+      "published_at": "2026-12-09T11:54:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "AMZN",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.804957,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, AMZN, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-09:1",
+      "text": "Apple Stock And AI Infrastructure Leaders Worth A Closer Look",
+      "article_ids": [
+        "144460518"
+      ],
+      "published_at": "2026-12-09T17:08:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-09:2",
+      "text": "NVDA Stock Could Follow Apple’s Playbook, Gene Munster Says — Even 85% Sales Growth May Not Ease 2028 Fears",
+      "article_ids": [
+        "144444714"
+      ],
+      "published_at": "2026-12-09T14:26:49+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-09:3",
+      "text": "Zacks Value Investor Highlights: Berkshire Hathaway, and Apple",
+      "article_ids": [
+        "144436560"
+      ],
+      "published_at": "2026-12-09T11:54:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AAPL",
+    "bundle_id": "AAPL-2026-12-09-c743d0942573",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Assessment abstained with Insufficient evidence because: stale_collection, forced_insufficient.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-09:close",
+          "144460518"
+        ]
+      }
+    ],
+    "counterevidence": [],
+    "limitations": [
+      "Quality or validation gate prevented a directional stance (stale_collection, forced_insufficient)."
+    ],
+    "reconsideration": "Re-evaluate after complete 5- and 20-session market data, fresh news collection, and qualifying company events pass validation."
+  },
+  "assessment_status": "published",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    }
+  ]
+}

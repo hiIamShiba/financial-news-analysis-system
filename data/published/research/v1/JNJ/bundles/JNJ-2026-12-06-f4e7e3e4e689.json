@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JNJ-2026-12-06-f4e7e3e4e689",
+  "ticker": "JNJ",
+  "session_date": "2026-12-06",
+  "issued_at": "2026-12-07T08:17:00+07:00",
+  "cutoff": "2026-12-07T08:17:00+07:00",
+  "collection_at": "2026-12-06T15:54:26.373892+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-06",
+    "snapshot_revision": "9e2b9e78281e",
+    "input_revision_hash": "f4e7e3e4e689"
+  },
+  "market": {
+    "ticker": "JNJ",
+    "session_date": "2026-12-06",
+    "as_of": "2026-12-06T20:17:00-05:00",
+    "status": "stale",
+    "observations": [
+      {
+        "id": "px:JNJ:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 253.789993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 259.359985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 257.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 267.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 263.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 266.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 268.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 271.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 275.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 273.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 270.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 276.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 272.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 276.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 282.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 280.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 280.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 283.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 285.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 282.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 278.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 272.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 267.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 270.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 270.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 276.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 275.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 270.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 265.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 267.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 264.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-06T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 268.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -2.620595,
+        "start_id": "px:JNJ:2026-11-27:close",
+        "end_id": "px:JNJ:2026-12-04:close"
+      },
+      "20": {
+        "pct": -1.479876,
+        "start_id": "px:JNJ:2026-11-05:close",
+        "end_id": "px:JNJ:2026-12-04:close"
+      }
+    },
+    "gaps": [
+      {
+        "code": "weekend",
+        "field": "session_date",
+        "reason": "2026-12-06 falls on a weekend when US markets are closed."
+      }
+    ],
+    "revision": "yfinance:2026-12-06"
+  },
+  "articles": [
+    {
+      "id": "144393783",
+      "title": "Tyra Biosciences: Maintaining 'Hold' On Registrational Strategy Change For Dabogratinib",
+      "summary": "Tyra Biosciences' dabogratinib strategy: 60 mg achieved 75% complete response in eight patients, supporting a 2027 study amid J&J competition.",
+      "publisher": "SeekingAlpha",
+      "url": "https://finnhub.io/api/news?id=58f410319eb0f435cebbbaf2109c83473b23cc3a7c9693a1cef684521ef9fc03",
+      "published_at": "2026-12-06T17:30:59+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.744947,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144389324",
+      "title": "Robotic Surgery Market to Reach USD 63.73 Billion by 2035 as OTTAVA Lands Its First U.S. Hospital and Hugo Wins General Surgery Clearance",
+      "summary": "Market expands from USD 16.07 Bn in 2026 at a 16.54% CAGR; North America leads, Asia Pacific grows fastest, and a new class of soft-tissue challengers is now moving from approval to installationOttawa, Dec. 05, 2026 (GLOBE NEWSWIRE) -- Robotic surgery stopped being a one-vendor category in November 2026. On November 17, Medtronic announced that the U.S. FDA had cleared its Hugo system for general surgery. Two days later, on November 19, Johnson & Johnson named Memorial Hermann-Texas Medical Cent",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=3f33799a64263e165ec59d6337e2b0d0a84efb57a3cacf0e718f83f96c7a3088",
+      "published_at": "2026-12-05T22:30:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.874793,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144389323",
+      "title": "AbbVie vs. Johnson & Johnson: Which Healthcare Stock Is a Better Buy for 2027?",
+      "summary": "AbbVie's immunology bet faces a patent cliff, while Johnson & Johnson's MedTech arm adds a second growth engine to its drug pipeline.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=86312ee57bd219290bb39203098bac38caf68b000cd40ae6658319beb1b500f6",
+      "published_at": "2026-12-05T22:03:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.690284,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JNJ:2026-12-06:1",
+      "text": "Tyra Biosciences: Maintaining 'Hold' On Registrational Strategy Change For Dabogratinib",
+      "article_ids": [
+        "144393783"
+      ],
+      "published_at": "2026-12-06T17:30:59+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JNJ:2026-12-06:2",
+      "text": "Robotic Surgery Market to Reach USD 63.73 Billion by 2035 as OTTAVA Lands Its First U.S. Hospital and Hugo Wins General Surgery Clearance",
+      "article_ids": [
+        "144389324"
+      ],
+      "published_at": "2026-12-05T22:30:00+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JNJ:2026-12-06:3",
+      "text": "AbbVie vs. Johnson & Johnson: Which Healthcare Stock Is a Better Buy for 2027?",
+      "article_ids": [
+        "144389323"
+      ],
+      "published_at": "2026-12-05T22:03:02+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JNJ",
+    "bundle_id": "JNJ-2026-12-06-f4e7e3e4e689",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Assessment abstained with Insufficient evidence because: stale_collection, forced_insufficient.",
+        "evidence_ids": [
+          "px:JNJ:2026-12-04:close",
+          "144393783"
+        ]
+      }
+    ],
+    "counterevidence": [],
+    "limitations": [
+      "Quality or validation gate prevented a directional stance (stale_collection, forced_insufficient)."
+    ],
+    "reconsideration": "Re-evaluate after complete 5- and 20-session market data, fresh news collection, and qualifying company events pass validation."
+  },
+  "assessment_status": "published",
+  "gaps": [
+    {
+      "code": "weekend",
+      "reason": "2026-12-06 falls on a weekend when US markets are closed."
+    },
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    }
+  ]
+}

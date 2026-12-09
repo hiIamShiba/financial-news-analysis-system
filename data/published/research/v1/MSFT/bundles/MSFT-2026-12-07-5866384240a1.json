@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-07-5866384240a1",
+  "ticker": "MSFT",
+  "session_date": "2026-12-07",
+  "issued_at": "2026-12-08T08:17:00+07:00",
+  "cutoff": "2026-12-08T08:17:00+07:00",
+  "collection_at": "2026-12-07T16:54:06.592844+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-07",
+    "snapshot_revision": "d6860971abe1",
+    "input_revision_hash": "5866384240a1"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-07",
+    "as_of": "2026-12-07T20:17:00-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-10-19:close",
+        "observed_at": "2026-10-19T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-19",
+        "close": 533.52002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-20",
+        "close": 531.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-21",
+        "close": 532.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-22",
+        "close": 521.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-23",
+        "close": 524.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-26",
+        "close": 532.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-27",
+        "close": 531.330017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-28",
+        "close": 531.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-29",
+        "close": 530.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-10-30",
+        "close": 521.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-02",
+        "close": 507.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-03",
+        "close": 520.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-04",
+        "close": 555.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-05",
+        "close": 535.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-06",
+        "close": 530.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-09",
+        "close": 545.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-07T20:17:00-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -5.876438,
+        "start_id": "px:MSFT:2026-11-30:close",
+        "end_id": "px:MSFT:2026-12-07:close"
+      },
+      "20": {
+        "pct": -13.576823,
+        "start_id": "px:MSFT:2026-11-06:close",
+        "end_id": "px:MSFT:2026-12-07:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-07"
+  },
+  "articles": [
+    {
+      "id": "144418140",
+      "title": "'The Freedom to Share': OpenAI, Microsoft, Nvidia and Notion Push to Let Users Move Their Information Between AI Agents",
+      "summary": "OpenAI, Notion, Microsoft and Nvidia joined hands to push AI agents that let users carry instructions, skills and documents between tools.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=4a6ca7a15d142a0d531fd3ebf8265513aa522ca6ad53e57185534015e0da8ffd",
+      "published_at": "2026-12-08T08:16:43+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.628308,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144411248",
+      "title": "How OpenAI Growth Concerns Will Impact Microsoft (MSFT) Investors",
+      "summary": "Recent reporting highlights investor concern that OpenAI's slower revenue growth and large share of Microsoft's commercial backlog could weigh on Azure demand and future AI-related economics. The key operational issue for Microsoft is concentration risk, since OpenAI reportedly represents about 45% of the firm's commercial AI backlog and roughly a 24% equity stake exposure. This analysis examines how Microsoft's long-term compounding narrative aligns with rising unease over OpenAI...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=bcf3f3798439a12affbd1cdd1d218bda050ab9c4694946dc33605e96fcadb07f",
+      "published_at": "2026-12-08T08:11:47+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.511966,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144408506",
+      "title": "S&P 500, Nasdaq End Lower, Pulled Down By Weakness In Nvidia, Tesla —  NVDA, TSLA, SPCX, MSFT In Focus",
+      "summary": "Tesla called off merger talks with SpaceX.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=9cb7233fa143ed34432cbbe60d8e6d90678aed288042d9d264fcf80ba982fa0a",
+      "published_at": "2026-12-08T07:17:14+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.845666,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-07:1",
+      "text": "'The Freedom to Share': OpenAI, Microsoft, Nvidia and Notion Push to Let Users Move Their Information Between AI Agents",
+      "article_ids": [
+        "144418140"
+      ],
+      "published_at": "2026-12-08T08:16:43+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-07:2",
+      "text": "How OpenAI Growth Concerns Will Impact Microsoft (MSFT) Investors",
+      "article_ids": [
+        "144411248"
+      ],
+      "published_at": "2026-12-08T08:11:47+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-07:3",
+      "text": "S&P 500, Nasdaq End Lower, Pulled Down By Weakness In Nvidia, Tesla —  NVDA, TSLA, SPCX, MSFT In Focus",
+      "article_ids": [
+        "144408506"
+      ],
+      "published_at": "2026-12-08T07:17:14+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-07-5866384240a1",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Assessment abstained with Insufficient evidence because: stale_collection, forced_insufficient.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-07:close",
+          "144418140"
+        ]
+      }
+    ],
+    "counterevidence": [],
+    "limitations": [
+      "Quality or validation gate prevented a directional stance (stale_collection, forced_insufficient)."
+    ],
+    "reconsideration": "Re-evaluate after complete 5- and 20-session market data, fresh news collection, and qualifying company events pass validation."
+  },
+  "assessment_status": "published",
+  "gaps": [
+    {
+      "code": "stale_collection",
+      "reason": "Latest recorded collection run predates the US session close."
+    }
+  ]
+}
