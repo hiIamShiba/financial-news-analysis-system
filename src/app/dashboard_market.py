@@ -154,10 +154,6 @@ def get_us_market_holidays(year: int) -> set[date]:
     }
     if year >= 2022:
         holidays.add(_observed_holiday(year, 6, 19))  # Juneteenth
-    # If Jan 1 of next year falls on Saturday, NYSE observes it on Dec 31.
-    next_ny = _observed_holiday(year + 1, 1, 1)
-    if next_ny.year == year:
-        holidays.add(next_ny)
     for iso_date in SPECIAL_MARKET_CLOSURES:
         parsed = date.fromisoformat(iso_date)
         if parsed.year == year:
@@ -173,6 +169,13 @@ def is_us_market_holiday(day: date) -> bool:
 def is_us_trading_day(day: date) -> bool:
     """Return True if NYSE/NASDAQ are scheduled to hold a regular session."""
     return day.weekday() < 5 and not is_us_market_holiday(day)
+
+
+def us_session_close(day: date) -> datetime:
+    """Scheduled core close in New York for a U.S. equity session."""
+    after_thanksgiving = _nth_weekday(day.year, 11, 3, 4) + timedelta(days=1)
+    half_day = (day.month, day.day) in ((7, 3), (12, 24)) or day == after_thanksgiving
+    return datetime.combine(day, dt_time(13 if half_day else 16), get_ny_timezone())
 
 
 def trading_days_in_range(start_day: date, end_day: date) -> list[date]:
@@ -262,9 +265,7 @@ def compute_daily_move(price: Any, previous_close: Any) -> dict[str, Any]:
 
 
 def _session_close_iso(session_date: str) -> str:
-    ny_tz = get_ny_timezone()
-    d = date.fromisoformat(session_date)
-    return datetime(d.year, d.month, d.day, 16, 0, 0, tzinfo=ny_tz).isoformat()
+    return us_session_close(date.fromisoformat(session_date)).isoformat()
 
 
 def _normalize_observation(

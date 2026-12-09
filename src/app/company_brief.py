@@ -10,6 +10,7 @@ from pathlib import Path
 
 if __package__:
     from ..ingestion.capped_news import PROFILES, matches_company, normalized, similar
+    from .dashboard_market import us_session_close
     from .news_store import (
         COLLECTION_RUNS_PATH,
         NY_TZ,
@@ -25,6 +26,7 @@ else:
         if str(_sub) not in sys.path:
             sys.path.insert(0, str(_sub))
     from capped_news import PROFILES, matches_company, normalized, similar
+    from dashboard_market import us_session_close
     from news_store import (
         COLLECTION_RUNS_PATH,
         NY_TZ,
@@ -148,7 +150,7 @@ def _evaluate_collection_freshness(
     use_default_runs: bool,
 ) -> tuple[str | None, list[dict]]:
     """Return (collection_at_iso, gaps) evaluating collection health against cutoff."""
-    session_close_dt = datetime.combine(session_date, time(16, 0, 0), tzinfo=NY_TZ)
+    session_close_dt = us_session_close(session_date)
 
     if collection_status is not None:
         status_val = str(collection_status.get("status") or "ok").strip().lower()

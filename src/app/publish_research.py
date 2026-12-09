@@ -24,6 +24,7 @@ if __package__:
         to_public_bundle,
         validate_assessment,
     )
+    from .dashboard_market import is_us_trading_day, us_session_close
     from .company_brief import build_company_brief
     from .news_store import (
         COLLECTION_RUNS_PATH,
@@ -46,6 +47,7 @@ else:
         to_public_bundle,
         validate_assessment,
     )
+    from dashboard_market import is_us_trading_day, us_session_close
     from company_brief import build_company_brief
     from news_store import (
         COLLECTION_RUNS_PATH,
@@ -751,9 +753,44 @@ def publish_batch(
     }
 
 
+def session_for_collection(report: dict) -> date | None:
+    """Select the latest close reached by this finalized, post-close news query."""
+    started = datetime.fromisoformat(report["started_at"])
+    finished = datetime.fromisoformat(report["finished_at"])
+    if started.utcoffset() is None or finished.utcoffset() is None or finished < started:
+        raise ValueError("Collection timestamps must be ordered and timezone-aware.")
+    day = finished.astimezone(NY_TZ).date()
+    while not is_us_trading_day(day) or us_session_close(day) > finished:
+        day -= timedelta(days=1)
+    window = report["window"]
+    if started < us_session_close(day):
+        return None
+    if not date.fromisoformat(window["from"]) <= day <= date.fromisoformat(window["to"]):
+        return None
+    return day
+
+
+def needs_post_close_report(directory: Path, day: date) -> bool:
+    """Keep an already published, fresh assessment on a repeated or closed-day run."""
+    index = _read_index(directory / "index.json", directory.name)
+    for entry in index["sessions"]:
+        if entry["session_date"] == day.isoformat():
+            bundle = json.loads((directory / entry["path"]).read_text(encoding="utf-8"))
+            collected = bundle.get("collection_at")
+            return not (
+                bundle.get("assessment_status") == "published"
+                and collected
+                and datetime.fromisoformat(collected) >= us_session_close(day)
+                and not any(g["code"] == "stale_collection" for g in bundle["gaps"])
+            )
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Publish ticker research bundles atomically.")
-    parser.add_argument("--dates", nargs="+", required=True, help="Session dates (YYYY-MM-DD).")
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--collection-report", type=Path, help="Select the completed session from this finalized collection.")
+    target.add_argument("--dates", nargs="+", help="Session dates (YYYY-MM-DD).")
     parser.add_argument("--tickers", nargs="*", help="Optional subset of tickers; defaults to catalog.")
     parser.add_argument("--cutoff", help="Optional ISO cutoff timestamp (default: next morning 08:17+07:00).")
     parser.add_argument("--market-provider", default="yfinance", help="Market provider (yfinance, fixture).")
@@ -772,6 +809,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--daily-budget-usd", type=float, default=5.0, help="Daily LLM budget alert threshold.")
     parser.add_argument("--llm-delay-seconds", type=float, default=2.5, help="Delay between live Groq calls.")
     args = parser.parse_args(argv)
+
+    if args.collection_report:
+        if args.cutoff:
+            parser.error("--collection-report uses the actual collection completion as its cutoff")
+        report = json.loads(args.collection_report.read_text(encoding="utf-8"))
+        day = session_for_collection(report)
+        if day is None:
+            print("Skipping research: this collection did not cover the latest session after its close.")
+            return 0
+        args.dates = [day.isoformat()]
+        args.cutoff = report["finished_at"]
+        root = Path(args.publish_dir) / "research" / "v1"
+        args.tickers = [t for t in (args.tickers or _load_tracked_tickers())
+                        if needs_post_close_report(root / t, day)]
+        if not args.tickers:
+            print(f"Skipping research: {day} already has published post-close assessments.")
+            return 0
+        print(f"Publishing {day} using news collected through {args.cutoff}.", flush=True)
 
     summary = publish_batch(
         tickers=args.tickers,

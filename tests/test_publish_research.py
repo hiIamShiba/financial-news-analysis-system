@@ -2,9 +2,61 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from src.app import publish_research
 from src.app.assessment_pipeline import find_shadow_leakage
+
+
+class CollectionSessionTests(unittest.TestCase):
+    def test_latest_covered_close(self):
+        cases = (
+            # Delayed Vietnam run, U.S. premarket, summer DST, weekend, holiday, early close.
+            ("2026-12-10T08:25:00+07:00", "2026-12-09"),
+            ("2026-12-09T07:51:00-05:00", "2026-12-08"),
+            ("2026-08-12T20:01:00+00:00", "2026-08-12"),
+            ("2026-12-13T18:00:00-05:00", "2026-12-11"),
+            ("2026-12-25T18:00:00-05:00", "2026-12-24"),
+            ("2026-11-27T13:01:00-05:00", "2026-11-27"),
+            ("2026-11-27T12:59:00-05:00", "2026-11-25"),
+            ("2027-12-31T17:00:00-05:00", "2027-12-31"),
+        )
+        for timestamp, expected in cases:
+            with self.subTest(timestamp=timestamp):
+                report = {"started_at": timestamp, "finished_at": timestamp,
+                          "window": {"from": expected, "to": timestamp[:10]}}
+                self.assertEqual(publish_research.session_for_collection(report).isoformat(), expected)
+
+    def test_query_must_start_after_close_and_cover_session(self):
+        report = {"started_at": "2026-12-09T15:59:00-05:00",
+                  "finished_at": "2026-12-09T16:05:00-05:00",
+                  "window": {"from": "2026-12-08", "to": "2026-12-10"}}
+        self.assertIsNone(publish_research.session_for_collection(report))
+        report.update(started_at=report["finished_at"], window={"from": "2026-12-10", "to": "2026-12-10"})
+        self.assertIsNone(publish_research.session_for_collection(report))
+
+
+    def test_cli_uses_actual_completion_and_skips_fresh_session_on_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            report = root / "run.json"
+            finished = "2026-12-10T10:55:13+07:00"
+            report.write_text(json.dumps({"started_at": "2026-12-10T10:47:00+07:00",
+                                         "finished_at": finished,
+                                         "window": {"from": "2026-12-08", "to": "2026-12-10"}}))
+            args = ["--collection-report", str(report), "--publish-dir", tmp, "--tickers", "AAPL"]
+            directory = root / "research/v1/AAPL"
+            directory.mkdir(parents=True)
+            with patch.object(publish_research, "publish_batch", return_value={"telemetry": {}}) as batch:
+                self.assertEqual(publish_research.main(args), 0)
+                self.assertEqual(batch.call_args.kwargs["session_dates"], ["2026-12-09"])
+                self.assertEqual(batch.call_args.kwargs["cutoff"], finished)
+                (directory / "index.json").write_text(json.dumps({
+                    "sessions": [{"session_date": "2026-12-09", "path": "report.json"}]}))
+                (directory / "report.json").write_text(json.dumps({
+                    "assessment_status": "published", "collection_at": finished, "gaps": []}))
+                self.assertEqual(publish_research.main(args), 0)
+                batch.assert_called_once()
 
 
 def _market_fn(ticker, session_date, as_of):
