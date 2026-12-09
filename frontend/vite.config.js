@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { resolveResearchPath } from './src/lib/research.js';
 import { readSnapshot } from './snapshot.js';
 import { createQuoteHandler } from './lib/quote-handler.js';
 import { createHash } from 'node:crypto';
@@ -96,6 +97,19 @@ export function loadResearchAssets(researchDir = resolveResearchDataDir()) {
     }
     const assetPath = `research/v1/${rel.replaceAll('\\', '/')}`;
     researchAssets.set(assetPath, raw);
+  }
+  // Include collection times in the static index so the dashboard can choose a
+  // post-close report without downloading every historical bundle.
+  for (const [key, raw] of researchAssets) {
+    if (!key.endsWith('/index.json')) continue;
+    const index = JSON.parse(raw);
+    const ticker = path.posix.basename(path.posix.dirname(key));
+    for (const entry of index.sessions) {
+      const bundleKey = resolveResearchPath(ticker, entry.path).slice(1);
+      const bundle = JSON.parse(researchAssets.get(bundleKey));
+      entry.collection_at = bundle.collection_at ?? null;
+    }
+    researchAssets.set(key, JSON.stringify(index));
   }
   return researchAssets;
 }

@@ -212,20 +212,20 @@ function buildResearchFixtures() {
     '/research/v1/AAPL/index.json': {
       schema_version: 1,
       sessions: [
-        { session_date: '2026-12-04', bundle_id: aaplDec4Bundle.bundle_id, path: 'sessions/2026-12-04.json' },
-        { session_date: '2026-12-03', bundle_id: aaplDec3Bundle.bundle_id, path: 'sessions/2026-12-03.json' },
+        { session_date: '2026-12-04', bundle_id: aaplDec4Bundle.bundle_id, collection_at: aaplDec4Bundle.collection_at, path: 'sessions/2026-12-04.json' },
+        { session_date: '2026-12-03', bundle_id: aaplDec3Bundle.bundle_id, collection_at: aaplDec3Bundle.collection_at, path: 'sessions/2026-12-03.json' },
       ],
     },
     '/research/v1/AAPL/sessions/2026-12-04.json': aaplDec4Bundle,
     '/research/v1/AAPL/sessions/2026-12-03.json': aaplDec3Bundle,
     '/research/v1/NVDA/index.json': {
       schema_version: 1,
-      sessions: [{ session_date: '2026-12-04', bundle_id: nvdaBundle.bundle_id, path: 'sessions/2026-12-04.json' }],
+      sessions: [{ session_date: '2026-12-04', bundle_id: nvdaBundle.bundle_id, collection_at: nvdaBundle.collection_at, path: 'sessions/2026-12-04.json' }],
     },
     '/research/v1/NVDA/sessions/2026-12-04.json': nvdaBundle,
     '/research/v1/BRK-B/index.json': {
       schema_version: 1,
-      sessions: [{ session_date: '2026-12-04', bundle_id: brkBundle.bundle_id, path: 'sessions/2026-12-04.json' }],
+      sessions: [{ session_date: '2026-12-04', bundle_id: brkBundle.bundle_id, collection_at: brkBundle.collection_at, path: 'sessions/2026-12-04.json' }],
     },
     '/research/v1/BRK-B/sessions/2026-12-04.json': brkBundle,
   };
@@ -235,11 +235,12 @@ async function flushUi() {
   for (let i = 0; i < 15; i++) await new Promise(resolve => setTimeout(resolve, 10));
 }
 
-async function mountBuiltDashboard(url, customFetch) {
+async function mountBuiltDashboard(url, customFetch, now = '2026-12-09T17:00:00Z') {
   const dist = new URL('../dist/', import.meta.url);
   const html = await readFile(new URL('index.html', dist), 'utf8');
   const dom = new JSDOM(html, { runScripts: 'outside-only', url });
   const script = dom.window.document.querySelector('script[type="module"]').getAttribute('src');
+  dom.window.Date.now = () => Date.parse(now);
   dom.window.fetch = customFetch;
   dom.window.eval(await readFile(new URL(script.slice(1), dist), 'utf8'));
   await flushUi();
@@ -267,6 +268,34 @@ test('loadResearchAssets rejects shadow fields and credentials while loading val
     assert.throws(() => loadResearchAssets(tmpDir), /FINNHUB_API_KEY/);
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('undated dashboard selects post-close research and dated archive links still work', async () => {
+  const fixtures = buildResearchFixtures();
+  const sessions = fixtures['/research/v1/AAPL/index.json'].sessions;
+  const postClose = { ...sessions[0], collection_at: '2026-12-04T21:02:00Z' };
+  const premature = { ...sessions[1], session_date: '2026-12-08', collection_at: '2026-12-08T14:00:00Z' };
+  const weekend = { ...sessions[1], session_date: '2026-12-06', bundle_id: 'sunday', collection_at: '2026-12-06T22:00:00Z' };
+  sessions.splice(0, sessions.length, premature, weekend, postClose);
+  const fetchFixture = async url => ({
+    ok: true, status: 200, json: async () => fixtures[url] || { status: 'unavailable' },
+  });
+  const dom = await mountBuiltDashboard('http://dashboard.test/', fetchFixture);
+  try {
+    const doc = dom.window.document;
+    assert.equal(doc.getElementById('session-date').value, postClose.session_date);
+    assert.equal(new URL(dom.window.location.href).searchParams.has('date'), false);
+    assert.match(doc.querySelector('option[value="2026-12-06"]').textContent, /Archived/);
+  } finally {
+    dom.window.close();
+  }
+  const empty = await mountBuiltDashboard('http://dashboard.test/', fetchFixture, '2026-12-04T20:59:00Z');
+  try {
+    assert.match(empty.window.document.querySelector('main').textContent, /No post-close research/);
+    assert.equal(empty.window.document.getElementById('session-date').disabled, false);
+  } finally {
+    empty.window.close();
   }
 });
 

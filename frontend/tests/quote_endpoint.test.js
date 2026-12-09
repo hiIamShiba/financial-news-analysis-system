@@ -292,6 +292,10 @@ test('market session detection and Cloudflare Pages Function wrapper work cleanl
   assert.equal(detectMarketSession(Date.parse('2026-11-26T16:00:00Z')), 'closed');      // Thanksgiving
   assert.equal(detectMarketSession(Date.parse('2026-12-05T16:00:00Z')), 'weekend');     // Saturday
 
+  assert.equal(detectMarketSession(Date.parse('2026-11-27T17:59:00Z')), 'regular');
+  assert.equal(detectMarketSession(Date.parse('2026-11-27T18:00:00Z')), 'after_hours');
+  assert.equal(detectMarketSession(Date.parse('2027-12-31T16:00:00Z')), 'regular');
+
   const cfRes = await onRequestGet({
     request: new Request('https://example.pages.dev/api/quote?ticker=AAPL'),
     env: {},

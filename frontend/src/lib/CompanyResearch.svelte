@@ -5,6 +5,7 @@
     citationHref,
     describeSignedMove,
     filterSecurities,
+    isCompletedResearchSession,
     formatDelayLabel,
     formatEtTimestamp,
     formatMarketSessionLabel,
@@ -41,6 +42,7 @@
 
   let sessionsIndex = $state.raw([]);
   let selectedSessionDate = $state('');
+  let selectionTime = $state(0);
   let bundleState = $state('loading');
   let bundleData = $state(null);
   let bundleNotice = $state('');
@@ -112,7 +114,7 @@
     }
   }
 
-  async function loadSessionBundle(ticker, sessionEntry, seq, signal) {
+  async function loadSessionBundle(ticker, sessionEntry, seq, signal, explicitDate) {
     if (!sessionEntry) {
       bundleData = null;
       bundleState = 'empty';
@@ -126,7 +128,7 @@
     bundleData = payload;
     selectedSessionDate = payload.session_date || sessionEntry.session_date;
     bundleState = 'ready';
-    syncUrl(ticker, selectedSessionDate);
+    syncUrl(ticker, explicitDate ? selectedSessionDate : '');
   }
 
   async function loadTickerSessions(ticker, preferredDate = '') {
@@ -155,7 +157,8 @@
       const indexJson = await res.json();
       if (seq !== bundleRequestSeq || controller.signal.aborted || ticker !== selectedTicker) return;
       const sessions = Array.isArray(indexJson?.sessions) ? indexJson.sessions : [];
-      sessionsIndex = sessions;
+      sessionsIndex = [...sessions].sort((a, b) => b.session_date.localeCompare(a.session_date));
+      selectionTime = Date.now();
       if (sessions.length === 0) {
         bundleState = 'empty';
         bundleNotice = `No saved research sessions are published yet for ${ticker}.`;
@@ -165,9 +168,15 @@
       const matched = preferredDate
         ? sessions.find(s => s.session_date === preferredDate)
         : null;
-      const chosen = matched || sessions[0];
+      const chosen = matched || sessionsIndex.find(entry => isCompletedResearchSession(entry, selectionTime));
+      if (!chosen) {
+        bundleState = 'empty';
+        bundleNotice = 'No post-close research report is available yet. You can select an archived report by date.';
+        syncUrl(ticker, '');
+        return;
+      }
       selectedSessionDate = chosen.session_date;
-      await loadSessionBundle(ticker, chosen, seq, controller.signal);
+      await loadSessionBundle(ticker, chosen, seq, controller.signal, Boolean(matched));
     } catch (err) {
       if (seq !== bundleRequestSeq || controller.signal.aborted || ticker !== selectedTicker) return;
       if (err?.name === 'AbortError') return;
@@ -220,7 +229,7 @@
     bundleState = 'loading';
     selectedSessionDate = nextDate;
     try {
-      await loadSessionBundle(selectedTicker, sessionEntry, seq, controller.signal);
+      await loadSessionBundle(selectedTicker, sessionEntry, seq, controller.signal, true);
     } catch (err) {
       if (seq !== bundleRequestSeq || controller.signal.aborted) return;
       if (err?.name === 'AbortError') return;
@@ -336,7 +345,7 @@
         <h1 id="company">{activeSecurity?.name}</h1>
       </div>
       <label class="date" for="session-date">
-        Session date
+        U.S. trading session
         <select
           id="session-date"
           value={selectedSessionDate}
@@ -346,8 +355,9 @@
           {#if sessionsIndex.length === 0}
             <option value="">No saved sessions</option>
           {:else}
+            {#if !selectedSessionDate}<option value="" disabled>Choose a report</option>{/if}
             {#each sessionsIndex as s (s.bundle_id || s.session_date)}
-              <option value={s.session_date}>{formatSessionDate(s.session_date)}</option>
+              <option value={s.session_date}>{formatSessionDate(s.session_date)}{isCompletedResearchSession(s, selectionTime) ? '' : ' · Archived report'}</option>
             {/each}
           {/if}
         </select>

@@ -1,3 +1,5 @@
+import { sessionCloseMs } from '../../lib/market-calendar.js';
+
 export function normalizeSymbolToken(value) {
   let token = String(value ?? '').trim().toUpperCase();
   for (const prefix of ['NASDAQ:', 'NYSE:', '$']) {
@@ -203,4 +205,10 @@ export function formatSentimentSummary(sentiment) {
     ? `${sentiment.model}${sentiment.revision ? ` · ${sentiment.revision}` : ''}`
     : 'model provenance unknown';
   return `${label}${scorePct} · ${modelPart}`;
+}
+
+export function isCompletedResearchSession(entry, now) {
+  const close = sessionCloseMs(entry.session_date);
+  const collected = Date.parse(entry.collection_at);
+  return collected >= close && collected <= now;
 }
