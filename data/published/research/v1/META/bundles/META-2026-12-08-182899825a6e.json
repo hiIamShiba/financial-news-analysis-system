@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "bundle_id": "META-2026-12-08-182899825a6e",
+  "ticker": "META",
+  "session_date": "2026-12-08",
+  "issued_at": "2026-12-10T00:16:37.823634+07:00",
+  "cutoff": "2026-12-10T00:16:37.823634+07:00",
+  "collection_at": "2026-12-10T00:16:37.823634+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-08",
+    "snapshot_revision": "496278dcee77",
+    "input_revision_hash": "182899825a6e"
+  },
+  "market": {
+    "ticker": "META",
+    "session_date": "2026-12-08",
+    "as_of": "2026-12-09T12:16:37.823634-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:META:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-20",
+        "close": 694.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-21",
+        "close": 697.52002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-22",
+        "close": 648.849976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-23",
+        "close": 642.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-26",
+        "close": 630.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-27",
+        "close": 620.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-28",
+        "close": 612.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-29",
+        "close": 624.52002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-30",
+        "close": 614.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-02",
+        "close": 606.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-03",
+        "close": 621.030029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-04",
+        "close": 630.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-05",
+        "close": 605.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-06",
+        "close": 610.150024,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-09",
+        "close": 641.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-10",
+        "close": 641.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-11",
+        "close": 628.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-12",
+        "close": 623.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-13",
+        "close": 641.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-16",
+        "close": 626.409973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-17",
+        "close": 618.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-18",
+        "close": 616.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-19",
+        "close": 596.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-20",
+        "close": 560.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-23",
+        "close": 597.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-24",
+        "close": 589.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-25",
+        "close": 609.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-27",
+        "close": 628.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-30",
+        "close": 633.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-01",
+        "close": 647.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-02",
+        "close": 646.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-03",
+        "close": 627.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-04",
+        "close": 625.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-07",
+        "close": 650.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-08",
+        "close": 660.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 1.952255,
+        "start_id": "px:META:2026-12-01:close",
+        "end_id": "px:META:2026-12-08:close"
+      },
+      "20": {
+        "pct": 3.001388,
+        "start_id": "px:META:2026-11-09:close",
+        "end_id": "px:META:2026-12-08:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-08"
+  },
+  "articles": [
+    {
+      "id": "144461411",
+      "title": "Could Meta Actually Climb 16%? Or Is Stifel Totally Wrong?",
+      "summary": "Key TakeawaysStifel initiated coverage of Meta Platforms on Dec. 7 with a Buy rating and a $765 price target, 16% above the Dec.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=69e8efc697ebb79700d4b71a90ae122739722b388d581e83b4b891c56215ba41",
+      "published_at": "2026-12-09T11:16:12+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.934274,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144424077",
+      "title": "Stifel’s $550 Target Says AppLovin’s Selloff Went Too Far. A Short Seller Disagrees",
+      "summary": "Key TakeawaysStifel initiated coverage of AppLovin with a Buy rating and a $550 price target on Tuesday, naming it a top internet pick alongside Meta Platforms. Hours later, short seller Culper Research said shell and scam storefronts drove AppLovin’s recent surge in e-commerce customers.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=0b9972a40cb4b48ec70eb989e3d1ab950a13a274dac9edd55d849e6620ea3e51",
+      "published_at": "2026-12-09T03:33:37+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.87786,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144424073",
+      "title": "AppLovin Soars 10% on Stifel Top-Pick Call as CEO Touts Model Update: “A New Period of Prosperity”",
+      "summary": "Key TakeawaysAppLovin shares jumped 10% after Stifel initiated coverage at Buy with a $550 target, naming it a top pick alongside Meta Platforms. CEO Adam Foroughi says each ad-model overhaul has set off a growth spurt, and the next is a 2027 priority.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=987f4784fca1a176744455e8df07621749ee371ffffecf96a987cfc18494ce97",
+      "published_at": "2026-12-09T03:08:26+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.89942,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:META:2026-12-08:1",
+      "text": "Could Meta Actually Climb 16%? Or Is Stifel Totally Wrong?",
+      "article_ids": [
+        "144461411"
+      ],
+      "published_at": "2026-12-09T11:16:12+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-08:2",
+      "text": "Stifel’s $550 Target Says AppLovin’s Selloff Went Too Far. A Short Seller Disagrees",
+      "article_ids": [
+        "144424077"
+      ],
+      "published_at": "2026-12-09T03:33:37+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-08:3",
+      "text": "AppLovin Soars 10% on Stifel Top-Pick Call as CEO Touts Model Update: “A New Period of Prosperity”",
+      "article_ids": [
+        "144424073"
+      ],
+      "published_at": "2026-12-09T03:08:26+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "META",
+    "bundle_id": "META-2026-12-08-182899825a6e",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Stifel initiated coverage of Meta Platforms with a Buy rating and a $765 price target, representing a 16% upside from the current price, which suggests strong institutional confidence in the company's valuation.",
+        "evidence_ids": [
+          "144461411",
+          "px:META:2026-12-08:close"
+        ]
+      },
+      {
+        "text": "Meta was named a top internet pick by Stifel alongside AppLovin, indicating that the firm views Meta as a leading beneficiary of the current internet sector dynamics and ad-model updates.",
+        "evidence_ids": [
+          "144424073",
+          "144424077"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The article title questions whether Stifel is 'Totally Wrong,' implying significant skepticism or disagreement with the bullish thesis and the $765 price target among market participants.",
+        "evidence_ids": [
+          "144461411"
+        ]
+      },
+      {
+        "text": "While Stifel is bullish on the internet sector, the specific catalysts mentioned in related articles (such as AppLovin's model update) are not explicitly detailed for Meta, and the short seller's criticism of AppLovin's data integrity could cast a shadow on the broader sector's reliability.",
+        "evidence_ids": [
+          "144424077",
+          "144424073"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles focus heavily on Stifel's initiation and the comparison with AppLovin, with limited specific fundamental data (e.g., earnings, user growth) for Meta in the text.",
+      "The sentiment scores are high and positive, but the article titles contain rhetorical questions that suggest uncertainty about the validity of the price target.",
+      "The 5-session return is positive (1.95%), but the 20-session return is modest (3.00%), suggesting the stock may be in a consolidation phase rather than a strong uptrend."
+    ],
+    "reconsideration": "Reconsider the stance if the market rejects the $765 price target, if specific negative news regarding Meta's ad revenue or regulatory issues emerges, or if the broader internet sector sentiment deteriorates due to the controversies surrounding AppLovin's data integrity."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

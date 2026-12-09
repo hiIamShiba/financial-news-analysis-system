@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-08-dc1df4b39e4a",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-08",
+  "issued_at": "2026-12-10T00:16:37.823634+07:00",
+  "cutoff": "2026-12-10T00:16:37.823634+07:00",
+  "collection_at": "2026-12-10T00:16:37.823634+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-08",
+    "snapshot_revision": "da0778738fd5",
+    "input_revision_hash": "dc1df4b39e4a"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-08",
+    "as_of": "2026-12-09T12:16:37.823634-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-10-20:close",
+        "observed_at": "2026-10-20T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-20",
+        "close": 340.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-21",
+        "close": 334.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-22",
+        "close": 324.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-23",
+        "close": 320.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-26",
+        "close": 316.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-27",
+        "close": 320.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-28",
+        "close": 324.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-29",
+        "close": 283.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-10-30",
+        "close": 279.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-02",
+        "close": 278.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-03",
+        "close": 280.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-04",
+        "close": 288.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-05",
+        "close": 282.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-06",
+        "close": 284.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-09",
+        "close": 288.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-10",
+        "close": 287.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-11",
+        "close": 293.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-12",
+        "close": 298.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-13",
+        "close": 295.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-16",
+        "close": 283.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-17",
+        "close": 280.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-18",
+        "close": 282.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-19",
+        "close": 272.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-20",
+        "close": 265.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-23",
+        "close": 282.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-24",
+        "close": 279.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-27",
+        "close": 274.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-11-30",
+        "close": 295.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-01",
+        "close": 299.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-02",
+        "close": 291.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-03",
+        "close": 291.709991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-04",
+        "close": 285.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-07",
+        "close": 287.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-09T12:16:37.823634-05:00",
+        "session_date": "2026-12-08",
+        "close": 284.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -5.143684,
+        "start_id": "px:GOOGL:2026-12-01:close",
+        "end_id": "px:GOOGL:2026-12-08:close"
+      },
+      "20": {
+        "pct": -1.249351,
+        "start_id": "px:GOOGL:2026-11-09:close",
+        "end_id": "px:GOOGL:2026-12-08:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-08"
+  },
+  "articles": [
+    {
+      "id": "144463448",
+      "title": "CIA Creates Secretive Unit to Brief OpenAI, Anthropic, Google, Meta and Elon Musk’s SpaceXSI on China’s AI Advances and Espionage Threats: Report",
+      "summary": "CIA creates unit to share classified intelligence on China’s AI advances and espionage threats with OpenAI, Anthropic, Google, Meta and SpaceXSI.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=0498f4f5211d09568c2e4f3f5162a812ff8a8e7d6c712a467642226030289c6b",
+      "published_at": "2026-12-09T10:36:34+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.654001,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144427004",
+      "title": "Synopsys Reports Strong Demand for Its AI Chip Design Tools",
+      "summary": "The chip design firm counts hyperscalers like Amazon, Google, Microsoft, and Meta among its customers.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e49623571f5cb5e037fae262179abdae0be8729973df22c7635a4cef08d71c86",
+      "published_at": "2026-12-09T06:12:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL",
+        "AMZN",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.932199,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL, AMZN, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144463450",
+      "title": "Google Maps Has a New Name for San Bernardino National Forest After Trump’s John Wayne Order",
+      "summary": "Google Maps and Waze have renamed two Southern California landmarks after John Wayne following Trump’s executive order.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=51e42701ab9af0be837244b9a7c7689e53a531e52f0a7bffb8d05852bc3e3409",
+      "published_at": "2026-12-09T05:04:20+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.947357,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, GOOGL); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-08:1",
+      "text": "CIA Creates Secretive Unit to Brief OpenAI, Anthropic, Google, Meta and Elon Musk’s SpaceXSI on China’s AI Advances and Espionage Threats: Report",
+      "article_ids": [
+        "144463448"
+      ],
+      "published_at": "2026-12-09T10:36:34+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-08:2",
+      "text": "Synopsys Reports Strong Demand for Its AI Chip Design Tools",
+      "article_ids": [
+        "144427004"
+      ],
+      "published_at": "2026-12-09T06:12:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-08:3",
+      "text": "Google Maps Has a New Name for San Bernardino National Forest After Trump’s John Wayne Order",
+      "article_ids": [
+        "144463450"
+      ],
+      "published_at": "2026-12-09T05:04:20+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "GOOGL",
+    "bundle_id": "GOOGL-2026-12-08-dc1df4b39e4a",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock has experienced a significant 5.14% decline over the last 5 sessions, dropping from $299.98 to $284.55, indicating strong downward momentum that may not have fully stabilized.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-01:close",
+          "px:GOOGL:2026-12-08:close"
+        ]
+      },
+      {
+        "text": "Recent news flow is largely neutral or tangential to core financial performance, such as the CIA's intelligence sharing unit and Google Maps renaming landmarks, which do not provide clear fundamental catalysts for an immediate reversal.",
+        "evidence_ids": [
+          "144463448",
+          "144463450"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Synopsys reported strong demand for AI chip design tools, citing Google as a key customer, which suggests continued robust investment and operational strength in Google's AI infrastructure.",
+        "evidence_ids": [
+          "144427004"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are multi-company pieces, and the stored sentiment scores reflect the whole article rather than isolated implications for GOOGL.",
+      "The 20-session return is only slightly negative (-1.25%), suggesting the recent 5-session drop is a sharp deviation from the longer-term trend, but the cause of this specific volatility is not detailed in the provided evidence."
+    ],
+    "reconsideration": "Reassess if the stock stabilizes above the $285 level or if new company-specific earnings or regulatory news emerges that clarifies the driver of the recent 5-session decline."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

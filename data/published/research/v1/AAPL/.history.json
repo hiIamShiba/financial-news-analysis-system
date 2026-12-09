@@ -339,6 +339,43 @@
           "path": "bundles/AAPL-2026-12-03-d0892d94e20c.json"
         }
       ]
+    },
+    {
+      "recorded_at": "2026-12-10T00:16:48.083852+07:00",
+      "bundle_id": "AAPL-2026-12-08-1ce8b2027876",
+      "session_date": "2026-12-08",
+      "sessions": [
+        {
+          "session_date": "2026-12-09",
+          "bundle_id": "AAPL-2026-12-09-c743d0942573",
+          "path": "bundles/AAPL-2026-12-09-c743d0942573.json"
+        },
+        {
+          "session_date": "2026-12-08",
+          "bundle_id": "AAPL-2026-12-08-dff366d426d7",
+          "path": "bundles/AAPL-2026-12-08-dff366d426d7.json"
+        },
+        {
+          "session_date": "2026-12-07",
+          "bundle_id": "AAPL-2026-12-07-d13d8770e5dc",
+          "path": "bundles/AAPL-2026-12-07-d13d8770e5dc.json"
+        },
+        {
+          "session_date": "2026-12-06",
+          "bundle_id": "AAPL-2026-12-06-56dceca1aa0c",
+          "path": "bundles/AAPL-2026-12-06-56dceca1aa0c.json"
+        },
+        {
+          "session_date": "2026-12-04",
+          "bundle_id": "AAPL-2026-12-04-9daf809d3db3",
+          "path": "bundles/AAPL-2026-12-04-9daf809d3db3.json"
+        },
+        {
+          "session_date": "2026-12-03",
+          "bundle_id": "AAPL-2026-12-03-d0892d94e20c",
+          "path": "bundles/AAPL-2026-12-03-d0892d94e20c.json"
+        }
+      ]
     }
   ]
 }
