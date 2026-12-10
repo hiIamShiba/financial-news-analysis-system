@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-09-43ffb6d238e9",
+  "ticker": "AAPL",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-11T00:04:54.706220+07:00",
+  "cutoff": "2026-12-11T00:04:54.706220+07:00",
+  "collection_at": "2026-12-11T00:04:54.706220+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "6bfaf1f98588",
+    "input_revision_hash": "43ffb6d238e9"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-10T12:04:54.706220-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-21",
+        "close": 343.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-22",
+        "close": 348.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-23",
+        "close": 347.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-26",
+        "close": 343.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-27",
+        "close": 347.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-28",
+        "close": 343.829987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-29",
+        "close": 348.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-30",
+        "close": 344.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-02",
+        "close": 338.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-03",
+        "close": 331.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-04",
+        "close": 349.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-05",
+        "close": 344.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-06",
+        "close": 342.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-09",
+        "close": 350.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-10",
+        "close": 348.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-11",
+        "close": 355.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-12",
+        "close": 354.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-13",
+        "close": 356.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-16",
+        "close": 352.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-17",
+        "close": 351.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-18",
+        "close": 352.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-19",
+        "close": 349.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-20",
+        "close": 342.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-23",
+        "close": 349.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-24",
+        "close": 354.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-25",
+        "close": 355.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-27",
+        "close": 358.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-30",
+        "close": 354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-01",
+        "close": 351.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-02",
+        "close": 350.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-03",
+        "close": 346.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-04",
+        "close": 345.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-07",
+        "close": 349.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-08",
+        "close": 354.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-09",
+        "close": 352.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.376115,
+        "start_id": "px:AAPL:2026-12-02:close",
+        "end_id": "px:AAPL:2026-12-09:close"
+      },
+      "20": {
+        "pct": 1.078873,
+        "start_id": "px:AAPL:2026-11-10:close",
+        "end_id": "px:AAPL:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144470785",
+      "title": "Why Is Apple Inc. (AAPL) Attracting Billionaire Investors Despite Its Expensive Valuation?",
+      "summary": "Apple Inc. (NASDAQ:AAPL) is placed tenth on our list of What Is Billionaire Richard Chilton Buying? His 10 Biggest Stock Holdings. Richard Chilton, the billionaire founder and CEO of Chilton Investment Company, has built his reputation over more than three decades on disciplined, fundamental value investing. Since launching his firm in 1992 with just $5 […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6ba1e7e76a92a3ade32dc323e8b419b8e8cb6edaf988bb2ab3dec1a9a28425d1",
+      "published_at": "2026-12-10T05:49:58+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.644401,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144499898",
+      "title": "Morgan Stanley Raises Its Apple Target to $373. Is It Still Too Low?",
+      "summary": "Key TakeawaysMorgan Stanley raised its Apple price target to $373 from $350 on Dec. 7, about 5% above the Dec.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=5d1fd182e16c846efd94738e1db4a664dda2211259c22b003ed494dda123ada5",
+      "published_at": "2026-12-10T05:23:10+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.953782,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144469837",
+      "title": "A $2 Billion Reason Why Apple Stock In Focus Today",
+      "summary": "Apple says EU found no credible harm as it appeals App Store streaming fine",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=1aebc277a79c70730d3de59d7ddd961abacca80f20188367d507c3f2ea96ea47",
+      "published_at": "2026-12-10T03:41:55+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.91711,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-09:1",
+      "text": "Why Is Apple Inc. (AAPL) Attracting Billionaire Investors Despite Its Expensive Valuation?",
+      "article_ids": [
+        "144470785"
+      ],
+      "published_at": "2026-12-10T05:49:58+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-09:2",
+      "text": "Morgan Stanley Raises Its Apple Target to $373. Is It Still Too Low?",
+      "article_ids": [
+        "144499898"
+      ],
+      "published_at": "2026-12-10T05:23:10+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-09:3",
+      "text": "A $2 Billion Reason Why Apple Stock In Focus Today",
+      "article_ids": [
+        "144469837"
+      ],
+      "published_at": "2026-12-10T03:41:55+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AAPL",
+    "bundle_id": "AAPL-2026-12-09-43ffb6d238e9",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.38%.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-02:close",
+          "px:AAPL:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +1.08%.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-10:close",
+          "px:AAPL:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "Morgan Stanley raised its Apple price target to $373 from $350 on Dec. 7, about 5% above the Dec. 9 close of $352.27, providing a near-term upside catalyst.",
+        "evidence_ids": [
+          "144499898",
+          "px:AAPL:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "Apple Inc. (NASDAQ:AAPL) is placed tenth on our list of What Is Billionaire Richard Chilton Buying? His 10 Biggest Stock Holdings, indicating continued interest from disciplined, fundamental value investors despite expensive valuation.",
+        "evidence_ids": [
+          "144470785"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Apple says EU found no credible harm as it appeals App Store streaming fine, a $2 billion issue that could weigh on sentiment and potentially impact future regulatory costs.",
+        "evidence_ids": [
+          "144469837"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return of +0.38% is modest and may not reflect a strong momentum shift.",
+      "The 20-session return of +1.08% is also relatively low, suggesting limited recent price appreciation.",
+      "The Morgan Stanley price target of $373 is only about 5% above the current price, offering limited upside potential.",
+      "The EU App Store streaming fine appeal introduces regulatory uncertainty that could impact future earnings."
+    ],
+    "reconsideration": "Reconsider the stance if the EU appeal results in a significant fine or regulatory change that materially impacts Apple's business model, or if the stock price exceeds the Morgan Stanley target of $373 without further fundamental improvements."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

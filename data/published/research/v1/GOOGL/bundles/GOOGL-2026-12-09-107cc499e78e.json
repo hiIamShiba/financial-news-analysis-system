@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-09-107cc499e78e",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-11T00:04:54.706220+07:00",
+  "cutoff": "2026-12-11T00:04:54.706220+07:00",
+  "collection_at": "2026-12-11T00:04:54.706220+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "7098123d4e77",
+    "input_revision_hash": "107cc499e78e"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-10T12:04:54.706220-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-21",
+        "close": 334.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-22",
+        "close": 324.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-23",
+        "close": 320.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-26",
+        "close": 316.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-27",
+        "close": 320.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-28",
+        "close": 324.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-29",
+        "close": 283.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-30",
+        "close": 279.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-02",
+        "close": 278.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-03",
+        "close": 280.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-04",
+        "close": 288.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-05",
+        "close": 282.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-06",
+        "close": 284.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-09",
+        "close": 288.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-10",
+        "close": 287.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-11",
+        "close": 293.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-12",
+        "close": 298.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-13",
+        "close": 295.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-16",
+        "close": 283.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-17",
+        "close": 280.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-18",
+        "close": 282.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-19",
+        "close": 272.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-20",
+        "close": 265.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-23",
+        "close": 282.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-24",
+        "close": 279.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-27",
+        "close": 274.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-30",
+        "close": 295.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-01",
+        "close": 299.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-02",
+        "close": 291.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-03",
+        "close": 291.709991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-04",
+        "close": 285.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-07",
+        "close": 287.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-08",
+        "close": 284.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-09",
+        "close": 282.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.116962,
+        "start_id": "px:GOOGL:2026-12-02:close",
+        "end_id": "px:GOOGL:2026-12-09:close"
+      },
+      "20": {
+        "pct": -1.68418,
+        "start_id": "px:GOOGL:2026-11-10:close",
+        "end_id": "px:GOOGL:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144475753",
+      "title": "BTC, COIN, MSTR, ASST, HOOD Jump: Google Research Says Bitcoin Quantum Threat Requires 13 Machines Yet To Be Developed",
+      "summary": "RResearchers said in a report that it would take 13 quantum computers operating simultaneously and powered by technology yet to be developed to crack a single Bitcoin private key in about 21 seconds.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f1a007cfb588f4dd094ab246a6e8f3905fbf01963656d1529ae5ad6264ead37d",
+      "published_at": "2026-12-10T08:26:52+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.909722,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144471379",
+      "title": "Musk Jealous? He Calls YouTube “the Best Dataset” for AI Training. That’s Alphabet’s Edge as Grok Imagine Gains Traction",
+      "summary": "Key TakeawaysSpaceX’s Grok Imagine passed Google’s Veo 3. 1 and Alibaba’s Wan v3.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=45893c38548cdd87ef335038c6e9c99cfc8f121c4e12e4b16c44e88da5711d43",
+      "published_at": "2026-12-10T06:35:23+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.591896,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144470816",
+      "title": "Why Bitcoin Is Gaining Again",
+      "summary": "A new Google paper says future quantum computers could crack a bitcoin key in about 21 seconds. Bitcoin rallied anyway.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d4c920e014f79229614ad263bb52c084e3a90afd931f2ed03de13fe09bbef598",
+      "published_at": "2026-12-10T06:28:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.88476,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-09:1",
+      "text": "BTC, COIN, MSTR, ASST, HOOD Jump: Google Research Says Bitcoin Quantum Threat Requires 13 Machines Yet To Be Developed",
+      "article_ids": [
+        "144475753"
+      ],
+      "published_at": "2026-12-10T08:26:52+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-09:2",
+      "text": "Musk Jealous? He Calls YouTube “the Best Dataset” for AI Training. That’s Alphabet’s Edge as Grok Imagine Gains Traction",
+      "article_ids": [
+        "144471379"
+      ],
+      "published_at": "2026-12-10T06:35:23+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-09:3",
+      "text": "Why Bitcoin Is Gaining Again",
+      "article_ids": [
+        "144470816"
+      ],
+      "published_at": "2026-12-10T06:28:02+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "GOOGL",
+    "bundle_id": "GOOGL-2026-12-09-107cc499e78e",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -3.12%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-02:close",
+          "px:GOOGL:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -1.68%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-10:close",
+          "px:GOOGL:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "Recent price action shows a decline from $291.63 to $282.54 over the last 5 sessions, indicating short-term weakness that warrants caution before entry.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-02:close",
+          "px:GOOGL:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "Article 144471379 highlights that SpaceX’s Grok Imagine passed Google’s Veo 3.1 and Alibaba’s Wan v3, suggesting competitive pressure in the AI video generation space despite Musk's praise for YouTube data.",
+        "evidence_ids": [
+          "144471379"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Article 144471379 notes that Musk calls YouTube “the Best Dataset” for AI Training, which could be a long-term structural advantage for Alphabet's AI initiatives.",
+        "evidence_ids": [
+          "144471379"
+        ]
+      },
+      {
+        "text": "Article 144475753 reports that Google Research states it would take 13 quantum computers operating simultaneously to crack a Bitcoin key, a finding that is neutral to GOOGL but demonstrates ongoing research output.",
+        "evidence_ids": [
+          "144475753"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles focus heavily on Bitcoin and AI competition, with limited direct financial data or earnings guidance for GOOGL.",
+      "The 5-session return is negative, but the 20-session return is less negative, suggesting the trend may be stabilizing but not yet reversing.",
+      "Sentiment scores are model-generated and may not fully capture the nuanced competitive dynamics described in the articles."
+    ],
+    "reconsideration": "Reconsider if the stock stabilizes above the $285 level or if new articles provide concrete evidence of Alphabet gaining market share in AI video generation against competitors like SpaceX and Alibaba."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

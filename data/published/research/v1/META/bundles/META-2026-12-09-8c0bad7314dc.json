@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "bundle_id": "META-2026-12-09-8c0bad7314dc",
+  "ticker": "META",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-11T00:04:54.706220+07:00",
+  "cutoff": "2026-12-11T00:04:54.706220+07:00",
+  "collection_at": "2026-12-11T00:04:54.706220+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "61e9d6094386",
+    "input_revision_hash": "8c0bad7314dc"
+  },
+  "market": {
+    "ticker": "META",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-10T12:04:54.706220-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:META:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-21",
+        "close": 697.52002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-22",
+        "close": 648.849976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-23",
+        "close": 642.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-26",
+        "close": 630.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-27",
+        "close": 620.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-28",
+        "close": 612.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-29",
+        "close": 624.52002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-30",
+        "close": 614.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-02",
+        "close": 606.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-03",
+        "close": 621.030029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-04",
+        "close": 630.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-05",
+        "close": 605.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-06",
+        "close": 610.150024,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-09",
+        "close": 641.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-10",
+        "close": 641.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-11",
+        "close": 628.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-12",
+        "close": 623.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-13",
+        "close": 641.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-16",
+        "close": 626.409973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-17",
+        "close": 618.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-18",
+        "close": 616.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-19",
+        "close": 596.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-20",
+        "close": 560.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-23",
+        "close": 597.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-24",
+        "close": 589.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-25",
+        "close": 609.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-27",
+        "close": 628.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-30",
+        "close": 633.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-01",
+        "close": 647.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-02",
+        "close": 646.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-03",
+        "close": 627.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-04",
+        "close": 625.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-07",
+        "close": 650.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-08",
+        "close": 660.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-09",
+        "close": 651.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.753519,
+        "start_id": "px:META:2026-12-02:close",
+        "end_id": "px:META:2026-12-09:close"
+      },
+      "20": {
+        "pct": 1.524808,
+        "start_id": "px:META:2026-11-10:close",
+        "end_id": "px:META:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144470830",
+      "title": "Meta Platforms (META) Stock Sinks As Market Gains: Here's Why",
+      "summary": "Meta Platforms (META) concluded the recent trading session at $651.17, signifying a -1.43% move from its prior day's close.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e34b1fb58725913e47b14d515bc9102b73313663241509c4ba63d26263602571",
+      "published_at": "2026-12-10T04:45:05+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.520377,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144469895",
+      "title": "Meta Platforms (META) Moves Deeper Into AI Coding Tools",
+      "summary": "Meta Platforms (NasdaqGS:META) agreed to acquire Conductor, a startup focused on coordinating multiple AI coding assistants for software engineers. Conductor's app lets developers manage several AI code generators inside one workspace, centralizing prompts, outputs, and review workflows. Meta plans to use Conductor's technology to deepen its involvement in AI tooling that sits directly in the software development process. Meta's move for Conductor fits into a broader shift our research is...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a782f711d9e531876e79f007a2728ff160b5d42f143e362fb3bbfbcd7381049f",
+      "published_at": "2026-12-10T04:13:30+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.764855,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144469881",
+      "title": "Cathie Wood’s ARK Invest Buys AMD, RKLB, and More; Offloads NVDA Shares",
+      "summary": "Cathie Wood’s ARK Invest bought shares of Advanced Micro Devices (AMD) and Rocket Lab (RKLB) on Tuesday, December 8. The investment firm also bought shares of Tesla (TSLA) and Robinhood (HOOD). According to ARK’s daily disclosures, the firm sold shares of Nvidia (NVDA), Meta Platforms (META), and Shopify (SHOP). Wood Buys AMD, RKLB, and More Wood’s ARK bought 25,860 shares of chip giant AMD through the ARK Innovation ETF (ARKK), ARK Autonomous Technology & Robotics ETF (ARKQ) and ARK Space & Def",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=008390fa9d4e3337f74a42a0df59188219848554754628eee97201ae38ebc4d6",
+      "published_at": "2026-12-10T03:35:53+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL",
+        "META",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.920823,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, META, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144333543",
+      "title": "Meta Platforms (META) Stock Sinks As Market Gains: Here's Why",
+      "summary": "In the closing of the recent trading day, Meta Platforms (META) stood at $627.51, denoting a -2.91% move from the preceding trading day.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b87da06afcc95c2ba06d79591879ad8333cb1d8d2788dd31214016385c4c422d",
+      "published_at": "2026-12-04T04:45:03+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.432467,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:META:2026-12-09:1",
+      "text": "Meta Platforms (META) Stock Sinks As Market Gains: Here's Why",
+      "article_ids": [
+        "144470830",
+        "144333543"
+      ],
+      "published_at": "2026-12-10T04:45:05+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-09:2",
+      "text": "Meta Platforms (META) Moves Deeper Into AI Coding Tools",
+      "article_ids": [
+        "144469895"
+      ],
+      "published_at": "2026-12-10T04:13:30+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-09:3",
+      "text": "Cathie Wood’s ARK Invest Buys AMD, RKLB, and More; Offloads NVDA Shares",
+      "article_ids": [
+        "144469881"
+      ],
+      "published_at": "2026-12-10T03:35:53+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "META",
+    "bundle_id": "META-2026-12-09-8c0bad7314dc",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.75%.",
+        "evidence_ids": [
+          "px:META:2026-12-02:close",
+          "px:META:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +1.52%.",
+        "evidence_ids": [
+          "px:META:2026-11-10:close",
+          "px:META:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "Meta Platforms (META) concluded the recent trading session at $651.17, signifying a -1.43% move from its prior day's close.",
+        "evidence_ids": [
+          "144470830"
+        ]
+      },
+      {
+        "text": "Meta Platforms (NasdaqGS:META) agreed to acquire Conductor, a startup focused on coordinating multiple AI coding assistants for software engineers.",
+        "evidence_ids": [
+          "144469895"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Meta Platforms (META) stood at $627.51, denoting a -2.91% move from the preceding trading day.",
+        "evidence_ids": [
+          "144333543"
+        ]
+      },
+      {
+        "text": "According to ARK’s daily disclosures, the firm sold shares of Nvidia (NVDA), Meta Platforms (META), and Shopify (SHOP).",
+        "evidence_ids": [
+          "144469881"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return of +0.75% is modest and does not indicate strong momentum.",
+      "Recent daily price action shows volatility, with a -1.43% drop on the most recent session and a -2.91% drop on a prior session.",
+      "Institutional selling by ARK Invest suggests potential near-term pressure on the stock.",
+      "The acquisition of Conductor is a positive strategic move but its financial impact is not yet quantified."
+    ],
+    "reconsideration": "Reconsider if the stock stabilizes above $650 and if the Conductor acquisition shows clear integration benefits or revenue synergies in upcoming earnings reports."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AMZN-2026-12-09-20fc1728ca11",
+  "ticker": "AMZN",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-11T00:04:54.706220+07:00",
+  "cutoff": "2026-12-11T00:04:54.706220+07:00",
+  "collection_at": "2026-12-11T00:04:54.706220+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "d697bf8ccd20",
+    "input_revision_hash": "20fc1728ca11"
+  },
+  "market": {
+    "ticker": "AMZN",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-10T12:04:54.706220-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AMZN:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-21",
+        "close": 262.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-22",
+        "close": 250.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-23",
+        "close": 248.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-26",
+        "close": 249.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-27",
+        "close": 253.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-28",
+        "close": 254.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-29",
+        "close": 243.789993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-10-30",
+        "close": 240.350006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-02",
+        "close": 245.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-03",
+        "close": 250.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-04",
+        "close": 266.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-05",
+        "close": 260.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-06",
+        "close": 259.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-09",
+        "close": 266.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-10",
+        "close": 270.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-11",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-12",
+        "close": 267.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-13",
+        "close": 266.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-16",
+        "close": 257.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-17",
+        "close": 257.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-18",
+        "close": 267.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-19",
+        "close": 257.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-20",
+        "close": 246.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-23",
+        "close": 255.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-24",
+        "close": 252.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-27",
+        "close": 254.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-11-30",
+        "close": 258.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-01",
+        "close": 262.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-02",
+        "close": 262.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-03",
+        "close": 258.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-04",
+        "close": 254.520004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-07",
+        "close": 255.259995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-08",
+        "close": 259.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T12:04:54.706220-05:00",
+        "session_date": "2026-12-09",
+        "close": 257.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -1.874505,
+        "start_id": "px:AMZN:2026-12-02:close",
+        "end_id": "px:AMZN:2026-12-09:close"
+      },
+      "20": {
+        "pct": -4.917491,
+        "start_id": "px:AMZN:2026-11-10:close",
+        "end_id": "px:AMZN:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144481101",
+      "title": "Synopsys: 3 Key Takeaways for Long-Term Investors",
+      "summary": "Synopsys added $3.1 billion to its backlog in one quarter, led by an Amazon deal worth more than $1 billion. So why didn't management raise its 2027 forecast?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b9b80be466d03bb9bfea57e53c9d0e2baad705ce64dff11b4a327533ea3e6348",
+      "published_at": "2026-12-10T11:39:15+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.936268,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144478584",
+      "title": "Fortinet (FTNT) Unveils New AI Security Tools For Cloud Workloads",
+      "summary": "Fortinet (NasdaqGS:FTNT) has introduced new AI security capabilities for Amazon Web Services, including FortiAIGate-as-a-Service, tailored for cloud workloads. The release adds AI-powered web application protection aimed at securing user facing apps running on AWS infrastructure. Fortinet has also rolled out native integration with Amazon VPC SSE connect to help customers align security controls with AWS networking services. The launch of FortiAIGate-as-a-Service and the new AWS integrations...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=eb111eacbbcf40d6a1271fd3a826521826c6387cd34b05148887edf554e62c77",
+      "published_at": "2026-12-10T10:12:40+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.761028,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144478585",
+      "title": "Tech giant that warned about your passwords now sells the fix",
+      "summary": "IBM’s CEO said companies have about two years to act. Now IBM and Amazon Web Services are putting engineers inside firms to do the work.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c2ebb7f84b94f84fddd6328cfb54aba6390ced5b6a44b7b33cae65c53e4f7b6f",
+      "published_at": "2026-12-10T09:47:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.941674,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AMZN:2026-12-09:1",
+      "text": "Synopsys: 3 Key Takeaways for Long-Term Investors",
+      "article_ids": [
+        "144481101"
+      ],
+      "published_at": "2026-12-10T11:39:15+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:AMZN:2026-12-09:2",
+      "text": "Fortinet (FTNT) Unveils New AI Security Tools For Cloud Workloads",
+      "article_ids": [
+        "144478584"
+      ],
+      "published_at": "2026-12-10T10:12:40+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-09:3",
+      "text": "Tech giant that warned about your passwords now sells the fix",
+      "article_ids": [
+        "144478585"
+      ],
+      "published_at": "2026-12-10T09:47:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AMZN",
+    "bundle_id": "AMZN-2026-12-09-20fc1728ca11",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -1.87%.",
+        "evidence_ids": [
+          "px:AMZN:2026-12-02:close",
+          "px:AMZN:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -4.92%.",
+        "evidence_ids": [
+          "px:AMZN:2026-11-10:close",
+          "px:AMZN:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "Synopsys added $3.1 billion to its backlog in one quarter, led by an Amazon deal worth more than $1 billion. So why didn't management raise its 2027 forecast?",
+        "evidence_ids": [
+          "144481101"
+        ]
+      },
+      {
+        "text": "Fortinet (NasdaqGS:FTNT) has introduced new AI security capabilities for Amazon Web Services, including FortiAIGate-as-a-Service, tailored for cloud workloads. The release adds AI-powered web application protection aimed at securing user facing apps running on AWS infrastructure. Fortinet has also rolled out native integration with Amazon VPC SSE connect to help customers align security controls with AWS networking services. The launch of FortiAIGate-as-a-Service and the new AWS integrations...",
+        "evidence_ids": [
+          "144478584"
+        ]
+      },
+      {
+        "text": "IBM’s CEO said companies have about two years to act. Now IBM and Amazon Web Services are putting engineers inside firms to do the work.",
+        "evidence_ids": [
+          "144478585"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -1.87%.",
+        "evidence_ids": [
+          "px:AMZN:2026-12-02:close",
+          "px:AMZN:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -4.92%.",
+        "evidence_ids": [
+          "px:AMZN:2026-11-10:close",
+          "px:AMZN:2026-12-09:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles focus on third-party vendors (Synopsys, Fortinet, IBM) and their partnerships with Amazon, rather than providing direct financial metrics or earnings data for Amazon itself.",
+      "The 5-session and 20-session returns are negative, indicating recent price weakness that may not be fully explained by the positive partnership news."
+    ],
+    "reconsideration": "Reconsider the 'Consider buying' stance if the negative price momentum continues over the next 5 sessions despite the positive partnership announcements, or if further details emerge regarding the financial terms of the Amazon-Synopsys deal that suggest lower-than-expected revenue recognition for Amazon."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
