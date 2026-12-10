@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "bundle_id": "WMT-2026-12-09-7ad873fc0287",
+  "ticker": "WMT",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-10T22:27:05.737935+07:00",
+  "cutoff": "2026-12-10T22:27:05.737935+07:00",
+  "collection_at": "2026-12-10T22:27:05.737935+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "d8543b1258af",
+    "input_revision_hash": "7ad873fc0287"
+  },
+  "market": {
+    "ticker": "WMT",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-10T10:27:05.737935-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:WMT:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-21",
+        "close": 117.800003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-22",
+        "close": 121.120003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-23",
+        "close": 119.889999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-26",
+        "close": 120.290001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-27",
+        "close": 119.32,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-28",
+        "close": 118.769997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-29",
+        "close": 121.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-30",
+        "close": 123.510002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-02",
+        "close": 127.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-03",
+        "close": 124.860001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-04",
+        "close": 129.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-05",
+        "close": 127.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-06",
+        "close": 125.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-09",
+        "close": 125.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-10",
+        "close": 125.550003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-11",
+        "close": 125.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-12",
+        "close": 126.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-13",
+        "close": 128.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-16",
+        "close": 128.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-17",
+        "close": 127.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-18",
+        "close": 127.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-19",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-20",
+        "close": 127.949997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-23",
+        "close": 129.580002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-24",
+        "close": 132.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-25",
+        "close": 131.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-27",
+        "close": 133.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-30",
+        "close": 130.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-01",
+        "close": 127.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-02",
+        "close": 126.639999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-03",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-04",
+        "close": 126.760002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-07",
+        "close": 125.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-08",
+        "close": 126.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-09",
+        "close": 126.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.331647,
+        "start_id": "px:WMT:2026-12-02:close",
+        "end_id": "px:WMT:2026-12-09:close"
+      },
+      "20": {
+        "pct": 0.53365,
+        "start_id": "px:WMT:2026-11-10:close",
+        "end_id": "px:WMT:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144478595",
+      "title": "Walmart (WMT) Backs $500 Million Energy Deal And Adds Real Time Bank Payments",
+      "summary": "Walmart (NasdaqGS: WMT) announced two new partnerships on 10 December 2026 focused on energy storage and real-time payments. The retailer plans a US$500 million tax equity investment in Base Power to support the rollout of residential energy storage systems. Walmart is working with Fiserv to introduce a real-time Pay by Bank option that lets customers pay directly from bank accounts. These new Base Power and Fiserv partnerships are worth setting against the rest of our view on Walmart today...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=addfc6f3152f10ce27b953e4ebdba6eb9cae5d9ec4fdd71e0e744cd22e7c24c5",
+      "published_at": "2026-12-10T10:19:58+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.845702,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144478583",
+      "title": "Amazon's latest grocery move puts Walmart and Costco on notice",
+      "summary": "The retail giant is giving millions of Americans another reason to rethink their weekly shopping trips.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=48f805f8eb3a81bc423b247afeea970feaa8590efb1ff96e4b7bbcb091ef434e",
+      "published_at": "2026-12-10T09:17:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN",
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.637522,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, WMT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144476445",
+      "title": "Lowe's Companies Unveils Walmart Partnership in Push to Grow Without a Housing Recovery",
+      "summary": "Lowe's Companies (NYSE:LOW) outlined a plan to gain market share regardless of housing market conditions at its 2026 Analyst & Investor Conference, pairing a new appliance-selling partnership with Walmart with investments in professional customers, delivery and artificial intelligence. Chairman",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4712f15d7b5b68f5a46e05718cf484c54bc76f02480f5919c25f407fafa06429",
+      "published_at": "2026-12-10T08:13:07+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.923805,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:WMT:2026-12-09:1",
+      "text": "Walmart (WMT) Backs $500 Million Energy Deal And Adds Real Time Bank Payments",
+      "article_ids": [
+        "144478595"
+      ],
+      "published_at": "2026-12-10T10:19:58+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-09:2",
+      "text": "Amazon's latest grocery move puts Walmart and Costco on notice",
+      "article_ids": [
+        "144478583"
+      ],
+      "published_at": "2026-12-10T09:17:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-09:3",
+      "text": "Lowe's Companies Unveils Walmart Partnership in Push to Grow Without a Housing Recovery",
+      "article_ids": [
+        "144476445"
+      ],
+      "published_at": "2026-12-10T08:13:07+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "WMT",
+    "bundle_id": "WMT-2026-12-09-7ad873fc0287",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Recent price action shows a slight decline over the last 5 sessions (-0.33%), indicating short-term weakness or consolidation rather than a clear upward momentum for an immediate entry.",
+        "evidence_ids": [
+          "px:WMT:2026-12-02:close",
+          "px:WMT:2026-12-09:close"
+        ]
+      },
+      {
+        "text": "While there are positive strategic announcements, the 20-session return is only marginally positive (0.53%), suggesting that the market has not yet priced in significant upside from these developments, warranting caution before committing capital.",
+        "evidence_ids": [
+          "px:WMT:2026-11-10:close",
+          "px:WMT:2026-12-09:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Walmart announced a $500 million tax equity investment in Base Power for residential energy storage and a real-time Pay by Bank option with Fiserv, which are positive strategic moves that could drive long-term value and customer engagement.",
+        "evidence_ids": [
+          "144478595"
+        ]
+      },
+      {
+        "text": "A new partnership with Lowe's for appliance sales provides a growth vector independent of housing market recovery, potentially expanding Walmart's revenue streams in the home improvement sector.",
+        "evidence_ids": [
+          "144476445"
+        ]
+      }
+    ],
+    "limitations": [
+      "The article regarding Amazon's grocery move (144478583) has a neutral whole-article sentiment but implies competitive pressure on Walmart, which is not fully quantified in the provided data.",
+      "The 5-session horizon is short relative to the strategic impact of the $500M energy investment and new partnerships, making it difficult to assess immediate price impact.",
+      "No specific financial metrics (e.g., EPS, revenue growth) are provided to validate the financial impact of the new partnerships."
+    ],
+    "reconsideration": "Reconsider a 'Consider buying' stance if the stock stabilizes above the 126.64 level (px:WMT:2026-12-02:close) or if further details on the revenue potential of the Lowe's and Base Power partnerships are released that demonstrate near-term earnings impact."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

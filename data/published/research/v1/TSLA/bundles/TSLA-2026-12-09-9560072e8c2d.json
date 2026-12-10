@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "bundle_id": "TSLA-2026-12-09-9560072e8c2d",
+  "ticker": "TSLA",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-10T22:27:05.737935+07:00",
+  "cutoff": "2026-12-10T22:27:05.737935+07:00",
+  "collection_at": "2026-12-10T22:27:05.737935+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "19cbafd68818",
+    "input_revision_hash": "9560072e8c2d"
+  },
+  "market": {
+    "ticker": "TSLA",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-10T10:27:05.737935-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:TSLA:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-21",
+        "close": 386.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-22",
+        "close": 374.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-23",
+        "close": 372.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-26",
+        "close": 391.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-27",
+        "close": 407.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-28",
+        "close": 404.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-29",
+        "close": 403.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-30",
+        "close": 399.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-02",
+        "close": 403.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-03",
+        "close": 398.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-04",
+        "close": 385.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-05",
+        "close": 343.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-06",
+        "close": 358.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-09",
+        "close": 378.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-10",
+        "close": 379.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-11",
+        "close": 390.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-12",
+        "close": 397.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-13",
+        "close": 390.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-16",
+        "close": 379.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-17",
+        "close": 380.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-18",
+        "close": 383.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-19",
+        "close": 374.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-20",
+        "close": 345.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-23",
+        "close": 385.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-24",
+        "close": 384.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-25",
+        "close": 380.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-27",
+        "close": 400.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-30",
+        "close": 413.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-01",
+        "close": 424.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-02",
+        "close": 424.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-03",
+        "close": 424.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-04",
+        "close": 410.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-07",
+        "close": 368.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-08",
+        "close": 364.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-09",
+        "close": 349.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -17.798348,
+        "start_id": "px:TSLA:2026-12-02:close",
+        "end_id": "px:TSLA:2026-12-09:close"
+      },
+      "20": {
+        "pct": -8.099429,
+        "start_id": "px:TSLA:2026-11-10:close",
+        "end_id": "px:TSLA:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144478592",
+      "title": "Is Space Exploration Technologies (SPCX) Undervalued After Tesla Halted Merger Talks?",
+      "summary": "Tesla’s decision to halt merger talks with Space Exploration Technologies (SPCX) after both sides failed to agree on valuation has shifted attention back to SpaceX’s standalone stock story and execution risk. Space Exploration Technologies shares have been choppy since the IPO, with the latest close at $137.98 and the year-to-date share price return down 14.27%. This suggests momentum has cooled despite a stream of contract wins, FCC approvals, and AI infrastructure announcements. Scan how...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=cd27db2dab154ccf0c2d4c851f646b984cdf603c4d1ccb8ea384f2ff7036c244",
+      "published_at": "2026-12-10T10:12:36+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.681184,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144503417",
+      "title": "Ross Gerber Praises Rivian’s Anthropic Claude Integration, Takes a Swipe at Tesla: ‘Love the Direction’",
+      "summary": "Ross Gerber praises Rivian’s Claude integration for voice-based work and personal tasks as the EV maker expands AI and self-driving features.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=3f50c71ff857fd4ec896ebbe248d725693529fdecb9cf59011a72b1d1660d957",
+      "published_at": "2026-12-10T09:07:24+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.529138,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144502402",
+      "title": "Elon Musk’s SpaceX-Tesla Merger Runs Into $1 Trillion Wall as Adam Jonas Flags 2028 Election Risk",
+      "summary": "Morgan Stanley&#39;s Adam Jonas says the failed SpaceX-Tesla merger faces political hurdles and pressure for both companies to improve.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=2923619171ad34c534906429d38ec4233be6cab7226fb569907ab7b3d9460dc3",
+      "published_at": "2026-12-10T08:27:34+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.459408,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:TSLA:2026-12-09:1",
+      "text": "Is Space Exploration Technologies (SPCX) Undervalued After Tesla Halted Merger Talks?",
+      "article_ids": [
+        "144478592"
+      ],
+      "published_at": "2026-12-10T10:12:36+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-09:2",
+      "text": "Ross Gerber Praises Rivian’s Anthropic Claude Integration, Takes a Swipe at Tesla: ‘Love the Direction’",
+      "article_ids": [
+        "144503417"
+      ],
+      "published_at": "2026-12-10T09:07:24+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-09:3",
+      "text": "Elon Musk’s SpaceX-Tesla Merger Runs Into $1 Trillion Wall as Adam Jonas Flags 2028 Election Risk",
+      "article_ids": [
+        "144502402"
+      ],
+      "published_at": "2026-12-10T08:27:34+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "TSLA",
+    "bundle_id": "TSLA-2026-12-09-9560072e8c2d",
+    "stance": "Avoid buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The stock has experienced a severe 17.8% decline over the last 5 sessions, indicating strong negative momentum and potential ongoing selling pressure.",
+        "evidence_ids": [
+          "px:TSLA:2026-12-02:close",
+          "px:TSLA:2026-12-09:close",
+          "144478592"
+        ]
+      },
+      {
+        "text": "The failure of the SpaceX-Tesla merger talks due to valuation disagreements and political hurdles creates significant uncertainty and removes a potential catalyst for the stock.",
+        "evidence_ids": [
+          "144502402",
+          "144478592"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Competitor Rivian is gaining attention for its AI integration, which could pressure Tesla's valuation but also highlights the broader market interest in AI-driven EVs, potentially keeping Tesla in the spotlight.",
+        "evidence_ids": [
+          "144503417"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return is a short-term metric and may not reflect long-term fundamentals.",
+      "The merger failure is a significant event, but its long-term impact on Tesla's core business is uncertain.",
+      "Sentiment scores are model-generated and may not capture all nuances of the articles."
+    ],
+    "reconsideration": "Reconsider if the stock stabilizes and shows signs of a bottom, or if new positive catalysts emerge that offset the merger failure and negative momentum."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

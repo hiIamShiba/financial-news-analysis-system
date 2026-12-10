@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JPM-2026-12-09-e785decdfd33",
+  "ticker": "JPM",
+  "session_date": "2026-12-09",
+  "issued_at": "2026-12-10T22:27:05.737935+07:00",
+  "cutoff": "2026-12-10T22:27:05.737935+07:00",
+  "collection_at": "2026-12-10T22:27:05.737935+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-09",
+    "snapshot_revision": "763d078c0a01",
+    "input_revision_hash": "e785decdfd33"
+  },
+  "market": {
+    "ticker": "JPM",
+    "session_date": "2026-12-09",
+    "as_of": "2026-12-10T10:27:05.737935-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JPM:2026-10-21:close",
+        "observed_at": "2026-10-21T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-21",
+        "close": 335.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-22",
+        "close": 336.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-23",
+        "close": 331.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-26",
+        "close": 334.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-27",
+        "close": 335.790009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-28",
+        "close": 339.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-29",
+        "close": 343.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-10-30",
+        "close": 337.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-02",
+        "close": 340.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-03",
+        "close": 337.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-04",
+        "close": 352.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-05",
+        "close": 337.339996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-06",
+        "close": 334.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-09",
+        "close": 342.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-10",
+        "close": 342.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-11",
+        "close": 343.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-12",
+        "close": 342.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-13",
+        "close": 346.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-16",
+        "close": 338.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-17",
+        "close": 329.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-18",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-19",
+        "close": 320.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-20",
+        "close": 310.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-23",
+        "close": 316.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-24",
+        "close": 317.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-25",
+        "close": 316.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-27",
+        "close": 322.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-11-30",
+        "close": 322.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-01",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-02",
+        "close": 325.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-03",
+        "close": 320.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-04",
+        "close": 317.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-07",
+        "close": 314.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-08",
+        "close": 311.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T10:27:05.737935-05:00",
+        "session_date": "2026-12-09",
+        "close": 312.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.817288,
+        "start_id": "px:JPM:2026-12-02:close",
+        "end_id": "px:JPM:2026-12-09:close"
+      },
+      "20": {
+        "pct": -8.588887,
+        "start_id": "px:JPM:2026-11-10:close",
+        "end_id": "px:JPM:2026-12-09:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-09"
+  },
+  "articles": [
+    {
+      "id": "144470866",
+      "title": "UPDATED: UMH PROPERTIES, INC. AMENDS UNSECURED REVOLVING CREDIT AGREEMENT, EXPANDING ITS LENDING GROUP AND INCREASING CAPACITY",
+      "summary": "FREEHOLD, NJ, Dec. 09, 2026 (GLOBE NEWSWIRE) -- UMH Properties, Inc. (NYSE: UMH; TASE: UMH), announced today that it has entered into a Fourth Amendment to its Amended and Restated Credit Agreement (the “Amendment”) to add Bank of America and expand its existing unsecured revolving credit facility (the “Facility”). The Facility is now syndicated with four banks, BMO Capital Markets Corp. (“BMO”), JPMorgan Chase Bank, N.A. (“JPMorgan”), Wells Fargo Bank, N.A. (“Wells Fargo”) and BofA Securities,",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=47f2989f2b0a8cdf2e2af8f3afbd153b2916697e89c7b41b812c877a7de9bad6",
+      "published_at": "2026-12-10T06:08:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.898377,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144470867",
+      "title": "UMH PROPERTIES, INC. AMENDS UNSECURED REVOLVING CREDIT AGREEMENT, EXPANDING ITS LENDING GROUP AND INCREASING CAPICITY",
+      "summary": "FREEHOLD, NJ, Dec. 09, 2026 (GLOBE NEWSWIRE) -- UMH Properties, Inc. (NYSE: UMH; TASE: UMH), announced today that it has entered into a Fourth Amendment to its Amended and Restated Credit Agreement (the “Amendment”) to add Bank of America and expand its existing unsecured revolving credit facility (the “Facility”). The Facility is now syndicated with four banks, BMO Capital Markets Corp. (“BMO”), JPMorgan Chase Bank, N.A. (“JPMorgan”), Wells Fargo Bank, N.A. (“Wells Fargo”) and BofA Securities,",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=66a3b28e9e5398be9f6895d9a6f3b90e6181bee93118ab9212bbddfdcb381c08",
+      "published_at": "2026-12-10T05:17:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.859465,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144470865",
+      "title": "Wild market swings are prompting nervous CEOs to rush mergers, JPMorgan warns",
+      "summary": "Fears of an artificial intelligence shakeup are prompting nervous CEOs to rush into mergers, JPMorgan Chase warned Wednesday.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b64153075a5f273e3942d8dfdf3dbf9b97b3957a6ed06e354b7645048e2977bf",
+      "published_at": "2026-12-10T04:54:29+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.643894,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144469894",
+      "title": "84% Upside for Broadcom? JPMorgan Thinks So, and Here’s How",
+      "summary": "Key TakeawaysBroadcom is 35% below its June closing high, and JPMorgan has kept its Overweight rating and $580 price target, 86% above the Dec. 8 close.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=264ee0f6655a22a2299614b9970dd30b7d48374b17497240150e2c6299a6992c",
+      "published_at": "2026-12-10T03:48:35+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.356715,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JPM:2026-12-09:1",
+      "text": "UPDATED: UMH PROPERTIES, INC. AMENDS UNSECURED REVOLVING CREDIT AGREEMENT, EXPANDING ITS LENDING GROUP AND INCREASING CAPACITY",
+      "article_ids": [
+        "144470866",
+        "144470867"
+      ],
+      "published_at": "2026-12-10T06:08:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-09:2",
+      "text": "Wild market swings are prompting nervous CEOs to rush mergers, JPMorgan warns",
+      "article_ids": [
+        "144470865"
+      ],
+      "published_at": "2026-12-10T04:54:29+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-09:3",
+      "text": "84% Upside for Broadcom? JPMorgan Thinks So, and Here’s How",
+      "article_ids": [
+        "144469894"
+      ],
+      "published_at": "2026-12-10T03:48:35+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JPM",
+    "bundle_id": "JPM-2026-12-09-e785decdfd33",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "JPMorgan shares have experienced a significant decline, dropping 3.82% over the last 5 sessions and 8.59% over the last 20 sessions, indicating a strong downward momentum that may not have fully stabilized.",
+        "evidence_ids": [
+          "px:JPM:2026-12-02:close",
+          "px:JPM:2026-12-09:close",
+          "px:JPM:2026-11-10:close"
+        ]
+      },
+      {
+        "text": "Recent news indicates JPMorgan is warning clients about 'wild market swings' and 'nervous CEOs' rushing into mergers due to AI shakeup fears, suggesting a broader market environment of uncertainty and potential volatility that complicates a short-term buy decision.",
+        "evidence_ids": [
+          "144470865"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "JPMorgan is actively expanding its business relationships, such as adding Bank of America to UMH Properties' credit facility, which demonstrates continued engagement and potential fee income generation.",
+        "evidence_ids": [
+          "144470866",
+          "144470867"
+        ]
+      },
+      {
+        "text": "JPMorgan analysts are maintaining bullish stances on other high-growth tech stocks like Broadcom, suggesting the firm's research arm remains confident in certain market sectors despite broader volatility.",
+        "evidence_ids": [
+          "144469894"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles focus on JPMorgan's role as a lender or analyst, rather than providing direct financial performance data (e.g., earnings, revenue) for JPMorgan itself.",
+      "The negative sentiment in article 144470865 is attributed to the market conditions JPMorgan is warning about, not necessarily a direct negative impact on JPMorgan's immediate financials.",
+      "The 5-session horizon is short, and the current downward trend may continue or reverse without further fundamental data."
+    ],
+    "reconsideration": "Reconsider a 'Consider buying' stance if JPMorgan's stock price stabilizes or shows a reversal in the next 1-2 sessions, or if new positive fundamental data (such as strong earnings or significant deal flow) is released that outweighs the current market volatility concerns."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
