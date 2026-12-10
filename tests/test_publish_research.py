@@ -9,6 +9,10 @@ from src.app.assessment_pipeline import find_shadow_leakage
 
 
 class CollectionSessionTests(unittest.TestCase):
+    def test_manual_cutoff_follows_new_york_daylight_saving(self):
+        self.assertEqual(publish_research._default_cutoff("2026-07-06"), "2026-07-07T05:30:00+07:00")
+        self.assertEqual(publish_research._default_cutoff("2026-12-07"), "2026-12-08T06:30:00+07:00")
+
     def test_latest_covered_close(self):
         cases = (
             # Delayed Vietnam run, U.S. premarket, summer DST, weekend, holiday, early close.
@@ -253,13 +257,15 @@ class PublishResearchTests(unittest.TestCase):
             pub_dir = Path(tmp) / "published"
             shad_dir = Path(tmp) / "shadow"
             calls = []
+            snapshot = _snapshot_data()
+            snapshot["art-03"]["first_observed_at"] = "2026-12-04T06:00:00+07:00"
             batch = publish_research.publish_batch(
                 tickers=["AAPL"],
                 session_dates=["2026-12-03", "2026-12-04"],
                 publish_dir=pub_dir,
                 shadow_dir=shad_dir,
                 market_fn=_market_fn,
-                snapshot=_snapshot_data(),
+                snapshot=snapshot,
                 collection_status={"status": "ok", "collection_at": "2026-12-05T18:00:00+07:00"},
                 llm_client=_fake_llm_factory(calls),
                 daily_budget_usd=0.00001,

@@ -113,6 +113,20 @@ def _valid_candidate(bundle, stance="Consider buying"):
 
 
 class AssessmentPipelineTests(unittest.TestCase):
+    def test_prompt_pairs_each_signed_return_with_its_own_observations(self):
+        bundle = build_bundle(_sample_market(), _sample_brief())
+        returns = bundle["market"]["returns"]
+        returns["5"]["pct"] = -3.291844
+        returns["20"]["pct"] = -1.861649
+        prompt = _build_assessment_prompt(bundle)
+        payload = json.loads(prompt.split("INPUT BUNDLE:\n", 1)[1])
+        self.assertEqual(payload["return_claims"], [
+            {"text": "The 5-session return was -3.29%.",
+             "evidence_ids": [returns["5"]["start_id"], returns["5"]["end_id"]]},
+            {"text": "The 20-session return was -1.86%.",
+             "evidence_ids": [returns["20"]["start_id"], returns["20"]["end_id"]]},
+        ])
+
     def test_valid_directional_assessment_and_shadow_strip(self):
         bundle = build_bundle(_sample_market(), _sample_brief())
 

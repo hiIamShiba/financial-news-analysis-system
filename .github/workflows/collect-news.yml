@@ -1,8 +1,6 @@
 name: Collect Finnhub news
 
 on:
-  schedule:
-    - cron: '17 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -42,7 +40,7 @@ jobs:
           GROQ_API_KEY_BACKUP: ${{ secrets.GROQ_API_KEY_BACKUP }}
         run: |
           # Add --gate-verified once Gate A human adjudication and Gate B 60-session forward run pass.
-          python src/app/publish_research.py --collection-report .finnhub-cache/run-report.json --market-provider yfinance --allow-public-stance --llm-delay-seconds 8.0 --publish-dir data/published --shadow-dir data/shadow
+          python src/app/publish_research.py --collection-report .finnhub-cache/run-report.json --market-provider yfinance --allow-public-stance --llm-delay-seconds 65 --publish-dir data/published --shadow-dir data/shadow
       - name: Save snapshots together
         id: save
         run: |

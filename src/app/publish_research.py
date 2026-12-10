@@ -108,9 +108,7 @@ def _load_tracked_tickers() -> tuple[str, ...]:
 
 def _default_cutoff(session_date_str: str) -> str:
     sess = date.fromisoformat(session_date_str)
-    # Scheduled news refresh at 08:17 Vietnam time (01:17 UTC) after the US close.
-    next_morning_vn = datetime.combine(sess + timedelta(days=1), dt_time(8, 17, 0), tzinfo=VN_TZ)
-    return next_morning_vn.isoformat()
+    return datetime.combine(sess, dt_time(18, 30), tzinfo=NY_TZ).astimezone(VN_TZ).isoformat()
 
 
 def _unavailable_market_record(ticker: str, session_date_str: str, as_of_str: str, reason: str) -> dict:
@@ -792,7 +790,8 @@ def main(argv: list[str] | None = None) -> int:
     target.add_argument("--collection-report", type=Path, help="Select the completed session from this finalized collection.")
     target.add_argument("--dates", nargs="+", help="Session dates (YYYY-MM-DD).")
     parser.add_argument("--tickers", nargs="*", help="Optional subset of tickers; defaults to catalog.")
-    parser.add_argument("--cutoff", help="Optional ISO cutoff timestamp (default: next morning 08:17+07:00).")
+    parser.add_argument("--cutoff", help="Optional ISO cutoff timestamp for manual dates (default: 18:30 New York time).")
+    parser.add_argument("--refresh-session", action="store_true", help="Reassess all requested tickers for the session covered by the collection.")
     parser.add_argument("--market-provider", default="yfinance", help="Market provider (yfinance, fixture).")
     parser.add_argument("--market-fixtures-dir", help="Directory containing market fixtures.")
     parser.add_argument("--publish-dir", default=str(DEFAULT_PUBLISH_DIR), help="Public output directory.")
@@ -822,7 +821,7 @@ def main(argv: list[str] | None = None) -> int:
         args.cutoff = report["finished_at"]
         root = Path(args.publish_dir) / "research" / "v1"
         args.tickers = [t for t in (args.tickers or _load_tracked_tickers())
-                        if needs_post_close_report(root / t, day)]
+                        if args.refresh_session or needs_post_close_report(root / t, day)]
         if not args.tickers:
             print(f"Skipping research: {day} already has published post-close assessments.")
             return 0
