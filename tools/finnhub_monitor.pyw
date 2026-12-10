@@ -1,4 +1,4 @@
-"""Read-only Windows desktop monitor for the Finnhub GitHub Actions collector."""
+"""Windows desktop monitor for Cloud Run and GitHub Actions news collections."""
 import ctypes
 import json
 import os
@@ -28,6 +28,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".finnhub-cache" / "desktop-status.json"
 LOCAL_HISTORY = ROOT / "data" / "raw" / "collection_runs.jsonl"
 FIELDS = "databaseId,event,status,conclusion,createdAt,updatedAt,url"
+CLOUD = "Cloud Run"
+GITHUB = "GitHub Actions"
+PROJECT = "deft-observer-517316-u7"
+REGION = "us-central1"
+JOB = "news-collector"
+CLOUD_URL = f"https://console.cloud.google.com/run/jobs/details/{REGION}/{JOB}/executions?project={PROJECT}"
 
 BG = "#f1f4f3"
 CARD = "#ffffff"
@@ -115,7 +121,7 @@ def parse_results(log):
     return "\n".join(lines) or "No collection totals reported."
 
 
-def parse_history_jsonl(text):
+def parse_history_jsonl(text, include_unidentified=False):
     records = {}
     for line in (text or "").splitlines():
         raw = line.strip()
@@ -127,6 +133,8 @@ def parse_history_jsonl(text):
             continue
         if isinstance(item, dict) and item.get("run_id") is not None:
             records[str(item["run_id"])] = item
+        elif include_unidentified and isinstance(item, dict) and parse_iso(item.get("started_at")):
+            records[item["started_at"]] = item
     return records
 
 
@@ -179,14 +187,15 @@ def _extract_legacy_counts(detail_text):
     return classified, capped_new
 
 
-def merge_run_records(runs, history_by_id, ci_runs, extra_by_id=None):
+def merge_run_records(runs, history_by_id, ci_runs, extra_by_id=None, *, deploys_by_id=None):
     extra_by_id = extra_by_id or {}
     merged = []
     for run in runs or ():
         rid = str(run["databaseId"])
         telemetry = (history_by_id or {}).get(rid)
         extra = extra_by_id.get(rid, {})
-        deploy_run = match_deploy_run(run, ci_runs)
+        deploy_run = (match_deploy_run(run, ci_runs) if deploys_by_id is None
+                      else deploys_by_id.get(rid))
 
         if deploy_run:
             if deploy_run.get("status") != "completed":
@@ -195,7 +204,7 @@ def merge_run_records(runs, history_by_id, ci_runs, extra_by_id=None):
                 deploy_label = "Deployed"
             else:
                 deploy_label = "Deploy failed"
-        elif telemetry:
+        elif telemetry and deploys_by_id is None:
             totals = telemetry.get("totals", {})
             if (
                 totals.get("new_ids", 0) == 0
@@ -256,14 +265,18 @@ def merge_run_records(runs, history_by_id, ci_runs, extra_by_id=None):
     return merged
 
 
-def load_cache():
+def cache_path(source):
+    return CACHE.with_name("cloud-status.json") if source == CLOUD else CACHE
+
+
+def load_cache(source=GITHUB):
     try:
-        return json.loads(CACHE.read_text(encoding="utf-8"))
+        return json.loads(cache_path(source).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
 
-def _fetch_remote_history():
+def _fetch_remote_history(include_unidentified=False):
     try:
         raw = gh(
             "api",
@@ -271,12 +284,12 @@ def _fetch_remote_history():
             "-H",
             "Accept: application/vnd.github.raw",
         )
-        records = parse_history_jsonl(raw)
+        records = parse_history_jsonl(raw, include_unidentified)
     except (RuntimeError, OSError, subprocess.TimeoutExpired):
         records = {}
     if LOCAL_HISTORY.exists():
         try:
-            local_records = parse_history_jsonl(LOCAL_HISTORY.read_text(encoding="utf-8"))
+            local_records = parse_history_jsonl(LOCAL_HISTORY.read_text(encoding="utf-8"), include_unidentified)
             for rid, item in local_records.items():
                 records.setdefault(rid, item)
         except OSError:
@@ -296,6 +309,98 @@ def _fetch_jobs(run_id):
                 "conclusion": step.get("conclusion") or "",
             })
     return steps
+
+
+def cloud_runs(executions, history):
+    runs, matched, details = [], {}, {}
+    for execution in executions:
+        meta = execution["metadata"]
+        rid = meta["name"]
+        state = execution.get("status") or {}
+        conditions = {c["type"]: c for c in state.get("conditions", [])}
+        completed = conditions.get("Completed", {}).get("status")
+        started = state.get("startTime") or meta["creationTimestamp"]
+        ended = state.get("completionTime")
+        creator = meta.get("annotations", {}).get("run.googleapis.com/creator", "")
+        runs.append({
+            "databaseId": rid, "createdAt": started, "updatedAt": ended,
+            "status": "completed" if completed in ("True", "False") else "in_progress",
+            "conclusion": {"True": "success", "False": "failure"}.get(completed),
+            "event": "schedule" if creator == f"news-scheduler@{PROJECT}.iam.gserviceaccount.com" else "Cloud Run",
+            "url": f"https://console.cloud.google.com/run/jobs/executions/details/{REGION}/{rid}?project={PROJECT}",
+        })
+        details[rid] = {"detail": "\n".join(c["message"] for c in conditions.values() if c.get("message"))}
+        if rid in history:
+            matched[rid] = history[rid]
+
+    # Early production records lack an execution ID. Only use an unambiguous
+    # record whose entire collection falls within one completed execution.
+    candidates = {}
+    for record in history.values():
+        if record.get("run_id") is not None:
+            continue
+        start, end = parse_iso(record.get("started_at")), parse_iso(record.get("finished_at"))
+        if not start or not end or end < start:
+            continue
+        owners = [r["databaseId"] for r in runs if r["updatedAt"]
+                  and parse_iso(r["createdAt"]) <= start <= end <= parse_iso(r["updatedAt"])]
+        if len(owners) == 1:
+            candidates.setdefault(owners[0], []).append(record)
+    for rid, records in candidates.items():
+        if len(records) == 1:
+            matched.setdefault(rid, records[0])
+    return runs, matched, details
+
+
+def gcloud(*args):
+    sdk = shutil.which("gcloud") or str(Path(os.environ.get("ProgramFiles(x86)", "")) /
+                                        "Google/Cloud SDK/google-cloud-sdk/bin/gcloud.cmd")
+    result = subprocess.run([sdk, *args, f"--project={PROJECT}", "--quiet"],
+                            capture_output=True, encoding="utf-8", errors="replace", timeout=45,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or "Cloud Run query failed")
+    return result.stdout
+
+
+def collect_cloud(previous):
+    executions = json.loads(gcloud("run", "jobs", "executions", "list", f"--job={JOB}",
+                                   f"--region={REGION}", "--limit=15", "--format=json"))
+    runs, history, details = cloud_runs(executions, _fetch_remote_history(True))
+    commits = {}
+    try:
+        entries = json.loads(gcloud(
+            "logging", "read", f"resource.labels.job_name={JOB} AND (logName:stdout OR logName:stderr) "
+            "AND (textPayload:HEAD OR textPayload:Publishing OR textPayload:invalid_reports OR severity=ERROR)",
+            "--freshness=30d", "--limit=150", "--format=json"))
+        for entry in reversed(entries):
+            rid = entry.get("labels", {}).get("run.googleapis.com/execution_name")
+            line = entry.get("textPayload", "").strip()
+            if rid not in details or not line:
+                continue
+            details[rid]["detail"] += "\n" + line
+            commit = re.search(r"\.\.([0-9a-f]{7,40})\s+HEAD -> main", line)
+            if commit:
+                commits[rid] = commit.group(1)
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+        for extra in details.values():
+            extra["detail"] += f"\nCloud Logging unavailable: {exc}"
+    deploys = {}
+    if commits:
+        try:
+            ci = json.loads(gh("run", "list", "--repo", REPO, "--workflow", CI_WORKFLOW,
+                               "--branch", "main", "--event", "push", "--limit", "60", "--json", FIELDS + ",headSha"))
+            for rid, sha in commits.items():
+                deploys[rid] = next((r for r in ci if r["headSha"].startswith(sha)), None)
+        except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired):
+            pass
+    merged = merge_run_records(runs, history, [], details, deploys_by_id=deploys)
+    for item in merged:
+        run = item["run"]
+        if run["updatedAt"]:
+            item["duration_s"] = (parse_iso(run["updatedAt"]) - parse_iso(run["createdAt"])).total_seconds()
+    return {"runs": runs, "merged": merged, "checked": datetime.now(VN).isoformat(),
+            "notify_enabled": (previous or {}).get("notify_enabled", True)}
 
 
 def collect(previous):
@@ -398,7 +503,8 @@ if tk is not None:
     class Monitor:
         def __init__(self, window):
             self.window = window
-            self.data = load_cache()
+            self.source = tk.StringVar(value=CLOUD)
+            self.data = load_cache(CLOUD)
             self.messages = queue.Queue()
             self.busy = False
             self.timer = None
@@ -431,7 +537,7 @@ if tk is not None:
             left.pack(side="left", fill="x", expand=True)
             tk.Label(left, text="Finnhub collection", bg=BG, fg=INK, anchor="w",
                      font=("Segoe UI", 18, "bold")).pack(fill="x")
-            self.health = tk.Label(left, text="Checking GitHub…", bg=BG, fg=INK, anchor="w",
+            self.health = tk.Label(left, text="Checking Cloud Run…", bg=BG, fg=INK, anchor="w",
                                    font=("Segoe UI", 12, "bold"))
             self.health.pack(fill="x")
             self.schedule_lbl = tk.Label(left, text="", bg=BG, fg=DIM, anchor="w", font=("Segoe UI", 9))
@@ -443,9 +549,9 @@ if tk is not None:
             btn_row.pack(anchor="e")
             self.refresh_btn = ttk.Button(btn_row, text="Refresh now", command=self.refresh)
             self.refresh_btn.pack(side="left", padx=(0, 6))
-            self.run_btn = ttk.Button(btn_row, text="Run now", command=self.trigger_run)
-            self.run_btn.pack(side="left", padx=(0, 6))
-            ttk.Button(btn_row, text="Open GitHub", command=self.open_github_actions).pack(side="left")
+            self.run_btn = ttk.Button(btn_row, text="Run GitHub workflow", command=self.trigger_run)
+            self.open_source_btn = ttk.Button(btn_row, text="Open Cloud Run", command=self.open_source)
+            self.open_source_btn.pack(side="left")
             ttk.Checkbutton(
                 actions, text="Notify on completion", variable=self.notify_var, command=self._save_cache
             ).pack(anchor="e", pady=(6, 0))
@@ -457,6 +563,11 @@ if tk is not None:
             # Top pane: Recent runs table
             top_pane = tk.Frame(paned, bg=BG)
             paned.add(top_pane, weight=2)
+            sources = ttk.Frame(top_pane)
+            sources.pack(anchor="w", pady=(0, 5))
+            for name in (CLOUD, GITHUB):
+                ttk.Radiobutton(sources, text=name, value=name, variable=self.source,
+                                command=self.switch_source).pack(side="left", padx=(0, 12))
             tk.Label(top_pane, text="Recent runs · Vietnam time", bg=BG, fg=INK, anchor="w",
                      font=("Segoe UI", 10, "bold")).pack(fill="x", pady=(0, 4))
 
@@ -578,17 +689,32 @@ if tk is not None:
             self.notice = tk.Label(root_frame, text="", bg=BG, fg=DIM, anchor="w", font=("Segoe UI", 9))
             self.notice.pack(fill="x", pady=(6, 0))
 
-            if self.data:
-                if "merged" not in self.data and self.data.get("runs"):
-                    self.data["merged"] = merge_run_records(
-                        self.data.get("runs", []),
-                        self.data.get("history_by_id", {}),
-                        self.data.get("ci_runs", []),
-                        self.data.get("extra_by_id", {}),
-                    )
-                self.draw()
+            self.draw_cached()
             self.refresh()
             window.after(250, self.poll)
+
+        def draw_cached(self):
+            if "merged" not in self.data and self.data.get("runs"):
+                self.data["merged"] = merge_run_records(
+                    self.data["runs"],
+                    self.data.get("history_by_id", {}),
+                    self.data.get("ci_runs", []),
+                    self.data.get("extra_by_id", {}),
+                )
+            self.draw()
+
+        def switch_source(self):
+            self.selected_run_id = None
+            self.initial_refresh_done = False
+            self.data = load_cache(self.source.get())
+            self.notify_var.set(self.data.get("notify_enabled", True))
+            self.open_source_btn.config(text=f"Open {self.source.get()}")
+            if self.source.get() == GITHUB:
+                self.run_btn.pack(side="left", before=self.open_source_btn, padx=(0, 6))
+            else:
+                self.run_btn.pack_forget()
+            self.draw_cached()
+            self.refresh()
 
         def _save_cache(self):
             if not self.data:
@@ -596,9 +722,10 @@ if tk is not None:
             self.data["notify_enabled"] = bool(self.notify_var.get())
             try:
                 CACHE.parent.mkdir(exist_ok=True)
-                temp = CACHE.with_suffix(".tmp")
+                path = cache_path(self.source.get())
+                temp = path.with_suffix(".tmp")
                 temp.write_text(json.dumps(self.data), encoding="utf-8")
-                temp.replace(CACHE)
+                temp.replace(path)
             except OSError:
                 pass
 
@@ -608,7 +735,7 @@ if tk is not None:
             self.merged_by_id = {item["run_id"]: item for item in merged}
 
             latest = merged[0] if merged else None
-            enabled = data.get("state") == "active"
+            enabled = self.source.get() == CLOUD or data.get("state") == "active"
             if latest:
                 h = latest["health"]
                 color = {"ok": GREEN, "warn": AMBER, "failed": RED, "running": BLUE}[h]
@@ -623,11 +750,9 @@ if tk is not None:
                 self.health.config(text="No runs yet", fg=DIM)
 
             auto = data.get("scheduled")
-            sched_txt = f"Schedule {str(data.get('state', 'unknown')).replace('_', ' ')} · Daily 08:17 VN"
-            if auto:
+            sched_txt = "Daily 18:30 New York time" if self.source.get() == CLOUD else "GitHub Actions · Manual recovery"
+            if auto and self.source.get() == GITHUB:
                 sched_txt += f" · Last scheduled: {stamp(auto.get('createdAt'))} ({status(auto)})"
-            else:
-                sched_txt += " · First scheduled run pending"
             self.schedule_lbl.config(text=sched_txt)
 
             self.runs_tree.delete(*self.runs_tree.get_children())
@@ -660,6 +785,19 @@ if tk is not None:
                 self.runs_tree.selection_set(target_id)
                 self.runs_tree.focus(target_id)
                 self.show_run(target_id)
+            else:
+                self.ov_title.config(text="Select a run to inspect")
+                self.ov_meta.config(text="")
+                self.alert_banner.pack_forget()
+                for tree in (self.ticker_tree, self.date_tree, self.head_tree):
+                    tree.delete(*tree.get_children())
+                self.sent_canvas.delete("all")
+                self.sent_summary.config(text="")
+                self.pub_summary.config(text="")
+                self.logs_text.configure(state="normal")
+                self.logs_text.delete("1.0", "end")
+                self.logs_text.configure(state="disabled")
+                self.open_deploy_btn.state(["disabled"])
 
             self.notice.config(text=f"Last checked {stamp(data.get('checked'))} · Auto-refreshes (1m active / 5m idle)")
 
@@ -699,7 +837,7 @@ if tk is not None:
                 )
             else:
                 self.ov_meta.config(
-                    text=f"Legacy / pre-telemetry run  |  Duration: {format_duration(item['duration_s'])}  |  Deploy: {item['deploy_label']}"
+                    text=f"No collection record available  |  Duration: {format_duration(item['duration_s'])}  |  Deploy: {item['deploy_label']}"
                 )
 
             warns = [a for a in item["anomalies"] if a.get("severity") == "warn"]
@@ -800,7 +938,7 @@ if tk is not None:
                     note = "Current day" if day_key == win_to else "Revisited / late arrival"
                     self.date_tree.insert("", "end", values=(day_key, cnt, note))
             else:
-                self.sent_summary.config(text="Per-run sentiment telemetry is not available for legacy runs.")
+                self.sent_summary.config(text="No sentiment data available for this run.")
                 self.pub_summary.config(text="")
 
             # Tab 3: Headlines
@@ -827,6 +965,8 @@ if tk is not None:
             # Tab 4: Steps / Logs
             lines = []
             if tel:
+                if extra.get("detail"):
+                    lines.append(extra["detail"])
                 lines.append(f"Run #{run_id} ({trigger(r)}) · {tel.get('started_at')} -> {tel.get('finished_at')}")
                 lines.append(f"API stats: {json.dumps(tel.get('api', {}))}")
                 if item["anomalies"]:
@@ -861,8 +1001,8 @@ if tk is not None:
             if url.startswith(("https://", "http://")):
                 webbrowser.open(url)
 
-        def open_github_actions(self):
-            webbrowser.open(f"https://github.com/{REPO}/actions/workflows/{WORKFLOW}")
+        def open_source(self):
+            webbrowser.open(CLOUD_URL if self.source.get() == CLOUD else f"https://github.com/{REPO}/actions/workflows/{WORKFLOW}")
 
         def open_selected_run(self):
             item = self.merged_by_id.get(self.selected_run_id or "")
@@ -870,7 +1010,7 @@ if tk is not None:
             if url and url.startswith("https://"):
                 webbrowser.open(url)
             else:
-                self.open_github_actions()
+                self.open_source()
 
         def open_selected_deploy(self):
             item = self.merged_by_id.get(self.selected_run_id or "")
@@ -901,13 +1041,14 @@ if tk is not None:
             self.busy = True
             self.refresh_btn.state(["disabled"])
             previous = self.data
+            source = self.source.get()
 
             def worker():
                 try:
-                    data = collect(previous)
-                    self.messages.put(("data", data))
+                    data = collect_cloud(previous) if source == CLOUD else collect(previous)
+                    self.messages.put(("data", (source, data)))
                 except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
-                    self.messages.put(("error", str(exc)))
+                    self.messages.put(("error", (source, str(exc))))
 
             threading.Thread(target=worker, daemon=True).start()
 
@@ -943,11 +1084,17 @@ if tk is not None:
             try:
                 while True:
                     kind, payload = self.messages.get_nowait()
+                    if kind in ("data", "error"):
+                        source, payload = payload
+                        if source != self.source.get():
+                            self.busy = False
+                            self.refresh()
+                            continue
                     if kind == "dispatched":
                         self.run_btn.state(["!disabled"])
                         if payload:
                             messagebox.showerror(TITLE, f"Failed to trigger workflow:\n{payload}")
-                        else:
+                        elif self.source.get() == GITHUB:
                             self.notice.config(text="Workflow dispatched · refreshing shortly…")
                             self.window.after(4000, self.refresh)
                     elif kind == "data":

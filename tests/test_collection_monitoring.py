@@ -1,5 +1,6 @@
 import importlib.machinery
 import importlib.util
+import json
 import tempfile
 import unittest
 from datetime import date, datetime, timezone
@@ -353,6 +354,24 @@ class CollectionMonitoringTests(unittest.TestCase):
         self.assertEqual(by_id["100"]["new_count"], 12)
         self.assertEqual(by_id["99"]["classified_count"], 5)
         self.assertEqual(by_id["99"]["deploy_label"], "—")
+
+    def test_cloud_monitor_keeps_sources_separate_and_avoids_ambiguous_matches(self):
+        monitor = _load_monitor_module()
+        record = {"run_id": None, "started_at": "2026-12-10T17:01:00Z",
+                  "finished_at": "2026-12-10T17:04:00Z", "totals": {"classified": 94}}
+        raw = "\n".join(json.dumps(r) for r in (record, dict(record, run_id=101)))
+        self.assertEqual(set(monitor.parse_history_jsonl(raw)), {"101"})
+        history = monitor.parse_history_jsonl(raw, include_unidentified=True)
+        execution = {
+            "metadata": {"name": "news-collector-1", "creationTimestamp": "2026-12-10T17:00:00Z"},
+            "status": {"completionTime": "2026-12-10T17:30:00Z",
+                       "conditions": [{"type": "Completed", "status": "True"}]},
+        }
+        runs, matched, _ = monitor.cloud_runs([execution], history)
+        self.assertEqual(runs[0]["conclusion"], "success")
+        self.assertEqual(matched, {"news-collector-1": record})
+        overlap = dict(execution, metadata=dict(execution["metadata"], name="news-collector-2"))
+        self.assertFalse(monitor.cloud_runs([execution, overlap], history)[1])
 
 
 if __name__ == "__main__":
