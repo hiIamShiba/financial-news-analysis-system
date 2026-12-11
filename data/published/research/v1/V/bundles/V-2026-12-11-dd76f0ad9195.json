@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "bundle_id": "V-2026-12-11-dd76f0ad9195",
+  "ticker": "V",
+  "session_date": "2026-12-11",
+  "issued_at": "2026-12-12T06:35:53.284473+07:00",
+  "cutoff": "2026-12-12T06:35:53.284473+07:00",
+  "collection_at": "2026-12-12T06:35:53.284473+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-11",
+    "snapshot_revision": "019c58c84847",
+    "input_revision_hash": "dd76f0ad9195"
+  },
+  "market": {
+    "ticker": "V",
+    "session_date": "2026-12-11",
+    "as_of": "2026-12-11T18:35:53.284473-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:V:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-23",
+        "close": 407.920013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-26",
+        "close": 404.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-27",
+        "close": 401.859985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-28",
+        "close": 400.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-29",
+        "close": 410.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-30",
+        "close": 413.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-02",
+        "close": 425.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-03",
+        "close": 420.420013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-04",
+        "close": 436.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-05",
+        "close": 422.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-06",
+        "close": 422.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-09",
+        "close": 422.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-10",
+        "close": 423.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-11",
+        "close": 425.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-12",
+        "close": 420.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-13",
+        "close": 425.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-16",
+        "close": 426.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-17",
+        "close": 416.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-18",
+        "close": 415.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-19",
+        "close": 402.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-20",
+        "close": 401.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-23",
+        "close": 409.399994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-24",
+        "close": 416.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-25",
+        "close": 424.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-27",
+        "close": 429.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-30",
+        "close": 428.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-01",
+        "close": 424.970001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-02",
+        "close": 433.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-03",
+        "close": 430.329987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-04",
+        "close": 430.970001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-07",
+        "close": 433.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-08",
+        "close": 437.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-09",
+        "close": 439.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-10",
+        "close": 430.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-11",
+        "close": 429.399994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.364296,
+        "start_id": "px:V:2026-12-04:close",
+        "end_id": "px:V:2026-12-11:close"
+      },
+      "20": {
+        "pct": 2.162689,
+        "start_id": "px:V:2026-11-12:close",
+        "end_id": "px:V:2026-12-11:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-11"
+  },
+  "articles": [
+    {
+      "id": "144509120",
+      "title": "2 Payment Stocks to Buy That Are Up in 2026 While the Nasdaq Sits in a Correction",
+      "summary": "Visa and Mastercard are still growing strongly, and a Nasdaq bear market won't change that.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=13bc105253ba095e9d85b54943d6390ea971d0d32a0af19da5254f66f531b72e",
+      "published_at": "2026-12-11T04:50:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "V",
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.859591,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (V, MA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144505197",
+      "title": "Visa Launches New Art Collection to Celebrate Women Creators Ahead of the FIFA Women’s World Cup Brazil 2027™",
+      "summary": "MIAMI, December 10, 2026--Visa today unveiled a new global art collection, featuring 24 original illustrations created by 12 women artists from 11 markets, celebrating the passion, identity, vibrancy and cultural influence of women’s football. Building on Visa’s FIFA World Cup 2026™ global art collection, the initiative brings an all-female perspective to the world’s biggest stage for women’s football.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=3b2aec54767f04360d5b69bc79050cea3d31c41e8b07b27bd22dfac98a3a7923",
+      "published_at": "2026-12-10T22:05:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "V"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.823332,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144502855",
+      "title": "A Fintech VC Says AI and Stablecoins Make “a Perfect Storm” for Incumbents. Bad Sign for JPMorgan and Visa?",
+      "summary": "Key TakeawaysFintech VC Gareth Jones said AI and stablecoins will create “a perfect storm” for big incumbents, some of which will probably disappear. Visa and Mastercard look like survivors: both keep growing and are building stablecoin and AI-agent payments.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=1242a33fae3d1ef4de8a55dca17e44dbcf821d084e27a28887607e64e1e09321",
+      "published_at": "2026-12-10T20:22:36+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "V",
+        "JPM",
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.602395,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (V, JPM, MA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:V:2026-12-11:1",
+      "text": "2 Payment Stocks to Buy That Are Up in 2026 While the Nasdaq Sits in a Correction",
+      "article_ids": [
+        "144509120"
+      ],
+      "published_at": "2026-12-11T04:50:01+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:V:2026-12-11:2",
+      "text": "Visa Launches New Art Collection to Celebrate Women Creators Ahead of the FIFA Women’s World Cup Brazil 2027™",
+      "article_ids": [
+        "144505197"
+      ],
+      "published_at": "2026-12-10T22:05:00+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:V:2026-12-11:3",
+      "text": "A Fintech VC Says AI and Stablecoins Make “a Perfect Storm” for Incumbents. Bad Sign for JPMorgan and Visa?",
+      "article_ids": [
+        "144502855"
+      ],
+      "published_at": "2026-12-10T20:22:36+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "V",
+    "bundle_id": "V-2026-12-11-dd76f0ad9195",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -0.36%.",
+        "evidence_ids": [
+          "px:V:2026-12-04:close",
+          "px:V:2026-12-11:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +2.16%.",
+        "evidence_ids": [
+          "px:V:2026-11-12:close",
+          "px:V:2026-12-11:close"
+        ]
+      },
+      {
+        "text": "Visa and Mastercard are still growing strongly, and a Nasdaq bear market won't change that.",
+        "evidence_ids": [
+          "144509120"
+        ]
+      },
+      {
+        "text": "Visa and Mastercard look like survivors: both keep growing and are building stablecoin and AI-agent payments.",
+        "evidence_ids": [
+          "144502855"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Fintech VC Gareth Jones said AI and stablecoins will create “a perfect storm” for big incumbents, some of which will probably disappear.",
+        "evidence_ids": [
+          "144502855"
+        ]
+      }
+    ],
+    "limitations": [
+      "Stored sentiment for article 144509120 reflects whole-article text rather than isolated company impact.",
+      "Stored sentiment for article 144502855 reflects whole-article text rather than isolated company impact."
+    ],
+    "reconsideration": "Reconsider if Visa's growth in stablecoin and AI-agent payments fails to materialize or if the 'perfect storm' of AI and stablecoins leads to significant disruption of its incumbent position."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

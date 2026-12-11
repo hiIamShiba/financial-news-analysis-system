@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "bundle_id": "LLY-2026-12-11-3116829dae89",
+  "ticker": "LLY",
+  "session_date": "2026-12-11",
+  "issued_at": "2026-12-12T06:35:53.284473+07:00",
+  "cutoff": "2026-12-12T06:35:53.284473+07:00",
+  "collection_at": "2026-12-12T06:35:53.284473+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-11",
+    "snapshot_revision": "dbf5f8d5d4c8",
+    "input_revision_hash": "3116829dae89"
+  },
+  "market": {
+    "ticker": "LLY",
+    "session_date": "2026-12-11",
+    "as_of": "2026-12-11T18:35:53.284473-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:LLY:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-23",
+        "close": 1273.459961,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-26",
+        "close": 1279.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-27",
+        "close": 1281.910034,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-28",
+        "close": 1288.300049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-29",
+        "close": 1373.699951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-10-30",
+        "close": 1417.540039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-02",
+        "close": 1410.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-03",
+        "close": 1409.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-04",
+        "close": 1417.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-05",
+        "close": 1364.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-06",
+        "close": 1354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-09",
+        "close": 1411.949951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-10",
+        "close": 1432.290039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-11",
+        "close": 1437.290039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-12",
+        "close": 1427.280029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-13",
+        "close": 1443.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-16",
+        "close": 1431.670044,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-17",
+        "close": 1415.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-18",
+        "close": 1382.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-19",
+        "close": 1351.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-20",
+        "close": 1347.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-23",
+        "close": 1364.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-24",
+        "close": 1407.589966,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-25",
+        "close": 1392.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-27",
+        "close": 1392.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-11-30",
+        "close": 1394.319946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-01",
+        "close": 1376.939941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-02",
+        "close": 1410.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-03",
+        "close": 1390.949951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-04",
+        "close": 1424.069946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-07",
+        "close": 1428.540039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-08",
+        "close": 1424.099976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-09",
+        "close": 1407.689941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-10",
+        "close": 1369.97998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-11T18:35:53.284473-05:00",
+        "session_date": "2026-12-11",
+        "close": 1374.859985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.455586,
+        "start_id": "px:LLY:2026-12-04:close",
+        "end_id": "px:LLY:2026-12-11:close"
+      },
+      "20": {
+        "pct": -3.672723,
+        "start_id": "px:LLY:2026-11-12:close",
+        "end_id": "px:LLY:2026-12-11:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-11"
+  },
+  "articles": [
+    {
+      "id": "144545116",
+      "title": "Eli Lilly and Company Wins FDA Approval for Foundayo Pill to Treat Type 2 Diabetes",
+      "summary": "Eli Lilly and Company (LLY) on Friday said the US Food and Drug Administration approved Foundayo, or",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d69f03e262601e1c20be1abf764c4bb647e4b1b5f2c6724c50c292441a0db3c9",
+      "published_at": "2026-12-12T04:33:48+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.929477,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144545117",
+      "title": "FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes",
+      "summary": "Eli Lilly and Company (NYSE: LLY), the maker of Mounjaro (tirzepatide) and Zepbound (tirzepatide), today announced the U.S. Food and Drug Administration (FDA) approved Foundayo (orforglipron), a once-daily GLP-1 pill taken with no planning around food or drink, to improve blood sugar in adults with type 2 diabetes, along with diet and exercise. This approval is supported by the ACHIEVE clinical trial program which evaluated Foundayo against three commonly prescribed type 2 diabetes medicines: or",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=87a657a8ef549864e0b9a52fb478072235ad999f04593c232c3e43bf8642df1c",
+      "published_at": "2026-12-12T03:44:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.595516,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144544032",
+      "title": "Shareholder Returns Kept Climbing in the Week the Fed Lifted Rates",
+      "summary": "Market Updates News Commentary - On Wednesday, December 9, the Federal Open Market Committee voted 12-0 to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent. In the same week, boards at four large U.S.-listed companies approved higher dividends or larger share repurchase authorizations. Companies announcing dividend increases or repurchase authorizations this week include Eli Lilly and Company (NYSE: LLY), Realty Income Corporation (NYSE: O), Zoetis",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d4b24e5f37521f7d22230d34318a47ad6b220983a724c1a6e8d1f82458e24b5d",
+      "published_at": "2026-12-12T01:29:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.921379,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:LLY:2026-12-11:1",
+      "text": "Eli Lilly and Company Wins FDA Approval for Foundayo Pill to Treat Type 2 Diabetes",
+      "article_ids": [
+        "144545116"
+      ],
+      "published_at": "2026-12-12T04:33:48+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:LLY:2026-12-11:2",
+      "text": "FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes",
+      "article_ids": [
+        "144545117"
+      ],
+      "published_at": "2026-12-12T03:44:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:LLY:2026-12-11:3",
+      "text": "Shareholder Returns Kept Climbing in the Week the Fed Lifted Rates",
+      "article_ids": [
+        "144544032"
+      ],
+      "published_at": "2026-12-12T01:29:00+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "LLY",
+    "bundle_id": "LLY-2026-12-11-3116829dae89",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The FDA approved Foundayo (orforglipron), a once-daily GLP-1 pill for type 2 diabetes, supported by the ACHIEVE clinical trial program, which strengthens the company's product pipeline and competitive position in the obesity and diabetes market.",
+        "evidence_ids": [
+          "144545117",
+          "px:LLY:2026-12-11:close"
+        ]
+      },
+      {
+        "text": "Eli Lilly announced a higher dividend or larger share repurchase authorization in the week the Fed lifted rates, signaling management confidence in future cash flows and commitment to shareholder returns despite a tightening monetary environment.",
+        "evidence_ids": [
+          "144544032",
+          "px:LLY:2026-12-11:close"
+        ]
+      },
+      {
+        "text": "The 5-session return was -3.46%, indicating a recent price correction that may present a favorable entry point given the positive fundamental catalysts of the FDA approval and shareholder return initiatives.",
+        "evidence_ids": [
+          "px:LLY:2026-12-04:close",
+          "px:LLY:2026-12-11:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -3.67%, suggesting a sustained downward trend over the past month that may reflect broader market headwinds or sector-specific concerns not fully captured by the recent positive news.",
+        "evidence_ids": [
+          "px:LLY:2026-11-12:close",
+          "px:LLY:2026-12-11:close"
+        ]
+      },
+      {
+        "text": "The Federal Open Market Committee raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, which could increase borrowing costs and potentially dampen consumer spending on healthcare products, posing a macroeconomic risk to the company's growth outlook.",
+        "evidence_ids": [
+          "144544032"
+        ]
+      }
+    ],
+    "limitations": [
+      "The FDA approval for Foundayo is a recent event, and its immediate impact on revenue and market share is uncertain.",
+      "The 5-session and 20-session returns are negative, indicating recent price weakness that may continue if broader market conditions deteriorate.",
+      "The article sentiment scores are positive, but they are based on whole-article analysis and may not fully capture the nuanced implications for the company's financial performance."
+    ],
+    "reconsideration": "Reconsider the stance if the stock price continues to decline significantly despite the FDA approval and shareholder return initiatives, or if macroeconomic conditions worsen, leading to reduced consumer spending on healthcare products. Additionally, monitor the company's ability to execute on the commercialization of Foundayo and maintain its competitive edge in the GLP-1 market."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
