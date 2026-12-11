@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JPM-2026-12-10-9f9d5cb4b659",
+  "ticker": "JPM",
+  "session_date": "2026-12-10",
+  "issued_at": "2026-12-11T06:35:54.906718+07:00",
+  "cutoff": "2026-12-11T06:35:54.906718+07:00",
+  "collection_at": "2026-12-11T06:35:54.906718+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-10",
+    "snapshot_revision": "e62a96c95aed",
+    "input_revision_hash": "9f9d5cb4b659"
+  },
+  "market": {
+    "ticker": "JPM",
+    "session_date": "2026-12-10",
+    "as_of": "2026-12-10T18:35:54.906718-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JPM:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-22",
+        "close": 336.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-23",
+        "close": 331.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-26",
+        "close": 334.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-27",
+        "close": 335.790009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-28",
+        "close": 339.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-29",
+        "close": 343.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-30",
+        "close": 337.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-02",
+        "close": 340.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-03",
+        "close": 337.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-04",
+        "close": 352.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-05",
+        "close": 337.339996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-06",
+        "close": 334.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-09",
+        "close": 342.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-10",
+        "close": 342.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-11",
+        "close": 343.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-12",
+        "close": 342.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-13",
+        "close": 346.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-16",
+        "close": 338.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-17",
+        "close": 329.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-18",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-19",
+        "close": 320.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-20",
+        "close": 310.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-23",
+        "close": 316.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-24",
+        "close": 317.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-25",
+        "close": 316.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-27",
+        "close": 322.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-30",
+        "close": 322.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-01",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-02",
+        "close": 325.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-03",
+        "close": 320.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-04",
+        "close": 317.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-07",
+        "close": 314.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-08",
+        "close": 311.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-09",
+        "close": 312.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-10",
+        "close": 303.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -5.524917,
+        "start_id": "px:JPM:2026-12-03:close",
+        "end_id": "px:JPM:2026-12-10:close"
+      },
+      "20": {
+        "pct": -11.709724,
+        "start_id": "px:JPM:2026-11-11:close",
+        "end_id": "px:JPM:2026-12-10:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-10"
+  },
+  "articles": [
+    {
+      "id": "144509109",
+      "title": "JPMorgan Investment Arm Wins Approval For Office Development",
+      "summary": "J.P. Morgan Asset Management won approval to refurbish and extend 140 Aldersgate, with £60M planned for the City of London office project.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=192855c6b5f6ab6dcdf06f5f8fb6431794c4a9346615f8135b9b6dee18ebdce6",
+      "published_at": "2026-12-11T04:26:59+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.926668,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144509110",
+      "title": "JPMorgan Issues Stark Warning on UPS Stock for 2027",
+      "summary": "The delivery giant's turnaround faces a potentially costly setback.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c272f70fae27c24035ecb342ab900bb6dd707189d5a61eba030528b5e11ed791",
+      "published_at": "2026-12-11T03:23:53+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.759888,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144509111",
+      "title": "JPMorgan Leaves Bitcoin Out of Its 2027 Outlook, Weeks After Tipping It to Beat Gold",
+      "summary": "JPMorgan's 2027 outlook backs AI stocks and $4,500 gold but leaves out Bitcoin, weeks after tipping it to beat gold.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4b4e5a6798942971c45d0b2b693b58ab0717ee9a8657e84c76fa64c9e89181b1",
+      "published_at": "2026-12-11T03:00:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.579034,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JPM:2026-12-10:1",
+      "text": "JPMorgan Investment Arm Wins Approval For Office Development",
+      "article_ids": [
+        "144509109"
+      ],
+      "published_at": "2026-12-11T04:26:59+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-10:2",
+      "text": "JPMorgan Issues Stark Warning on UPS Stock for 2027",
+      "article_ids": [
+        "144509110"
+      ],
+      "published_at": "2026-12-11T03:23:53+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JPM:2026-12-10:3",
+      "text": "JPMorgan Leaves Bitcoin Out of Its 2027 Outlook, Weeks After Tipping It to Beat Gold",
+      "article_ids": [
+        "144509111"
+      ],
+      "published_at": "2026-12-11T03:00:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JPM",
+    "bundle_id": "JPM-2026-12-10-9f9d5cb4b659",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -5.52%.",
+        "evidence_ids": [
+          "px:JPM:2026-12-03:close",
+          "px:JPM:2026-12-10:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -11.71%.",
+        "evidence_ids": [
+          "px:JPM:2026-11-11:close",
+          "px:JPM:2026-12-10:close"
+        ]
+      },
+      {
+        "text": "J.P. Morgan Asset Management won approval to refurbish and extend 140 Aldersgate, with £60M planned for the City of London office project.",
+        "evidence_ids": [
+          "144509109"
+        ]
+      },
+      {
+        "text": "The delivery giant's turnaround faces a potentially costly setback.",
+        "evidence_ids": [
+          "144509110"
+        ]
+      },
+      {
+        "text": "JPMorgan's 2027 outlook backs AI stocks and $4,500 gold but leaves out Bitcoin, weeks after tipping it to beat gold.",
+        "evidence_ids": [
+          "144509111"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -5.52%.",
+        "evidence_ids": [
+          "px:JPM:2026-12-03:close",
+          "px:JPM:2026-12-10:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -11.71%.",
+        "evidence_ids": [
+          "px:JPM:2026-11-11:close",
+          "px:JPM:2026-12-10:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided evidence consists of short-term price movements and recent news headlines, which may not fully capture the long-term fundamental health of the company.",
+      "The sentiment scores are derived from a specific model and may not align with broader market consensus or analyst ratings."
+    ],
+    "reconsideration": "Reconsider the stance if the stock stabilizes and shows positive momentum over the next 5 sessions, or if further positive news emerges regarding JPMorgan's core banking operations."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

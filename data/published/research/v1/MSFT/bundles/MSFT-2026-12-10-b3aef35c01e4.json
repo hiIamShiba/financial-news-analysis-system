@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-10-b3aef35c01e4",
+  "ticker": "MSFT",
+  "session_date": "2026-12-10",
+  "issued_at": "2026-12-11T06:35:54.906718+07:00",
+  "cutoff": "2026-12-11T06:35:54.906718+07:00",
+  "collection_at": "2026-12-11T06:35:54.906718+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-10",
+    "snapshot_revision": "59455c83237c",
+    "input_revision_hash": "b3aef35c01e4"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-10",
+    "as_of": "2026-12-10T18:35:54.906718-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-10-22:close",
+        "observed_at": "2026-10-22T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-22",
+        "close": 521.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-23:close",
+        "observed_at": "2026-10-23T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-23",
+        "close": 524.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-26",
+        "close": 532.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-27",
+        "close": 531.330017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-28",
+        "close": 531.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-29",
+        "close": 530.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-10-30",
+        "close": 521.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-02",
+        "close": 507.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-03",
+        "close": 520.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-04",
+        "close": 555.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-05",
+        "close": 535.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-06",
+        "close": 530.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-09",
+        "close": 545.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-08",
+        "close": 476.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-09",
+        "close": 457.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-10T18:35:54.906718-05:00",
+        "session_date": "2026-12-10",
+        "close": 441.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -5.461236,
+        "start_id": "px:MSFT:2026-12-03:close",
+        "end_id": "px:MSFT:2026-12-10:close"
+      },
+      "20": {
+        "pct": -15.261067,
+        "start_id": "px:MSFT:2026-11-11:close",
+        "end_id": "px:MSFT:2026-12-10:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-10"
+  },
+  "articles": [
+    {
+      "id": "144509033",
+      "title": "I’m 58, Took Microsoft’s Buyout and Retire Dec. 31 With $400,000 of Company Stock in My 401(k). Should I Roll It Into an IRA?",
+      "summary": "A 58-year-old who took Microsoft's buyout has $400,000 of company stock in her 401(k) that cost $80,000. Taken out as shares, the $320,000 gain is taxed at 15%. Rolled into an IRA with everything else, it is taxed later as income: $28,800 more at a 24% rate.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7ceb115e1edd3ed14cdd0732fd1f8a95988df4b849e27f23a30c77d47a572dd7",
+      "published_at": "2026-12-11T03:17:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.940866,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144509747",
+      "title": "Dow Jones Top Movers: All Decliners in Today's Session",
+      "summary": "Dow Jones top movers today are all decliners, led by Caterpillar at -7.22%, followed by NVIDIA, Alphabet, Sherwin-Williams, Salesforce, 3M, Travelers, Microsoft, Cisco and Amazon.",
+      "publisher": "ChartMill",
+      "url": "https://finnhub.io/api/news?id=6919422ac763a217b3054bcb7c517db158db036e8d4cea45368b812f835dd2b4",
+      "published_at": "2026-12-11T03:10:51+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.920307,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144506464",
+      "title": "Microsoft Quadrupled Its Anthropic Stake—Now Its Own Cash Cow Is in the Crosshairs",
+      "summary": "Microsoft bankrolls Anthropic and rents it the servers, yet Claude's agents are learning to do the work that Microsoft's lucrative per-seat software depends on. Which side of this partnership comes out ahead when the bills come due?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f4561feda614f0ee441359801832f78477c452401e5a2eac2560b31ea455bc03",
+      "published_at": "2026-12-11T00:45:33+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.769033,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-10:1",
+      "text": "I’m 58, Took Microsoft’s Buyout and Retire Dec. 31 With $400,000 of Company Stock in My 401(k). Should I Roll It Into an IRA?",
+      "article_ids": [
+        "144509033"
+      ],
+      "published_at": "2026-12-11T03:17:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-10:2",
+      "text": "Dow Jones Top Movers: All Decliners in Today's Session",
+      "article_ids": [
+        "144509747"
+      ],
+      "published_at": "2026-12-11T03:10:51+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-10:3",
+      "text": "Microsoft Quadrupled Its Anthropic Stake—Now Its Own Cash Cow Is in the Crosshairs",
+      "article_ids": [
+        "144506464"
+      ],
+      "published_at": "2026-12-11T00:45:33+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-10-b3aef35c01e4",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -5.46%.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-03:close",
+          "px:MSFT:2026-12-10:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -15.26%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-11:close",
+          "px:MSFT:2026-12-10:close"
+        ]
+      },
+      {
+        "text": "Microsoft bankrolls Anthropic and rents it the servers, yet Claude's agents are learning to do the work that Microsoft's lucrative per-seat software depends on. Which side of this partnership comes out ahead when the bills come due?",
+        "evidence_ids": [
+          "144506464"
+        ]
+      },
+      {
+        "text": "Dow Jones top movers today are all decliners, led by Caterpillar at -7.22%, followed by NVIDIA, Alphabet, Sherwin-Williams, Salesforce, 3M, Travelers, Microsoft, Cisco and Amazon.",
+        "evidence_ids": [
+          "144509747"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "A 58-year-old who took Microsoft's buyout has $400,000 of company stock in her 401(k) that cost $80,000. Taken out as shares, the $320,000 gain is taxed at 15%. Rolled into an IRA with everything else, it is taxed later as income: $28,800 more at a 24% rate.",
+        "evidence_ids": [
+          "144509033"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 20-session return of -15.26% indicates a significant recent downtrend, but the 5-session return of -5.46% suggests the decline may be accelerating or continuing.",
+      "Article 144506464 raises strategic concerns about Microsoft's partnership with Anthropic potentially cannibalizing its core per-seat software revenue, which is a long-term risk factor.",
+      "Article 144509747 indicates broad market weakness with all top Dow movers declining, suggesting the drop may be market-driven rather than company-specific, but this does not guarantee a quick rebound.",
+      "The sentiment for article 144506464 is labeled 'Positive' (score 0.769033) for the whole article, but the content describes a potential conflict of interest and risk to the 'cash cow' business model, which is a negative implication for the company's future earnings."
+    ],
+    "reconsideration": "Reconsider if the stock stabilizes and shows a reversal in the next 1-2 sessions, or if new information clarifies the financial impact of the Anthropic partnership on Microsoft's core software revenue. Also, monitor broader market sentiment to see if the decline is part of a broader correction or a specific sector rotation."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
