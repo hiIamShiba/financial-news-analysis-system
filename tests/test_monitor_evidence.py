@@ -123,3 +123,49 @@ class EvidenceTests(unittest.TestCase):
             data = fn({})
         self.assertEqual(data["merged"][0]["health"], "ok")
         self.assertEqual(json.loads(json.dumps(data))["merged"][0]["deploy_label"], "Verified")
+
+    def test_preview_uses_log_counts_and_never_changes_production(self):
+        production = self.merge([workflow()])
+        self.events["snapshot"] = evidence.result("skipped", "preview")
+        self.events["collection"].update(window={"from": "2026-12-12"},
+                                         counts={"new_ids": 165, "linked_existing": 4})
+        self.events["classification"] = evidence.result("passed", "classification_complete",
+                                                       counts={"new_scored": 165, "edited_scored": 0})
+        run = dict(self.run, databaseId="preview", event="Cloud Run")
+        preview = evidence.merge_run_records([run], {}, [], {"preview": {"events": self.events}})[0]
+        self.assertTrue(evidence.is_preview(preview))
+        self.assertEqual((preview["new_count"], preview["classified_count"], preview["linked_count"]),
+                         (165, 165, 4))
+        self.assertEqual(preview["health"], "ok")
+        self.assertEqual(preview["deploy_label"], "Skipped")
+        self.assertEqual(preview["stages"]["checks"]["state"], "skipped")
+        self.assertFalse(evidence.last_verified([preview]))
+        data = {"merged": [preview, production], "checked": NOW}
+        summary, _, verified = DESKTOP["summarize"](data, DESKTOP["GITHUB"], NOW)
+        self.assertEqual(summary["state"], "operational")
+        self.assertEqual(verified["revision"], REVISION)
+
+    def test_legacy_commit_and_exact_attempt_duration(self):
+        patch_text = REVISION + '\n+{"schema_version":1,"run_id":42}\n'
+        revisions = evidence.legacy_revisions(patch_text)
+        self.assertEqual(revisions, {"42": REVISION})
+        self.assertEqual(evidence.legacy_revisions(patch_text + patch_text.replace(REVISION, "b" * 40)), {})
+        steps = [{"name": name, "conclusion": "success"} for name in (
+            "Collect company news", "Update sentiment snapshot", "Publish idempotent research bundles")]
+        extra = {"events": evidence.legacy_steps(steps, revisions["42"]),
+                 "started_at": "2026-12-10T15:24:35Z", "finished_at": "2026-12-10T15:37:24Z"}
+        row = evidence.merge_run_records([dict(self.run, databaseId=42)],
+                                         {"42": {"durations_s": {"total": 130}, "schema_version": 1}},
+                                         [workflow()], {"42": extra})[0]
+        self.assertEqual(row["duration_s"], 769)
+        self.assertEqual(row["deploy_label"], "Verified")
+        self.assertEqual(row["stages"]["research"]["reason"], "Workflow step succeeded")
+        self.assertNotIn("snapshot", evidence.legacy_steps(steps))
+
+    def test_missing_legacy_steps_remain_unverified(self):
+        run = dict(self.run, event="workflow_dispatch")
+        item = evidence.merge_run_records([run], {}, [], {})[0]
+        self.assertEqual(item["health"], "unknown")
+        self.assertEqual(item["run"]["conclusion"], "success")
+        self.assertEqual(item["deploy_label"], "Unknown")
+        self.assertIsNone(item["new_count"])

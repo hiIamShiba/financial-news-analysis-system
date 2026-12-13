@@ -61,6 +61,44 @@ def _extract_legacy_counts(detail_text):
     return classified, capped_new
 
 
+def legacy_revisions(patch):
+    """Match records introduced in Git history. Conflicting additions are ambiguous."""
+    candidates = {}
+    revision = None
+    for line in patch.splitlines():
+        if re.fullmatch("[0-9a-f]{40}", line):
+            revision = line
+        elif revision and line.startswith("+{"):
+            for key, record in parse_history_jsonl(line[1:]).items():
+                if record.get("schema_version", 1) == 1:
+                    candidates.setdefault(key, set()).add(revision)
+    return {key: next(iter(shas)) for key, shas in candidates.items() if len(shas) == 1}
+
+
+def legacy_steps(steps, revision=None):
+    """Only infer the outcome of the workflow step, never individual report validity."""
+    names = {"Collect company news": "collection", "Update sentiment snapshot": "classification",
+             "Publish idempotent research": "research", "Save snapshots together": "snapshot"}
+    events = {}
+    for step in steps:
+        stage = next((v for k, v in names.items() if step["name"].startswith(k)), None)
+        if not stage:
+            continue
+        if step["conclusion"] == "failure":
+            events[stage] = result("failed", "Workflow step failed")
+        elif step["conclusion"] == "success" and stage != "snapshot":
+            events[stage] = result("passed", "Workflow step succeeded")
+    if revision and "snapshot" not in events:
+        events["snapshot"] = result("passed", "Collection record committed", revision=revision)
+    return events
+
+
+def is_preview(item):
+    snapshot = item.get("stages", {}).get("snapshot", {})
+    return (item["run"].get("preview") or
+            (snapshot.get("state") == "skipped" and snapshot.get("reason") == "preview"))
+
+
 def merge_run_records(runs, history_by_id, ci_runs, extra_by_id=None):
     extra_by_id = extra_by_id or {}
     merged = []
@@ -74,11 +112,9 @@ def merge_run_records(runs, history_by_id, ci_runs, extra_by_id=None):
                         "running": "Deploying", "skipped": "Skipped"}.get(stages["publication"]["state"], "Unknown")
 
         duration_s = None
-        if telemetry and telemetry.get("durations_s", {}).get("total") is not None:
-            duration_s = telemetry["durations_s"]["total"]
-        elif run.get("status") == "completed":
-            start_dt = parse_iso(run.get("createdAt"))
-            end_dt = parse_iso(run.get("updatedAt"))
+        if run.get("status") == "completed":
+            start_dt = parse_iso(extra.get("started_at") or run.get("createdAt"))
+            end_dt = parse_iso(extra.get("finished_at") or run.get("updatedAt"))
             if start_dt and end_dt:
                 duration_s = max(0.0, (end_dt - start_dt).total_seconds())
 
@@ -93,9 +129,13 @@ def merge_run_records(runs, history_by_id, ci_runs, extra_by_id=None):
             info_count = sum(1 for a in anomalies if a.get("severity") != "warn")
         else:
             classified_count, legacy_cap = _extract_legacy_counts(extra.get("detail", ""))
-            new_count = None
-            linked_count = None
-            capped_count = legacy_cap if legacy_cap is not None else None
+            counts = stages["collection"].get("counts", {})
+            new_count = counts.get("new_ids")
+            linked_count = counts.get("linked_existing")
+            capped_count = counts.get("capped_ticker_days", legacy_cap)
+            scores = stages["classification"].get("counts", {})
+            if "new_scored" in scores:
+                classified_count = scores["new_scored"] + scores.get("edited_scored", 0)
             anomalies = []
             warn_count = 0
             info_count = 0
@@ -133,7 +173,11 @@ def cloud_runs(executions, history, scheduler_email, cloud_url):
         started = state.get("startTime") or meta["creationTimestamp"]
         ended = state.get("completionTime")
         creator = meta.get("annotations", {}).get("run.googleapis.com/creator", "")
+        containers = execution.get("spec", {}).get("template", {}).get("spec", {}).get("containers", [])
+        preview = any(var.get("name") == "PUBLISH_MODE" and var.get("value") == "preview"
+                      for container in containers for var in container.get("env", []))
         runs.append({
+            "preview": preview,
             "databaseId": rid, "createdAt": started, "updatedAt": ended,
             "status": "completed" if completed in ("True", "False") else "in_progress",
             "conclusion": {"True": "success", "False": "failure"}.get(completed),
@@ -245,7 +289,7 @@ def stage_evidence(run, telemetry, extra, ci_runs):
                                                   f"{name.capitalize()} evidence unavailable")
     if not telemetry and stages["collection"]["state"] == "passed":
         # A failed run can have valid collection evidence without a Git commit.
-        if run.get("conclusion") == "success" or not stages["collection"].get("window"):
+        if not (stages["collection"].get("window") and stages["collection"].get("counts")):
             stages["collection"] = result("unknown", "No matching collection record")
     if telemetry:
         if (stages["collection"]["state"] == "unknown" and telemetry.get("window")
@@ -258,7 +302,10 @@ def stage_evidence(run, telemetry, extra, ci_runs):
                 stages["classification"] = classification
     snapshot = stages["snapshot"]
     ci = match_deploy_run(snapshot.get("revision"), ci_runs)
-    if events.get("checks", {}).get("state") == "failed":
+    if snapshot["state"] == "skipped" and snapshot["reason"] == "preview":
+        for name in STAGES[-2:]:
+            stages[name] = result("skipped", "Preview only")
+    elif events.get("checks", {}).get("state") == "failed":
         stages["checks"] = events["checks"]
         stages["publication"] = result("skipped", "Blocked by checks")
     elif snapshot["state"] == "skipped" and snapshot["reason"] == "snapshot_unchanged" and run.get("event") == "workflow_dispatch":
@@ -301,16 +348,20 @@ def last_verified(merged, baseline=None):
     """A verified unchanged check advances freshness only with a known baseline."""
     verified = dict(baseline or {})
     for item in sorted(merged, key=lambda m: parse_iso(m["run"]["createdAt"])):
+        if is_preview(item):
+            continue
         stages = item.get("stages", {})
         pub = stages.get("publication", {})
         tel = item.get("telemetry") or {}
         collected = tel.get("collection_finished_at") or tel.get("finished_at")
         previous = verified.get("unchanged_checked_at") or verified.get("collection_finished_at")
         if previous and (not parse_iso(collected) or parse_iso(collected) <= parse_iso(previous)):
+            if collected == previous and pub.get("state") == "passed" and verified.get("revision") == stages["snapshot"].get("revision"):
+                verified["totals"] = tel.get("totals", {})
             continue
         if pub.get("state") == "passed" and parse_iso(collected):
             verified = {"collection_finished_at": collected, "published_at": pub["finished_at"],
-                        "revision": stages["snapshot"]["revision"]}
+                        "revision": stages["snapshot"]["revision"], "totals": tel.get("totals", {})}
         elif (verified and item["health"] in ("ok", "warn")
               and stages.get("snapshot", {}).get("reason") == "snapshot_unchanged"
               and stages["snapshot"].get("base_revision") == verified.get("equivalent_revision", verified["revision"])):

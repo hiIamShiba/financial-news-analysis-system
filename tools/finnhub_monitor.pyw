@@ -1,5 +1,6 @@
 """Windows desktop monitor for Cloud Run and GitHub Actions news collections."""
 import ctypes
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import queue
@@ -51,6 +52,10 @@ GREEN = "#12674e"
 AMBER = "#9a5b13"
 RED = "#a62626"
 BLUE = "#1d5fa7"
+
+
+def number(value):
+    return f"{value:,}" if value is not None else "—"
 
 
 def stamp(value):
@@ -149,18 +154,26 @@ def _fetch_remote_history(include_unidentified=False):
     return records
 
 
-def _fetch_jobs(run_id):
-    data = json.loads(gh("run", "view", str(run_id), "--repo", REPO, "--json", "jobs"))
-    steps = []
-    for job in data.get("jobs", []):
-        for step in job.get("steps", []):
-            steps.append({
-                "job": job.get("name", ""),
-                "name": step.get("name", ""),
-                "status": step.get("status", ""),
-                "conclusion": step.get("conclusion") or "",
-            })
-    return steps
+def _job_details(run):
+    data = json.loads(gh("run", "view", str(run["databaseId"]), "--repo", REPO,
+                         "--attempt", str(run["attempt"]), "--json", "jobs"))
+    jobs = data.get("jobs", [])
+    steps = [{"job": job["name"], "name": step["name"], "status": step.get("status"),
+              "conclusion": step.get("conclusion")} for job in jobs for step in job.get("steps", [])]
+    return {"steps": steps, "failed_steps": [s["name"] for s in steps if s["conclusion"] == "failure"],
+            "started_at": min((j["startedAt"] for j in jobs if j.get("startedAt")), default=None),
+            "finished_at": max((j["completedAt"] for j in jobs if j.get("completedAt")), default=None)}
+
+
+def _legacy_revisions():
+    try:
+        patch = subprocess.check_output(
+            ["git", "log", "origin/main", "--format=%H", "--unified=0", "--", "data/raw/collection_runs.jsonl"],
+            cwd=ROOT, text=True, encoding="utf-8", stderr=subprocess.DEVNULL, timeout=10,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return evidence.legacy_revisions(patch)
+    except (OSError, subprocess.SubprocessError):
+        return {}
 
 
 def gcloud(*args):
@@ -207,24 +220,26 @@ def _deployments(details, previous):
     except QUERY_ERRORS:
         return []
     cached = {(ci["databaseId"], ci.get("attempt")): ci for ci in (previous or {}).get("ci_runs", [])}
-    selected = []
-    for rev in revisions:
+
+    def lookup(rev):
         ci = evidence.match_deploy_run(rev, runs)
         if not ci:
-            continue
-        selected.append(ci)
+            return None
         old = cached.get((ci["databaseId"], ci["attempt"]), {})
         if old.get("jobs") and old.get("updatedAt") == ci["updatedAt"] and ci["status"] == "completed":
             ci["jobs"] = old["jobs"]
-            continue
+            return ci
         try:
             attempt = json.loads(gh("run", "view", str(ci["databaseId"]), "--repo", REPO,
                                     "--attempt", str(ci["attempt"]), "--json", "jobs,headSha,attempt"))
             if attempt["headSha"] == rev and attempt["attempt"] == ci["attempt"]:
                 ci["jobs"] = attempt["jobs"]
         except QUERY_ERRORS:
-            continue
-    return selected
+            pass
+        return ci
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return [ci for ci in pool.map(lookup, revisions) if ci]
 
 
 def _cloud_details(details, previous, runs):
@@ -277,10 +292,6 @@ def collect_cloud(previous):
     details = {history_key(r["databaseId"], r["attempt"]): details[r["databaseId"]] for r in runs}
     ci = _deployments(details, previous)
     merged = merge_run_records(runs, history, ci, details)
-    for item in merged:
-        run = item["run"]
-        if run["updatedAt"]:
-            item["duration_s"] = (parse_iso(run["updatedAt"]) - parse_iso(run["createdAt"])).total_seconds()
     return {"runs": runs, "merged": merged, "checked": datetime.now(VN).isoformat(),
             "scheduler": scheduler, "executions_observed_at": observed, "ci_runs": ci,
             "unmatched": [r["started_at"] for r in records.values() if not r.get("execution_id")
@@ -294,30 +305,48 @@ def collect(previous):
     state = gh("api", f"repos/{REPO}/actions/workflows/{WORKFLOW}", "--jq", ".state").strip()
     records = _fetch_remote_history()
     history = {k: r for k, r in records.items() if r.get("source", "github") == "github"}
-    details = {}
-    fetches = 0
-    for run in runs:
+    revisions = _legacy_revisions()
+
+    def lookup(run):
         rid = str(run["databaseId"])
         key = history_key(rid, run["attempt"])
         cached = (previous or {}).get("extra_by_id", {}).get(key, {})
-        if cached.get("completed_fetched") and "events" in cached:
-            details[key] = cached
-            continue
-        extra = details[key] = {}
-        try:
-            if run["status"] != "completed":
-                extra["steps"] = _fetch_jobs(rid)
-            elif fetches < 4:
-                fetches += 1
+        extra = dict(cached) if cached.get("completed_fetched") else {}
+        completed = run["status"] == "completed"
+        if not extra.get("steps"):
+            try:
+                extra.update(_job_details(run))
+            except QUERY_ERRORS:
+                pass
+        legacy = history.get(key, {}).get("schema_version", 1) == 1
+        needs_push = legacy and key not in revisions and not extra.get("push_checked")
+        if completed and (not extra.get("completed_fetched") or needs_push):
+            try:
                 log = gh("run", "view", rid, "--repo", REPO, "--attempt", str(run["attempt"]), "--log")
                 extra.update(events=evidence.stage_events(log, rid, run["attempt"]),
                              detail=parse_results(log), completed_fetched=True)
+                if needs_push:
+                    pushed = set(re.findall(r"\.\.([0-9a-f]{7,40})\s+HEAD -> main", log))
+                    if len(pushed) == 1:
+                        short = pushed.pop()
+                        sha = gh("api", f"repos/{REPO}/commits/{short}", "--jq", ".sha").strip()
+                        if sha.startswith(short) and re.fullmatch("[0-9a-f]{40}", sha):
+                            extra["pushed_revision"] = sha
+                    extra["push_checked"] = True
                 if run["conclusion"] != "success":
                     extra["log_tail"] = "\n".join(log.splitlines()[-40:])
-                    extra["steps"] = _fetch_jobs(rid)
-                    extra["failed_steps"] = [s["name"] for s in extra["steps"] if s["conclusion"] == "failure"]
-        except QUERY_ERRORS:
-            extra["detail"] = "Run logs unavailable."
+            except QUERY_ERRORS:
+                extra["detail"] = "Run logs unavailable."
+        if completed and legacy:
+            revision = extra.get("pushed_revision") or revisions.get(key)
+            inferred = evidence.legacy_steps(extra.get("steps", []), revision)
+            if inferred:
+                extra["events"] = {**inferred, **extra.get("events", {})}
+                extra["legacy"] = True
+        return key, extra
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        details = dict(pool.map(lookup, runs))
     ci = _deployments(details, previous)
     return {"runs": runs, "ci_runs": ci, "state": state, "extra_by_id": details,
             "merged": merge_run_records(runs, history, ci, details),
@@ -326,14 +355,14 @@ def collect(previous):
 
 
 def summarize(data, source, now, request_failed=False):
-    merged = data.get("merged", [])
+    merged = [m for m in data.get("merged", []) if not evidence.is_preview(m)]
     latest = merged[0] if merged else {}
     run = latest.get("run", {})
     scheduler = None
     if source == CLOUD:
         scheduler = evaluate_scheduler(
             now, data.get("scheduler"),
-            [{"trigger": r["event"], "started_at": r["createdAt"]} for r in data.get("runs", [])],
+            [{"trigger": r["event"], "started_at": r["createdAt"]} for r in data.get("runs", []) if not r.get("preview")],
             executions_observed_at=data.get("executions_observed_at"))
     verified = evidence.last_verified(merged, data.get("last_verified"))
     warnings = []
@@ -362,6 +391,11 @@ def summarize(data, source, now, request_failed=False):
                         "state": run.get("status")},
         last_verified=verified, observed_at=data.get("checked"), request_failed=request_failed,
         unresolved_failure=unresolved, warning_reasons=warnings)
+    if (summary["state"] == "unknown" and latest.get("deploy_label") == "Verified"
+            and (latest.get("telemetry") or {}).get("schema_version") == 1 and scheduler
+            and scheduler["state"] == "passed" and not request_failed
+            and all("evidence unavailable" in reason for reason in summary["reasons"])):
+        summary = {"state": "legacy", "reasons": ["Historical run · Partial stage records"]}
     return summary, scheduler, verified
 
 
@@ -405,107 +439,104 @@ if tk is not None:
 
             window.title(TITLE)
             window.configure(bg=BG)
-            window.geometry("1040x740")
-            window.minsize(880, 620)
-
+            window.geometry("1220x790")
+            window.minsize(940, 650)
             style = ttk.Style()
-            try:
-                style.theme_use("vista")
-            except tk.TclError:
-                pass
-            style.configure("Treeview", rowheight=24, font=("Segoe UI", 9))
-            style.configure("Treeview.Heading", font=("Segoe UI", 9, "bold"))
+            style.theme_use("clam")
+            style.configure(".", font=("Segoe UI", 9), background=BG, foreground=INK)
+            style.configure("TButton", padding=(10, 6), background=CARD, bordercolor="#d6e1e1")
+            style.map("TButton", background=[("active", "#e5efef")])
+            style.configure("Source.TRadiobutton", indicatoron=False, padding=(15, 7),
+                            background=CARD, font=("Segoe UI", 10, "bold"))
+            style.layout("Source.TRadiobutton", [("Radiobutton.padding", {"children": [
+                ("Radiobutton.label", {"sticky": "nswe"})]})])
+            style.map("Source.TRadiobutton", background=[("selected", INK)], foreground=[("selected", CARD)])
+            style.configure("Treeview", rowheight=29, background=CARD, fieldbackground=CARD,
+                            borderwidth=0, font=("Segoe UI", 9))
+            style.configure("History.Treeview", rowheight=46, font=("Segoe UI", 10))
+            style.map("Treeview", background=[("selected", "#dfedff")], foreground=[("selected", "#174e94")])
+            style.configure("Treeview.Heading", padding=(3, 7), foreground=DIM, background="#f4f8f8",
+                            font=("Segoe UI", 9, "bold"), relief="flat")
+            style.configure("TNotebook", background=BG, borderwidth=0)
+            style.configure("TNotebook.Tab", padding=(6, 8), foreground=DIM)
+            style.map("TNotebook.Tab", background=[("selected", CARD)], foreground=[("selected", GREEN)])
 
-            root_frame = tk.Frame(window, bg=BG, padx=18, pady=14)
+            root_frame = tk.Frame(window, bg=BG, padx=16, pady=12)
             root_frame.pack(fill="both", expand=True)
-
-            # Header bar
             header = tk.Frame(root_frame, bg=BG)
-            header.pack(fill="x", pady=(0, 8))
-            left = tk.Frame(header, bg=BG)
-            left.pack(side="left", fill="x", expand=True)
-            tk.Label(left, text="Finnhub collection", bg=BG, fg=INK, anchor="w",
-                     font=("Segoe UI", 18, "bold")).pack(fill="x")
-            self.health = tk.Label(left, text="Checking Cloud Run…", bg=BG, fg=INK, anchor="w",
-                                   font=("Segoe UI", 12, "bold"))
-            self.health.pack(fill="x")
-            self.schedule_lbl = tk.Label(left, text="", bg=BG, fg=DIM, anchor="w", font=("Segoe UI", 9))
-            self.schedule_lbl.pack(fill="x")
-            self.verified_lbl = tk.Label(left, bg=BG, fg=DIM, anchor="w", font=("Segoe UI", 9))
-            self.verified_lbl.pack(fill="x")
+            header.pack(fill="x", pady=(0, 12))
+            tk.Label(header, text=" FN ", bg="#105648", fg=CARD, font=("Segoe UI", 12, "bold"),
+                     pady=5).pack(side="left", padx=(0, 10))
+            tk.Label(header, text="Finnhub collection monitor", bg=BG, fg=INK,
+                     font=("Segoe UI", 16, "bold")).pack(side="left")
+            self.open_source_btn = ttk.Button(header, text="Open Cloud Run", command=self.open_source)
+            self.open_source_btn.pack(side="right")
+            self.refresh_btn = ttk.Button(header, text="Refresh now", command=self.refresh)
+            self.refresh_btn.pack(side="right", padx=6)
+            self.run_btn = ttk.Button(header, text="Run GitHub workflow", command=self.trigger_run)
 
-            actions = tk.Frame(header, bg=BG)
-            actions.pack(side="right", anchor="ne")
-            btn_row = tk.Frame(actions, bg=BG)
-            btn_row.pack(anchor="e")
-            self.refresh_btn = ttk.Button(btn_row, text="Refresh now", command=self.refresh)
-            self.refresh_btn.pack(side="left", padx=(0, 6))
-            self.run_btn = ttk.Button(btn_row, text="Run GitHub workflow", command=self.trigger_run)
-            self.open_source_btn = ttk.Button(btn_row, text="Open Cloud Run", command=self.open_source)
-            self.open_source_btn.pack(side="left")
-            ttk.Checkbutton(
-                actions, text="Notify on completion", variable=self.notify_var, command=self._save_cache
-            ).pack(anchor="e", pady=(6, 0))
-
-            # Master-detail paned window
-            paned = ttk.PanedWindow(root_frame, orient="vertical")
-            paned.pack(fill="both", expand=True)
-
-            # Top pane: Recent runs table
-            top_pane = tk.Frame(paned, bg=BG)
-            paned.add(top_pane, weight=2)
-            sources = ttk.Frame(top_pane)
-            sources.pack(anchor="w", pady=(0, 5))
+            self.production = self.metric_strip(root_frame, (
+                "Production publication", "Published archive", "Data age", "Next scheduled run"), True)
+            self.health = tk.Label(root_frame, bg=BG, fg=DIM, font=("Segoe UI", 9), anchor="w", justify="left")
+            self.health.pack(fill="x", pady=(5, 8))
+            self.health.bind("<Configure>", lambda e: self.health.config(wraplength=max(100, e.width)))
+            sources = tk.Frame(root_frame, bg=BG)
+            sources.pack(fill="x", pady=(0, 10))
             for name in (CLOUD, GITHUB):
-                ttk.Radiobutton(sources, text=name, value=name, variable=self.source,
-                                command=self.switch_source).pack(side="left", padx=(0, 12))
-            tk.Label(top_pane, text="Recent runs · Vietnam time", bg=BG, fg=INK, anchor="w",
-                     font=("Segoe UI", 10, "bold")).pack(fill="x", pady=(0, 4))
+                ttk.Radiobutton(sources, text=name, value=name, variable=self.source, style="Source.TRadiobutton",
+                                command=self.switch_source).pack(side="left")
+            self.schedule_lbl = tk.Label(sources, bg=BG, fg=DIM, font=("Segoe UI", 9))
+            self.schedule_lbl.pack(side="right")
 
-            run_cols = ("Started", "Trigger", "Status", "+New", "Linked", "Classified", "Capped", "Alerts", "Duration", "Deploy")
-            run_table_wrap = tk.Frame(top_pane, bg=BG)
-            run_table_wrap.pack(fill="both", expand=True)
-            self.runs_tree = ttk.Treeview(run_table_wrap, columns=run_cols, show="headings", height=8, selectmode="browse")
-            col_widths = {
-                "Started": 108, "Trigger": 82, "Status": 86, "+New": 62, "Linked": 60,
-                "Classified": 72, "Capped": 60, "Alerts": 66, "Duration": 76, "Deploy": 96,
-            }
-            for col in run_cols:
+            footer = tk.Frame(root_frame, bg=BG)
+            footer.pack(side="bottom", fill="x", pady=(9, 0))
+            ttk.Checkbutton(footer, text="Notify on completion", variable=self.notify_var,
+                            command=self._save_cache).pack(side="right")
+            self.notice = tk.Label(footer, bg=BG, fg=DIM, anchor="w", font=("Segoe UI", 9))
+            self.notice.pack(side="left", fill="x", expand=True)
+
+            paned = ttk.PanedWindow(root_frame, orient="horizontal")
+            paned.pack(fill="both", expand=True)
+            top_pane = tk.Frame(paned, bg=CARD, width=485)
+            paned.add(top_pane, weight=4)
+            tk.Label(top_pane, text="Recent runs    ·    Vietnam time", bg=CARD, fg=INK, anchor="w",
+                     font=("Segoe UI", 11, "bold"), padx=12, pady=12).grid(row=0, column=0, columnspan=2, sticky="ew")
+            run_cols = ("Started", "Trigger", "Result", "+New", "Deploy", "Alerts", "Linked", "Classified", "Capped", "Duration")
+            self.runs_tree = ttk.Treeview(top_pane, columns=run_cols, show="headings", height=7,
+                                          style="History.Treeview", selectmode="browse")
+            for col, width in zip(run_cols, (110, 90, 88, 64, 94, 60, 64, 85, 70, 84)):
                 anchor = "e" if col in {"+New", "Linked", "Classified", "Capped", "Duration"} else "w"
                 self.runs_tree.heading(col, text=col, anchor=anchor)
-                self.runs_tree.column(col, width=col_widths[col], minwidth=50, anchor=anchor)
-            runs_scroll = ttk.Scrollbar(run_table_wrap, orient="vertical", command=self.runs_tree.yview)
-            self.runs_tree.configure(yscrollcommand=runs_scroll.set)
-            self.runs_tree.pack(side="left", fill="both", expand=True)
-            runs_scroll.pack(side="right", fill="y")
-            self.runs_tree.tag_configure("ok", background="#edf7f2")
-            self.runs_tree.tag_configure("unknown", background="#f3f4f6")
-            self.runs_tree.tag_configure("warn", background="#fdf5e6")
-            self.runs_tree.tag_configure("failed", background="#fbeaea")
-            self.runs_tree.tag_configure("running", background="#ebf3fc")
+                self.runs_tree.column(col, width=width, minwidth=width, anchor=anchor)
+            self.scroll_table(top_pane, self.runs_tree)
+            for tag, color in (("ok", GREEN), ("warn", AMBER), ("failed", RED), ("running", BLUE), ("unknown", DIM)):
+                self.runs_tree.tag_configure(tag, foreground=color)
             self.runs_tree.bind("<<TreeviewSelect>>", self.on_run_select)
-
-            # Bottom pane: Selected run inspector
-            bottom_pane = tk.Frame(paned, bg=BG, pady=6)
-            paned.add(bottom_pane, weight=3)
-
-            overview = tk.Frame(bottom_pane, bg=CARD, padx=12, pady=8, highlightbackground="#d4deda", highlightthickness=1)
-            overview.pack(fill="x", pady=(0, 6))
+            self.runs_tree.bind("<Return>", lambda _: self.open_selected_run())
+            bottom_pane = tk.Frame(paned, bg=BG, padx=6)
+            paned.add(bottom_pane, weight=6)
+            def place_divider(event):
+                if event.width > 200:
+                    paned.unbind("<Configure>", binding)
+                    paned.sashpos(0, int(event.width * .43))
+            binding = paned.bind("<Configure>", place_divider)
+            overview = tk.Frame(bottom_pane, bg=CARD, padx=12, pady=10)
+            overview.pack(fill="x", pady=(0, 8))
             ov_top = tk.Frame(overview, bg=CARD)
             ov_top.pack(fill="x")
-            self.ov_title = tk.Label(ov_top, text="Select a run to inspect", bg=CARD, fg=INK, anchor="w",
-                                     font=("Segoe UI", 11, "bold"))
-            self.ov_title.pack(side="left", fill="x", expand=True)
             self.open_deploy_btn = ttk.Button(ov_top, text="Open deploy", command=self.open_selected_deploy)
             self.open_deploy_btn.pack(side="right", padx=(6, 0))
             self.open_run_btn = ttk.Button(ov_top, text="Open run", command=self.open_selected_run)
             self.open_run_btn.pack(side="right")
-
-            self.ov_meta = tk.Label(overview, text="", bg=CARD, fg=DIM, anchor="w", justify="left", font=("Segoe UI", 9))
-            self.ov_meta.pack(fill="x", pady=(3, 0))
-            self.alert_banner = tk.Label(overview, text="", bg="#fdf5e6", fg=AMBER, anchor="w", justify="left",
-                                         padx=8, pady=4, font=("Segoe UI", 9, "bold"), wraplength=920)
-
+            self.ov_title = tk.Label(ov_top, bg=CARD, fg=INK, anchor="w", font=("Segoe UI", 11, "bold"))
+            self.ov_title.pack(side="left", fill="x", expand=True)
+            self.ov_meta = tk.Label(overview, bg=CARD, fg=DIM, anchor="w", justify="left", font=("Segoe UI", 9))
+            self.ov_meta.pack(fill="x", pady=(3, 8))
+            self.metrics = self.metric_strip(overview, ("New articles", "Linked", "Classified", "Warnings"))
+            self.alert_banner = tk.Label(overview, bg="#fdf5e6", fg=AMBER, anchor="w", justify="left",
+                                         padx=8, pady=4, font=("Segoe UI", 9, "bold"))
+            overview.bind("<Configure>", lambda e: [w.configure(wraplength=max(100, e.width-40))
+                                                    for w in (self.ov_meta, self.alert_banner)])
             self.notebook = ttk.Notebook(bottom_pane)
             self.notebook.pack(fill="both", expand=True)
 
@@ -518,11 +549,8 @@ if tk is not None:
             for col in t_cols:
                 anchor = "e" if col in {"Fetched", "+New", "Linked"} else "w"
                 self.ticker_tree.heading(col, text=col, anchor=anchor)
-                self.ticker_tree.column(col, width=t_widths[col], anchor=anchor)
-            t_scroll = ttk.Scrollbar(tab_ticker, orient="vertical", command=self.ticker_tree.yview)
-            self.ticker_tree.configure(yscrollcommand=t_scroll.set)
-            self.ticker_tree.pack(side="left", fill="both", expand=True)
-            t_scroll.pack(side="right", fill="y")
+                self.ticker_tree.column(col, width=t_widths[col], minwidth=t_widths[col], anchor=anchor)
+            self.scroll_table(tab_ticker, self.ticker_tree)
             self.ticker_tree.tag_configure("warn", background="#fdf5e6", foreground=AMBER)
             self.ticker_tree.tag_configure("info", background="#f4f6f5", foreground=DIM)
 
@@ -533,10 +561,11 @@ if tk is not None:
             sent_left.pack(side="left", fill="both", expand=True, padx=(0, 12))
             tk.Label(sent_left, text="New batch sentiment", bg=CARD, fg=INK, anchor="w",
                      font=("Segoe UI", 10, "bold")).pack(fill="x")
-            self.sent_canvas = tk.Canvas(sent_left, height=28, bg=CARD, highlightthickness=0)
+            self.sent_canvas = tk.Canvas(sent_left, width=190, height=28, bg=CARD, highlightthickness=0)
             self.sent_canvas.pack(fill="x", pady=8)
             self.sent_summary = tk.Label(sent_left, text="", bg=CARD, fg=DIM, anchor="w", justify="left", font=("Segoe UI", 9))
             self.sent_summary.pack(fill="x")
+            self.sent_canvas.bind("<Configure>", self.resize_sentiment)
             tk.Label(sent_left, text="Top publishers", bg=CARD, fg=INK, anchor="w",
                      font=("Segoe UI", 10, "bold")).pack(fill="x", pady=(12, 4))
             self.pub_summary = tk.Label(sent_left, text="", bg=CARD, fg=DIM, anchor="w", justify="left", font=("Segoe UI", 9))
@@ -549,8 +578,11 @@ if tk is not None:
             self.date_tree = ttk.Treeview(sent_right, columns=("Date", "New articles", "Note"), show="headings", height=7)
             for col, w, anc in (("Date", 110, "w"), ("New articles", 95, "e"), ("Note", 180, "w")):
                 self.date_tree.heading(col, text=col, anchor=anc)
-                self.date_tree.column(col, width=w, anchor=anc)
+                self.date_tree.column(col, width=w, minwidth=w, anchor=anc)
             self.date_tree.pack(fill="both", expand=True)
+            date_bar = ttk.Scrollbar(sent_right, command=self.date_tree.xview, orient="horizontal")
+            date_bar.pack(fill="x")
+            self.date_tree.configure(xscrollcommand=date_bar.set)
 
             # Tab 3: Headlines
             tab_head = tk.Frame(self.notebook, bg=CARD, padx=6, pady=6)
@@ -561,12 +593,10 @@ if tk is not None:
             for col in h_cols:
                 anchor = "e" if col == "Score" else "w"
                 self.head_tree.heading(col, text=col, anchor=anchor)
-                self.head_tree.column(col, width=h_widths[col], anchor=anchor)
-            h_scroll = ttk.Scrollbar(tab_head, orient="vertical", command=self.head_tree.yview)
-            self.head_tree.configure(yscrollcommand=h_scroll.set)
-            self.head_tree.pack(side="left", fill="both", expand=True)
-            h_scroll.pack(side="right", fill="y")
+                self.head_tree.column(col, width=h_widths[col], minwidth=h_widths[col], anchor=anchor)
+            self.scroll_table(tab_head, self.head_tree)
             self.head_tree.bind("<Double-1>", self.on_headline_open)
+            self.head_tree.bind("<Return>", self.on_headline_open)
 
             pipeline = tk.Frame(self.notebook, bg=CARD)
             self.notebook.insert(0, pipeline, text="Pipeline")
@@ -576,6 +606,7 @@ if tk is not None:
             scroll = ttk.Scrollbar(pipeline, command=self.stage_text.yview)
             self.stage_text.configure(yscrollcommand=scroll.set)
             scroll.pack(side="right", fill="y")
+            self.stage_text.configure(tabs=("94p",), height=10, width=30, padx=14, pady=12)
             self.stage_text.pack(fill="both", expand=True)
 
             # Tab 4: Steps / Logs
@@ -587,10 +618,8 @@ if tk is not None:
             self.logs_text.pack(side="left", fill="both", expand=True)
             l_scroll.pack(side="right", fill="y")
 
-            # Footer
-            self.notice = tk.Label(root_frame, text="", bg=BG, fg=DIM, anchor="w", font=("Segoe UI", 9))
-            self.notice.pack(fill="x", pady=(6, 0))
-
+            self.cloud_data = self.data
+            self.cloud_failed = False
             self.draw_cached()
             self.refresh()
             window.after(250, self.poll)
@@ -598,30 +627,35 @@ if tk is not None:
 
         def tick(self):
             self.draw_health()
-            selected = self.runs_tree.selection()
-            if selected:
-                self.show_run(selected[0])
             self.window.after(60000, self.tick)
 
         def draw_cached(self):
-            self.request_failed = False
-            if "merged" not in self.data and self.data.get("runs"):
-                self.data["merged"] = merge_run_records(
-                    self.data["runs"],
-                    self.data.get("history_by_id", {}),
-                    self.data.get("ci_runs", []),
-                    self.data.get("extra_by_id", {}),
-                )
+            self.request_failed = self.cloud_failed if self.source.get() == CLOUD else False
+            if self.data.get("runs"):
+                history = dict(self.data.get("history_by_id", {}))
+                extras = dict(self.data.get("extra_by_id", {}))
+                for item in self.data.get("merged", []):
+                    key = history_key(item["run_id"], item["run"].get("attempt"))
+                    if item.get("telemetry"):
+                        history[key] = item["telemetry"]
+                    extras[key] = item.get("extra", {})
+                self.data["merged"] = merge_run_records(self.data["runs"], history, self.data.get("ci_runs", []), extras)
             self.draw()
 
         def switch_source(self):
             self.selected_run_id = None
             self.initial_refresh_done = False
-            self.data = load_cache(self.source.get())
+            if self.source.get() == GITHUB:
+                self.cloud_data = self.data
+                self.cloud_failed = self.request_failed
+            if self.source.get() == CLOUD:
+                self.data = self.cloud_data
+            else:
+                self.data = load_cache(GITHUB)
             self.notify_var.set(self.data.get("notify_enabled", True))
             self.open_source_btn.config(text=f"Open {self.source.get()}")
             if self.source.get() == GITHUB:
-                self.run_btn.pack(side="left", before=self.open_source_btn, padx=(0, 6))
+                self.run_btn.pack(side="right", before=self.refresh_btn, padx=(0, 6))
             else:
                 self.run_btn.pack_forget()
             self.draw_cached()
@@ -640,30 +674,76 @@ if tk is not None:
             except OSError:
                 pass
 
+        @staticmethod
+        def scroll_table(parent, tree):
+            horizontal = ttk.Scrollbar(parent, orient="horizontal", command=tree.xview)
+            vertical = ttk.Scrollbar(parent, command=tree.yview)
+            def show_horizontal(first, last):
+                horizontal.set(first, last)
+                if float(first) <= 0 and float(last) >= 1:
+                    horizontal.grid_remove()
+                else:
+                    horizontal.grid()
+            tree.configure(xscrollcommand=show_horizontal, yscrollcommand=vertical.set)
+            parent.rowconfigure(1, weight=1)
+            parent.columnconfigure(0, weight=1)
+            tree.grid(row=1, column=0, sticky="nsew")
+            vertical.grid(row=1, column=1, sticky="ns")
+            horizontal.grid(row=2, column=0, sticky="ew")
+
+        @staticmethod
+        def metric_strip(parent, labels, large=False):
+            frame = tk.Frame(parent, bg=CARD, pady=10 if large else 0)
+            frame.pack(fill="x")
+            cells = []
+            for index, label in enumerate(labels):
+                frame.columnconfigure(index, weight=1, uniform="metrics")
+                if index:
+                    tk.Frame(frame, bg="#d8e4e5", width=1).grid(row=0, column=index, sticky="nsw")
+                cell = tk.Frame(frame, bg=CARD)
+                cell.grid(row=0, column=index, sticky="ew", padx=14 if large else 6)
+                tk.Label(cell, text=label, bg=CARD, fg=DIM, font=("Segoe UI", 9)).pack(anchor="w")
+                value = tk.Label(cell, text="—", bg=CARD, fg=INK, font=("Segoe UI", 15 if large else 12, "bold"))
+                value.pack(anchor="w")
+                detail = tk.Label(cell, bg=CARD, fg=DIM, font=("Segoe UI", 9))
+                if large:
+                    detail.pack(anchor="w")
+                cells.append((value, detail))
+            return cells
+
         def draw_health(self):
             now = datetime.now(VN)
-            summary, scheduler, verified = summarize(self.data, self.source.get(), now, self.request_failed)
-            state = summary["state"]
-            color = {"operational": GREEN, "running": BLUE, "failed": RED}.get(state, AMBER)
-            label = state.capitalize()
-            if summary["reasons"]:
-                label += " · " + summary["reasons"][0]
-            self.health.config(text=label, fg=color)
-            if scheduler:
-                actual = scheduler["next_invocation_at"]
-                scheduler_label = "unavailable" if (self.data.get("scheduler") or {}).get("read_failed") else scheduler["scheduler_state"]
-                schedule = (f"Scheduler {scheduler_label or 'unknown'} · "
-                            f"Last attempt {stamp(scheduler['last_attempt_at'])} · "
-                            f"Next expected {stamp(scheduler['next_due_at'])} ICT")
-                if scheduler["schedule_mismatch"]:
-                    schedule += f" · Configured {stamp(actual)}"
-            else:
-                schedule = f"GitHub Actions · Manual recovery · {self.data.get('state', 'unknown')}"
-            self.schedule_lbl.config(text=schedule)
+            cloud = self.source.get() == CLOUD
+            current = self.data if cloud else self.cloud_data
+            summary, scheduler, verified = summarize(current, CLOUD, now,
+                                                     self.request_failed if cloud else self.cloud_failed)
+            totals = verified.get("totals", {})
             at = verified.get("unchanged_checked_at") or verified.get("collection_finished_at")
             age = format_duration((now - parse_iso(at)).total_seconds()) if at else "—"
-            self.verified_lbl.config(text=f"Last verified publication {stamp(verified.get('published_at'))} ICT"
-                                          f" · Data age {age} · Checked {stamp(self.data.get('checked'))} ICT")
+            enabled = scheduler["scheduler_state"] if not (current.get("scheduler") or {}).get("read_failed") else None
+            cards = [
+                ("✓ Verified" if verified else "Unverified", stamp(verified.get("published_at")) + " ICT",
+                 GREEN if verified else DIM),
+                (number(totals.get("archive_ids")), "+" + number(totals["new_ids"]) + " last refresh"
+                 if "new_ids" in totals else "Last verified snapshot", INK),
+                (age, "Collected " + stamp(at), AMBER if at and now - parse_iso(at) > timedelta(hours=26) else INK),
+                (stamp(scheduler["next_due_at"]) + " ICT", "Scheduler " + (enabled or "unavailable"),
+                 RED if scheduler["confirmed_failure"] else INK)]
+            for (value, detail), (text, note, color) in zip(self.production, cards):
+                value.config(text=text, fg=color)
+                detail.config(text=note)
+            state = summary["state"]
+            label = "Partial history" if state == "legacy" else state.capitalize()
+            reasons = summary["reasons"] if state != "legacy" else ["Some stage checks were not recorded"]
+            self.health.config(text="   ·   ".join([label, *reasons, "Checked " + stamp(current.get("checked"))]),
+                               fg={"operational": GREEN, "running": BLUE, "failed": RED, "legacy": DIM}.get(state, AMBER))
+            if cloud:
+                text = f"Daily 18:30 New York   ·   Last attempt {stamp(scheduler['last_attempt_at'])} ICT"
+                if scheduler["schedule_mismatch"]:
+                    text += "   ·   Configured next " + stamp(scheduler["next_invocation_at"])
+            else:
+                text = "Manual recovery   ·   " + self.data.get("state", "unknown") + "   ·   Daily schedule on Cloud Run"
+            self.schedule_lbl.config(text=text)
 
         def draw(self):
             data = self.data
@@ -681,15 +761,12 @@ if tk is not None:
                     alerts_str = f"{alerts_str} {item['info_count']}i".strip()
                 vals = (
                     stamp(r.get("createdAt")),
-                    trigger(r),
-                    {"ok": "Passed", "warn": "Degraded"}.get(item["health"], item["health"].capitalize()),
-                    f"+{item['new_count']:,}" if item["new_count"] is not None else "—",
-                    f"{item['linked_count']:,}" if item["linked_count"] is not None else "—",
-                    f"{item['classified_count']:,}" if item["classified_count"] is not None else "—",
-                    str(item["capped_count"]) if item["capped_count"] is not None else "—",
-                    alerts_str,
-                    format_duration(item["duration_s"]),
-                    item["deploy_label"],
+                    "Preview" if evidence.is_preview(item) else trigger(r),
+                    status(r),
+                    "+" + number(item["new_count"]) if item["new_count"] is not None else "—",
+                    item["deploy_label"], alerts_str,
+                    number(item["linked_count"]), number(item["classified_count"]),
+                    number(item["capped_count"]), format_duration(item["duration_s"]),
                 )
                 self.runs_tree.insert("", "end", iid=rid, values=vals, tags=(item["health"],))
 
@@ -699,6 +776,8 @@ if tk is not None:
             if target_id:
                 self.runs_tree.selection_set(target_id)
                 self.runs_tree.focus(target_id)
+                self.selected_run_id = target_id
+                self.runs_tree.see(target_id)
                 self.show_run(target_id)
             else:
                 self.stage_text.configure(state="normal")
@@ -716,8 +795,17 @@ if tk is not None:
                 self.logs_text.delete("1.0", "end")
                 self.logs_text.configure(state="disabled")
                 self.open_deploy_btn.state(["disabled"])
+                self.open_run_btn.state(["disabled"])
+                for label, _ in self.metrics:
+                    label.config(text="—")
 
             self.notice.config(text=f"Last checked {stamp(data.get('checked'))} · Auto-refreshes (1m active / 5m idle)")
+
+        def resize_sentiment(self, event):
+            self.sent_summary.configure(wraplength=event.width)
+            sel = self.runs_tree.selection()
+            if sel:
+                self.show_run(sel[0])
 
         def on_run_select(self, _event=None):
             sel = self.runs_tree.selection()
@@ -732,31 +820,24 @@ if tk is not None:
             r = item["run"]
             tel = item["telemetry"]
             extra = item["extra"]
-            self.ov_title.config(
-                text=f"Run #{run_id} · {trigger(r)} · {status(r)} ({stamp(r.get('createdAt'))} -> {stamp(r.get('updatedAt'))})"
-            )
+            preview = evidence.is_preview(item)
+            kind = "Preview" if preview else trigger(r)
+            self.ov_title.config(text=f"{kind}  ·  {stamp(r['createdAt'])}  ·  {status(r)}",
+                                 fg=RED if r.get("conclusion") == "failure" else INK)
             self.open_deploy_btn.state(["!disabled"] if item.get("deploy_run") else ["disabled"])
-
-            if tel:
-                win = tel.get("window", {})
-                totals = tel.get("totals", {})
-                dur = tel.get("durations_s", {})
-                api = tel.get("api", {})
-                self.ov_meta.config(
-                    text=(
-                        f"Window: {win.get('from', '?')} -> {win.get('to', '?')}  |  "
-                        f"Archive: {totals.get('archive_ids', 0):,} IDs  |  "
-                        f"+{totals.get('new_ids', 0):,} new, {totals.get('linked_existing', 0):,} linked, "
-                        f"{totals.get('classified', 0):,} classified  |  "
-                        f"Time: collect {format_duration(dur.get('collect'))}, FinBERT {format_duration(dur.get('inference'))}  |  "
-                        f"API: {api.get('requests', 0)} req ({api.get('retries', 0)} retries)  |  "
-                        f"Deploy: {item['deploy_label']}"
-                    )
-                )
-            else:
-                self.ov_meta.config(
-                    text=f"No collection record available  |  Duration: {format_duration(item['duration_s'])}  |  Deploy: {item['deploy_label']}"
-                )
+            self.open_run_btn.state(["!disabled"])
+            events = extra.get("events", {})
+            collection = events.get("collection", {})
+            meta = [f"{run_id}   ·   Attempt {r.get('attempt', 1)}   ·   {format_duration(item['duration_s'])} total"
+                    f"   ·   Deploy {item['deploy_label']}"]
+            win = (tel or collection).get("window", {})
+            if win:
+                meta.append(f"{win.get('from')} to {win.get('to')}   ·   Archive {number((tel or {}).get('totals', collection.get('counts', {})).get('archive_ids'))}")
+            self.ov_meta.config(text="\n".join(meta))
+            alerts_known = tel is not None or item["warn_count"]
+            for (label, _), n in zip(self.metrics, [item["new_count"], item["linked_count"], item["classified_count"],
+                                                    item["warn_count"] if alerts_known else None]):
+                label.configure(text=number(n), fg=AMBER if label is self.metrics[-1][0] and n else INK)
 
             warns = [a for a in item["anomalies"] if a.get("severity") == "warn"]
             if item["health"] == "failed":
@@ -777,12 +858,12 @@ if tk is not None:
 
             # Tab 1: By Ticker
             self.ticker_tree.delete(*self.ticker_tree.get_children())
-            if tel and tel.get("by_ticker"):
+            if (tel or collection).get("by_ticker"):
                 anom_by_ticker = {}
                 for a in item["anomalies"]:
                     if a.get("ticker"):
                         anom_by_ticker.setdefault(a["ticker"], []).append(a)
-                rows = list(tel["by_ticker"].items())
+                rows = list((tel or collection)["by_ticker"].items())
                 rows.sort(
                     key=lambda kv: (
                         0 if any(a.get("severity") == "warn" for a in anom_by_ticker.get(kv[0], ())) else 1,
@@ -799,7 +880,7 @@ if tk is not None:
                         tag = ("info",)
                     capped = ", ".join(info.get("capped_days") or []) or "—"
                     rec = f"+{info.get('recovered_new', 0)} / {info.get('recovered_linked', 0)} link"
-                    status_txt = "; ".join(a.get("detail", "") for a in anoms) or "OK"
+                    status_txt = "; ".join(a.get("detail", "") for a in anoms) or ("OK" if tel else "From run log")
                     self.ticker_tree.insert(
                         "",
                         "end",
@@ -822,7 +903,7 @@ if tk is not None:
                 sent = tel.get("sentiment_new", {})
                 pos, neu, neg = sent.get("Positive", 0), sent.get("Neutral", 0), sent.get("Negative", 0)
                 total_s = pos + neu + neg
-                width = max(self.sent_canvas.winfo_width(), 340)
+                width = max(self.sent_canvas.winfo_width(), 1)
                 if total_s > 0:
                     x0 = 0
                     for count, col in ((pos, GREEN), (neu, "#8aa098"), (neg, RED)):
@@ -880,38 +961,20 @@ if tk is not None:
                     ),
                 )
 
-            summary, scheduler, verified = summarize(self.data, self.source.get(), datetime.now(VN), self.request_failed)
-            lines = ["Current health · " + summary["state"].capitalize(), *summary["reasons"]]
-            if scheduler:
-                lines.append(f"Scheduler now · {scheduler['reason']} · Checked {stamp(scheduler['observed_at'])} ICT"
-                             f" · Reported next {stamp(scheduler['next_invocation_at'])} ICT")
-            lines.append(f"\nSelected execution · {run_id} · Attempt {r.get('attempt', 1)}")
-            if extra.get("inferred"):
-                lines.append("Inferred from a unique legacy collection interval")
-            if r.get("event") != "schedule":
-                lines.append("Scheduler · Skipped · Manual execution")
-            for name, stage in item.get("stages", {}).items():
-                reason = stage.get("reason", "").replace("_", " ")
-                line = f"{name.capitalize()} · {stage['state'].capitalize()} · {reason}"
-                if stage.get("finished_at"):
-                    line += f" · {stamp(stage['finished_at'])} ICT"
-                if stage.get("counts"):
-                    line += " · " + ", ".join(f"{k.replace('_', ' ')} {v}" for k,v in stage["counts"].items())
-                lines.append(line)
-            if tel and tel.get("classification"):
-                n = tel["totals"]["new_ids"]
-                coverage = f"{tel['classification']['new_scored']}/{n}" if n else "No new articles"
-                lines.append(f"New article coverage · {coverage} · Edited {tel['classification']['edited_scored']}")
-            if self.data.get("unmatched"):
-                lines.append("Unmatched legacy records · " + ", ".join(self.data["unmatched"]))
-            self.stage_text.configure(state="normal")
-            self.stage_text.delete("1.0", "end")
-            self.stage_text.insert("1.0", "\n".join(lines))
-            self.stage_text.configure(state="disabled")
+            self.show_pipeline(item)
 
             # Tab 4: Steps / Logs
-            lines = []
+            lines = [f"Run {run_id} · {trigger(r)} · {r.get('createdAt')} → {r.get('updatedAt')}"]
+            if not tel:
+                lines.extend(f"{name} · {json.dumps(stage.get('counts'))}" for name, stage in events.items()
+                             if stage.get("counts"))
+            for step in extra.get("steps", []):
+                lines.append(f"{step['name']} · {step.get('conclusion') or step.get('status')}")
             if tel:
+                if extra.get("log_tail"):
+                    lines.append(extra["log_tail"])
+                dur = tel.get("durations_s", {})
+                lines.append(f"Collection {format_duration(dur.get('collect'))} · FinBERT {format_duration(dur.get('inference'))} · Batch {format_duration(dur.get('total'))}")
                 if extra.get("detail"):
                     lines.append(extra["detail"])
                 lines.append(f"Run #{run_id} ({trigger(r)}) · {tel.get('started_at')} -> {tel.get('finished_at')}")
@@ -925,11 +988,6 @@ if tk is not None:
             else:
                 if extra.get("detail"):
                     lines.append(extra["detail"])
-                if extra.get("steps"):
-                    lines.append("\nSteps:")
-                    for st in extra["steps"]:
-                        st_label = st.get("conclusion") or st.get("status")
-                        lines.append(f"  - {st.get('name')}: {st_label}")
                 if extra.get("log_tail"):
                     lines.append("\nFailed log tail:\n" + extra["log_tail"])
                 if not lines:
@@ -939,6 +997,59 @@ if tk is not None:
             self.logs_text.delete("1.0", "end")
             self.logs_text.insert("1.0", "\n".join(lines))
             self.logs_text.configure(state="disabled")
+
+        def show_pipeline(self, item):
+            box = self.stage_text
+            box.configure(state="normal")
+            box.delete("1.0", "end")
+            preview = evidence.is_preview(item)
+            tel = item.get("telemetry") or {}
+            extra = item["extra"]
+            tags = {"passed": ("✓  Passed", GREEN), "failed": ("×  Failed", RED),
+                    "skipped": ("–  Skipped", DIM), "unknown": ("?  Unverified", AMBER),
+                    "pending": ("○  Pending", BLUE), "running": ("●  Running", BLUE)}
+            box.tag_configure("label", font=("Segoe UI", 10, "bold"))
+            box.tag_configure("note", foreground=DIM, spacing1=4)
+            if preview:
+                box.insert("end", "Preview only   ·   No changes to the published archive\n\n", "label")
+            elif extra.get("legacy") or tel.get("schema_version") == 1:
+                box.insert("end", "Historical run   ·   Only recorded checks are shown as passed.\n\n", "note")
+            if item["run"].get("event") != "schedule":
+                box.insert("end", "–  Skipped\t", "note")
+                box.insert("end", "Scheduler   ", "label")
+                box.insert("end", "Manual execution\n\n")
+            for name, stage in item.get("stages", {}).items():
+                state = stage["state"]
+                badge, color = tags.get(state, tags["unknown"])
+                box.tag_configure(state, foreground=color, font=("Segoe UI", 10, "bold"))
+                box.insert("end", badge + "\t", state)
+                box.insert("end", name.capitalize() + "   ", "label")
+                reason = stage.get("reason", "").replace("_", " ")
+                reason = reason[:1].upper() + reason[1:]
+                if stage.get("revision"):
+                    reason += " · " + stage["revision"][:9]
+                if stage.get("finished_at"):
+                    reason += " · " + stamp(stage["finished_at"]) + " ICT"
+                box.insert("end", reason + "\n")
+                counts = stage.get("counts", {})
+                if name == "collection" and "queried_tickers" in counts:
+                    box.insert("end", f"\t{counts['queried_tickers']} of {counts.get('configured_tickers', '—')} companies queried\n", "note")
+                elif name == "classification" and counts:
+                    box.insert("end", f"\t{counts.get('new_scored', '—')} new scored · {counts.get('edited_scored', '—')} edited"
+                               f" · {counts.get('invalid_predictions', '—')} invalid\n", "note")
+                elif name == "research" and counts and counts.get("expected_reports"):
+                    box.insert("end", f"\t{counts.get('valid_reports', '—')} valid · {counts.get('reused_reports', '—')} reused"
+                               f" · {counts.get('missing_reports', '—')} missing\n", "note")
+                box.insert("end", "\n")
+            if tel.get("classification"):
+                n = tel["totals"].get("new_ids")
+                coverage = f"{tel['classification']['new_scored']}/{n}" if n else "No new articles"
+                box.insert("end", f"New article coverage · {coverage} · Edited {tel['classification']['edited_scored']}\n", "note")
+            if extra.get("inferred"):
+                box.insert("end", "Matched by a unique historical collection interval.\n", "note")
+            if self.data.get("unmatched"):
+                box.insert("end", "Unmatched legacy records · " + ", ".join(self.data["unmatched"]), "note")
+            box.configure(state="disabled")
 
         def on_headline_open(self, _event=None):
             sel = self.head_tree.selection()
@@ -1002,6 +1113,13 @@ if tk is not None:
                         baseline = prior
                     baseline = evidence.last_verified(previous.get("merged", []), baseline)
                     data["last_verified"] = evidence.last_verified(data["merged"], baseline)
+                    if source == GITHUB:
+                        try:
+                            cloud = collect_cloud(self.cloud_data)
+                            cloud["last_verified"] = evidence.last_verified(cloud["merged"], data["last_verified"])
+                        except QUERY_ERRORS:
+                            cloud = None
+                        self.messages.put(("cloud", cloud))
                     self.messages.put(("data", (source, data)))
                 except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
                     self.messages.put(("error", (source, str(exc))))
@@ -1012,14 +1130,14 @@ if tk is not None:
             if not self.initial_refresh_done or not self.notify_var.get():
                 return
             prev_completed = {
-                str(r["databaseId"])
+                history_key(r["databaseId"], r.get("attempt"))
                 for r in (prev_data or {}).get("runs", [])
                 if r.get("status") == "completed"
             }
             for item in new_data.get("merged", []):
                 r = item["run"]
                 rid = item["run_id"]
-                if r.get("status") == "completed" and rid not in prev_completed:
+                if r.get("status") == "completed" and history_key(rid, r.get("attempt")) not in prev_completed:
                     if r.get("conclusion") == "success":
                         if item["telemetry"]:
                             t = item["telemetry"].get("totals", {})
@@ -1031,6 +1149,8 @@ if tk is not None:
                                 msg += f" ({item['warn_count']} alert)"
                         else:
                             msg = f"Completed · Deploy: {item['deploy_label']}"
+                            if evidence.is_preview(item):
+                                msg = f"Preview · {number(item['new_count'])} new · No publication"
                         send_windows_toast("Finnhub collection completed", msg)
                     else:
                         send_windows_toast("Finnhub collection failed", f"Run #{rid} ended with {status(r)}")
@@ -1046,7 +1166,11 @@ if tk is not None:
                             self.busy = False
                             self.refresh()
                             continue
-                    if kind == "dispatched":
+                    if kind == "cloud":
+                        self.cloud_failed = payload is None
+                        if payload is not None:
+                            self.cloud_data = payload
+                    elif kind == "dispatched":
                         self.run_btn.state(["!disabled"])
                         if payload:
                             messagebox.showerror(TITLE, f"Failed to trigger workflow:\n{payload}")
@@ -1059,6 +1183,9 @@ if tk is not None:
                         prev = self.data
                         self.data = payload
                         self.request_failed = False
+                        if source == CLOUD:
+                            self.cloud_data = payload
+                            self.cloud_failed = False
                         self._save_cache()
                         self._maybe_notify(prev, payload)
                         self.initial_refresh_done = True
@@ -1071,6 +1198,8 @@ if tk is not None:
                         self.initial_refresh_done = True
                         last = f"Last checked {stamp(self.data.get('checked'))}. " if self.data else ""
                         self.request_failed = True
+                        if source == CLOUD:
+                            self.cloud_failed = True
                         self.draw()
                         self.notice.config(text=f"{last}Refresh failed · {str(payload)[:160]}")
                         self.timer = self.window.after(60000, self.refresh)
