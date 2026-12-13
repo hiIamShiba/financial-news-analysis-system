@@ -93,6 +93,9 @@ class EvidenceTests(unittest.TestCase):
         log = "\n".join("job\tMONITOR_STAGE " + json.dumps(dict(row, stage="snapshot",
                          state="passed", reason="snapshot_pushed")) for row in rows)
         self.assertEqual(evidence.stage_events(log, "sample", 1)["snapshot"]["attempt"], 1)
+        self.assertEqual(evidence.stage_events(log, "sample", "1")["snapshot"]["attempt"], 1)
+        for bad_attempt in ("bad", True, 0, -1):
+            self.assertEqual(evidence.stage_events(log, "sample", bad_attempt), {})
         self.assertFalse(evidence.stage_events(log, "unrelated", 1))
 
     def test_v2_cloud_identity_does_not_depend_on_legacy_run_id(self):

@@ -216,6 +216,12 @@ def cloud_runs(executions, history, scheduler_email, cloud_url):
 STAGES = ("collection", "classification", "research", "snapshot", "checks", "publication")
 
 
+def _normalize_attempt(attempt):
+    if isinstance(attempt, str) and attempt.isdecimal() and len(attempt) < 10:
+        attempt = int(attempt)
+    return attempt if type(attempt) is int and attempt >= 1 else None
+
+
 def events_by_attempt(log, run_id):
     """Group valid stage events for one execution without mixing retries."""
     attempts = {}
@@ -232,10 +238,8 @@ def events_by_attempt(log, run_id):
             continue
         if str(event.get("execution_id")) != str(run_id):
             continue
-        attempt = event.get("attempt")
-        if isinstance(attempt, str) and attempt.isdecimal() and len(attempt) < 10:
-            attempt = int(attempt)
-        if type(attempt) is not int or attempt < 1:
+        attempt = _normalize_attempt(event.get("attempt"))
+        if attempt is None:
             continue
         if event.get("state") in ("passed", "skipped", "failed", "unknown", "running"):
             attempts.setdefault(attempt, {})[event["stage"]] = event
@@ -243,6 +247,10 @@ def events_by_attempt(log, run_id):
 
 
 def stage_events(log, run_id, attempt=1):
+    """Return stage events for a single valid execution attempt."""
+    attempt = _normalize_attempt(attempt)
+    if attempt is None:
+        return {}
     return events_by_attempt(log, run_id).get(attempt, {})
 
 
