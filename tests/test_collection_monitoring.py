@@ -347,13 +347,16 @@ class CollectionMonitoringTests(unittest.TestCase):
 
         self.assertEqual(by_id["103"]["health"], "running")
         self.assertEqual(by_id["102"]["health"], "failed")
-        self.assertEqual(by_id["101"]["deploy_label"], "Skipped")
-        self.assertEqual(by_id["101"]["health"], "ok")
-        self.assertEqual(by_id["100"]["deploy_label"], "Deployed")
-        self.assertEqual(by_id["100"]["health"], "warn")
+        # A zero count is not an explicit no-change decision. A nearby CI run
+        # does not establish that this revision passed production verification.
+        self.assertEqual(by_id["101"]["deploy_label"], "Unknown")
+        self.assertEqual(by_id["101"]["health"], "unknown")
+        self.assertEqual(by_id["100"]["deploy_label"], "Unknown")
+        self.assertEqual(by_id["100"]["health"], "unknown")
+        self.assertEqual(by_id["100"]["warn_count"], 1)
         self.assertEqual(by_id["100"]["new_count"], 12)
         self.assertEqual(by_id["99"]["classified_count"], 5)
-        self.assertEqual(by_id["99"]["deploy_label"], "—")
+        self.assertEqual(by_id["99"]["deploy_label"], "Unknown")
 
     def test_cloud_monitor_keeps_sources_separate_and_avoids_ambiguous_matches(self):
         monitor = _load_monitor_module()

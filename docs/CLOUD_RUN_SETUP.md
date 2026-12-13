@@ -18,6 +18,8 @@ docker image ls --tree finnhub-collector:preview
 
 The entry point checks out current main, collects news, updates sentiment, calls the research publisher, and prints publication telemetry and staged file changes. Preview mode performs real provider calls when credentials are supplied and discards the temporary checkout on exit. Use only free-plan provider credentials. The production mode, PUBLISH_MODE=push, adds a normal Git push to main, which triggers the repository's existing CI workflow. A racing push fails instead of overwriting newer data.
 
+The Cloud Run image contains the collector entry point. Rebuild the image and update the job after the repository changes land to capture stage outcomes and the full pushed revision in the execution log. The entry point uses the same publisher arguments when the checkout predates monitoring. Runs from an older image or checkout may have incomplete stage evidence.
+
 The local Linux amd64 build on December 10, 2026 had 376 MB of compressed content. The network-disabled import check passed with CPU PyTorch 2.5.1 and yfinance 1.8.0. One such image fits the 0.5 GB storage allowance if that allowance is available. The model downloads on demand during inference.
 
 ### Live rehearsal on December 10, 2026

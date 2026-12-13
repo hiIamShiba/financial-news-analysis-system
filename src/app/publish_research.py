@@ -346,7 +346,7 @@ def publish_ticker_session(
                     "llm_latency_ms": 0.0,
                     "token_usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
                     "estimated_cost_usd": 0.0,
-                    "valid_report": True,
+                    "valid_report": existing_status != "unavailable",
                     "abstention_reasons": [g["code"] for g in existing_public.get("gaps", [])],
                 }
 
@@ -724,6 +724,8 @@ def publish_batch(
         "started_at": started_dt.isoformat(),
         "finished_at": finished_dt.isoformat(),
         "session_dates": target_dates,
+        "expected_tickers": len(target_tickers),
+        "expected_reports": len(target_dates) * len(target_tickers),
         "covered_tickers": sorted(covered_tickers),
         "missing_sessions": missing_sessions,
         "provider_latency_ms": {
@@ -784,6 +786,16 @@ def needs_post_close_report(directory: Path, day: date) -> bool:
     return True
 
 
+def _write_monitor_summary(reason: str, counts: dict) -> None:
+    """Share aggregate evidence with the pipeline wrapper through its checkout."""
+    if not (path := os.environ.get("MONITOR_RESEARCH_SUMMARY")):
+        return
+    try:
+        _atomic_write_json(Path(path), {"reason": reason, "counts": counts})
+    except OSError:
+        print("Could not write the research monitoring summary.", file=sys.stderr)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Publish ticker research bundles atomically.")
     target = parser.add_mutually_exclusive_group(required=True)
@@ -809,20 +821,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--llm-delay-seconds", type=float, default=2.5, help="Delay between live Groq calls.")
     args = parser.parse_args(argv)
 
+    reused_reports = 0
     if args.collection_report:
         if args.cutoff:
             parser.error("--collection-report uses the actual collection completion as its cutoff")
         report = json.loads(args.collection_report.read_text(encoding="utf-8"))
         day = session_for_collection(report)
         if day is None:
+            _write_monitor_summary("no_session_due", {
+                "expected_sessions": 0, "expected_tickers": 0, "expected_reports": 0,
+                "valid_reports": 0, "reused_reports": 0, "missing_reports": 0,
+                "invalid_reports": 0, "provider_failures": 0,
+            })
             print("Skipping research: this collection did not cover the latest session after its close.")
             return 0
         args.dates = [day.isoformat()]
         args.cutoff = report["finished_at"]
         root = Path(args.publish_dir) / "research" / "v1"
-        args.tickers = [t for t in (args.tickers or _load_tracked_tickers())
+        requested_tickers = args.tickers or _load_tracked_tickers()
+        args.tickers = [t for t in requested_tickers
                         if args.refresh_session or needs_post_close_report(root / t, day)]
+        reused_reports = len(requested_tickers) - len(args.tickers)
         if not args.tickers:
+            _write_monitor_summary("research_current", {
+                "expected_sessions": 1, "expected_tickers": reused_reports,
+                "expected_reports": reused_reports, "valid_reports": reused_reports,
+                "reused_reports": reused_reports, "missing_reports": 0,
+                "invalid_reports": 0, "provider_failures": 0,
+            })
             print(f"Skipping research: {day} already has published post-close assessments.")
             return 0
         print(f"Publishing {day} using news collected through {args.cutoff}.", flush=True)
@@ -843,7 +869,37 @@ def main(argv: list[str] | None = None) -> int:
         daily_budget_usd=args.daily_budget_usd,
         llm_delay_seconds=args.llm_delay_seconds,
     )
-    print(json.dumps(summary["telemetry"], indent=2))
+    telemetry = summary["telemetry"]
+    if os.environ.get("MONITOR_RESEARCH_SUMMARY") and "expected_reports" in telemetry:
+        missing = len(telemetry["missing_sessions"])
+        invalid = telemetry["invalid_reports"]
+        providers = len(telemetry["provider_failures"])
+        expected = telemetry["expected_reports"] + reused_reports
+        cached = telemetry["cache_hits"] + reused_reports
+        counts = {
+            "expected_sessions": len(telemetry["session_dates"]),
+            "expected_tickers": telemetry["expected_tickers"] + reused_reports,
+            "expected_reports": expected,
+            "valid_reports": expected - missing - invalid,
+            "reused_reports": cached,
+            "missing_reports": missing,
+            "invalid_reports": invalid,
+            "provider_failures": providers,
+        }
+        if missing:
+            reason = "missing_research_coverage"
+        elif providers:
+            reason = "research_provider_warning"
+        elif invalid:
+            reason = "research_invalid_reports"
+        elif cached == expected:
+            reason = "research_current"
+        else:
+            reason = "research_complete"
+        _write_monitor_summary(reason, counts)
+        print(json.dumps(counts, indent=2))
+    else:
+        print(json.dumps(telemetry, indent=2))
     return 0
 
 

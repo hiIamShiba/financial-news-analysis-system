@@ -1,0 +1,88 @@
+# How to deliver production monitoring
+
+**December 2026.** Phase 1 is implemented locally and awaits rollout. Phases 2–4 remain proposed. Give operators a reliable answer to “Did the scheduled refresh reach readers?” Give visitors a read-only view of the same evidence. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
+
+## Scope and delivery order
+
+Keep the Windows monitor for diagnosis and manual recovery. Add System Status to the existing Svelte site. Use one set of Python calculations for both. Keep collection, research and publication independent of monitoring availability.
+
+| Phase | Deliverable | Dependency | Initial estimate |
+| --- | --- | --- | --- |
+| 1 | Verified run details in the desktop monitor | Existing collector and CI | 1–2 days |
+| 2 | Independent checks, durable history and shared metrics | Phase 1 evidence | 1–2 days |
+| 3 | Public System Status page | Phase 2 public data | 2–3 days |
+| 4 | Model monitoring, incidents and resource reporting | Stable history from phase 2 | 2–3 days |
+
+Phases 1–3 form the first release. Estimates cover engineering work. Access setup, observation periods and filling a 90-day history can take longer. Revisit estimates after the independent check runs in a test environment.
+
+## Phase 1 — Verify each stage
+
+**Goal.** An operator can identify the last successful publication and the first stage that needs attention, even after a failed run. Implement M1–M4.
+
+1. Capture fixtures for a scheduled run, a manual recovery, a failed execution and a weekend with no research due. Remove credentials and private identifiers. Extend [monitoring tests](../tests/test_collection_monitoring.py) before changing the desktop display.
+2. Update [collection](../src/ingestion/collect_news.py) and [reports](../src/ingestion/run_report.py) to preserve execution identity, attempts and source. Count newly labeled IDs separately from edited articles. Keep old JSONL records readable.
+3. Have the [Cloud Run wrapper](../deploy/cloud-run/collect.py) and [manual workflow](../.github/workflows/collect-news.yml) emit stage outcomes, including failures before the history file reaches Git. Read the [research publisher](../src/app/publish_research.py) summary before temporary files disappear. Keep raw research traces private.
+4. Associate the pushed revision with the execution after commit creation. Match the exact revision to [Test and publish](../.github/workflows/ci.yml) and its production file check. Record an explicit no-change decision for manual runs that skip publication.
+5. Read scheduler state and invocation history. Separate expected schedule, actual execution and latest verified data. Move matching and state rules out of the [desktop UI](../tools/finnhub_monitor.pyw) into testable Python functions.
+6. Show stage states, reasons, source age and next run in the desktop view. Preserve source switching, existing drill-down tabs, private links, cache and manual recovery.
+
+**Exit check.** Replay cases A–H in the [acceptance matrix](MONITORING_SPEC.md#acceptance-matrix). Compare one scheduled run against the scheduler, execution, commit and production verification timestamps. Document any missing evidence. A missing source must never produce a green result.
+
+### Phase 1 verification on December 14, 2026
+
+The offline suite passed all 126 tests, including cases A–H. The desktop smoke test exercised both source views with workflow dispatch disabled.
+
+| Cases | Test evidence |
+| --- | --- |
+| A, B | [Scheduler and health fixtures](../tests/test_monitor_health.py) cover both clock changes, a paused scheduler, overdue runs and stale evidence. |
+| C | [Legacy matching fixtures](../tests/test_collection_monitoring.py) reject overlapping executions. |
+| D | [Telemetry fixtures](../tests/test_monitor_telemetry.py) separate new IDs from edits and reject invalid predictions. |
+| E, F, G | [Desktop integration fixtures](../tests/test_monitor_evidence.py) cover queued and failed verification, weekend skips and unrelated revisions. |
+| H | [Pipeline fixtures](../tests/test_monitor_pipeline.py) simulate missing research and a rejected push using temporary local Git repositories. |
+
+The read-only comparison used Vietnam time on December 13. Scheduler attempted the refresh at 06:30:24. Execution `news-collector-5hwnx` started at 06:30:39. The uniquely matched legacy report recorded 297 new articles and finished at 06:36:27. The Git push resolved to [804b0c6](https://github.com/hiIamShiba/financial-news-analysis-system/commit/804b0c68953ed7757d12c313cd4f65aeb9382a5c). The [production file check](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/49041077798) passed at 06:40:01.
+
+The Pipeline tab shows **Verified** publication and **Unknown** overall health for this run. Its legacy report lacks persisted ID validation and research stage evidence. After merging, [rebuild the collector image](CLOUD_RUN_SETUP.md) and check the next scheduled execution for both fields. Keep the manual workflow available. A manual run with missing required research now stops before pushing.
+
+## Phase 2 — Keep history when collection stops
+
+**Goal.** A reader can distinguish a missed refresh from an unavailable monitor. Implement M5–M6 and the public data contract.
+
+1. Run a read-only observer independently of the collector and desktop. Start with a scheduled GitHub workflow and a separate manual refresh for testing. Check every 15 minutes during the daily run window and hourly otherwise. Confirm access, cost and actual check delays before enabling it.
+2. Reconcile expected slots against scheduler attempts, executions, stage summaries and CI results. Revisit incomplete entries on each check. Track unsuccessful attempts even when no data commit exists.
+3. Keep a durable, versioned history outside the collector checkout. Retain at least 90 days plus the preceding successful publication. Rebuild known history from existing evidence. Mark remaining gaps unknown. Never infer continuous uptime from successful JSONL rows.
+4. Generate the same metrics for both interfaces. Export only approved public fields. Validate the schema and scan the serialized output for sensitive data. Publish atomically to a status location independent of the main site deployment.
+5. Test loss of each source, retrying the observer, concurrent updates, delayed CI, invalid data and a stopped observer. Compare desktop and public summaries at the same observation time.
+
+**Design decision before rollout.** Prefer a dedicated public status object with a separate write identity. Verify that storage, independent scheduling and read access fit the project's [cost constraints](CLOUD_RUN_SETUP.md). Keep operational records in restricted storage. If the independent writer is unavailable, show a dated snapshot with expiry. Defer live monitoring claims until independent checks work.
+
+**Exit check.** With collection disabled in a fixture, the observer records a missed slot. With the observer also stopped, the public snapshot expires locally. Two identical checks yield one history entry per attempt and identical metrics. Pass cases I–K.
+
+## Phase 3 — Publish System Status
+
+**Goal.** A visitor can identify the latest verified refresh, any problem and the relevant history without signing in. Implement M7.
+
+1. Add a shareable status view and navigation entry in the [Svelte application](../frontend/src/App.svelte). Follow existing site typography, responsive layout and time conventions. Keep company research accessible if status data fails.
+2. Build the summary and stage list first. Show the last verified data separately from the latest attempt. Explain missing, stale and skipped states in plain language.
+3. Add time-range controls, volume and duration charts, ticker coverage and execution history. Provide table equivalents, keyboard navigation and persistent text labels for every state.
+4. Test narrow and wide screens with healthy, failed, loading, empty, expired and malformed fixtures. Verify links, focus order, labels and the absence of operator controls or private details.
+5. Preview against sanitized production evidence. Check one normal run and a simulated incident against the desktop view. Release the navigation entry after the checks pass.
+
+**Exit check.** Pass cases L–M. Ask a reviewer to identify the last verified publication, current issue and next scheduled run within 30 seconds. Record any incorrect answers and revise the labels.
+
+## Phase 4 — Investigate changes and incidents
+
+**Goal.** Explain a change in model output, pipeline performance or reliability. Implement M8–M10.
+
+1. Record checkpoint revisions, score buckets and inference counts. Establish a comparable baseline before displaying drift. Review flagged days against ticker mix, news volume and model changes.
+2. Persist incident transitions. Update Windows notifications to cover downstream failures and verified recovery. Test deduplication across app restarts and repeated checks.
+3. Measure stage runtimes, requests, cache usage and available resource counters. Validate cost assumptions against a dated usage sample before displaying estimates. Keep billing details private.
+4. Run alerts in observation mode first. Review false alarms over at least 14 daily slots. Document thresholds, missing data and any changes before enabling notifications.
+
+**Exit check.** Pass cases N–P. Reproduce one distribution change, one deployment failure followed by recovery, and one incomplete cost estimate from fixtures. Publish the metric definitions with the dashboard.
+
+## Release and rollback
+
+For each phase, run the repository offline suite and the affected fixture checks. For public changes, run the existing frontend build and production verification. Record the revision, test results and unresolved gaps. Use simulated failures for destructive scenarios.
+
+If monitoring breaks, stop its writer, retain the last valid snapshot with its original expiry, and hide the public entry if needed. Restore the previous reader while preserving historical records. A monitoring rollback must leave scheduled collection and manual recovery available.

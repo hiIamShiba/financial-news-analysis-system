@@ -6,9 +6,10 @@ from pathlib import Path
 from statistics import median
 from tempfile import NamedTemporaryFile
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 VN = timezone(timedelta(hours=7))
 DEFAULT_HISTORY = Path(__file__).resolve().parents[2] / "data/raw/collection_runs.jsonl"
+SENTIMENT_LABELS = ("Positive", "Neutral", "Negative")
 
 
 def _parse_run_id(value):
@@ -21,6 +22,80 @@ def _parse_run_id(value):
         return int(text)
     except ValueError:
         return text
+
+
+def execution_identity(env):
+    """Read the provider identity and normalize attempt numbers to start at one."""
+    source = env.get("MONITOR_SOURCE")
+    if not source:
+        if env.get("CLOUD_RUN_EXECUTION"):
+            source = "cloud_run"
+        elif env.get("GITHUB_RUN_ID"):
+            source = "github"
+        else:
+            source = "local"
+    execution_id = env.get("MONITOR_EXECUTION_ID")
+    attempt = env.get("MONITOR_ATTEMPT")
+    first_attempt = 1
+    trigger = env.get("MONITOR_TRIGGER")
+    if source == "cloud_run":
+        execution_id = execution_id or env.get("CLOUD_RUN_EXECUTION")
+        if attempt is None:
+            attempt = env.get("CLOUD_RUN_TASK_ATTEMPT")
+            first_attempt = 0
+    elif source == "github":
+        execution_id = execution_id or env.get("GITHUB_RUN_ID")
+        if attempt is None:
+            attempt = env.get("GITHUB_RUN_ATTEMPT")
+        if not trigger:
+            trigger = {"schedule": "scheduled", "workflow_dispatch": "manual"}.get(
+                env.get("GITHUB_EVENT_NAME")
+            )
+    elif source == "local":
+        trigger = trigger or "local"
+
+    try:
+        number = int(attempt)
+        attempt = number - first_attempt + 1 if number >= first_attempt else None
+    except (TypeError, ValueError):
+        attempt = None
+    scheduled_at = env.get("MONITOR_SCHEDULED_AT")
+    if scheduled_at:
+        try:
+            if scheduled_at.endswith("Z"):
+                scheduled_at = scheduled_at[:-1] + "+00:00"
+            instant = datetime.fromisoformat(scheduled_at)
+            scheduled_at = instant.isoformat() if instant.utcoffset() is not None else None
+        except ValueError:
+            scheduled_at = None
+    return {
+        "source": source,
+        "execution_id": execution_id or None,
+        "attempt": attempt,
+        "trigger": trigger if trigger in {"scheduled", "manual", "local"} else None,
+        "scheduled_at": scheduled_at or None,
+    }
+
+
+def _history_key(report):
+    if report.get("schema_version") == SCHEMA_VERSION:
+        source, execution_id, attempt = (
+            report.get(field) for field in ("source", "execution_id", "attempt")
+        )
+        if source and execution_id and type(attempt) is int and attempt > 0:
+            return source, str(execution_id), attempt
+    elif report.get("schema_version") in (None, 1) and report.get("run_id") is not None:
+        return "legacy", str(report["run_id"])
+    return None
+
+
+def valid_prediction(row):
+    score = row.get("sentiment_score")
+    return (
+        row.get("sentiment") in SENTIMENT_LABELS
+        and type(score) in (int, float)
+        and 0 <= score <= 1
+    )
 
 
 def _is_weekend(day_str):
@@ -51,6 +126,8 @@ def build_collection_report(
     duration_s,
     run_id=None,
     event=None,
+    identity=None,
+    collection_finished_at=None,
 ):
     """Build a structured collection report from pre/post archive state and day stats."""
     new_ids = sorted(set(articles.keys()) - before_ids)
@@ -87,6 +164,7 @@ def build_collection_report(
         recovered_new = sum(day.get("recovered", {}).get(sym, {}).get("new", 0) for day in day_stats)
         recovered_linked = sum(day.get("recovered", {}).get(sym, {}).get("linked", 0) for day in day_stats)
         by_ticker[sym] = {
+            "queried": any(sym in day.get("fetched", {}) for day in day_stats),
             "fetched_rows": fetched_rows,
             "new_articles": new_by_ticker[sym],
             "linked_existing": existing_links_by_ticker[sym],
@@ -100,6 +178,8 @@ def build_collection_report(
         "new_ids": len(new_ids),
         "linked_existing": existing_added_links,
         "classified": 0,
+        "classified_new": 0,
+        "edited_ids": 0,
         "reclassified_edited": 0,
         "capped_ticker_days": sum(len(info["capped_days"]) for info in by_ticker.values()),
         "recovered_new": sum(info["recovered_new"] for info in by_ticker.values()),
@@ -107,11 +187,18 @@ def build_collection_report(
     }
 
     collect_s = round(float(duration_s), 2)
+    if identity is None:
+        env = {"GITHUB_EVENT_NAME": event}
+        if run_id is not None:
+            env["GITHUB_RUN_ID"] = str(run_id)
+        identity = execution_identity(env)
     return {
         "schema_version": SCHEMA_VERSION,
+        **identity,
         "run_id": _parse_run_id(run_id),
         "event": event or None,
         "started_at": started_at,
+        "collection_finished_at": collection_finished_at,
         "finished_at": None,
         "durations_s": {"collect": collect_s, "inference": 0.0, "total": collect_s},
         "window": {"from": str(window_from), "to": str(window_to)},
@@ -197,10 +284,10 @@ def detect_anomalies(report, history=()):
     is_weekend = _is_weekend(window_to)
     by_ticker = report.get("by_ticker", {})
 
-    current_run_id = report.get("run_id")
+    current_key = _history_key(report)
     matching_history = []
     for prior in history:
-        if current_run_id is not None and prior.get("run_id") == current_run_id:
+        if current_key is not None and _history_key(prior) == current_key:
             continue
         prior_to = prior.get("window", {}).get("to", "")
         if prior_to and _is_weekend(prior_to) == is_weekend:
@@ -264,27 +351,62 @@ def detect_anomalies(report, history=()):
     return anomalies
 
 
-def finalize_report(report, articles, pending_ids, *, inference_duration_s, finished_at=None, history=()):
+def finalize_report(
+    report, articles, pending_ids, *, inference_duration_s, finished_at=None, history=(),
+    raw_ids=None, processed_ids=None, edited_ids=None, inference_started_at=None, failure_reason=None,
+):
     """Finalize a collection report after sentiment inference and run anomaly checks."""
     finalized = json.loads(json.dumps(report))
     raw_new_ids = finalized.pop("_new_ids", None)
 
-    pending_list = list(pending_ids)
-    pending_set = set(pending_list)
-    new_ids = list(raw_new_ids) if raw_new_ids is not None else pending_list
-    new_ids_set = set(new_ids)
-
-    reclassified_edited = len(pending_set - new_ids_set)
+    current_schema = finalized.get("schema_version") == SCHEMA_VERSION
+    pending_set = set(pending_ids)
+    if raw_new_ids is not None:
+        new_ids = set(raw_new_ids)
+    else:
+        new_ids = set() if current_schema else pending_set
+    edits = pending_set - new_ids if edited_ids is None else set(edited_ids) - new_ids
+    expected_ids = new_ids | edits | pending_set
+    valid_ids = {key for key in expected_ids if key in articles and valid_prediction(articles[key])}
 
     totals = dict(finalized.get("totals", {}))
-    totals["archive_ids"] = len(articles)
-    totals["classified"] = len(pending_set)
-    totals["reclassified_edited"] = reclassified_edited
+    totals.setdefault("archive_ids", len(articles))
+    totals["classified"] = len(pending_set & valid_ids)
+    totals["reclassified_edited"] = len(edits & valid_ids)
+    if current_schema:
+        totals["classified_new"] = len(new_ids & valid_ids)
+        totals["edited_ids"] = len(edits)
     finalized["totals"] = totals
 
     if finished_at is None:
         finished_at = datetime.now(VN).isoformat()
     finalized["finished_at"] = finished_at
+    if current_schema:
+        ids_match = raw_ids == processed_ids if raw_ids is not None and processed_ids is not None else None
+        invalid = len(expected_ids - valid_ids)
+        if failure_reason:
+            state, reason = "failed", failure_reason
+        elif ids_match is False:
+            state, reason = "failed", "snapshot_id_mismatch"
+        elif invalid:
+            state, reason = "failed", "invalid_predictions"
+        elif ids_match is None or (raw_new_ids is None and totals.get("new_ids", 0)):
+            state, reason = "unknown", "missing_snapshot_evidence"
+        elif not expected_ids:
+            state, reason = "skipped", "no_text_to_score"
+        else:
+            state, reason = "passed", "classification_complete"
+        finalized["classification"] = {
+            "state": state,
+            "reason": reason,
+            "observed_at": finished_at,
+            "started_at": inference_started_at,
+            "finished_at": finished_at,
+            "new_scored": len(new_ids & valid_ids),
+            "edited_scored": len(edits & valid_ids),
+            "invalid_predictions": invalid,
+            "ids_match": ids_match,
+        }
 
     durations = dict(finalized.get("durations_s", {}))
     collect_s = float(durations.get("collect", 0.0))
@@ -297,14 +419,12 @@ def finalize_report(report, articles, pending_ids, *, inference_duration_s, fini
             wall = (datetime.fromisoformat(finished_at) - datetime.fromisoformat(started_str)).total_seconds()
             if wall >= 0:
                 total_s = round(wall, 2)
-        except ValueError:
+        except (TypeError, ValueError):
             pass
     durations["total"] = total_s
     finalized["durations_s"] = durations
 
-    batch_ids = [key for key in new_ids if key in articles]
-    if raw_new_ids is None:
-        batch_ids = [key for key in pending_list if key in articles]
+    batch_ids = sorted(new_ids & articles.keys())
 
     sent_counts = Counter()
     scores = []
@@ -312,11 +432,9 @@ def finalize_report(report, articles, pending_ids, *, inference_duration_s, fini
     for key in batch_ids:
         row = articles[key]
         label = row.get("sentiment")
-        if label in {"Positive", "Neutral", "Negative"}:
+        if key in valid_ids:
             sent_counts[label] += 1
-        score = row.get("sentiment_score")
-        if isinstance(score, (int, float)):
-            scores.append(float(score))
+            scores.append(float(row["sentiment_score"]))
         pub = str(row.get("publisher") or "").strip()
         if pub:
             publishers[pub] += 1
@@ -330,7 +448,9 @@ def finalize_report(report, articles, pending_ids, *, inference_duration_s, fini
     finalized["top_publishers"] = [
         [pub, count] for pub, count in sorted(publishers.items(), key=lambda item: (-item[1], item[0]))[:6]
     ]
-    finalized["notable_headlines"] = _select_notable_headlines(articles, batch_ids)
+    finalized["notable_headlines"] = _select_notable_headlines(
+        articles, [key for key in batch_ids if key in valid_ids]
+    )
     finalized["anomalies"] = detect_anomalies(finalized, history)
     return finalized
 
@@ -355,14 +475,14 @@ def read_history(path):
 
 
 def append_history(path, report):
-    """Atomically append a finalized report to path, replacing any prior entry with the same run_id."""
+    """Atomically append a report, replacing a prior record for the exact same attempt."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     clean = {k: v for k, v in report.items() if k != "_new_ids"}
     records = read_history(path)
-    run_id = clean.get("run_id")
-    if run_id is not None:
-        records = [r for r in records if r.get("run_id") != run_id]
+    key = _history_key(clean)
+    if key is not None:
+        records = [record for record in records if _history_key(record) != key]
     records.append(clean)
     payload = "\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in records) + "\n"
     with NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8", newline="\n") as handle:
@@ -390,6 +510,11 @@ def format_markdown_summary(report):
         f"(edited: {totals.get('reclassified_edited', 0):,}), "
         f"**{totals.get('archive_ids', 0):,}** total in archive"
     )
+    classification = report.get("classification")
+    if classification:
+        added = totals.get("new_ids", 0)
+        coverage = f"{classification['new_scored']:,}/{added:,}" if added else "No new articles"
+        lines.append(f"- **New articles with valid predictions:** {coverage}")
     lines.append(
         f"- **Cap recovery:** {totals.get('capped_ticker_days', 0)} capped ticker-days "
         f"(+{totals.get('recovered_new', 0):,} new, +{totals.get('recovered_linked', 0):,} linked)"

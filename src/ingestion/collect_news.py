@@ -12,11 +12,11 @@ from urllib.request import Request, urlopen
 
 if __package__:
     from .capped_news import PROFILES, StoryIndex, recover
-    from .run_report import build_collection_report, snapshot_baseline
+    from .run_report import build_collection_report, execution_identity, snapshot_baseline
     from .snapshot import read_snapshot, write_snapshot, write_json
 else:
     from capped_news import PROFILES, StoryIndex, recover
-    from run_report import build_collection_report, snapshot_baseline
+    from run_report import build_collection_report, execution_identity, snapshot_baseline
     from snapshot import read_snapshot, write_snapshot, write_json
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -193,6 +193,8 @@ def main():
             duration_s=time.monotonic() - t0,
             run_id=os.environ.get("GITHUB_RUN_ID"),
             event=os.environ.get("GITHUB_EVENT_NAME"),
+            identity=execution_identity(os.environ),
+            collection_finished_at=datetime.now(LOCAL_TIME).isoformat(),
         )
         write_json(args.report, report)
 

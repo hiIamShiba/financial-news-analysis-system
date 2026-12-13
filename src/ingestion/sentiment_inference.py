@@ -3,15 +3,20 @@ import argparse
 import json
 import os
 import time
+from datetime import datetime
 from pathlib import Path
 
 if __package__:
     from .collect_news import ROOT, RAW, read_snapshot, write_snapshot
-    from .run_report import append_history, finalize_report, format_markdown_summary, read_history
+    from .run_report import (
+        VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
+    )
     from .snapshot import write_json
 else:
     from collect_news import ROOT, RAW, read_snapshot, write_snapshot
-    from run_report import append_history, finalize_report, format_markdown_summary, read_history
+    from run_report import (
+        VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
+    )
     from snapshot import write_json
 
 OUTPUT = ROOT / "data/processed/news_with_sentiment.json"
@@ -20,29 +25,43 @@ PUBLISHED_MODEL = "PhongTuThe/finbert-financial-sentiment"
 REVISION = "5d87bdaec1c997dd8d8feb0750343191b06131af"
 
 
-def update(articles, previous, classify, model_id, *, pending_out=None):
+class InvalidPredictions(ValueError):
+    pass
+
+
+def update(articles, previous, classify, model_id, *, pending_out=None, edited_out=None):
     pending = []
     for key, row in articles.items():
         old = previous.get(key, {})
-        if (old.get("title") == row["title"] and old.get("summary") == row["summary"]
-                and old.get("sentiment") in {"Positive", "Negative", "Neutral"}
-                and isinstance(old.get("sentiment_score"), (int, float))):
+        same_text = old.get("title") == row["title"] and old.get("summary") == row["summary"]
+        if same_text and valid_prediction(old):
             for field in ("sentiment", "sentiment_score", "sentiment_model"):
                 if field in old:
                     row[field] = old[field]
         else:
             pending.append(key)
-    if pending:
-        texts = [f"{articles[key]['title']}. {articles[key]['summary']}" for key in pending]
-        predictions = classify(texts)
-        for key, prediction in zip(pending, predictions, strict=True):
-            label = prediction["label"].capitalize()
-            if label not in {"Positive", "Negative", "Neutral"}:
-                raise ValueError(f"Unknown sentiment label {label!r}")
-            articles[key].update(sentiment=label, sentiment_score=prediction["score"],
-                                 sentiment_model=model_id)
+            if edited_out is not None and key in previous and not same_text:
+                edited_out.append(key)
     if pending_out is not None:
         pending_out.extend(pending)
+    if pending:
+        texts = [f"{articles[key]['title']}. {articles[key]['summary']}" for key in pending]
+        predictions = list(classify(texts))
+        if len(predictions) != len(pending):
+            raise InvalidPredictions("Classifier returned the wrong number of predictions")
+        normalized = []
+        for prediction in predictions:
+            label = prediction.get("label") if isinstance(prediction, dict) else None
+            fields = {
+                "sentiment": label.capitalize() if isinstance(label, str) else None,
+                "sentiment_score": prediction.get("score") if isinstance(prediction, dict) else None,
+                "sentiment_model": model_id,
+            }
+            if not valid_prediction(fields):
+                raise InvalidPredictions("Classifier returned an invalid sentiment label or score")
+            normalized.append(fields)
+        for key, fields in zip(pending, normalized, strict=True):
+            articles[key].update(fields)
     return len(pending)
 
 
@@ -53,8 +72,7 @@ def main():
     parser.add_argument("--history", type=Path, default=None, help="JSONL history file to append report to")
     parser.add_argument("--github-summary", action="store_true", help="Append Markdown report to $GITHUB_STEP_SUMMARY")
     args = parser.parse_args()
-    articles = read_snapshot(RAW)
-    previous = read_snapshot(OUTPUT) if OUTPUT.exists() else {}
+    report = json.loads(args.report.read_text(encoding="utf-8")) if args.report and args.report.exists() else None
     model = PUBLISHED_MODEL if args.published else str(LOCAL_MODEL)
     model_id = f"{PUBLISHED_MODEL}@{REVISION}" if args.published else LOCAL_MODEL.name
 
@@ -74,30 +92,59 @@ def main():
                 results[index] = score
         return results
 
-    t0 = time.monotonic()
+    inference_started_at = datetime.now(VN).isoformat()
+    articles = {}
+    raw_ids = processed_ids = None
     pending_ids = []
-    count = update(articles, previous, classify, model_id, pending_out=pending_ids)
-    elapsed = time.monotonic() - t0
-    write_snapshot(OUTPUT, articles)
-    print(f"Classified {count} articles; {len(articles)} IDs in the processed snapshot")
-
-    if args.report and args.report.exists():
-        report = json.loads(args.report.read_text(encoding="utf-8"))
-        prior_history = read_history(args.history) if args.history else []
-        finalized = finalize_report(
-            report,
-            articles,
-            pending_ids,
-            inference_duration_s=elapsed,
-            history=prior_history,
-        )
-        write_json(args.report, finalized)
-        if args.history:
-            append_history(args.history, finalized)
-        summary_path = os.environ.get("GITHUB_STEP_SUMMARY") if args.github_summary else None
-        if summary_path:
-            with open(summary_path, "a", encoding="utf-8", newline="\n") as handle:
-                handle.write(format_markdown_summary(finalized) + "\n")
+    edited_ids = []
+    elapsed = 0.0
+    failure_reason = None
+    try:
+        articles = read_snapshot(RAW)
+        raw_ids = set(articles)
+        previous = read_snapshot(OUTPUT) if OUTPUT.exists() else {}
+        t0 = time.monotonic()
+        try:
+            count = update(articles, previous, classify, model_id, pending_out=pending_ids,
+                           edited_out=edited_ids)
+        finally:
+            elapsed = time.monotonic() - t0
+        del previous
+        write_snapshot(OUTPUT, articles)
+        try:
+            processed_ids = set(read_snapshot(OUTPUT))
+        except ValueError:
+            failure_reason = "snapshot_id_mismatch"
+            raise
+        if raw_ids != processed_ids:
+            failure_reason = "snapshot_id_mismatch"
+            raise ValueError("Raw and processed article IDs differ")
+        print(f"Classified {count} articles; {len(articles)} IDs in the processed snapshot")
+    except InvalidPredictions:
+        failure_reason = "invalid_predictions"
+        raise
+    except Exception:
+        failure_reason = failure_reason or "inference_failed"
+        raise
+    finally:
+        if report is not None:
+            prior_history = read_history(args.history) if args.history else []
+            finalized = finalize_report(
+                report, articles, pending_ids, inference_duration_s=elapsed, history=prior_history,
+                raw_ids=raw_ids, processed_ids=processed_ids, edited_ids=edited_ids,
+                inference_started_at=inference_started_at, failure_reason=failure_reason,
+            )
+            write_json(args.report, finalized)
+            classification = finalized.get("classification", {})
+            validation_failed = classification.get("state") == "failed"
+            if args.history and failure_reason is None and not validation_failed:
+                append_history(args.history, finalized)
+            summary_path = os.environ.get("GITHUB_STEP_SUMMARY") if args.github_summary else None
+            if summary_path:
+                with open(summary_path, "a", encoding="utf-8", newline="\n") as handle:
+                    handle.write(format_markdown_summary(finalized) + "\n")
+            if validation_failed and failure_reason is None:
+                raise ValueError(f"Classification validation failed: {classification['reason']}")
 
 
 if __name__ == "__main__":

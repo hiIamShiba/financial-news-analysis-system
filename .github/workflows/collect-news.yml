@@ -18,50 +18,60 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        id: checkout
         with:
           ref: main
       - uses: actions/setup-python@v5
+        id: setup
         with:
           python-version: '3.10'
-      - name: Collect company news and recover capped ticker days
-        env:
-          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-        run: python src/ingestion/collect_news.py --report .finnhub-cache/run-report.json
       - name: Install CPU inference and market history dependencies
+        id: dependencies
         run: |
           python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install transformers==4.46.3 yfinance
-      - name: Update sentiment snapshot
-        run: python src/ingestion/sentiment_inference.py --published --report .finnhub-cache/run-report.json --history data/raw/collection_runs.jsonl --github-summary
-      - name: Publish idempotent research bundles (Gate A/B pending preview)
-        continue-on-error: true
+      - name: Record setup failure
+        if: ${{ failure() && (steps.checkout.outcome == 'failure' || steps.setup.outcome == 'failure' || steps.dependencies.outcome == 'failure') }}
         env:
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json
+          import os
+
+          event = dict(source="github", execution_id=os.environ["GITHUB_RUN_ID"],
+                       attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                       observed_at=datetime.now(timezone.utc).isoformat())
+          reason = "checkout_failed" if os.environ["CHECKOUT_OUTCOME"] == "failure" else "setup_failed"
+          print("MONITOR_STAGE " + json.dumps(dict(event, stage="collection", state="failed", reason=reason)))
+          for stage in ("classification", "research", "snapshot"):
+              print("MONITOR_STAGE " + json.dumps(dict(event, stage=stage, state="skipped",
+                                                        reason="blocked_by_collection")))
+          PY
+      - name: Collect, classify, and publish research and snapshots
+        id: pipeline
+        env:
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_API_KEY_BACKUP: ${{ secrets.GROQ_API_KEY_BACKUP }}
-        run: |
-          # Add --gate-verified once Gate A human adjudication and Gate B 60-session forward run pass.
-          python src/app/publish_research.py --collection-report .finnhub-cache/run-report.json --market-provider yfinance --allow-public-stance --llm-delay-seconds 65 --publish-dir data/published --shadow-dir data/shadow
-      - name: Save snapshots together
-        id: save
-        run: |
-          git add 'data/raw/bert_news_db*.json' data/raw/finnhub_through.txt 'data/processed/news_with_sentiment*.json'
-          if [ -d data/published/research/v1 ]; then
-            git add data/published/research/v1
-          fi
-          if git diff --cached --quiet; then
-            echo "snapshots_changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "snapshots_changed=true" >> "$GITHUB_OUTPUT"
-          fi
-          git add data/raw/collection_runs.jsonl
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh Finnhub company news"
-            git push origin HEAD:main
-          fi
+        run: python deploy/cloud-run/collect.py --github
       - name: Test and publish the current snapshot
-        if: steps.save.outputs.snapshots_changed == 'true'
+        if: steps.pipeline.outputs.revision != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run ci.yml --ref main
+          PUSHED_REVISION: ${{ steps.pipeline.outputs.revision }}
+        run: |
+          remote_head=$(git ls-remote origin refs/heads/main) || remote_head=
+          if [[ "${remote_head%%$'\t'*}" == "$PUSHED_REVISION" ]] && gh workflow run ci.yml --ref main; then
+            exit 0
+          fi
+          python - <<'PY'
+          import os
+          import runpy
+
+          emit = runpy.run_path("deploy/cloud-run/collect.py")["emit"]
+          emit("checks", "failed", "ci_dispatch_failed", revision=os.environ["PUSHED_REVISION"])
+          emit("publication", "skipped", "blocked_by_checks")
+          PY
+          exit 1

@@ -1,5 +1,7 @@
 # Portfolio roadmap for the bilingual financial-news dashboard
 
+For collector reliability and the proposed public System Status page, see the [production monitoring plan](MONITORING_PLAN.md) and [feature specifications](MONITORING_SPEC.md).
+
 Build a dashboard where a reviewer can pick a company and a historical date, read the news published by then, and open the article behind each claim in the summary. Pair that demo with a reproducible English–Vietnamese sentiment evaluation. The intended audience is a hiring team for an applied AI or ML engineering role.
 
 ## Starting point
