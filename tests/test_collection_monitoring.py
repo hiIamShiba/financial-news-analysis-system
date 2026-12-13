@@ -111,6 +111,7 @@ class CollectionMonitoringTests(unittest.TestCase):
         )
 
         self.assertEqual(report["run_id"], 555111)
+        self.assertEqual(report["attempt"], 1)
         self.assertEqual(report["totals"]["linked_existing"], 1)
         self.assertEqual(report["totals"]["capped_ticker_days"], 1)
         self.assertEqual(report["totals"]["recovered_new"], 1)

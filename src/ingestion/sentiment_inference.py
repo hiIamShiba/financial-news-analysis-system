@@ -136,14 +136,14 @@ def main():
             )
             write_json(args.report, finalized)
             classification = finalized.get("classification", {})
-            validation_failed = classification.get("state") == "failed"
-            if args.history and failure_reason is None and not validation_failed:
+            state = classification.get("state")
+            if args.history and failure_reason is None and state in ("passed", "skipped"):
                 append_history(args.history, finalized)
             summary_path = os.environ.get("GITHUB_STEP_SUMMARY") if args.github_summary else None
             if summary_path:
                 with open(summary_path, "a", encoding="utf-8", newline="\n") as handle:
                     handle.write(format_markdown_summary(finalized) + "\n")
-            if validation_failed and failure_reason is None:
+            if state == "failed" and failure_reason is None:
                 raise ValueError(f"Classification validation failed: {classification['reason']}")
 
 

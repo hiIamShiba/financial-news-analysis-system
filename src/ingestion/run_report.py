@@ -46,7 +46,7 @@ def execution_identity(env):
     elif source == "github":
         execution_id = execution_id or env.get("GITHUB_RUN_ID")
         if attempt is None:
-            attempt = env.get("GITHUB_RUN_ATTEMPT")
+            attempt = env.get("GITHUB_RUN_ATTEMPT") or 1
         if not trigger:
             trigger = {"schedule": "scheduled", "workflow_dispatch": "manual"}.get(
                 env.get("GITHUB_EVENT_NAME")

@@ -1,9 +1,11 @@
 """Sanitized provider fixtures for the Phase 1 evidence and desktop contract."""
 import json
 from pathlib import Path
+import queue
 import runpy
+from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from src.ingestion import monitor_evidence as evidence
 
@@ -112,7 +114,7 @@ class EvidenceTests(unittest.TestCase):
             [{"metadata": {"name": "sample", "creationTimestamp": self.run["createdAt"]},
               "status": {"completionTime": self.run["updatedAt"],
                          "conditions": [{"type": "Completed", "status": "True"}]}}],
-            logs,
+            logs, [],
         ]
         fn = DESKTOP["collect_cloud"]
         with patch.dict(fn.__globals__, {
@@ -123,6 +125,89 @@ class EvidenceTests(unittest.TestCase):
             data = fn({})
         self.assertEqual(data["merged"][0]["health"], "ok")
         self.assertEqual(json.loads(json.dumps(data))["merged"][0]["deploy_label"], "Verified")
+
+    def test_latest_execution_failure_is_not_a_previous_failure(self):
+        self.run["conclusion"] = "failure"
+        item = evidence.merge_run_records([self.run], {}, [])[0]
+        data = {"checked": NOW, "merged": [item]}
+        summary = DESKTOP["summarize"](data, DESKTOP["GITHUB"], NOW)[0]
+        self.assertEqual(summary["state"], "failed")
+        self.assertIn("Collector execution failed", summary["reasons"])
+        self.assertFalse(any("previous refresh" in reason for reason in summary["reasons"]))
+        data["merged"].append(dict(item, run_id="older"))
+        summary = DESKTOP["summarize"](data, DESKTOP["GITHUB"], NOW)[0]
+        self.assertTrue(any("previous refresh" in reason for reason in summary["reasons"]))
+
+    def test_cloud_retry_uses_latest_attempt_from_logs_or_history(self):
+        fn = DESKTOP["collect_cloud"]
+        execution = {"metadata": {"name": "sample", "creationTimestamp": NOW},
+                     "status": {"conditions": [{"type": "Completed", "status": "False"}]}}
+        logs = [{"labels": {"run.googleapis.com/execution_name": "sample"},
+                 "textPayload": "MONITOR_STAGE " + json.dumps(dict(
+                     execution_id=rid, attempt=n, stage=stage, state="failed", reason=stage))}
+                for rid, n, stage in [("sample", 1, "collection"), ("sample", 2, "research"),
+                                      ("other", 4, "snapshot"), ("sample", -1, "classification")]]
+        for history, expected in [({}, 2), ({"sample": self.record}, 2),
+                                  ({"sample:3": dict(self.record, attempt=3)}, 3)]:
+            responses = iter([{}, [execution], logs, []])
+            with patch.dict(fn.__globals__, {
+                "gcloud": lambda *args: json.dumps(next(responses)),
+                "_fetch_remote_history": lambda _: history,
+                "gh": lambda *args: "[]",
+            }):
+                item = fn({})["merged"][0]
+            self.assertEqual(item["run"]["attempt"], expected)
+            self.assertEqual(set(item["extra"]["events"]), {"research"} if expected == 2 else set())
+            self.assertEqual(item["telemetry"], history.get("sample:3"))
+
+    def test_cached_baseline_preserves_latest_unchanged_chain(self):
+        base = evidence.last_verified([self.merge([workflow()])])
+        newer = dict(base, unchanged_checked_at="2026-12-13T23:33:00Z", equivalent_revision="b" * 40)
+        for bad in [{"revision": REVISION}, dict(base, published_at="bad"), "broken"]:
+            self.assertEqual(evidence.newest_verified(bad, newer, base), newer)
+            self.assertEqual(evidence.newest_verified(base, newer, bad), newer)
+        self.run["createdAt"] = "bad"
+        self.assertEqual(evidence.last_verified([self.merge([workflow()])], newer), newer)
+        self.assertEqual(evidence.last_verified([], dict(base, unchanged_checked_at="bad")), base)
+
+    def test_cloud_unchanged_uses_legacy_finish_and_classification_counts(self):
+        base = evidence.last_verified([self.merge([workflow()])])
+        self.events["snapshot"] = evidence.result("skipped", "snapshot_unchanged", base_revision=REVISION)
+        del self.events["classification"]
+        del self.record["collection_finished_at"]
+        self.record.update(finished_at=NOW, classification=dict(state="passed", new_scored=3))
+        item = self.merge([])
+        self.assertEqual(item["stages"]["classification"]["counts"]["new_scored"], 3)
+        self.assertEqual(item["deploy_label"], "Skipped")
+        data = {"checked": NOW, "merged": [item], "last_verified": base}
+        summary, _, verified = DESKTOP["summarize"](data, DESKTOP["GITHUB"], NOW)
+        self.assertEqual(summary["state"], "operational")
+        self.assertEqual(verified["unchanged_checked_at"], NOW)
+
+    @unittest.skipUnless("Monitor" in DESKTOP, "Tk unavailable")
+    def test_manual_refresh_saves_cloud_snapshot_and_releases_button_on_error(self):
+        monitor = DESKTOP["Monitor"]
+        ui = Mock(busy=False, timer=None, data={"last_verified": {"published_at": "bad"}},
+                  cloud_data={"checked": NOW}, messages=queue.Queue())
+        ui.source.get.return_value = DESKTOP["GITHUB"]
+        cloud = Mock(return_value={"merged": [], "checked": NOW})
+        manual = Mock(return_value={"merged": []})
+        with TemporaryDirectory() as directory, patch.dict(monitor.refresh.__globals__, {
+            "CACHE": Path(directory) / "desktop-status.json", "collect_cloud": cloud, "collect": manual,
+        }), patch("threading.Thread") as thread:
+            monitor.refresh(ui)
+            ui.cloud_data["checked"] = "changed"
+            thread.call_args.kwargs["target"]()
+            monitor.poll(ui)
+            cloud.assert_called_once_with({"checked": NOW})
+            self.assertEqual(DESKTOP["load_cache"](DESKTOP["CLOUD"])["checked"], NOW)
+            manual.side_effect = TypeError("bad payload")
+            monitor.refresh(ui)
+            thread.call_args.kwargs["target"]()
+            monitor.poll(ui)
+            self.assertFalse(ui.busy)
+            self.assertTrue(ui.request_failed)
+            ui.refresh_btn.state.assert_called_with(["!disabled"])
 
     def test_preview_uses_log_counts_and_never_changes_production(self):
         production = self.merge([workflow()])

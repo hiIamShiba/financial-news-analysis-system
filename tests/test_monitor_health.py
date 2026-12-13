@@ -27,6 +27,14 @@ def scheduler_observation(observed_at, **overrides):
 
 
 class MonitorScheduleTests(unittest.TestCase):
+    def test_invocation_success_requires_current_execution_evidence(self):
+        now = "2026-12-05T23:41:00Z"
+        observation = scheduler_observation(now, last_attempt_at="2026-12-05T23:30:00Z", invocation_failed=False)
+        for executions, checked in [(None, now), ([], "2026-12-04T23:31:00Z")]:
+            scheduler = evaluate_scheduler(now, observation, executions, executions_observed_at=checked)
+            self.assertFalse(scheduler["evidence_available"])
+            self.assertEqual(scheduler["state"], "unknown")
+
     def test_next_expected_slot_in_vietnam_in_winter_and_summer(self):
         for now, expected in (
             ("2026-01-10T21:00:00Z", "2026-01-11T06:30:00+07:00"),

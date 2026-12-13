@@ -159,6 +159,22 @@ class MonitorTelemetryTests(TestCase):
         self.assertEqual(records[3]["finished_at"], FINISHED)
         self.assertIsNone(execution_identity({"CLOUD_RUN_EXECUTION": "provider"})["trigger"])
 
+    def test_interrupted_inference_never_appends_unknown_history(self):
+        with TemporaryDirectory() as directory:
+            report = Path(directory) / "report.json"
+            history = Path(directory) / "runs.jsonl"
+            for interruption in (KeyboardInterrupt, SystemExit):
+                write_json(report, collection_report({}, {}))
+                with (
+                    patch.object(sentiment_inference, "read_snapshot", side_effect=interruption),
+                    patch.object(sys, "argv", ["inference", "--report", str(report), "--history", str(history)]),
+                    self.assertRaises(interruption),
+                ):
+                    sentiment_inference.main()
+                result = json.loads(report.read_text(encoding="utf-8"))
+                self.assertEqual(result["classification"]["state"], "unknown")
+                self.assertFalse(history.exists())
+
     def test_inference_entry_point_records_persisted_snapshot_mismatch(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

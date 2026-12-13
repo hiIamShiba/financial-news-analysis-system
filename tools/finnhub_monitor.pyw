@@ -128,9 +128,21 @@ def cache_path(source):
 
 def load_cache(source=GITHUB):
     try:
-        return json.loads(cache_path(source).read_text(encoding="utf-8"))
+        data = json.loads(cache_path(source).read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+def save_cache(source, data):
+    path = cache_path(source)
+    try:
+        path.parent.mkdir(exist_ok=True)
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(data), encoding="utf-8")
+        temp.replace(path)
+    except OSError:
+        pass
 
 
 def _fetch_remote_history(include_unidentified=False):
@@ -243,30 +255,36 @@ def _deployments(details, previous):
 
 
 def _cloud_details(details, previous, runs):
-    try:
-        entries = json.loads(gcloud(
-            "logging", "read", f"resource.labels.job_name={JOB} AND (logName:stdout OR logName:stderr) "
-            'AND (textPayload:HEAD OR textPayload:MONITOR_STAGE OR textPayload:invalid_reports OR severity=ERROR)',
-            "--freshness=30d", "--limit=300", "--format=json"))
-    except QUERY_ERRORS as exc:
-        for extra in details.values():
-            extra["detail"] += f"\nCloud Logging unavailable: {exc}"
-        return
     known = {item["run_id"]: item["stages"]["snapshot"].get("revision")
              for item in (previous or {}).get("merged", []) if "stages" in item}
-    for entry in reversed(entries):
-        rid = entry.get("labels", {}).get("run.googleapis.com/execution_name")
-        line = entry.get("textPayload", "").strip()
-        if rid in details and line:
-            details[rid]["detail"] += "\n" + line
+    # Give stage evidence its own quota so a noisy error stream cannot evict it.
+    markers = "(textPayload:HEAD OR textPayload:MONITOR_STAGE)"
+    for query in (markers, f"(textPayload:invalid_reports OR severity=ERROR) AND NOT {markers}"):
+        try:
+            entries = json.loads(gcloud(
+                "logging", "read", f"resource.labels.job_name={JOB} AND (logName:stdout OR logName:stderr) "
+                f"AND {query}", "--freshness=30d", "--limit=300", "--format=json"))
+        except QUERY_ERRORS as exc:
+            for extra in details.values():
+                extra["detail"] += f"\nCloud Logging unavailable: {exc}"
+            continue
+        for entry in reversed(entries):
+            rid = entry.get("labels", {}).get("run.googleapis.com/execution_name")
+            line = entry.get("textPayload", "").strip()
+            if rid in details and line:
+                details[rid]["detail"] += "\n" + line
     for run in runs:
         rid = run["databaseId"]
         extra = details[rid]
-        events = evidence.stage_events(extra["detail"], rid, run["attempt"])
+        attempts = evidence.events_by_attempt(extra["detail"], rid)
+        run["attempt"] = max(run["attempt"], max(attempts, default=1))
+        events = attempts.get(run["attempt"], {})
+        if run["attempt"] > 1:
+            extra.pop("inferred", None)
         extra["events"] = events
         # Legacy pushes logged only a short SHA. Resolve it in this repository before matching CI.
         commit = re.search(r"\.\.([0-9a-f]{7,40})\s+HEAD -> main", extra["detail"])
-        if not commit or "snapshot" in events:
+        if not commit or attempts or run["attempt"] > 1:
             continue
         short = commit.group(1)
         revision = known.get(rid) or ""
@@ -374,16 +392,16 @@ def summarize(data, source, now, request_failed=False):
     stages = latest.get("stages", {})
     if stages.get("snapshot", {}).get("reason") == "snapshot_unchanged":
         confirmed = verified.get("unchanged_checked_at")
-        if not confirmed or confirmed != (latest.get("telemetry") or {}).get("collection_finished_at"):
+        if not confirmed or confirmed != evidence.collection_time(latest):
             stages = dict(stages, publication=evidence.result("unknown", "Unverified no-change baseline"))
-    for item in merged:
+    for item in (merged[1:] if latest.get("health") == "failed" else merged):
         if item.get("health") == "failed":
             unresolved = True
             break
         if (item.get("health") in ("ok", "warn") and verified and
                 (item.get("stages", {}).get("publication", {}).get("state") == "passed" or
                  (verified.get("unchanged_checked_at") and verified["unchanged_checked_at"] ==
-                  (item.get("telemetry") or {}).get("collection_finished_at")))):
+                  evidence.collection_time(item)))):
             break
     summary = evaluate_health(
         now, stages, scheduler=scheduler,
@@ -665,14 +683,7 @@ if tk is not None:
             if not self.data:
                 return
             self.data["notify_enabled"] = bool(self.notify_var.get())
-            try:
-                CACHE.parent.mkdir(exist_ok=True)
-                path = cache_path(self.source.get())
-                temp = path.with_suffix(".tmp")
-                temp.write_text(json.dumps(self.data), encoding="utf-8")
-                temp.replace(path)
-            except OSError:
-                pass
+            save_cache(self.source.get(), self.data)
 
         @staticmethod
         def scroll_table(parent, tree):
@@ -719,14 +730,16 @@ if tk is not None:
                                                      self.request_failed if cloud else self.cloud_failed)
             totals = verified.get("totals", {})
             at = verified.get("unchanged_checked_at") or verified.get("collection_finished_at")
-            age = format_duration((now - parse_iso(at)).total_seconds()) if at else "—"
+            instant = parse_iso(at)
+            age = format_duration((now - instant).total_seconds()) if instant else "—"
+            action = "Checked unchanged " if verified.get("unchanged_checked_at") else "Collected "
             enabled = scheduler["scheduler_state"] if not (current.get("scheduler") or {}).get("read_failed") else None
             cards = [
                 ("✓ Verified" if verified else "Unverified", stamp(verified.get("published_at")) + " ICT",
                  GREEN if verified else DIM),
                 (number(totals.get("archive_ids")), "+" + number(totals["new_ids"]) + " last refresh"
                  if "new_ids" in totals else "Last verified snapshot", INK),
-                (age, "Collected " + stamp(at), AMBER if at and now - parse_iso(at) > timedelta(hours=26) else INK),
+                (age, action + stamp(at), AMBER if instant and now - instant > timedelta(hours=26) else INK),
                 (stamp(scheduler["next_due_at"]) + " ICT", "Scheduler " + (enabled or "unavailable"),
                  RED if scheduler["confirmed_failure"] else INK)]
             for (value, detail), (text, note, color) in zip(self.production, cards):
@@ -734,7 +747,7 @@ if tk is not None:
                 detail.config(text=note)
             state = summary["state"]
             label = "Partial history" if state == "legacy" else state.capitalize()
-            reasons = summary["reasons"] if state != "legacy" else ["Some stage checks were not recorded"]
+            reasons = summary["reasons"]
             self.health.config(text="   ·   ".join([label, *reasons, "Checked " + stamp(current.get("checked"))]),
                                fg={"operational": GREEN, "running": BLUE, "failed": RED, "legacy": DIM}.get(state, AMBER))
             if cloud:
@@ -805,7 +818,27 @@ if tk is not None:
             self.sent_summary.configure(wraplength=event.width)
             sel = self.runs_tree.selection()
             if sel:
-                self.show_run(sel[0])
+                item = self.merged_by_id.get(sel[0])
+                if item:
+                    self.draw_sentiment_bar(item["telemetry"])
+
+        def draw_sentiment_bar(self, telemetry):
+            self.sent_canvas.delete("all")
+            if not telemetry:
+                return
+            sent = telemetry.get("sentiment_new", {})
+            width = max(self.sent_canvas.winfo_width(), 1)
+            total = sum(sent.get(key, 0) for key in ("Positive", "Neutral", "Negative"))
+            if not total:
+                self.sent_canvas.create_rectangle(0, 4, width, 22, fill="#dfe6e3", outline="")
+                return
+            left = cumulative = 0
+            for key, color in (("Positive", GREEN), ("Neutral", "#8aa098"), ("Negative", RED)):
+                cumulative += sent.get(key, 0)
+                right = round(width * cumulative / total)
+                if right > left:
+                    self.sent_canvas.create_rectangle(left, 4, right, 22, fill=color, outline="")
+                left = right
 
         def on_run_select(self, _event=None):
             sel = self.runs_tree.selection()
@@ -897,22 +930,12 @@ if tk is not None:
                     )
 
             # Tab 2: Sentiment & Dates
-            self.sent_canvas.delete("all")
+            self.draw_sentiment_bar(tel)
             self.date_tree.delete(*self.date_tree.get_children())
             if tel:
                 sent = tel.get("sentiment_new", {})
                 pos, neu, neg = sent.get("Positive", 0), sent.get("Neutral", 0), sent.get("Negative", 0)
                 total_s = pos + neu + neg
-                width = max(self.sent_canvas.winfo_width(), 1)
-                if total_s > 0:
-                    x0 = 0
-                    for count, col in ((pos, GREEN), (neu, "#8aa098"), (neg, RED)):
-                        seg = int(round((count / total_s) * width))
-                        if seg > 0:
-                            self.sent_canvas.create_rectangle(x0, 4, x0 + seg, 22, fill=col, outline="")
-                            x0 += seg
-                else:
-                    self.sent_canvas.create_rectangle(0, 4, width, 22, fill="#dfe6e3", outline="")
                 avg = sent.get("avg_score")
                 avg_str = f"{avg:.3f}" if isinstance(avg, (int, float)) else "—"
                 if total_s:
@@ -1098,7 +1121,8 @@ if tk is not None:
                 self.timer = None
             self.busy = True
             self.refresh_btn.state(["disabled"])
-            previous = self.data
+            previous = dict(self.data)
+            cloud_previous = dict(self.cloud_data)
             source = self.source.get()
 
             def worker():
@@ -1106,22 +1130,19 @@ if tk is not None:
                     data = collect_cloud(previous) if source == CLOUD else collect(previous)
                     # A recovery can verify the same archive from the other source.
                     # Share only the baseline, never the source's run list or health.
-                    other = load_cache(GITHUB if source == CLOUD else CLOUD)
-                    baseline = evidence.last_verified(other.get("merged", []), other.get("last_verified"))
-                    prior = previous.get("last_verified", {})
-                    if prior and (not baseline or parse_iso(prior["published_at"]) > parse_iso(baseline["published_at"])):
-                        baseline = prior
-                    baseline = evidence.last_verified(previous.get("merged", []), baseline)
+                    other = load_cache(GITHUB) if source == CLOUD else cloud_previous
+                    baseline = evidence.newest_verified(other.get("last_verified"), previous.get("last_verified"))
+                    baseline = evidence.last_verified(other.get("merged", []) + previous.get("merged", []), baseline)
                     data["last_verified"] = evidence.last_verified(data["merged"], baseline)
                     if source == GITHUB:
                         try:
-                            cloud = collect_cloud(self.cloud_data)
+                            cloud = collect_cloud(cloud_previous)
                             cloud["last_verified"] = evidence.last_verified(cloud["merged"], data["last_verified"])
                         except QUERY_ERRORS:
                             cloud = None
                         self.messages.put(("cloud", cloud))
                     self.messages.put(("data", (source, data)))
-                except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+                except Exception as exc:  # Always release the UI through poll(), even on unexpected data.
                     self.messages.put(("error", (source, str(exc))))
 
             threading.Thread(target=worker, daemon=True).start()
@@ -1170,6 +1191,7 @@ if tk is not None:
                         self.cloud_failed = payload is None
                         if payload is not None:
                             self.cloud_data = payload
+                            save_cache(CLOUD, payload)
                     elif kind == "dispatched":
                         self.run_btn.state(["!disabled"])
                         if payload:

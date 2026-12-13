@@ -147,7 +147,7 @@ def save_snapshot(checkout, run, publish, github):
         details = {"base_revision": base_revision}
         if revision is not None:
             details["history_revision"] = revision
-        elif github:
+        else:
             remote = subprocess.check_output(["git", "ls-remote", "origin", "refs/heads/main"],
                                              cwd=checkout, text=True).split()
             if not remote or remote[0] != base_revision:

@@ -119,10 +119,6 @@ def evaluate_scheduler(now, scheduler=None, executions=None, *, executions_obser
         started_at, incomplete = _scheduled_start(executions, due_at, execution_checked_at)
     attempted_at = _instant(scheduler.get("last_attempt_at"))
     invocation_failed = scheduler_current and scheduler.get("invocation_failed") is True
-    invocation_passed = (
-        scheduler_current and scheduler.get("invocation_failed") is False
-        and attempted_at is not None and due_at <= attempted_at <= checked_at
-    )
     configuration_failed = scheduler_current and scheduler_state == "update_failed"
     confirmed_failure = scheduler_current and (paused or configuration_failed or invocation_failed)
 
@@ -144,7 +140,7 @@ def evaluate_scheduler(now, scheduler=None, executions=None, *, executions_obser
         state, reason = "unknown", "Current scheduler configuration is unavailable"
     elif missed:
         state, reason = "unknown", "Scheduled start was missed"
-    elif started_at is not None or invocation_passed:
+    elif started_at is not None:
         state, reason = "passed", "Scheduled invocation succeeded"
     elif awaiting_start:
         state, reason = "pending", "Awaiting scheduled start"
@@ -217,6 +213,9 @@ def evaluate_health(now, stages, *, scheduler=None, latest_attempt=None, last_ve
         elif state not in {"passed", "skipped"} or (state == "skipped" and not reason):
             unknown.append(reason or f"{name.capitalize()} evidence is unavailable")
 
+    execution = stages.get("execution") or {}
+    if execution.get("state") == "failed":
+        failed.append(execution.get("reason") or "Collector execution failed")
     if unresolved_failure:
         failed.append("A previous refresh failed and recovery has not been verified")
     if scheduler is not None:

@@ -216,9 +216,9 @@ def cloud_runs(executions, history, scheduler_email, cloud_url):
 STAGES = ("collection", "classification", "research", "snapshot", "checks", "publication")
 
 
-def stage_events(log, run_id, attempt=1):
-    """Ignore malformed lines and evidence belonging to a different attempt."""
-    events = {}
+def events_by_attempt(log, run_id):
+    """Group valid stage events for one execution without mixing retries."""
+    attempts = {}
     for line in log.splitlines():
         _, marker, payload = line.partition("MONITOR_STAGE ")
         if not marker:
@@ -232,11 +232,18 @@ def stage_events(log, run_id, attempt=1):
             continue
         if str(event.get("execution_id")) != str(run_id):
             continue
-        if str(event.get("attempt")) != str(attempt):
+        attempt = event.get("attempt")
+        if isinstance(attempt, str) and attempt.isdecimal() and len(attempt) < 10:
+            attempt = int(attempt)
+        if type(attempt) is not int or attempt < 1:
             continue
         if event.get("state") in ("passed", "skipped", "failed", "unknown", "running"):
-            events[event["stage"]] = event
-    return events
+            attempts.setdefault(attempt, {})[event["stage"]] = event
+    return attempts
+
+
+def stage_events(log, run_id, attempt=1):
+    return events_by_attempt(log, run_id).get(attempt, {})
 
 
 def match_deploy_run(revision, ci_runs):
@@ -299,7 +306,10 @@ def stage_evidence(run, telemetry, extra, ci_runs):
         classification = telemetry.get("classification", {})
         if classification.get("state") == "failed" or stages["classification"]["state"] == "unknown":
             if classification.get("state"):
-                stages["classification"] = classification
+                counts = {key: classification[key] for key in
+                          ("new_scored", "edited_scored", "invalid_predictions", "ids_match")
+                          if key in classification}
+                stages["classification"] = dict(classification, counts=classification.get("counts", counts))
     snapshot = stages["snapshot"]
     ci = match_deploy_run(snapshot.get("revision"), ci_runs)
     if snapshot["state"] == "skipped" and snapshot["reason"] == "preview":
@@ -308,7 +318,7 @@ def stage_evidence(run, telemetry, extra, ci_runs):
     elif events.get("checks", {}).get("state") == "failed":
         stages["checks"] = events["checks"]
         stages["publication"] = result("skipped", "Blocked by checks")
-    elif snapshot["state"] == "skipped" and snapshot["reason"] == "snapshot_unchanged" and run.get("event") == "workflow_dispatch":
+    elif snapshot["state"] == "skipped" and snapshot["reason"] == "snapshot_unchanged":
         for name in STAGES[-2:]:
             stages[name] = result("skipped", "No publishable change")
     elif active and not ci:
@@ -344,22 +354,52 @@ def row_health(item):
     return "ok"
 
 
+def collection_time(item):
+    telemetry = item.get("telemetry") or {}
+    return telemetry.get("collection_finished_at") or telemetry.get("finished_at")
+
+
+def newest_verified(*baselines):
+    """Keep a complete publication and its most recent verified no-change chain."""
+    candidates = []
+    for record in baselines:
+        if not isinstance(record, dict) or not record.get("revision"):
+            continue
+        published = parse_iso(record.get("published_at"))
+        collected = parse_iso(record.get("collection_finished_at"))
+        if not published or not collected:
+            continue
+        candidate = dict(record)
+        checked = parse_iso(record.get("unchanged_checked_at"))
+        if not checked or checked < collected:
+            candidate.pop("unchanged_checked_at", None)
+            candidate.pop("equivalent_revision", None)
+            checked = collected
+        if not isinstance(candidate.get("totals"), dict):
+            candidate["totals"] = {}
+        candidates.append((published, checked, candidate))
+    return max(candidates, key=lambda entry: entry[:2])[2] if candidates else {}
+
+
 def last_verified(merged, baseline=None):
     """A verified unchanged check advances freshness only with a known baseline."""
-    verified = dict(baseline or {})
-    for item in sorted(merged, key=lambda m: parse_iso(m["run"]["createdAt"])):
-        if is_preview(item):
-            continue
+    verified = newest_verified(baseline)
+    dated = [(started, item) for item in merged
+             if not is_preview(item) and (started := parse_iso(item["run"].get("createdAt")))]
+    for _, item in sorted(dated, key=lambda pair: pair[0]):
         stages = item.get("stages", {})
         pub = stages.get("publication", {})
         tel = item.get("telemetry") or {}
-        collected = tel.get("collection_finished_at") or tel.get("finished_at")
+        collected = collection_time(item)
+        collected_at = parse_iso(collected)
+        if not collected_at:
+            continue
         previous = verified.get("unchanged_checked_at") or verified.get("collection_finished_at")
-        if previous and (not parse_iso(collected) or parse_iso(collected) <= parse_iso(previous)):
+        if previous and collected_at <= parse_iso(previous):
             if collected == previous and pub.get("state") == "passed" and verified.get("revision") == stages["snapshot"].get("revision"):
                 verified["totals"] = tel.get("totals", {})
             continue
-        if pub.get("state") == "passed" and parse_iso(collected):
+        if pub.get("state") == "passed" and parse_iso(pub.get("finished_at")) and stages["snapshot"].get("revision"):
             verified = {"collection_finished_at": collected, "published_at": pub["finished_at"],
                         "revision": stages["snapshot"]["revision"], "totals": tel.get("totals", {})}
         elif (verified and item["health"] in ("ok", "warn")

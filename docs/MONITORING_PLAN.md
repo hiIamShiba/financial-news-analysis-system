@@ -30,7 +30,7 @@ Phases 1–3 form the first release. Estimates cover engineering work. Access se
 
 ### Phase 1 verification on December 14, 2026
 
-The offline suite passed all 126 tests, including cases A–H. The desktop smoke test exercised both source views with workflow dispatch disabled.
+The offline suite passed all 137 tests, including cases A–H. The desktop smoke test exercised both source views with workflow dispatch disabled.
 
 | Cases | Test evidence |
 | --- | --- |

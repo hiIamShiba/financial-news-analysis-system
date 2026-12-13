@@ -119,6 +119,16 @@ class PipelineEvidenceTests(unittest.TestCase):
         self.assertNotEqual(self.git("rev-parse", "HEAD"), self.base)
         self.assert_remote_unchanged()
 
+    def test_cloud_no_commit_checks_remote_main(self):
+        def save():
+            return collector.save_snapshot(self.checkout, lambda *args: subprocess.check_call(
+                args, cwd=self.checkout), publish=True, github=False)
+
+        self.assertEqual(save(), ("skipped", "snapshot_unchanged", {"base_revision": self.base}))
+        self.git("-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
+                 "commit", "--allow-empty", "-m", "unpublished")
+        self.assertEqual(save(), ("unknown", "snapshot_base_unverified", {}))
+
     def test_manual_history_only_push_records_explicit_no_change(self):
         self.stub_research("no_session_due")
         output = io.StringIO()
