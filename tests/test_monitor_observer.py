@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from src.ingestion.monitor_export import read_snapshot
 from src.ingestion.monitor_observer import StatusObject, run_check
-from src.ingestion.monitor_reader import status_text
+from src.ingestion.monitor_reader import STATUS_URL, fetch_status, status_text
 from test_monitor_history import NOW, attempt, check
 
 
@@ -63,6 +63,17 @@ class ObserverTests(TestCase):
         self.assertTrue(status_text(payload, NOW, failed=True).startswith("Unknown"))
         self.assertTrue(status_text(payload, snapshot["expires_at"]).startswith("Unknown · Expired"))
         self.assertTrue(status_text(None, NOW).startswith("Unknown"))
+
+    @patch("src.ingestion.monitor_reader.urlopen")
+    def test_desktop_identifies_itself_without_sending_observer_credentials(self, open_url):
+        open_url.return_value.__enter__.return_value.read.return_value = b"{}"
+        self.assertEqual(fetch_status(), b"{}")
+        request = open_url.call_args.args[0]
+        self.assertEqual(request.full_url, STATUS_URL)
+        self.assertEqual(request.get_header("User-agent"), "NewsStatusDesktop/1")
+        self.assertFalse(request.has_header("Authorization"))
+        open_url.side_effect = OSError("unreachable")
+        self.assertIsNone(fetch_status())
 
     def test_dry_run_and_identical_inputs(self):
         dry = run_check(self.private, self.public, lambda _: check(), lambda: NOW)

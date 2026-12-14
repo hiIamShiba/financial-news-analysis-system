@@ -1,5 +1,5 @@
 """Desktop view of the same public observation consumed by the status page."""
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from src.ingestion.monitor_evidence import VN, parse_iso
 from src.ingestion.monitor_export import read_snapshot
@@ -12,7 +12,8 @@ STATUS_URL = f"https://{STATUS_HOST}/status.json"
 def fetch_status():
     """Fetch only the public object, independently of private provider reads."""
     try:
-        with urlopen(STATUS_URL, timeout=10) as response:
+        request = Request(STATUS_URL, headers={"User-Agent": "NewsStatusDesktop/1"})
+        with urlopen(request, timeout=10) as response:
             return response.read()
     except (OSError, ValueError):
         return None
