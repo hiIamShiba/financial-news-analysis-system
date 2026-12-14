@@ -29,6 +29,16 @@ def _load_monitor_module():
 
 
 class CollectionMonitoringTests(unittest.TestCase):
+    def test_linked_article_is_counted_once_across_symbols(self):
+        report = build_collection_report(
+            {"1"}, {"1": {"AAPL"}},
+            {"1": {"affected_tickers": ["AAPL", "MSFT", "AMD"], "pubDate": "2026-12-05 03:00:00"}},
+            tickers=["AAPL", "MSFT", "AMD"], window_from="2026-12-04", window_to="2026-12-04",
+            day_stats=[], api_stats={}, started_at="2026-12-05T05:30:00+07:00", duration_s=1)
+        self.assertEqual(report["totals"]["linked_existing"], 2)
+        self.assertEqual(report["totals"]["linked_articles"], 1)
+        self.assertEqual(report["latest_article_at"], "2026-12-05T03:00:00+07:00")
+
     def test_end_to_end_diff_cap_recovery_and_sentiment_report(self):
         day = date(2026, 12, 4)  # Friday (weekday)
         ts_vn_same = int(datetime(2026, 12, 4, 2, 0, tzinfo=timezone.utc).timestamp())  # 09:00 VN

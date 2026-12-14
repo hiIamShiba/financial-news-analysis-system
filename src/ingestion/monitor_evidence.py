@@ -406,10 +406,14 @@ def last_verified(merged, baseline=None):
         if previous and collected_at <= parse_iso(previous):
             if collected == previous and pub.get("state") == "passed" and verified.get("revision") == stages["snapshot"].get("revision"):
                 verified["totals"] = tel.get("totals", {})
+                if tel.get("latest_article_at"):
+                    verified["latest_article_at"] = tel["latest_article_at"]
             continue
         if pub.get("state") == "passed" and parse_iso(pub.get("finished_at")) and stages["snapshot"].get("revision"):
             verified = {"collection_finished_at": collected, "published_at": pub["finished_at"],
                         "revision": stages["snapshot"]["revision"], "totals": tel.get("totals", {})}
+            if tel.get("latest_article_at"):
+                verified["latest_article_at"] = tel["latest_article_at"]
         elif (verified and item["health"] in ("ok", "warn")
               and stages.get("snapshot", {}).get("reason") == "snapshot_unchanged"
               and stages["snapshot"].get("base_revision") == verified.get("equivalent_revision", verified["revision"])):

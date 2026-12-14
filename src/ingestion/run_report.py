@@ -140,13 +140,22 @@ def build_collection_report(
         pub_dates[day_key] += 1
     by_pub_date = dict(sorted(pub_dates.items()))
 
+    latest = max((row.get("pubDate") or "" for row in articles.values()), default="")
+    try:
+        latest_article_at = datetime.strptime(latest, "%Y-%m-%d %H:%M:%S").replace(tzinfo=VN).isoformat()
+    except ValueError:
+        latest_article_at = None
+
     existing_added_links = 0
+    linked_articles = 0
     existing_links_by_ticker = Counter()
     for key in before_ids:
         row = articles.get(key)
         if not row:
             continue
         prev = before_links.get(key, set())
+        if set(row.get("affected_tickers", ())) - prev:
+            linked_articles += 1
         for sym in row.get("affected_tickers", ()):
             if sym not in prev:
                 existing_added_links += 1
@@ -177,6 +186,7 @@ def build_collection_report(
         "archive_ids": len(articles),
         "new_ids": len(new_ids),
         "linked_existing": existing_added_links,
+        "linked_articles": linked_articles,
         "classified": 0,
         "classified_new": 0,
         "edited_ids": 0,
@@ -199,6 +209,7 @@ def build_collection_report(
         "event": event or None,
         "started_at": started_at,
         "collection_finished_at": collection_finished_at,
+        "latest_article_at": latest_article_at,
         "finished_at": None,
         "durations_s": {"collect": collect_s, "inference": 0.0, "total": collect_s},
         "window": {"from": str(window_from), "to": str(window_to)},
