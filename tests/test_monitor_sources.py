@@ -212,6 +212,16 @@ class SourceTests(unittest.TestCase):
         self.assertTrue(observation["ci"])
         self.assertEqual(observation["ci_runs"][0]["jobs"], jobs)
 
+    def test_first_ci_run_can_appear_after_revision_leaves_recent_list(self):
+        self.cloud = [cloud_run("old")]
+        self.logs = [cloud_log("old", 1, "snapshot", "passed", "snapshot_pushed", revision=REVISION)]
+        old = self.observe()["cloud"][0]
+        self.assertIsNone(old["deploy_run"])
+        self.cloud = self.logs = []
+        self.exact_ci = [workflow(99, event="push", headSha=REVISION, status="queued", conclusion=None)]
+        result = self.observe({"sources": {"ci": STARTED}, "attempts": {"cloud_run:old:1": old}})
+        self.assertEqual(result["ci_runs"], self.exact_ci)
+
 
 if __name__ == "__main__":
     unittest.main()
