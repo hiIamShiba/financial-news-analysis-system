@@ -1,6 +1,6 @@
 # How to deliver production monitoring
 
-**December 2026.** Phase 1 is implemented locally and awaits rollout. Phases 2–4 remain proposed. Give operators a reliable answer to “Did the scheduled refresh reach readers?” Give visitors a read-only view of the same evidence. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
+**December 2026.** Phase 1 evidence has been observed in production. Phase 2 passes its fixture checks and awaits [hosted observer rollout](MONITORING_OBSERVER.md). Phases 3–4 remain proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
 
 ## Scope and delivery order
 
@@ -57,6 +57,21 @@ The Pipeline tab shows **Verified** publication and **Unknown** overall health f
 **Design decision before rollout.** Prefer a dedicated public status object with a separate write identity. Verify that storage, independent scheduling and read access fit the project's [cost constraints](CLOUD_RUN_SETUP.md). Keep operational records in restricted storage. If the independent writer is unavailable, show a dated snapshot with expiry. Defer live monitoring claims until independent checks work.
 
 **Exit check.** With collection disabled in a fixture, the observer records a missed slot. With the observer also stopped, the public snapshot expires locally. Two identical checks yield one history entry per attempt and identical metrics. Pass cases I–K.
+
+### Phase 2 verification on December 15, 2026
+
+At revision `a6171a4`, 170 Python tests and 13 frontend tests passed. The frontend production build passed. A hidden desktop smoke test with live refresh disabled displayed an expired observation as Unknown and retained its historical counts.
+
+| Case | Verified result |
+| --- | --- |
+| I | [Window metrics](../tests/test_monitor_metrics.py) and [integrated replay](../tests/test_monitor_observer.py) show three successes among four known outcomes and four observed slots out of five. Manual recovery leaves the miss intact. |
+| J | [Local reader](../tests/test_monitor_export.py) expires a successful 18:00 observation at 18:45 New York time without a new response. |
+| K | [History replay](../tests/test_monitor_history.py) preserves the verified attempt after duplicate and older checks. Conditional object writes reject a concurrent writer using an obsolete generation. |
+| L | The export tests reject extra fields, invalid ratios, negative counts and secrets. The integrated writer retains the previous snapshot and expiry after rejection. |
+
+The read-only production comparison found five Cloud Run attempts and ten GitHub attempts, including one Cloud Run v2 report. The latest verified collection finished December 14 at 06:33:11 ICT and production verification passed at 06:38:41 ICT. The seven-date window contained six due slots, four successful and two unknown. The live archive count was 127,705. The local checkout had 127,501 matching raw and processed IDs. The observer used remote evidence without changing the tracked archive.
+
+The final source-only CLI check at 00:11:48 ICT returned Operational. Scheduling and writes remain off. Storage concurrency was simulated. Hosted identity permissions, public object access, actual schedule delays and costs still require the [rollout checks](MONITORING_OBSERVER.md#rollout-and-rollback). No public feed or status page was deployed.
 
 ## Phase 3 — Publish System Status
 
