@@ -1,0 +1,149 @@
+from copy import deepcopy
+from datetime import date, datetime, timedelta, timezone
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from src.ingestion.monitor_evidence import merge_run_records
+from src.ingestion.monitor_export import build_snapshot, encode_snapshot, read_snapshot
+
+
+NOW = datetime(2026, 12, 5, 23, tzinfo=timezone.utc)
+DAY = date(2026, 12, 5)
+STARTED = "2026-12-04T23:31:00Z"
+FINISHED = "2026-12-04T23:36:00Z"
+PRIVATE_REVISION = "a" * 40
+PRIVATE_LINK = "https://private.example.com/runs/private-execution"
+PRIVATE_SECRET = "ghp_123456789012345678901234567890123456"
+
+
+def metrics_fixture():
+    distribution = {"samples": 0, "median_s": None, "p95_s": None}
+    empty = {
+        "coverage_start_date": None, "coverage_end_date": None,
+        "scheduled": dict.fromkeys(("elapsed", "known", "passed", "failed", "missed", "overdue",
+                                    "deadline_missed", "pending", "unknown"), 0) | {"rate": None},
+        "publication": dict.fromkeys(("terminal", "passed", "failed", "pending", "unknown", "skipped"), 0)
+        | {"rate": None},
+        "classification": dict.fromkeys(("new_articles", "scored_articles", "rate")),
+        "ticker": dict.fromkeys(("configured", "queried", "zero_fetched", "zero_new", "capped", "recovered_articles")),
+        "durations": dict.fromkeys(("collection", "inference", "research", "execution", "end_to_end"), distribution),
+        "freshness": {"age_s": None, "latest_article_at": None},
+    }
+    return {"daily": [], "ranges": {str(days): dict(deepcopy(empty), end_date=DAY.isoformat(),
+            start_date=(DAY - timedelta(days=days - 1)).isoformat()) for days in (7, 30, 90)}}
+
+
+def build_fixture(summary=None, *, now=NOW):
+    run = {"databaseId": "private-execution", "status": "completed", "conclusion": "success", "event": "schedule",
+           "createdAt": STARTED, "updatedAt": FINISHED, "url": PRIVATE_LINK}
+    telemetry = {"schema_version": 2, "started_at": STARTED, "collection_finished_at": FINISHED,
+                 "totals": {"archive_ids": 50, "new_ids": 0, "linked_existing": 6}, "api": {"retries": 0},
+                 "by_ticker": {"AAPL": {"fetched_rows": 25}, "AMZN": {"fetched_rows": 0}},
+                 "anomalies": [{"kind": "zero_new", "severity": "info", "detail": PRIVATE_SECRET}],
+                 "top_publishers": [["Private publisher", 1]], "private_research": {"prompt": PRIVATE_SECRET}}
+    events = {
+        "collection": {"state": "passed", "reason": "collected", "started_at": STARTED, "finished_at": FINISHED},
+        "snapshot": {"state": "passed", "reason": "snapshot_pushed", "revision": PRIVATE_REVISION},
+    }
+    item, = merge_run_records([run], {"private-execution": telemetry}, [],
+                              {"private-execution": {"events": events, "log_tail": PRIVATE_SECRET}})
+    item.update(sequence=12, source="cloud_run", invoked_at="2026-12-04T23:30:00Z")
+    history = {"observed_at": NOW, "slots": {"2026-12-04T23:30:00Z": {"state": "passed", "overdue": False}},
+               "attempts": {"cloud:private-execution:1": item}}
+    summary = summary or {"state": "operational", "reasons": []}
+    scheduler = {"state": "passed", "reason": "Scheduled invocation succeeded", "account": PRIVATE_SECRET}
+    verified = {"collection_finished_at": "2026-12-03T06:36:00+07:00", "published_at": "2026-12-02T23:40:00Z",
+                "revision": PRIVATE_REVISION, "totals": {"archive_ids": 50}}
+    return build_snapshot(history, now, summary, scheduler, verified, metrics_fixture())
+
+
+class MonitorExportTests(unittest.TestCase):
+    def test_cached_success_expires_at_the_pre_start_cutoff(self):
+        payload = encode_snapshot(build_fixture())
+        before_expiry = read_snapshot(payload, NOW + timedelta(minutes=44, seconds=59))
+        self.assertEqual(before_expiry["health"], "operational")
+        expired = read_snapshot(payload, NOW + timedelta(minutes=45))
+        self.assertEqual(expired["health"], "unknown")
+        self.assertEqual(expired["reasons"], ["snapshot_expired"])
+        self.assertEqual(expired["observed_at"], "2026-12-05T23:00:00Z")
+        self.assertEqual(expired["expires_at"], "2026-12-05T23:45:00Z")
+        self.assertEqual(expired["last_verified"]["archive_count"], 50)
+        self.assertEqual(encode_snapshot(build_fixture(now=NOW + timedelta(minutes=45))), payload)
+
+    def test_public_projection_includes_zero_and_drops_private_evidence(self):
+        snapshot = build_fixture()
+        payload = encode_snapshot(snapshot).decode("utf-8")
+        for private in (PRIVATE_SECRET, PRIVATE_LINK, PRIVATE_REVISION, "private-execution",
+                        "private_research", "Private publisher", "cloud_run", "log_tail"):
+            self.assertNotIn(private, payload)
+        latest = snapshot["latest_attempt"]
+        self.assertEqual(latest["sequence"], 12)
+        self.assertEqual(latest["trigger"], "scheduled")
+        self.assertEqual(latest["counts"]["new_articles"], 0)
+        self.assertIsNone(latest["counts"]["scored_articles"])
+        self.assertIsNone(latest["counts"]["linked_articles"])
+        self.assertEqual(latest["alerts"], [{"code": "zero_new", "severity": "info"}])
+        self.assertEqual(snapshot["last_verified"]["collection_finished_at"], "2026-12-02T23:36:00Z")
+        self.assertEqual(snapshot["stages"]["collection"]["duration_s"], 300)
+        self.assertEqual(snapshot["stages"]["collection"]["counts"]["linked_existing"], 6)
+        self.assertEqual(snapshot["stages"]["collection"]["counts"]["configured_tickers"], 2)
+        self.assertIsNone(snapshot["stages"]["collection"]["counts"]["queried_tickers"])
+
+    def test_rejected_export_leaves_previous_bytes_and_expiry_intact(self):
+        original = encode_snapshot(build_fixture())
+        with TemporaryDirectory() as directory:
+            target = Path(directory) / "status.json"
+            target.write_bytes(original)
+            for mutate in (
+                lambda row: row["history"]["attempts"][0].update(private_log="a private diagnostic"),
+                lambda row: row["stages"]["research"].update(reason=PRIVATE_SECRET),
+                lambda row: row["ranges"]["7"]["publication"].update(rate=1.5),
+                lambda row: row["last_verified"].update(archive_count=-1),
+            ):
+                with self.subTest(mutate=mutate):
+                    candidate = build_fixture()
+                    mutate(candidate)
+                    with self.assertRaises(ValueError):
+                        target.write_bytes(encode_snapshot(candidate))
+                    self.assertEqual(target.read_bytes(), original)
+                    snapshot = read_snapshot(target.read_bytes(), NOW + timedelta(minutes=45))
+                    self.assertEqual(snapshot["reasons"], ["snapshot_expired"])
+
+    def test_serialized_scan_rejects_a_secret_even_if_schema_allows_it(self):
+        candidate = build_fixture()
+        candidate["reasons"] = [PRIVATE_SECRET]
+        with patch("src.ingestion.monitor_export.APPROVED_REASONS", {PRIVATE_SECRET, *(
+            row["reason"] for row in candidate["stages"].values()
+        )}):
+            with self.assertRaisesRegex(ValueError, "serialized content"):
+                encode_snapshot(candidate)
+
+    def test_invalid_schema_and_invalid_ordering_are_unknown(self):
+        original = encode_snapshot(build_fixture()).decode("utf-8")
+        for payload in (None, b"", original.replace('"schema_version":1', '"schema_version":2'),
+                        original.replace('"schema_version":1', '"schema_version":1,"schema_version":1'),
+                        original.replace('"expires_at":"2026-12-05T23:45:00Z"',
+                                         '"expires_at":"2026-12-05T22:59:00Z"'),
+                        original.replace('"expires_at":"2026-12-05T23:45:00Z"',
+                                         '"expires_at":"2026-12-05T23:45:00+07:00"')):
+            with self.subTest(payload_type=type(payload).__name__):
+                self.assertEqual(read_snapshot(payload, NOW), {
+                    "health": "unknown", "reasons": ["snapshot_invalid"], "observed_at": None,
+                })
+        self.assertEqual(read_snapshot(original, NOW - timedelta(seconds=1))["reasons"], ["snapshot_invalid"])
+
+    def test_legacy_and_unrecognized_summary_reasons_are_sanitized(self):
+        snapshot = build_fixture({"state": "legacy", "reasons": ["Historical run · Partial stage records",
+                                                                 PRIVATE_SECRET, "3 collection warnings",
+                                                                 "Monitoring source unavailable"]})
+        result = json.loads(encode_snapshot(snapshot))
+        self.assertEqual(result["health"], "unknown")
+        self.assertEqual(result["reasons"], ["legacy_evidence_partial", "reason_unavailable", "collection_warnings",
+                                             "monitor_source_unavailable"])
+
+
+if __name__ == "__main__":
+    unittest.main()
