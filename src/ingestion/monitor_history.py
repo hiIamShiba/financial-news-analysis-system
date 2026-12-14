@@ -127,7 +127,7 @@ def _slots(history, observation, now, first_day):
         current = successful[-1] if successful else items[0]
         run = current["run"]
         deadline = instant + REFRESH_DEADLINE
-        finish = _instant(run.get("updatedAt"))
+        finish = _instant(run.get("executionFinishedAt") or run.get("updatedAt"))
         row["late"] = _clock(run.get("executionStartedAt") or run["createdAt"]) >= instant + STARTUP_GRACE
         if run["status"] == "completed":
             row["state"] = "passed" if successful else ("failed" if run.get("conclusion") else "unknown")
@@ -176,9 +176,11 @@ def reconcile(previous, observation, now):
         if item["stages"]["publication"]["state"] in ("pending", "running", "unknown", "failed"):
             _record_attempt(history, item["source"], item, ci_runs, now)
     first_day = now.astimezone(get_ny_timezone()).date() - 90 * DAY
-    for name, source in (("cloud", "cloud_run"), ("github", "github")):
-        for item in reversed(observation.get(name) or []):
-            _record_attempt(history, source, item, ci_runs, now)
+    incoming = [(source, item) for name, source in (("cloud", "cloud_run"), ("github", "github"))
+                for item in observation.get(name) or []]
+    for source, item in sorted(incoming, key=lambda pair: (
+            _clock(pair[1]["run"]["createdAt"]), pair[1]["run"]["attempt"])):
+        _record_attempt(history, source, item, ci_runs, now)
     _slots(history, observation, now, first_day)
     ordered = ordered_attempts(history)
     history["last_verified"] = evidence.last_verified(ordered, history.get("last_verified"))

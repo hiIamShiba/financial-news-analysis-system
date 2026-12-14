@@ -41,6 +41,7 @@ def summarize(data, source, now, request_failed=False):
     summary = evaluate_health(
         now, stages, scheduler=scheduler,
         latest_attempt={"trigger": run.get("event"), "started_at": run.get("createdAt"),
+                        "scheduled_at": latest.get("scheduled_at"),
                         "state": run.get("status")},
         last_verified=verified, observed_at=data.get("checked"), request_failed=request_failed,
         unresolved_failure=unresolved, warning_reasons=warnings)
