@@ -1,15 +1,14 @@
 name: Observe collector status
 
 on:
-  schedule:
-    - cron: '0 * * * *'
-      timezone: America/New_York
-    - cron: '15,30,45 18,19 * * *'
-      timezone: America/New_York
   workflow_dispatch:
     inputs:
       publish:
         description: Write private history and public status
+        type: boolean
+        default: false
+      scheduled:
+        description: Scheduled observer dispatch (honors MONITOR_SCHEDULE_ENABLED)
         type: boolean
         default: false
 
@@ -26,7 +25,7 @@ jobs:
   observe:
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' || vars.MONITOR_SCHEDULE_ENABLED == 'true')
+      (!inputs.scheduled || vars.MONITOR_SCHEDULE_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -48,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MONITOR_R2_TOKEN: ${{ secrets.MONITOR_R2_TOKEN }}
-          PUBLISH: ${{ vars.MONITOR_WRITES_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish) }}
+          PUBLISH: ${{ vars.MONITOR_WRITES_ENABLED == 'true' && inputs.publish }}
         run: |
           args=()
           if [[ "$PUBLISH" == true ]]; then args+=(--publish); fi

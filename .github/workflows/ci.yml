@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Test status Worker access and conditional writes
-        run: node --test ../deploy/status/worker.test.mjs
+        run: node --test ../deploy/status/worker.test.mjs ../deploy/status-cron/worker.test.mjs
       - name: Save tested production build
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
