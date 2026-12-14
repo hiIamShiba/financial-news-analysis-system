@@ -1,0 +1,13 @@
+name = "financial-news-status"
+main = "worker.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[[r2_buckets]]
+binding = "HISTORY"
+bucket_name = "financial-news-history"
+
+[[r2_buckets]]
+binding = "STATUS"
+bucket_name = "financial-news-status"
