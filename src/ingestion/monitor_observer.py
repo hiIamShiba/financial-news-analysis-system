@@ -58,6 +58,8 @@ def run_check(private, public, observe, clock, *, publish=False):
     history = reconcile(previous, reading, now)
     if history is previous:
         raise ValueError("Observer clock did not advance")
+    if history["unavailable"]:
+        print("Unavailable sources", ", ".join(history["unavailable"]))
     summary, scheduler, verified = history_summary(history, now)
     snapshot = build_snapshot(history, now, summary, scheduler, verified, metrics(history, now))
     payload = encode_snapshot(snapshot)
