@@ -36,6 +36,9 @@ test("R2 writes require exact conditions and bounded sizes", async () => {
   const etag = '"' + "a".repeat(32) + '"';
   assert.equal((await put({})).status, 428);
   assert.equal((await put({ "If-Match": "*" })).status, 428);
+  for (const invalidLength of ["-1", "0", "1.5", "abc"]) {
+    assert.equal((await put({ "If-None-Match": "*", "Content-Length": invalidLength })).status, 413);
+  }
   assert.equal((await put({ "If-None-Match": "*", "Content-Length": "9000000" })).status, 413);
   assert.equal((await put({ "If-None-Match": "*" })).status, 204);
   assert.equal((await put({ "If-Match": etag })).status, 412);

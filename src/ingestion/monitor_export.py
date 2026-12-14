@@ -5,7 +5,7 @@ import json
 import math
 import re
 
-from src.ingestion.monitor_evidence import is_preview
+from src.ingestion.monitor_evidence import collection_time, is_preview
 from src.ingestion.monitor_health import FRESHNESS_LIMIT, PIPELINE_STAGES, expected_slots, observation_expires_at
 
 
@@ -140,8 +140,11 @@ def _attempt_stages(item):
         counts.setdefault("configured_tickers", len(ticker_rows))
         queried = [_ticker_queried(row) for row in ticker_rows.values()]
         counts.setdefault("queried_tickers", sum(queried) if None not in queried else None)
-    collection = {"started_at": telemetry.get("started_at"), "finished_at": telemetry.get("collection_finished_at"),
-                  **collection, "counts": counts}
+    started_at = collection.get("started_at") or telemetry.get("started_at")
+    finished_at = collection.get("finished_at") or telemetry.get("collection_finished_at")
+    if (private.get("snapshot") or {}).get("reason") == "snapshot_unchanged":
+        finished_at = collection_time(item) or finished_at
+    collection = {**collection, "started_at": started_at, "finished_at": finished_at, "counts": counts}
     return {name: _stage_summary(name, collection if name == "collection" else private.get(name) or {})
             for name in PIPELINE_STAGES}
 

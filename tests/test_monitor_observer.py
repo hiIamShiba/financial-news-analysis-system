@@ -7,7 +7,7 @@ from unittest.mock import patch
 from src.ingestion.monitor_export import read_snapshot
 from src.ingestion.monitor_observer import StatusObject, run_check
 from src.ingestion.monitor_reader import STATUS_URL, fetch_status, status_text
-from test_monitor_history import NOW, attempt, check
+from test_monitor_history import NOW, attempt, check, ci
 
 
 class Object:
@@ -137,3 +137,44 @@ class ObserverTests(TestCase):
             response.status = status
             with self.assertRaises(RuntimeError):
                 obj.read()
+
+    def test_manual_recovery_during_active_overdue_and_unknown_slot(self):
+        revision = "b" * 40
+        collected = "2026-12-12T23:38:00Z"
+        manual = attempt("manual", event="workflow_dispatch", revision=revision, collected_at=collected,
+                         createdAt="2026-12-12T23:35:00Z", updatedAt="2026-12-12T23:40:00Z")
+        manual_ci = dict(ci(), databaseId="21", headSha=revision, createdAt="2026-12-12T23:40:00Z")
+        recovery = {"github": [manual], "ci_runs": [manual_ci]}
+        active = attempt("sched", status="in_progress", conclusion=None, updatedAt=None)
+
+        first = self.observe(NOW, cloud=[active], **recovery)
+        self.assertEqual(first["last_verified"]["collection_finished_at"], collected)
+        self.assertEqual(first["last_verified"]["published_at"], "2026-12-12T23:42:00Z")
+        manual_row, scheduled_row = first["history"]["attempts"]
+        self.assertEqual(manual_row["stages"]["publication"]["state"], "passed")
+        self.assertEqual(scheduled_row["stages"]["publication"]["state"], "pending")
+        self.assertEqual(first["health"], "running")
+        self.assertIn("refresh_active", first["reasons"])
+        self.assertEqual(read_snapshot(json.dumps(first), NOW)["health"], "running")
+
+        overdue_now = "2026-12-13T00:20:00Z"
+        second = self.observe(overdue_now, cloud=[active], **recovery)
+        self.assertEqual(second["health"], "stale")
+        self.assertIn("refresh_overdue", second["reasons"])
+        self.assertEqual(read_snapshot(json.dumps(second), overdue_now)["health"], "stale")
+
+        unknown_now = "2026-12-13T00:25:00Z"
+        no_outcome = attempt("sched", status="completed", conclusion=None, updatedAt=unknown_now)
+        third = self.observe(unknown_now, cloud=[no_outcome], **recovery)
+        self.assertEqual(third["health"], "unknown")
+        self.assertIn("execution_outcome_unavailable", third["reasons"])
+        self.assertEqual(read_snapshot(json.dumps(third), unknown_now)["health"], "unknown")
+
+        recovered_now = "2026-12-13T00:30:00Z"
+        failed_sched = attempt("sched", status="completed", conclusion="failure", updatedAt=recovered_now)
+        fourth = self.observe(recovered_now, cloud=[failed_sched], **recovery)
+        self.assertEqual(fourth["last_verified"], first["last_verified"])
+        self.assertEqual(fourth["history"]["slots"][0]["state"], "failed")
+        self.assertEqual(fourth["health"], "operational")
+        self.assertEqual(fourth["reasons"], [])
+        self.assertEqual(read_snapshot(json.dumps(fourth), recovered_now)["health"], "operational")

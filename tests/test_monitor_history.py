@@ -21,18 +21,18 @@ def ci():
     }
 
 
-def attempt(name="sample", day="2026-12-12", number=1, **fields):
+def attempt(name="sample", day="2026-12-12", number=1, *, revision=REV, collected_at=None, **fields):
     run = {"databaseId": name, "status": "completed", "conclusion": "success",
            "createdAt": day + "T23:30:30Z", "updatedAt": day + "T23:36:00Z",
            "attempt": number, "event": "schedule", **fields}
     key = evidence.history_key(name, number)
-    tel = {"schema_version": 2, "collection_finished_at": day + "T23:33:00Z",
+    tel = {"schema_version": 2, "collection_finished_at": collected_at or day + "T23:33:00Z",
            "totals": {"new_ids": 0, "classified_new": 0, "archive_ids": 220}, "anomalies": []}
     events = {
         "collection": evidence.result("passed", "collected"),
         "classification": evidence.result("skipped", "no_text_to_score"),
         "research": evidence.result("skipped", "no_session_due"),
-        "snapshot": evidence.result("passed", "snapshot_pushed", revision=REV),
+        "snapshot": evidence.result("passed", "snapshot_pushed", revision=revision),
     }
     return evidence.merge_run_records([run], {key: tel}, [], {key: {"events": events, "detail": "PRIVATE"}})[0]
 

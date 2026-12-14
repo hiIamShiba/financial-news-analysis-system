@@ -6,8 +6,11 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from src.ingestion.monitor_evidence import merge_run_records
+from src.ingestion.monitor_evidence import merge_run_records, result
 from src.ingestion.monitor_export import build_snapshot, encode_snapshot, read_snapshot
+from src.ingestion.monitor_history import reconcile
+from src.ingestion.monitor_metrics import metrics
+from src.ingestion.monitor_summary import history_summary
 
 
 NOW = datetime(2026, 12, 5, 23, tzinfo=timezone.utc)
@@ -182,6 +185,74 @@ class MonitorExportTests(unittest.TestCase):
         self.assertEqual(result["health"], "unknown")
         self.assertEqual(result["reasons"], ["legacy_evidence_partial", "reason_unavailable", "collection_warnings",
                                              "monitor_source_unavailable"])
+
+    def test_legacy_v1_unchanged_check_uses_collection_time_across_stages_and_verified(self):
+        base_now = "2026-12-11T23:46:00Z"
+        base_run = {"databaseId": "base", "status": "completed", "conclusion": "success",
+                    "createdAt": "2026-12-11T23:30:30Z", "updatedAt": "2026-12-11T23:36:00Z",
+                    "attempt": 1, "event": "schedule"}
+        base_tel = {"schema_version": 2, "started_at": "2026-12-11T23:31:00Z",
+                    "collection_finished_at": "2026-12-11T23:33:00Z",
+                    "totals": {"new_ids": 0, "classified_new": 0, "archive_ids": 50}, "anomalies": []}
+        base_events = {
+            "collection": result("passed", "collected", started_at=None, finished_at=None),
+            "classification": result("skipped", "no_text_to_score"),
+            "research": result("skipped", "no_session_due"),
+            "snapshot": result("passed", "snapshot_pushed", revision=PRIVATE_REVISION),
+        }
+        base_item, = merge_run_records([base_run], {"base": base_tel}, [], {"base": {"events": base_events}})
+        base_ci = {
+            "databaseId": "20", "attempt": 1, "headSha": PRIVATE_REVISION, "event": "push",
+            "status": "completed", "conclusion": "success", "createdAt": "2026-12-11T23:36:00Z",
+            "jobs": [{"name": name, "conclusion": "success"} for name in ("public-replay", "offline-checks")]
+                    + [{"name": "publish", "conclusion": "success", "steps": [
+                        {"name": "Verify production files", "conclusion": "success",
+                         "completedAt": "2026-12-11T23:42:00Z"}]}],
+        }
+        history = reconcile(None, {
+            "scheduler": {"state": "ENABLED", "schedule": "30 18 * * *", "time_zone": "America/New_York",
+                          "observed_at": base_now, "last_attempt_at": "2026-12-11T23:30:00Z",
+                          "invocation_failed": False},
+            "cloud": [base_item], "github": [], "reports": True, "logs": True, "ci": True, "ci_runs": [base_ci],
+        }, base_now)
+
+        for timestamps in ({}, {"started_at": None, "finished_at": None}):
+            with self.subTest(timestamps=timestamps):
+                self._check_legacy_unchanged(history, timestamps)
+
+    def _check_legacy_unchanged(self, history, timestamps):
+        check_now = "2026-12-12T23:46:00Z"
+        v1_run = {"databaseId": "v1-unchanged", "status": "completed", "conclusion": "success",
+                  "createdAt": "2026-12-12T23:30:30Z", "updatedAt": "2026-12-12T23:40:00Z",
+                  "attempt": 1, "event": "schedule"}
+        v1_tel = {"schema_version": 1, "started_at": "2026-12-12T23:31:00Z",
+                  "finished_at": "2026-12-12T23:35:00Z",
+                  "totals": {"new_ids": 0, "archive_ids": 50}, "anomalies": []}
+        v1_events = {
+            "collection": result("passed", "collected", **timestamps),
+            "classification": result("skipped", "no_text_to_score"),
+            "research": result("skipped", "no_session_due"),
+            "snapshot": result("skipped", "snapshot_unchanged", base_revision=PRIVATE_REVISION),
+        }
+        v1_item, = merge_run_records([v1_run], {"v1-unchanged": v1_tel}, [],
+                                     {"v1-unchanged": {"events": v1_events}})
+        history = reconcile(history, {
+            "scheduler": {"state": "ENABLED", "schedule": "30 18 * * *", "time_zone": "America/New_York",
+                          "observed_at": check_now, "last_attempt_at": "2026-12-12T23:30:00Z",
+                          "invocation_failed": False},
+            "cloud": [v1_item], "github": [], "reports": True, "logs": True, "ci": True, "ci_runs": [],
+        }, check_now)
+        summary, scheduler, verified = history_summary(history, check_now)
+        snapshot = build_snapshot(history, check_now, summary, scheduler, verified, metrics(history, check_now))
+        payload = encode_snapshot(snapshot)
+        loaded = read_snapshot(payload, check_now)
+        self.assertEqual(loaded["health"], "operational")
+        self.assertEqual(loaded["last_verified"]["unchanged_checked_at"], "2026-12-12T23:35:00Z")
+        self.assertEqual(loaded["stages"]["collection"]["started_at"], "2026-12-12T23:31:00Z")
+        self.assertEqual(loaded["stages"]["collection"]["finished_at"], "2026-12-12T23:35:00Z")
+        baseline = loaded["history"]["attempts"][1]["stages"]["collection"]
+        self.assertEqual(baseline["started_at"], "2026-12-11T23:31:00Z")
+        self.assertEqual(baseline["finished_at"], "2026-12-11T23:33:00Z")
 
 
 if __name__ == "__main__":

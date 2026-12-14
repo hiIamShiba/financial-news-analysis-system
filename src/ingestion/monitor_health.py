@@ -179,7 +179,7 @@ def evaluate_scheduler(now, scheduler=None, executions=None, *, executions_obser
 
 def evaluate_health(now, stages, *, scheduler=None, latest_attempt=None, last_verified=None,
                     observed_at=None, expires_at=None, snapshot_valid=True, request_failed=False,
-                    unresolved_failure=False, warning_reasons=()):
+                    unresolved_failure=False, warning_reasons=(), scheduled_slot_state=None):
     """Apply the health priority rules and retain each applicable reason.
 
     The scheduler value is the result of evaluate_scheduler. A manual history
@@ -222,12 +222,18 @@ def evaluate_health(now, stages, *, scheduler=None, latest_attempt=None, last_ve
     if scheduler is not None:
         if scheduler.get("confirmed_failure"):
             failed.append(scheduler["reason"])
-        if scheduler.get("missed"):
+        if scheduler.get("missed") or scheduled_slot_state == "missed":
             stale.append("Scheduled start was missed")
+        elif scheduled_slot_state == "overdue":
+            stale.append("Refresh exceeded its 45-minute deadline")
         if not scheduler.get("evidence_available") and not scheduler.get("confirmed_failure"):
             unknown.append(scheduler.get("evidence_reason") or scheduler["reason"])
+        elif scheduled_slot_state == "unknown" and not scheduler.get("confirmed_failure"):
+            unknown.append("Execution outcome unavailable")
         if scheduler.get("awaiting_start"):
             running.append("Awaiting scheduled start")
+        elif scheduled_slot_state == "pending":
+            running.append("Refresh is active")
         if scheduler.get("schedule_mismatch"):
             degraded.append("Scheduler schedule or time zone differs from the expected cadence")
         if scheduler.get("late"):

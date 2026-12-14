@@ -1,9 +1,37 @@
 """Shared health calculation for the desktop and independent observer."""
 from src.ingestion import monitor_evidence as evidence
-from src.ingestion.monitor_health import evaluate_health, evaluate_scheduler
+from src.ingestion.monitor_health import (
+    REFRESH_DEADLINE, _clock, _instant, evaluate_health, evaluate_scheduler, expected_slots,
+)
 from src.ingestion.monitor_history import ordered_attempts
 
 CLOUD = "Cloud Run"
+
+
+def _current_slot_state(data, merged, source, scheduler, now):
+    if source != CLOUD or scheduler is None:
+        return None
+    if isinstance(data.get("current_slot"), dict) and data["current_slot"].get("state"):
+        return data["current_slot"]["state"]
+    due = scheduler["latest_due_at"]
+    scheduled = []
+    for item in merged:
+        run = item.get("run", {})
+        if run.get("event") not in ("schedule", "scheduled"):
+            continue
+        assigned = _instant((item.get("telemetry") or {}).get("scheduled_at"))
+        start = _instant(run.get("executionStartedAt") or run.get("createdAt"))
+        slot = assigned or (expected_slots(start)["latest_due_at"] if start is not None else None)
+        if slot == due:
+            scheduled.append(item)
+    if not scheduled:
+        return None
+    if any(item["run"].get("conclusion") == "success" for item in scheduled):
+        return "passed"
+    current = scheduled[0]["run"]
+    if current.get("status") != "completed":
+        return "overdue" if _clock(now) >= due + REFRESH_DEADLINE else "pending"
+    return "failed" if current.get("conclusion") else "unknown"
 
 
 def summarize(data, source, now, request_failed=False):
@@ -44,7 +72,8 @@ def summarize(data, source, now, request_failed=False):
                         "scheduled_at": latest.get("scheduled_at"),
                         "state": run.get("status")},
         last_verified=verified, observed_at=data.get("checked"), request_failed=request_failed,
-        unresolved_failure=unresolved, warning_reasons=warnings)
+        unresolved_failure=unresolved, warning_reasons=warnings,
+        scheduled_slot_state=_current_slot_state(data, merged, source, scheduler, now))
     if (summary["state"] == "unknown" and latest.get("deploy_label") == "Verified"
             and (latest.get("telemetry") or {}).get("schema_version") == 1 and scheduler
             and scheduler["state"] == "passed" and not request_failed
@@ -61,6 +90,7 @@ def history_summary(history, now):
         "scheduler": None if "scheduler" in missing else history.get("scheduler"),
         "last_verified": history["last_verified"],
         "executions_observed_at": None if "cloud" in missing else history["sources"]["cloud"],
+        "current_slot": history["slots"].get(expected_slots(now)["latest_due_at"].isoformat()),
         "runs": [dict(i["run"], scheduled_at=i.get("scheduled_at"))
                  for i in merged if i["source"] == "cloud_run"],
     }

@@ -37,7 +37,7 @@ export default {
     else return reply(428);
 
     const length = Number(request.headers.get("Content-Length"));
-    if (!length || length > (history ? 8 : 2) * 1024 * 1024) return reply(413);
+    if (!Number.isInteger(length) || length <= 0 || length > (history ? 8 : 2) * 1024 * 1024) return reply(413);
     const written = await bucket.put(key, request.body, { onlyIf });
     return reply(written ? 204 : 412);
   },

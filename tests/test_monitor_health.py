@@ -189,6 +189,26 @@ class MonitorHealthTests(unittest.TestCase):
         self.assertEqual(result["reasons"][:2], ["Latest monitoring request failed", "Monitoring snapshot has expired"])
         self.assertIn("Production file verification failed", result["reasons"])
 
+    def test_scheduled_slot_state_reconciles_with_verified_manual_recovery(self):
+        now = "2026-12-05T23:40:00Z"
+        baseline = {"collection_finished_at": "2026-12-05T23:38:00Z"}
+        started = evaluate_scheduler(
+            now, scheduler_observation(now, last_attempt_at="2026-12-05T23:30:00Z", invocation_failed=False),
+            [{"trigger": "scheduled", "started_at": "2026-12-05T23:30:30Z"}], executions_observed_at=now,
+        )
+        awaiting = evaluate_scheduler(now, scheduler_observation(now), [], executions_observed_at=now)
+        for slot_state, scheduler, expected_state, expected_reason in (
+            ("pending", awaiting, "running", "Awaiting scheduled start"),
+            ("pending", started, "running", "Refresh is active"),
+            ("overdue", started, "stale", "Refresh exceeded its 45-minute deadline"),
+            ("unknown", started, "unknown", "Execution outcome unavailable"),
+            ("missed", started, "stale", "Scheduled start was missed"),
+        ):
+            with self.subTest(slot_state=slot_state, awaiting=scheduler["awaiting_start"]):
+                result = evaluate_health(now, stages(), scheduler=scheduler, observed_at=now,
+                                         last_verified=baseline, scheduled_slot_state=slot_state)
+                self.assertEqual(result, {"state": expected_state, "reasons": [expected_reason]})
+
 
 if __name__ == "__main__":
     unittest.main()
