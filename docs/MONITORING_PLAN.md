@@ -1,6 +1,6 @@
 # How to deliver production monitoring
 
-**December 2026.** Phase 1 evidence has been observed in production. Phase 2 passes its fixture checks and awaits [hosted observer rollout](MONITORING_OBSERVER.md). Phases 3–4 remain proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
+**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. Phases 3–4 remain proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
 
 ## Scope and delivery order
 
@@ -71,7 +71,9 @@ At revision `a6171a4`, 170 Python tests and 13 frontend tests passed. The fronte
 
 The read-only production comparison found five Cloud Run attempts and ten GitHub attempts, including one Cloud Run v2 report. The latest verified collection finished December 14 at 06:33:11 ICT and production verification passed at 06:38:41 ICT. The seven-date window contained six due slots, four successful and two unknown. The live archive count was 127,705. The local checkout had 127,501 matching raw and processed IDs. The observer used remote evidence without changing the tracked archive.
 
-The final source-only CLI check at 00:11:48 ICT returned Operational. Scheduling and writes remain off. Storage concurrency was simulated. Hosted identity permissions, public object access, actual schedule delays and costs still require the [rollout checks](MONITORING_OBSERVER.md#rollout-and-rollback). No public feed or status page was deployed.
+The [hosted dry run](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/49349160930) and two manual R2 publications passed. The [first observation](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/49349362125) at 00:34:58 ICT and the [second](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/49349625032) at 00:35:56 ICT each contained the same 15 attempt sequences. The private history and public object agreed on observation time and count. All six sources were available. The desktop reader validated the second snapshot and displayed Operational. Anonymous access to history returned HTTP 403.
+
+Scheduling and writes are enabled. The updated checkout has 127,705 matching raw and processed IDs. All 172 Python tests and two Worker tests passed locally with the desktop fix in `d5f4169`. The [rollout guide](MONITORING_OBSERVER.md#cost-controls-and-rollback) lists the shared free limits, checks and rollback steps. Manual checks establish the publication path. Assess scheduled delivery delays from scheduled runs only.
 
 ## Phase 3 — Publish System Status
 
