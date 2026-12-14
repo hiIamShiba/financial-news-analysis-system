@@ -1,16 +1,13 @@
 """Windows desktop monitor for Cloud Run and GitHub Actions news collections."""
 import ctypes
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import queue
-import re
-import shutil
 import subprocess
 import sys
 import threading
 import webbrowser
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 
 try:
@@ -21,29 +18,22 @@ except ImportError:  # Allow headless unit tests on environments without Tk.
     messagebox = None
     ttk = None
 
-REPO = "hiIamShiba/financial-news-analysis-system"
-WORKFLOW = "collect-news.yml"
-CI_WORKFLOW = "ci.yml"
 TITLE = "Finnhub collection monitor"
-VN = timezone(timedelta(hours=7))
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.ingestion import monitor_evidence as evidence
-from src.ingestion.monitor_evidence import history_key, merge_run_records, parse_history_jsonl, parse_iso
-from src.ingestion.monitor_health import evaluate_health, evaluate_scheduler
+from src.ingestion.monitor_evidence import VN, history_key, merge_run_records, parse_history_jsonl, parse_iso
+from src.ingestion.monitor_summary import summarize
+from src.ingestion.monitor_reader import fetch_status, status_text
+
+from src.ingestion.monitor_sources import (
+    CLOUD, CLOUD_URL, GITHUB, QUERY_ERRORS, REPO, WORKFLOW, cloud_runs, collect, collect_cloud, gh,
+)
 
 CACHE = ROOT / ".finnhub-cache" / "desktop-status.json"
-LOCAL_HISTORY = ROOT / "data" / "raw" / "collection_runs.jsonl"
-FIELDS = "databaseId,event,status,conclusion,createdAt,updatedAt,url,attempt"
-CLOUD = "Cloud Run"
-GITHUB = "GitHub Actions"
-PROJECT = "deft-observer-517316-u7"
-REGION = "us-central1"
-JOB = "news-collector"
-CLOUD_URL = f"https://console.cloud.google.com/run/jobs/details/{REGION}/{JOB}/executions?project={PROJECT}"
-
+STATUS_BUCKET = os.getenv("MONITOR_STATUS_BUCKET")
 BG = "#f1f4f3"
 CARD = "#ffffff"
 INK = "#18312d"
@@ -86,42 +76,6 @@ def trigger(run):
     return {"schedule": "Scheduled", "workflow_dispatch": "Manual"}.get(run.get("event"), run.get("event") or "—")
 
 
-def gh(*args, timeout=45):
-    executable = shutil.which("gh") or str(Path(os.environ.get("ProgramFiles", "")) / "GitHub CLI" / "gh.exe")
-    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    result = subprocess.run(
-        [executable, *args],
-        capture_output=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=timeout,
-        creationflags=flags,
-        env={**os.environ, "GH_PROMPT_DISABLED": "1"},
-    )
-    if result.returncode:
-        lines = result.stderr.strip().splitlines()
-        raise RuntimeError(lines[-1] if lines else "GitHub query failed")
-    return result.stdout
-
-
-def parse_results(log):
-    archive = re.findall(
-        r"(?:Collected through [\d-]+; (\d+) total IDs|Classified \d+ articles; (\d+) IDs in the processed snapshot)",
-        log,
-    )
-    scored = re.findall(r"Classified (\d+) articles;", log)
-    recoveries = re.findall(r"recovered (\d+) new IDs and (\d+) existing articles", log)
-    lines = []
-    if archive:
-        lines.append(f"{int(next(x for x in archive[-1] if x)):,} articles in archive")
-    if scored:
-        lines.append(f"{int(scored[-1]):,} articles classified")
-    if recoveries:
-        added, linked = map(sum, zip(*[(int(a), int(b)) for a, b in recoveries]))
-        lines.append(f"Cap recovery: {added:,} new articles · {linked:,} existing links")
-    return "\n".join(lines) or "No collection totals reported."
-
-
 def cache_path(source):
     return CACHE.with_name("cloud-status.json") if source == CLOUD else CACHE
 
@@ -143,278 +97,6 @@ def save_cache(source, data):
         temp.replace(path)
     except OSError:
         pass
-
-
-def _fetch_remote_history(include_unidentified=False):
-    try:
-        raw = gh(
-            "api",
-            f"repos/{REPO}/contents/data/raw/collection_runs.jsonl",
-            "-H",
-            "Accept: application/vnd.github.raw",
-        )
-        records = parse_history_jsonl(raw, include_unidentified)
-    except (RuntimeError, OSError, subprocess.TimeoutExpired):
-        records = {}
-    if LOCAL_HISTORY.exists():
-        try:
-            local_records = parse_history_jsonl(LOCAL_HISTORY.read_text(encoding="utf-8"), include_unidentified)
-            for rid, item in local_records.items():
-                records.setdefault(rid, item)
-        except OSError:
-            pass
-    return records
-
-
-def _job_details(run):
-    data = json.loads(gh("run", "view", str(run["databaseId"]), "--repo", REPO,
-                         "--attempt", str(run["attempt"]), "--json", "jobs"))
-    jobs = data.get("jobs", [])
-    steps = [{"job": job["name"], "name": step["name"], "status": step.get("status"),
-              "conclusion": step.get("conclusion")} for job in jobs for step in job.get("steps", [])]
-    return {"steps": steps, "failed_steps": [s["name"] for s in steps if s["conclusion"] == "failure"],
-            "started_at": min((j["startedAt"] for j in jobs if j.get("startedAt")), default=None),
-            "finished_at": max((j["completedAt"] for j in jobs if j.get("completedAt")), default=None)}
-
-
-def _legacy_revisions():
-    try:
-        patch = subprocess.check_output(
-            ["git", "log", "origin/main", "--format=%H", "--unified=0", "--", "data/raw/collection_runs.jsonl"],
-            cwd=ROOT, text=True, encoding="utf-8", stderr=subprocess.DEVNULL, timeout=10,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        return evidence.legacy_revisions(patch)
-    except (OSError, subprocess.SubprocessError):
-        return {}
-
-
-def gcloud(*args):
-    sdk = shutil.which("gcloud") or str(Path(os.environ.get("ProgramFiles(x86)", "")) /
-                                        "Google/Cloud SDK/google-cloud-sdk/bin/gcloud.cmd")
-    result = subprocess.run([sdk, *args, f"--project={PROJECT}", "--quiet"],
-                            capture_output=True, encoding="utf-8", errors="replace", timeout=45,
-                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "Cloud Run query failed")
-    return result.stdout
-
-
-QUERY_ERRORS = (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired)
-
-
-def cloud_runs(executions, history):
-    return evidence.cloud_runs(executions, history, f"news-scheduler@{PROJECT}.iam.gserviceaccount.com",
-                               f"https://console.cloud.google.com/run/jobs/executions/details/{REGION}/{{rid}}?project={PROJECT}")
-
-
-def scheduler_status():
-    try:
-        raw = json.loads(gcloud("scheduler", "jobs", "describe", "news-daily-1830",
-                                f"--location={REGION}", "--format=json"))
-    except QUERY_ERRORS:
-        return None
-    last = raw.get("lastAttemptTime")
-    return {
-        "state": raw.get("state"), "schedule": raw.get("schedule"), "time_zone": raw.get("timeZone"),
-        "last_attempt_at": last, "next_invocation_at": raw.get("scheduleTime"),
-        "invocation_failed": bool((raw.get("status") or {}).get("code")) if last else None,
-        "observed_at": datetime.now(VN).isoformat(),
-    }
-
-
-def _deployments(details, previous):
-    revisions = {extra.get("events", {}).get("snapshot", {}).get("revision") for extra in details.values()}
-    if not any(revisions):
-        return []
-    try:
-        runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", CI_WORKFLOW,
-                             "--branch", "main", "--limit", "60", "--json", FIELDS + ",headSha"))
-    except QUERY_ERRORS:
-        return []
-    cached = {(ci["databaseId"], ci.get("attempt")): ci for ci in (previous or {}).get("ci_runs", [])}
-
-    def lookup(rev):
-        ci = evidence.match_deploy_run(rev, runs)
-        if not ci:
-            return None
-        old = cached.get((ci["databaseId"], ci["attempt"]), {})
-        if old.get("jobs") and old.get("updatedAt") == ci["updatedAt"] and ci["status"] == "completed":
-            ci["jobs"] = old["jobs"]
-            return ci
-        try:
-            attempt = json.loads(gh("run", "view", str(ci["databaseId"]), "--repo", REPO,
-                                    "--attempt", str(ci["attempt"]), "--json", "jobs,headSha,attempt"))
-            if attempt["headSha"] == rev and attempt["attempt"] == ci["attempt"]:
-                ci["jobs"] = attempt["jobs"]
-        except QUERY_ERRORS:
-            pass
-        return ci
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        return [ci for ci in pool.map(lookup, revisions) if ci]
-
-
-def _cloud_details(details, previous, runs):
-    known = {item["run_id"]: item["stages"]["snapshot"].get("revision")
-             for item in (previous or {}).get("merged", []) if "stages" in item}
-    # Give stage evidence its own quota so a noisy error stream cannot evict it.
-    markers = "(textPayload:HEAD OR textPayload:MONITOR_STAGE)"
-    for query in (markers, f"(textPayload:invalid_reports OR severity=ERROR) AND NOT {markers}"):
-        try:
-            entries = json.loads(gcloud(
-                "logging", "read", f"resource.labels.job_name={JOB} AND (logName:stdout OR logName:stderr) "
-                f"AND {query}", "--freshness=30d", "--limit=300", "--format=json"))
-        except QUERY_ERRORS as exc:
-            for extra in details.values():
-                extra["detail"] += f"\nCloud Logging unavailable: {exc}"
-            continue
-        for entry in reversed(entries):
-            rid = entry.get("labels", {}).get("run.googleapis.com/execution_name")
-            line = entry.get("textPayload", "").strip()
-            if rid in details and line:
-                details[rid]["detail"] += "\n" + line
-    for run in runs:
-        rid = run["databaseId"]
-        extra = details[rid]
-        attempts = evidence.events_by_attempt(extra["detail"], rid)
-        run["attempt"] = max(run["attempt"], max(attempts, default=1))
-        events = attempts.get(run["attempt"], {})
-        if run["attempt"] > 1:
-            extra.pop("inferred", None)
-        extra["events"] = events
-        # Legacy pushes logged only a short SHA. Resolve it in this repository before matching CI.
-        commit = re.search(r"\.\.([0-9a-f]{7,40})\s+HEAD -> main", extra["detail"])
-        if not commit or attempts or run["attempt"] > 1:
-            continue
-        short = commit.group(1)
-        revision = known.get(rid) or ""
-        if not revision.startswith(short):
-            try:
-                revision = gh("api", f"repos/{REPO}/commits/{short}", "--jq", ".sha").strip()
-            except QUERY_ERRORS:
-                continue
-        if revision.startswith(short) and re.fullmatch("[0-9a-f]{40}", revision):
-            events["snapshot"] = evidence.result("passed", "Legacy push resolved", revision=revision)
-
-
-def collect_cloud(previous):
-    scheduler = scheduler_status()
-    if scheduler is None and (previous or {}).get("scheduler"):
-        scheduler = dict(previous["scheduler"], read_failed=True)
-    executions = json.loads(gcloud("run", "jobs", "executions", "list", f"--job={JOB}",
-                                   f"--region={REGION}", "--limit=15", "--format=json"))
-    observed = datetime.now(VN).isoformat()
-    records = _fetch_remote_history(True)
-    runs, history, details = cloud_runs(executions, records)
-    _cloud_details(details, previous, runs)
-    details = {history_key(r["databaseId"], r["attempt"]): details[r["databaseId"]] for r in runs}
-    ci = _deployments(details, previous)
-    merged = merge_run_records(runs, history, ci, details)
-    return {"runs": runs, "merged": merged, "checked": datetime.now(VN).isoformat(),
-            "scheduler": scheduler, "executions_observed_at": observed, "ci_runs": ci,
-            "unmatched": [r["started_at"] for r in records.values() if not r.get("execution_id")
-                          and r.get("run_id") is None and r not in history.values()],
-            "notify_enabled": (previous or {}).get("notify_enabled", True)}
-
-
-def collect(previous):
-    args = ["run", "list", "--repo", REPO, "--workflow", WORKFLOW, "--branch", "main", "--json", FIELDS]
-    runs = json.loads(gh(*args, "--limit", "15"))
-    state = gh("api", f"repos/{REPO}/actions/workflows/{WORKFLOW}", "--jq", ".state").strip()
-    records = _fetch_remote_history()
-    history = {k: r for k, r in records.items() if r.get("source", "github") == "github"}
-    revisions = _legacy_revisions()
-
-    def lookup(run):
-        rid = str(run["databaseId"])
-        key = history_key(rid, run["attempt"])
-        cached = (previous or {}).get("extra_by_id", {}).get(key, {})
-        extra = dict(cached) if cached.get("completed_fetched") else {}
-        completed = run["status"] == "completed"
-        if not extra.get("steps"):
-            try:
-                extra.update(_job_details(run))
-            except QUERY_ERRORS:
-                pass
-        legacy = history.get(key, {}).get("schema_version", 1) == 1
-        needs_push = legacy and key not in revisions and not extra.get("push_checked")
-        if completed and (not extra.get("completed_fetched") or needs_push):
-            try:
-                log = gh("run", "view", rid, "--repo", REPO, "--attempt", str(run["attempt"]), "--log")
-                extra.update(events=evidence.stage_events(log, rid, run["attempt"]),
-                             detail=parse_results(log), completed_fetched=True)
-                if needs_push:
-                    pushed = set(re.findall(r"\.\.([0-9a-f]{7,40})\s+HEAD -> main", log))
-                    if len(pushed) == 1:
-                        short = pushed.pop()
-                        sha = gh("api", f"repos/{REPO}/commits/{short}", "--jq", ".sha").strip()
-                        if sha.startswith(short) and re.fullmatch("[0-9a-f]{40}", sha):
-                            extra["pushed_revision"] = sha
-                    extra["push_checked"] = True
-                if run["conclusion"] != "success":
-                    extra["log_tail"] = "\n".join(log.splitlines()[-40:])
-            except QUERY_ERRORS:
-                extra["detail"] = "Run logs unavailable."
-        if completed and legacy:
-            revision = extra.get("pushed_revision") or revisions.get(key)
-            inferred = evidence.legacy_steps(extra.get("steps", []), revision)
-            if inferred:
-                extra["events"] = {**inferred, **extra.get("events", {})}
-                extra["legacy"] = True
-        return key, extra
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        details = dict(pool.map(lookup, runs))
-    ci = _deployments(details, previous)
-    return {"runs": runs, "ci_runs": ci, "state": state, "extra_by_id": details,
-            "merged": merge_run_records(runs, history, ci, details),
-            "notify_enabled": (previous or {}).get("notify_enabled", True),
-            "checked": datetime.now(VN).isoformat()}
-
-
-def summarize(data, source, now, request_failed=False):
-    merged = [m for m in data.get("merged", []) if not evidence.is_preview(m)]
-    latest = merged[0] if merged else {}
-    run = latest.get("run", {})
-    scheduler = None
-    if source == CLOUD:
-        scheduler = evaluate_scheduler(
-            now, data.get("scheduler"),
-            [{"trigger": r["event"], "started_at": r["createdAt"]} for r in data.get("runs", []) if not r.get("preview")],
-            executions_observed_at=data.get("executions_observed_at"))
-    verified = evidence.last_verified(merged, data.get("last_verified"))
-    warnings = []
-    if latest.get("warn_count"):
-        warnings.append(f"{latest['warn_count']} collection warnings")
-    if latest.get("health") == "warn" and not warnings:
-        warnings.append("Research completed with warnings")
-    unresolved = False
-    stages = latest.get("stages", {})
-    if stages.get("snapshot", {}).get("reason") == "snapshot_unchanged":
-        confirmed = verified.get("unchanged_checked_at")
-        if not confirmed or confirmed != evidence.collection_time(latest):
-            stages = dict(stages, publication=evidence.result("unknown", "Unverified no-change baseline"))
-    for item in (merged[1:] if latest.get("health") == "failed" else merged):
-        if item.get("health") == "failed":
-            unresolved = True
-            break
-        if (item.get("health") in ("ok", "warn") and verified and
-                (item.get("stages", {}).get("publication", {}).get("state") == "passed" or
-                 (verified.get("unchanged_checked_at") and verified["unchanged_checked_at"] ==
-                  evidence.collection_time(item)))):
-            break
-    summary = evaluate_health(
-        now, stages, scheduler=scheduler,
-        latest_attempt={"trigger": run.get("event"), "started_at": run.get("createdAt"),
-                        "state": run.get("status")},
-        last_verified=verified, observed_at=data.get("checked"), request_failed=request_failed,
-        unresolved_failure=unresolved, warning_reasons=warnings)
-    if (summary["state"] == "unknown" and latest.get("deploy_label") == "Verified"
-            and (latest.get("telemetry") or {}).get("schema_version") == 1 and scheduler
-            and scheduler["state"] == "passed" and not request_failed
-            and all("evidence unavailable" in reason for reason in summary["reasons"])):
-        summary = {"state": "legacy", "reasons": ["Historical run · Partial stage records"]}
-    return summary, scheduler, verified
 
 
 def send_windows_toast(title, message):
@@ -636,6 +318,18 @@ if tk is not None:
             self.logs_text.pack(side="left", fill="both", expand=True)
             l_scroll.pack(side="right", fill="y")
 
+            if STATUS_BUCKET:
+                tab = tk.Frame(self.notebook, bg=CARD)
+                self.notebook.add(tab, text="System history")
+                self.status_box = tk.Text(tab, bg=CARD, fg=INK, wrap="word", font=("Segoe UI", 10),
+                                          padx=14, pady=12, relief="flat", width=30, height=10)
+                scroll = ttk.Scrollbar(tab, command=self.status_box.yview)
+                self.status_box.configure(yscrollcommand=scroll.set)
+                scroll.pack(side="right", fill="y")
+                self.status_box.pack(fill="both", expand=True)
+                self.status_payload = None
+                self.status_failed = False
+                self.draw_status()
             self.cloud_data = self.data
             self.cloud_failed = False
             self.draw_cached()
@@ -645,7 +339,16 @@ if tk is not None:
 
         def tick(self):
             self.draw_health()
+            if STATUS_BUCKET:
+                self.draw_status()
             self.window.after(60000, self.tick)
+
+        def draw_status(self):
+            text = status_text(self.status_payload, datetime.now(VN), self.status_failed)
+            self.status_box.configure(state="normal")
+            self.status_box.delete("1.0", "end")
+            self.status_box.insert("end", text)
+            self.status_box.configure(state="disabled")
 
         def draw_cached(self):
             self.request_failed = self.cloud_failed if self.source.get() == CLOUD else False
@@ -1116,6 +819,9 @@ if tk is not None:
         def refresh(self):
             if self.busy:
                 return
+            if STATUS_BUCKET:
+                threading.Thread(target=lambda: self.messages.put(("status", fetch_status(STATUS_BUCKET))),
+                                 daemon=True).start()
             if self.timer:
                 self.window.after_cancel(self.timer)
                 self.timer = None
@@ -1181,6 +887,12 @@ if tk is not None:
             try:
                 while True:
                     kind, payload = self.messages.get_nowait()
+                    if kind == "status":
+                        self.status_failed = payload is None
+                        if payload is not None:
+                            self.status_payload = payload
+                        self.draw_status()
+                        continue
                     if kind in ("data", "error"):
                         source, payload = payload
                         if source != self.source.get():
