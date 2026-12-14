@@ -5,10 +5,14 @@ from src.ingestion.monitor_evidence import VN, parse_iso
 from src.ingestion.monitor_export import read_snapshot
 
 
-def fetch_status(bucket):
+STATUS_HOST = "financial-news-status.tuthephong4629.workers.dev"
+STATUS_URL = f"https://{STATUS_HOST}/status.json"
+
+
+def fetch_status():
     """Fetch only the public object, independently of private provider reads."""
     try:
-        with urlopen(f"https://storage.googleapis.com/{bucket}/status.json", timeout=10) as response:
+        with urlopen(STATUS_URL, timeout=10) as response:
             return response.read()
     except (OSError, ValueError):
         return None

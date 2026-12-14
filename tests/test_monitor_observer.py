@@ -2,7 +2,7 @@
 from copy import deepcopy
 import json
 from unittest import TestCase
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 from src.ingestion.monitor_export import read_snapshot
 from src.ingestion.monitor_observer import StatusObject, run_check
@@ -95,16 +95,34 @@ class ObserverTests(TestCase):
         retried = self.observe("2026-12-12T23:49:00Z")
         self.assertEqual(len(retried["history"]["attempts"]), 1)
 
-    def test_storage_generation_guards_both_reads_and_writes(self):
-        bucket = Mock()
-        obj = StatusObject(bucket, "fixture.json")
-        bucket.get_blob.return_value = None
-        self.assertEqual(obj.read(), (None, 0))
-        blob = Mock(generation=8)
-        bucket.get_blob.return_value = blob
-        blob.download_as_bytes.return_value = b'{}'
-        self.assertEqual(obj.read(), ({}, 8))
-        blob.download_as_bytes.assert_called_once_with(if_generation_match=8)
-        obj.replace(b'{}', 8)
-        bucket.blob.return_value.upload_from_string.assert_called_once_with(
-            b'{}', content_type="application/json", if_generation_match=8)
+    @patch("src.ingestion.monitor_observer.HTTPSConnection")
+    def test_r2_etag_guards_creation_and_replacement(self, connect):
+        obj = StatusObject("history-v1.json", "test-token")
+        client = connect.return_value
+        response = client.getresponse.return_value
+        response.status = 404
+        self.assertEqual(obj.read(), (None, None))
+        response.status = 204
+        obj.replace(b"{}", None)
+        self.assertEqual(client.request.call_args.kwargs["headers"]["If-None-Match"], "*")
+        response.status = 200
+        response.getheader.return_value = '"version"'
+        response.read.return_value = b"{}"
+        self.assertEqual(obj.read(), ({}, '"version"'))
+        response.status = 412
+        with self.assertRaisesRegex(RuntimeError, "fresh read"):
+            obj.replace(b"{}", '"version"')
+        headers = client.request.call_args.kwargs["headers"]
+        self.assertEqual(headers["If-Match"], '"version"')
+        self.assertEqual(headers["Authorization"], "Bearer test-token")
+        self.assertEqual(client.close.call_count, 4)
+
+    @patch("src.ingestion.monitor_observer.HTTPSConnection")
+    def test_r2_errors_are_never_treated_as_an_empty_history(self, connect):
+        obj = StatusObject("history-v1.json", "test-token")
+        response = connect.return_value.getresponse.return_value
+        response.getheader.return_value = None
+        for status in (200, 302, 403, 500):
+            response.status = status
+            with self.assertRaises(RuntimeError):
+                obj.read()

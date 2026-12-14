@@ -33,7 +33,7 @@ from src.ingestion.monitor_sources import (
 )
 
 CACHE = ROOT / ".finnhub-cache" / "desktop-status.json"
-STATUS_BUCKET = os.getenv("MONITOR_STATUS_BUCKET")
+SHOW_STATUS = os.getenv("MONITOR_SHOW_STATUS", "1") != "0"
 BG = "#f1f4f3"
 CARD = "#ffffff"
 INK = "#18312d"
@@ -318,7 +318,7 @@ if tk is not None:
             self.logs_text.pack(side="left", fill="both", expand=True)
             l_scroll.pack(side="right", fill="y")
 
-            if STATUS_BUCKET:
+            if SHOW_STATUS:
                 tab = tk.Frame(self.notebook, bg=CARD)
                 self.notebook.add(tab, text="System history")
                 self.status_box = tk.Text(tab, bg=CARD, fg=INK, wrap="word", font=("Segoe UI", 10),
@@ -339,7 +339,7 @@ if tk is not None:
 
         def tick(self):
             self.draw_health()
-            if STATUS_BUCKET:
+            if SHOW_STATUS:
                 self.draw_status()
             self.window.after(60000, self.tick)
 
@@ -819,8 +819,8 @@ if tk is not None:
         def refresh(self):
             if self.busy:
                 return
-            if STATUS_BUCKET:
-                threading.Thread(target=lambda: self.messages.put(("status", fetch_status(STATUS_BUCKET))),
+            if SHOW_STATUS:
+                threading.Thread(target=lambda: self.messages.put(("status", fetch_status())),
                                  daemon=True).start()
             if self.timer:
                 self.window.after_cancel(self.timer)
