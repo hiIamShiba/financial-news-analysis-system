@@ -32,7 +32,7 @@ A source failure produces a nonzero exit after validation. A confirmed collector
 | GitHub variable `MONITOR_SCHEDULE_ENABLED` | Only `true` permits scheduled dispatches (`scheduled=true`) |
 | GitHub variable `MONITOR_WRITES_ENABLED` | Only `true` permits workflow writes. Manual runs also require the publish checkbox. |
 
-The Google provider restricts tokens by numeric repository and owner IDs, main branch, workflow path and `workflow_dispatch` trigger. The custom role grants only `cloudscheduler.jobs.get`, `run.executions.list` and `logging.logEntries.list`. Neither Cloudflare Worker has Google credentials, and the cron dispatcher has `workers_dev = false` with no HTTP route or R2 bindings. Monitor jobs have read-only GitHub access and permission to request identity tokens.
+The Google provider restricts tokens by numeric repository and owner IDs, main branch, workflow path and manual or scheduled trigger. The custom role grants only `cloudscheduler.jobs.get`, `run.executions.list` and `logging.logEntries.list`. Neither Cloudflare Worker has Google credentials, and the cron dispatcher has `workers_dev = false` with no HTTP route or R2 bindings. Monitor jobs have read-only GitHub access and permission to request identity tokens.
 
 ## Rehearsal and rollout
 
@@ -43,7 +43,7 @@ The Google provider restricts tokens by numeric repository and owner IDs, main b
 
 ## Cost controls and rollback
 
-The cron dispatcher executes ~33 UTC triggers per day (~0.03% of the 100,000/day Workers Free limit) and filters them in `America/New_York` so the observer runs 30 times per ordinary New York day, hourly plus six at quarter hours between 18:15 and 20:00. A 31-day projection of 930 checks uses 1,860 R2 writes and 1,860 reads before retries, manual runs and public traffic. The status Worker caps private and public payloads at 8 MiB and 2 MiB respectively. Each accepted public GET makes one R2 read. At the [Workers Free limit](https://developers.cloudflare.com/workers/platform/limits/) of 100,000 requests per UTC day, this route can make at most 3.1 million public reads in 31 days. Exhausting that shared limit can also affect Pages Functions.
+The cron dispatcher executes 33 UTC triggers per day (~0.03% of the 100,000/day Workers Free limit) and filters them in `America/New_York` so the observer runs 30 times per ordinary New York day, hourly plus six at quarter hours between 18:15 and 20:00. A 31-day projection of 930 checks uses 1,860 R2 writes and 1,860 reads before retries, manual runs and public traffic. The status Worker caps private and public payloads at 8 MiB and 2 MiB respectively. Each accepted public GET makes one R2 read. At the [Workers Free limit](https://developers.cloudflare.com/workers/platform/limits/) of 100,000 requests per UTC day, this route can make at most 3.1 million public reads in 31 days. Exhausting that shared limit can also affect Pages Functions.
 
 [R2 Standard free allowances](https://developers.cloudflare.com/r2/pricing/) are shared across the account. Check the other buckets, storage and operation totals before changes. Keep the Workers Free plan. The Worker limit does not cap unrelated R2 use. Do not assume a billing alert blocks charges. Recheck usage if unrelated workloads grow or the plan changes.
 
