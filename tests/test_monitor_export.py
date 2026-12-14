@@ -46,16 +46,23 @@ def build_fixture(summary=None, *, now=NOW):
                  "top_publishers": [["Private publisher", 1]], "private_research": {"prompt": PRIVATE_SECRET}}
     events = {
         "collection": {"state": "passed", "reason": "collected", "started_at": STARTED, "finished_at": FINISHED},
+        "classification": {"state": "skipped", "reason": "no_text_to_score"},
+        "research": {"state": "skipped", "reason": "no_session_due"},
         "snapshot": {"state": "passed", "reason": "snapshot_pushed", "revision": PRIVATE_REVISION},
     }
-    item, = merge_run_records([run], {"private-execution": telemetry}, [],
+    published = "2026-12-04T23:40:00Z"
+    jobs = [dict(name=name, conclusion="success") for name in ("offline-checks", "public-replay")]
+    jobs.append(dict(name="publish", conclusion="success", steps=[
+        dict(name="Verify production files", conclusion="success", completedAt=published)]))
+    ci = dict(headSha=PRIVATE_REVISION, event="push", status="completed", conclusion="success", jobs=jobs)
+    item, = merge_run_records([run], {"private-execution": telemetry}, [ci],
                               {"private-execution": {"events": events, "log_tail": PRIVATE_SECRET}})
     item.update(sequence=12, source="cloud_run", invoked_at="2026-12-04T23:30:00Z")
     history = {"observed_at": NOW, "slots": {"2026-12-04T23:30:00Z": {"state": "passed", "overdue": False}},
                "attempts": {"cloud:private-execution:1": item}}
     summary = summary or {"state": "operational", "reasons": []}
     scheduler = {"state": "passed", "reason": "Scheduled invocation succeeded", "account": PRIVATE_SECRET}
-    verified = {"collection_finished_at": "2026-12-03T06:36:00+07:00", "published_at": "2026-12-02T23:40:00Z",
+    verified = {"collection_finished_at": "2026-12-05T06:36:00+07:00", "published_at": published,
                 "revision": PRIVATE_REVISION, "totals": {"archive_ids": 50}}
     return build_snapshot(history, now, summary, scheduler, verified, metrics_fixture())
 
@@ -86,11 +93,43 @@ class MonitorExportTests(unittest.TestCase):
         self.assertIsNone(latest["counts"]["scored_articles"])
         self.assertIsNone(latest["counts"]["linked_articles"])
         self.assertEqual(latest["alerts"], [{"code": "zero_new", "severity": "info"}])
-        self.assertEqual(snapshot["last_verified"]["collection_finished_at"], "2026-12-02T23:36:00Z")
+        self.assertEqual(snapshot["last_verified"]["collection_finished_at"], FINISHED)
         self.assertEqual(snapshot["stages"]["collection"]["duration_s"], 300)
         self.assertEqual(snapshot["stages"]["collection"]["counts"]["linked_existing"], 6)
         self.assertEqual(snapshot["stages"]["collection"]["counts"]["configured_tickers"], 2)
         self.assertIsNone(snapshot["stages"]["collection"]["counts"]["queried_tickers"])
+
+    def test_operational_requires_current_verified_evidence_on_write_and_read(self):
+        for name, mutate in {
+            "missing publication": lambda s: s["last_verified"].update(published_at=None),
+            "missing collection": lambda s: s["last_verified"].update(collection_finished_at=None),
+            "stale": lambda s: s["last_verified"].update(collection_finished_at="2026-12-02T23:36:00Z"),
+            "missed": lambda s: s["history"]["slots"][0].update(state="missed"),
+            "failed slot": lambda s: s["history"]["slots"][0].update(state="failed"),
+            "failed": lambda s: s["stages"]["checks"].update(state="failed"),
+            "missing source": lambda s: s.update(reasons=["monitor_source_unavailable"]),
+            "unknown": lambda s: s["stages"]["scheduler"].update(state="unknown"),
+            "unverified skip": lambda s: s["stages"]["publication"].update(state="skipped"),
+        }.items():
+            with self.subTest(name=name):
+                candidate = build_fixture()
+                mutate(candidate)
+                with self.assertRaises(ValueError):
+                    encode_snapshot(candidate)
+                self.assertEqual(read_snapshot(json.dumps(candidate), NOW)["reasons"], ["snapshot_invalid"])
+
+    def test_verified_unchanged_check_can_refresh_an_old_publication(self):
+        candidate = build_fixture()
+        candidate["last_verified"].update(collection_finished_at="2026-12-02T23:36:00Z",
+                                          published_at="2026-12-02T23:40:00Z", unchanged_checked_at=FINISHED)
+        for stages in (candidate["stages"], candidate["history"]["attempts"][0]["stages"]):
+            for name in ("snapshot", "checks", "publication"):
+                stages[name].update(state="skipped", reason="snapshot_unchanged",
+                                    started_at=None, finished_at=None, duration_s=None)
+        self.assertEqual(read_snapshot(encode_snapshot(candidate), NOW)["health"], "operational")
+        candidate["last_verified"]["unchanged_checked_at"] = STARTED
+        with self.assertRaises(ValueError):
+            encode_snapshot(candidate)
 
     def test_rejected_export_leaves_previous_bytes_and_expiry_intact(self):
         original = encode_snapshot(build_fixture())
@@ -113,7 +152,7 @@ class MonitorExportTests(unittest.TestCase):
                     self.assertEqual(snapshot["reasons"], ["snapshot_expired"])
 
     def test_serialized_scan_rejects_a_secret_even_if_schema_allows_it(self):
-        candidate = build_fixture()
+        candidate = build_fixture({"state": "unknown", "reasons": []})
         candidate["reasons"] = [PRIVATE_SECRET]
         with patch("src.ingestion.monitor_export.APPROVED_REASONS", {PRIVATE_SECRET, *(
             row["reason"] for row in candidate["stages"].values()

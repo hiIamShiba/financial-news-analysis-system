@@ -6,7 +6,7 @@ import math
 import re
 
 from src.ingestion.monitor_evidence import is_preview
-from src.ingestion.monitor_health import PIPELINE_STAGES, expected_slots, observation_expires_at
+from src.ingestion.monitor_health import FRESHNESS_LIMIT, PIPELINE_STAGES, expected_slots, observation_expires_at
 
 
 HEALTH_STATES = {"unknown", "failed", "stale", "running", "degraded", "operational"}
@@ -432,6 +432,42 @@ def _metrics(snapshot, observed):
                  and days[-1] <= _date(ranges["90"]["end_date"]), "daily date order")
 
 
+def _validate_operational(snapshot, observed):
+    """Check current evidence without disqualifying a verified recovery for prior failures."""
+    verified = snapshot["last_verified"]
+    _require(verified["collection_finished_at"] and verified["published_at"], "verified baseline")
+    anchor = verified["unchanged_checked_at"] or verified["collection_finished_at"]
+    _require(observed - _timestamp(anchor) <= FRESHNESS_LIMIT, "verified freshness")
+    latest = snapshot["latest_attempt"]
+    _require(not snapshot["reasons"] and latest and latest["state"] == "passed", "operational attempt")
+    slots = snapshot["history"]["slots"]
+    due = expected_slots(observed)["latest_due_at"]
+    _require(slots and _timestamp(slots[0]["due_at"]) == due, "current scheduled slot")
+    recovered = (slots[0]["state"] == "failed" and latest["trigger"] == "manual"
+                 and _attempt_time(latest) >= due)
+    _require(slots[0]["state"] == "passed" or recovered, "scheduled outcome")
+
+    stages = snapshot["stages"]
+    _require(stages["scheduler"]["state"] == "passed", "operational scheduler")
+    _require(all(stages[name] == snapshot["history"]["attempts"][0]["stages"][name]
+                 for name in PIPELINE_STAGES), "latest stage evidence")
+    allowed_skips = {"classification": {"no_text_to_score"}, "research": {"no_session_due", "research_current"}}
+    for name in ("collection", "classification", "research"):
+        stage = stages[name]
+        _require(stage["state"] == "passed" or (
+            stage["state"] == "skipped" and stage["reason"] in allowed_skips.get(name, ())
+        ), "operational " + name)
+
+    publication = [stages[name] for name in ("snapshot", "checks", "publication")]
+    if stages["snapshot"]["state"] == "skipped":
+        _require(verified["unchanged_checked_at"] and
+                 verified["unchanged_checked_at"] == stages["collection"]["finished_at"] and
+                 all(row["state"] == "skipped" and row["reason"] == "snapshot_unchanged"
+                     for row in publication), "verified unchanged check")
+    else:
+        _require(all(row["state"] == "passed" for row in publication), "verified publication")
+
+
 def _validate(snapshot):
     _keys(snapshot, ("schema_version", "observed_at", "expires_at", "health", "reasons", "next_due_at",
                      "last_verified", "latest_attempt", "stages", "daily", "ranges", "history"), "snapshot")
@@ -459,6 +495,8 @@ def _validate(snapshot):
         _attempt(latest, observed)
     _require(latest == ({key: value for key, value in attempts[0].items() if key != "stages"} if attempts else None),
              "latest attempt")
+    if snapshot["health"] == "operational":
+        _validate_operational(snapshot, observed)
     _metrics(snapshot, observed)
     return observed, expiry
 

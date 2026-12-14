@@ -65,7 +65,7 @@ During the startup grace period, show “Awaiting scheduled start” under Runni
 
 ## M5. Independent observation and public data
 
-The observer checks every 15 minutes from 18:15 through 20:00 New York time and hourly outside that window. Expire each observation after twice its check interval. For an observation taken before the scheduled start, cap expiry at the startup deadline. For example, an 18:00 check expires at 18:45 even if the observer stops. At the deadline, a fresh check can confirm a miss. An expired observation alone yields Unknown.
+The observer checks every 15 minutes from 18:15 through 20:00 New York time and hourly outside that window. Expire each observation after twice its check interval. The 20:00 check starts the hourly interval and expires at 22:00. For an observation taken before the scheduled start, cap expiry at the startup deadline. For example, an 18:00 check expires at 18:45 even if the observer stops. At the deadline, a fresh check can confirm a miss. An expired observation alone yields Unknown.
 
 Preserve each source's last successful observation. A failed read cannot renew that source's timestamp. Reconcile late results by execution key. Reject older writes that would overwrite newer observations. Persist failures outside the collector's temporary checkout. Historical gaps stay visible when the provider no longer retains evidence.
 

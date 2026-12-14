@@ -266,6 +266,12 @@ def result(state, reason, **fields):
     return dict(state=state, reason=reason, **fields)
 
 
+def needs_publication_check(item):
+    """A pushed revision blocked by failed checks can still pass on a CI retry."""
+    stages = item["stages"]
+    return stages["snapshot"]["state"] == "passed" and stages["publication"]["state"] != "passed"
+
+
 def check_publication(ci):
     """Workflow success alone cannot prove that production served the tested files."""
     unknown = result("unknown", "Missing workflow evidence")

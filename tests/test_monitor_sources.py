@@ -1,10 +1,12 @@
 """Offline fixtures for the independent collector evidence reader."""
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import unittest
 from unittest.mock import patch
 
 from src.ingestion import monitor_sources as sources
+from src.ingestion.monitor_history import reconcile
+from src.ingestion.monitor_metrics import metrics
 
 
 NOW = datetime.fromisoformat("2026-12-14T00:00:00+00:00")
@@ -51,13 +53,13 @@ class SourceTests(unittest.TestCase):
         self.logs = []
         self.raw = ""
         self.run_views = {}
-        self.fail = set()
+        self.failed_sources = set()
         self.reads = []
 
     def call_cloud(self, *args):
         source = args[0]
         self.reads.append(args)
-        if source in self.fail:
+        if source in self.failed_sources:
             raise RuntimeError("provider unavailable")
         if source == "scheduler":
             return json.dumps(dict(state="ENABLED", schedule="30 18 * * *", timeZone="America/New_York"))
@@ -70,12 +72,12 @@ class SourceTests(unittest.TestCase):
     def call_gh(self, *args):
         self.reads.append(args)
         if args[0] == "api" and args[1].endswith(sources.HISTORY_PATH):
-            if "reports" in self.fail:
+            if "reports" in self.failed_sources:
                 raise RuntimeError("provider unavailable")
             return self.raw
         if args[:2] == ("run", "list"):
             is_ci = sources.CI_WORKFLOW in args
-            if ("ci" if is_ci else "github") in self.fail:
+            if ("ci" if is_ci else "github") in self.failed_sources:
                 raise RuntimeError("provider unavailable")
             if not is_ci:
                 return json.dumps(self.github)
@@ -111,7 +113,7 @@ class SourceTests(unittest.TestCase):
         for command, source in (("scheduler", "scheduler"), ("run", "cloud"), ("github", "github"),
                                 ("logging", "logs"), ("reports", "reports"), ("ci", "ci")):
             with self.subTest(source=source):
-                self.fail = {command}
+                self.failed_sources = {command}
                 observation = self.observe()
                 self.assertIs(observation[source], None if source in ("scheduler", "cloud", "github") else False)
                 for name in ("cloud", "github"):
@@ -211,6 +213,28 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(observation["cloud"], [])
         self.assertTrue(observation["ci"])
         self.assertEqual(observation["ci_runs"][0]["jobs"], jobs)
+
+    def test_failed_checks_recover_by_revision_after_both_runs_leave_recent_lists(self):
+        self.cloud = [cloud_run("old")]
+        self.logs = [cloud_log("old", 1, "snapshot", "passed", "snapshot_pushed", revision=REVISION)]
+        self.ci = [workflow(99, event="push", headSha=REVISION, conclusion="failure")]
+        self.run_views["99", "1"] = {"metadata": dict(headSha=REVISION, attempt=1, jobs=[
+            dict(name="offline-checks", conclusion="failure")])}
+        history = reconcile(None, self.observe(), NOW)
+        item = history["attempts"]["cloud_run:old:1"]
+        self.assertEqual(item["stages"]["publication"]["state"], "skipped")
+        self.assertEqual(metrics(history, NOW)["ranges"]["7"]["publication"]["failed"], 1)
+
+        self.cloud = self.logs = self.ci = []
+        self.exact_ci = [workflow(99, attempt=2, event="push", headSha=REVISION)]
+        jobs = [dict(name=name, conclusion="success") for name in ("offline-checks", "public-replay")]
+        jobs.append(dict(name="publish", conclusion="success", steps=[
+            dict(name="Verify production files", conclusion="success", completedAt=FINISHED)]))
+        self.run_views["99", "2"] = {"metadata": dict(headSha=REVISION, attempt=2, jobs=jobs)}
+        later = NOW + timedelta(minutes=15)
+        history = reconcile(history, self.observe(history), later)
+        publication = metrics(history, later)["ranges"]["7"]["publication"]
+        self.assertEqual((publication["passed"], publication["failed"], publication["terminal"]), (1, 0, 1))
 
     def test_first_ci_run_can_appear_after_revision_leaves_recent_list(self):
         self.cloud = [cloud_run("old")]

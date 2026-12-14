@@ -172,6 +172,13 @@ class MonitorHealthTests(unittest.TestCase):
         self.assertEqual(evaluate_health(now, active, observed_at=now)["state"], "running")
         self.assertEqual(evaluate_health(now, stages(), observed_at=now)["state"], "unknown")
 
+    def test_expiry_follows_the_interval_after_the_evening_check(self):
+        for local, expiry in (("19:45:30", "01:15:30"), ("20:00:00", "03:00:00"),
+                              ("20:00:30", "03:00:30"), ("20:01:00", "03:01:00")):
+            with self.subTest(local=local):
+                observed = f"2026-12-12T{local}-05:00"
+                self.assertEqual(observation_expires_at(observed).isoformat(), f"2026-12-13T{expiry}+00:00")
+
     def test_expiry_and_failed_request_override_prior_health(self):
         observed_at = "2026-12-05T23:00:00Z"
         self.assertEqual(observation_expires_at(observed_at).isoformat(), "2026-12-05T23:45:00+00:00")

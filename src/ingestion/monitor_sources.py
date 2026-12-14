@@ -520,11 +520,10 @@ def _observer_deployments(cloud, github, previous):
     cached = {}
     for item in previous.get("attempts", {}).values():
         revision = item.get("stages", {}).get("snapshot", {}).get("revision")
-        publication = item.get("stages", {}).get("publication", {})
         ci = item.get("deploy_run")
         if ci and revision == ci.get("headSha"):
             cached.setdefault(revision, []).append(ci)
-        if publication.get("state") not in ("passed", "skipped"):
+        if evidence.needs_publication_check(item):
             revisions.add(revision)
     revisions = {rev for rev in revisions if isinstance(rev, str) and re.fullmatch("[0-9a-f]{40}", rev)}
     fresh = _available(_workflow_list, CI_WORKFLOW, 60, FIELDS + ",headSha", "--all")
@@ -534,9 +533,8 @@ def _observer_deployments(cloud, github, previous):
     def lookup(revision):
         old = evidence.match_deploy_run(revision, cached.get(revision, []))
         ci = evidence.match_deploy_run(revision, fresh)
-        # The latest list usually includes delayed CI. For older publications, look up
-        # the exact revision when first seen or when a known workflow is still incomplete.
-        if ci is None and (not old or old.get("status") != "completed" or not old.get("jobs")):
+        # A completed but unverified workflow can have a newer attempt outside the recent list.
+        if ci is None and evidence.check_publication(old)[1]["state"] != "passed":
             exact = _available(_workflow_list, CI_WORKFLOW, 15, FIELDS + ",headSha", "--all", "--commit", revision)
             if exact is None:
                 return old, False

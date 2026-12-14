@@ -171,9 +171,9 @@ def reconcile(previous, observation, now):
     if observation.get("scheduler"):
         history["scheduler"] = observation["scheduler"]
     ci_runs = observation.get("ci_runs") or []
-    # Revisit pending publications even after an execution leaves the provider listing.
+    # Revisit unverified publications even after an execution leaves the provider listing.
     for item in list(history["attempts"].values()):
-        if item["stages"]["publication"]["state"] in ("pending", "running", "unknown", "failed"):
+        if evidence.needs_publication_check(item):
             _record_attempt(history, item["source"], item, ci_runs, now)
     first_day = now.astimezone(get_ny_timezone()).date() - 90 * DAY
     incoming = [(source, item) for name, source in (("cloud", "cloud_run"), ("github", "github"))

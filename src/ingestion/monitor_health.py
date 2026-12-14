@@ -59,7 +59,8 @@ def observation_expires_at(observed_at):
     """Apply the monitoring cadence and upcoming startup deadline to a check."""
     observed_at = _clock(observed_at)
     local_time = observed_at.astimezone(get_ny_timezone()).time().replace(second=0, microsecond=0)
-    minutes = 30 if time(18, 15) <= local_time <= time(20) else 120
+    # The next scheduled check after 20:00 is 21:00.
+    minutes = 30 if time(18, 15) <= local_time < time(20) else 120
     next_deadline = expected_slots(observed_at)["next_due_at"] + STARTUP_GRACE
     return min(observed_at + timedelta(minutes=minutes), next_deadline)
 
