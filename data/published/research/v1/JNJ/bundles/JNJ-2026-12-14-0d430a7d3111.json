@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JNJ-2026-12-14-0d430a7d3111",
+  "ticker": "JNJ",
+  "session_date": "2026-12-14",
+  "issued_at": "2026-12-15T06:35:53.156017+07:00",
+  "cutoff": "2026-12-15T06:35:53.156017+07:00",
+  "collection_at": "2026-12-15T06:35:53.156017+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-14",
+    "snapshot_revision": "e3c3b41dac9b",
+    "input_revision_hash": "0d430a7d3111"
+  },
+  "market": {
+    "ticker": "JNJ",
+    "session_date": "2026-12-14",
+    "as_of": "2026-12-14T18:35:53.156017-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JNJ:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-26",
+        "close": 266.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-27",
+        "close": 268.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-28",
+        "close": 271.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-29",
+        "close": 275.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-30",
+        "close": 273.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-02",
+        "close": 270.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-03",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-04",
+        "close": 276.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-05",
+        "close": 272.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-06",
+        "close": 276.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-09",
+        "close": 282.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-10",
+        "close": 280.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-11",
+        "close": 280.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-12",
+        "close": 283.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-13",
+        "close": 285.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-16",
+        "close": 282.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-17",
+        "close": 278.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-18",
+        "close": 272.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-19",
+        "close": 267.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-20",
+        "close": 270.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-23",
+        "close": 270.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-24",
+        "close": 276.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-27",
+        "close": 275.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-30",
+        "close": 270.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-01",
+        "close": 265.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-02",
+        "close": 267.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-03",
+        "close": 264.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-04",
+        "close": 268.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-07",
+        "close": 267.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-08",
+        "close": 267.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-09",
+        "close": 266.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-10",
+        "close": 257.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-11",
+        "close": 258.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-14",
+        "close": 259.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.124182,
+        "start_id": "px:JNJ:2026-12-07:close",
+        "end_id": "px:JNJ:2026-12-14:close"
+      },
+      "20": {
+        "pct": -9.17235,
+        "start_id": "px:JNJ:2026-11-13:close",
+        "end_id": "px:JNJ:2026-12-14:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-14"
+  },
+  "articles": [
+    {
+      "id": "144604681",
+      "title": "Johnson & Johnson Stocks Edge Higher as Milvexian Misses Its Stroke Endpoint",
+      "summary": "J&J's partner carried the headline loss, but the collaboration behind milvexian now has one indication left from an almost 50,000-patient programme.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=1793c403bb219ea45fc9ea54febf53a5fc5d5f69d12534755a37937021ab1227",
+      "published_at": "2026-12-15T00:48:52+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.418557,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144604675",
+      "title": "BMS and J&J’s milvexian fails in second Phase III trial",
+      "summary": "Milvexian is one of the drugs BMS is betting on to drive its growth to 2030 and beyond as key drugs in its portfolio lose market exclusivity.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d2e0932281b866bdcca82e1ec06215d95f3f61090abc84b6bd90e645ba67a7ee",
+      "published_at": "2026-12-15T00:21:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.770848,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144604677",
+      "title": "Johnson And Johnson Stock Tops Defensive Dividend Picks For Lower Volatility",
+      "summary": "When a rare Nasdaq-100 signal flashes the kind of weakness historically linked to deeper pullbacks, attention usually swings to whatever is most volatile. That skips an important corner of the market. Periods like this often reshape how investors think about dependable cash flows and steadier price moves, and that shift can reward those who prepare early. This article explains the backdrop and then walks through 3 dividend stocks from our defensive screener that appear closely tied to the...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a84c856784e171dee4320a3298525297cc13ab1908655320300e6c997d50debc",
+      "published_at": "2026-12-15T00:10:37+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.524755,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JNJ:2026-12-14:1",
+      "text": "Johnson & Johnson Stocks Edge Higher as Milvexian Misses Its Stroke Endpoint",
+      "article_ids": [
+        "144604681"
+      ],
+      "published_at": "2026-12-15T00:48:52+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JNJ:2026-12-14:2",
+      "text": "BMS and J&J’s milvexian fails in second Phase III trial",
+      "article_ids": [
+        "144604675"
+      ],
+      "published_at": "2026-12-15T00:21:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JNJ:2026-12-14:3",
+      "text": "Johnson And Johnson Stock Tops Defensive Dividend Picks For Lower Volatility",
+      "article_ids": [
+        "144604677"
+      ],
+      "published_at": "2026-12-15T00:10:37+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JNJ",
+    "bundle_id": "JNJ-2026-12-14-0d430a7d3111",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -3.12%.",
+        "evidence_ids": [
+          "px:JNJ:2026-12-07:close",
+          "px:JNJ:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -9.17%.",
+        "evidence_ids": [
+          "px:JNJ:2026-11-13:close",
+          "px:JNJ:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "J&J's partner carried the headline loss, but the collaboration behind milvexian now has one indication left from an almost 50,000-patient programme.",
+        "evidence_ids": [
+          "144604681"
+        ]
+      },
+      {
+        "text": "Milvexian is one of the drugs BMS is betting on to drive its growth to 2030 and beyond as key drugs in its portfolio lose market exclusivity.",
+        "evidence_ids": [
+          "144604675"
+        ]
+      },
+      {
+        "text": "When a rare Nasdaq-100 signal flashes the kind of weakness historically linked to deeper pullbacks, attention usually swings to whatever is most volatile. That skips an important corner of the market. Periods like this often reshape how investors think about dependable cash flows and steadier price moves, and that shift can reward those who prepare early. This article explains the backdrop and then walks through 3 dividend stocks from our defensive screener that appear closely tied to the...",
+        "evidence_ids": [
+          "144604677"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -3.12%.",
+        "evidence_ids": [
+          "px:JNJ:2026-12-07:close",
+          "px:JNJ:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -9.17%.",
+        "evidence_ids": [
+          "px:JNJ:2026-11-13:close",
+          "px:JNJ:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "J&J's partner carried the headline loss, but the collaboration behind milvexian now has one indication left from an almost 50,000-patient programme.",
+        "evidence_ids": [
+          "144604681"
+        ]
+      },
+      {
+        "text": "Milvexian is one of the drugs BMS is betting on to drive its growth to 2030 and beyond as key drugs in its portfolio lose market exclusivity.",
+        "evidence_ids": [
+          "144604675"
+        ]
+      },
+      {
+        "text": "When a rare Nasdaq-100 signal flashes the kind of weakness historically linked to deeper pullbacks, attention usually swings to whatever is most volatile. That skips an important corner of the market. Periods like this often reshape how investors think about dependable cash flows and steadier price moves, and that shift can reward those who prepare early. This article explains the backdrop and then walks through 3 dividend stocks from our defensive screener that appear closely tied to the...",
+        "evidence_ids": [
+          "144604677"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided evidence does not contain specific financial metrics such as earnings per share, revenue growth, or dividend yield.",
+      "The sentiment scores are model-generated and may not reflect the full nuance of the articles' implications for JNJ specifically.",
+      "The 5-session and 20-session returns indicate recent price weakness, but the causal link to the milvexian trial results is not explicitly quantified in the provided data."
+    ],
+    "reconsideration": "Reconsider the stance if subsequent data confirms that the milvexian failure has minimal impact on JNJ's overall revenue projections or if the stock stabilizes and shows signs of recovery in the next 5 sessions."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

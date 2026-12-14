@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-14-d81454cbb194",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-14",
+  "issued_at": "2026-12-15T06:35:53.156017+07:00",
+  "cutoff": "2026-12-15T06:35:53.156017+07:00",
+  "collection_at": "2026-12-15T06:35:53.156017+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-14",
+    "snapshot_revision": "58adbe522ab8",
+    "input_revision_hash": "d81454cbb194"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-14",
+    "as_of": "2026-12-14T18:35:53.156017-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-26",
+        "close": 316.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-27",
+        "close": 320.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-28",
+        "close": 324.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-29",
+        "close": 283.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-30",
+        "close": 279.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-02",
+        "close": 278.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-03",
+        "close": 280.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-04",
+        "close": 288.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-05",
+        "close": 282.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-06",
+        "close": 284.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-09",
+        "close": 288.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-10",
+        "close": 287.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-11",
+        "close": 293.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-12",
+        "close": 298.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-13",
+        "close": 295.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-16",
+        "close": 283.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-17",
+        "close": 280.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-18",
+        "close": 282.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-19",
+        "close": 272.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-20",
+        "close": 265.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-23",
+        "close": 282.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-24",
+        "close": 279.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-27",
+        "close": 274.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-30",
+        "close": 295.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-01",
+        "close": 299.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-02",
+        "close": 291.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-03",
+        "close": 291.709991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-04",
+        "close": 285.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-07",
+        "close": 287.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-08",
+        "close": 284.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-09",
+        "close": 282.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-10",
+        "close": 271.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-11",
+        "close": 268.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-14",
+        "close": 266.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -7.353607,
+        "start_id": "px:GOOGL:2026-12-07:close",
+        "end_id": "px:GOOGL:2026-12-14:close"
+      },
+      "20": {
+        "pct": -9.865772,
+        "start_id": "px:GOOGL:2026-11-13:close",
+        "end_id": "px:GOOGL:2026-12-14:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-14"
+  },
+  "articles": [
+    {
+      "id": "144606779",
+      "title": "JPMorgan Picks Its ‘Top 3 Magnificent Seven Stocks’ to Buy for 2027",
+      "summary": "JPMorgan has named three Magnificent Seven stocks as its ‘Best Ideas for 2027,’ pointing to their growth outlook as artificial intelligence (AI) spending expands. The bank selected Meta Platforms (META), Amazon (AMZN), and Alphabet (GOOGL) as its top internet picks for the year. Analysts led by Doug Anmuth expect AI to remain a major growth driver in 2027. They believe investors will pay closer attention to whether heavy AI spending is starting to deliver returns. The growing use of AI agents wi",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=8632308b72c83c01b312186e0691dcda3e5dc00cc3ccbff163792360695ad6d4",
+      "published_at": "2026-12-15T04:30:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL",
+        "AMZN",
+        "META",
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.78449,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, AMZN, META, JPM); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144606793",
+      "title": "Alphabet may have the upper hand in AI agents despite early Gemini setback: Jefferies",
+      "summary": "Alphabet Inc (NASDAQ:GOOG) has an edge over Meta Platforms Inc (NASDAQ:META, XETRA:FB2A, SIX:FB) in the longer-term race to commercialize AI agents, despite Google’s Gemini Agent lagging Meta’s Muse in early tests, according to Jefferies. Muse took about a minute to build a playlist compared...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=168def3dbe8b7344caedc54324e55e486a6620f8f9d4e68a29050b173d02762e",
+      "published_at": "2026-12-15T03:29:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.813614,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144605740",
+      "title": "Apple Signs Deal With German Offshore Wind Power Firm Windkraft",
+      "summary": "Better late than never? Apple (AAPL) inked its first offshore wind deal, a 100MW power purchase agreement with German energy giant EnBW, trailing similar moves by tech peers Microsoft (MSFT), Alphabet (GOOGL) and Amazon (AMZN) by several years. The iPhone maker's deal secures around 10% of EnBW's planned capacity at the upcoming He Dreiht farm in the North Sea to...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=998ea9d39124978e4154d1673b0013089d1e14de7a7c6e28b6d5ba824976bdcf",
+      "published_at": "2026-12-15T01:46:15+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.921047,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144606752",
+      "title": "Apple Inks First Offshore Wind Deal, Trailing Microsoft, Alphabet and Amazon",
+      "summary": "Better late than never? Apple (AAPL) inked its first offshore wind deal, a 100MW power purchase agreement with German energy giant EnBW, trailing similar moves by tech peers Microsoft (MSFT), Alphabet (GOOGL) and Amazon (AMZN) by several years. The iPhone maker's deal secures around 10% of EnBW's planned capacity at the upcoming He Dreiht farm in the North Sea to...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=028ce14b48e9ed84d39db663e3d98e6028ad2a638ef831014fb0607a1cfd5ea2",
+      "published_at": "2026-12-15T01:46:15+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.897877,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-14:1",
+      "text": "JPMorgan Picks Its ‘Top 3 Magnificent Seven Stocks’ to Buy for 2027",
+      "article_ids": [
+        "144606779"
+      ],
+      "published_at": "2026-12-15T04:30:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-14:2",
+      "text": "Alphabet may have the upper hand in AI agents despite early Gemini setback: Jefferies",
+      "article_ids": [
+        "144606793"
+      ],
+      "published_at": "2026-12-15T03:29:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-14:3",
+      "text": "Apple Signs Deal With German Offshore Wind Power Firm Windkraft",
+      "article_ids": [
+        "144605740",
+        "144606752"
+      ],
+      "published_at": "2026-12-15T01:46:15+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "GOOGL",
+    "bundle_id": "GOOGL-2026-12-14-d81454cbb194",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -7.35%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-07:close",
+          "px:GOOGL:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -9.87%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-13:close",
+          "px:GOOGL:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "JPMorgan has named three Magnificent Seven stocks as its ‘Best Ideas for 2027,’ pointing to their growth outlook as artificial intelligence (AI) spending expands. The bank selected Meta Platforms (META), Amazon (AMZN), and Alphabet (GOOGL) as its top internet picks for the year. Analysts led by Doug Anmuth expect AI to remain a major growth driver in 2027. They believe investors will pay closer attention to whether heavy AI spending is starting to deliver returns. The growing use of AI agents wi",
+        "evidence_ids": [
+          "144606779"
+        ]
+      },
+      {
+        "text": "Alphabet Inc (NASDAQ:GOOG) has an edge over Meta Platforms Inc (NASDAQ:META, XETRA:FB2A, SIX:FB) in the longer-term race to commercialize AI agents, despite Google’s Gemini Agent lagging Meta’s Muse in early tests, according to Jefferies. Muse took about a minute to build a playlist compared...",
+        "evidence_ids": [
+          "144606793"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -7.35%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-07:close",
+          "px:GOOGL:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -9.87%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-13:close",
+          "px:GOOGL:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "Alphabet Inc (NASDAQ:GOOG) has an edge over Meta Platforms Inc (NASDAQ:META, XETRA:FB2A, SIX:FB) in the longer-term race to commercialize AI agents, despite Google’s Gemini Agent lagging Meta’s Muse in early tests, according to Jefferies. Muse took about a minute to build a playlist compared...",
+        "evidence_ids": [
+          "144606793"
+        ]
+      }
+    ],
+    "limitations": [
+      "Stored sentiment for articles 144606779, 144606793, 144605740, and 144606752 reflects whole-article text rather than isolated company impact.",
+      "The 5-session and 20-session returns indicate a significant recent decline, which may reflect broader market conditions or specific company issues not fully detailed in the provided articles."
+    ],
+    "reconsideration": "Reconsider if the negative 5-session and 20-session returns continue to widen, or if further setbacks in AI agent commercialization are reported, which could undermine the positive outlook from JPMorgan and Jefferies."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

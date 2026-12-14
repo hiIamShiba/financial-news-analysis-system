@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-14-5a01190c5fb9",
+  "ticker": "AAPL",
+  "session_date": "2026-12-14",
+  "issued_at": "2026-12-15T06:35:53.156017+07:00",
+  "cutoff": "2026-12-15T06:35:53.156017+07:00",
+  "collection_at": "2026-12-15T06:35:53.156017+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-14",
+    "snapshot_revision": "dfca5cd33f8d",
+    "input_revision_hash": "5a01190c5fb9"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-14",
+    "as_of": "2026-12-14T18:35:53.156017-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-10-26:close",
+        "observed_at": "2026-10-26T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-26",
+        "close": 343.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-27",
+        "close": 347.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-28",
+        "close": 343.829987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-29",
+        "close": 348.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-10-30",
+        "close": 344.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-02",
+        "close": 338.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-03",
+        "close": 331.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-04",
+        "close": 349.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-05",
+        "close": 344.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-06",
+        "close": 342.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-09",
+        "close": 350.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-10",
+        "close": 348.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-11",
+        "close": 355.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-12",
+        "close": 354.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-13",
+        "close": 356.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-16",
+        "close": 352.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-17",
+        "close": 351.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-18",
+        "close": 352.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-19",
+        "close": 349.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-20",
+        "close": 342.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-23",
+        "close": 349.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-24",
+        "close": 354.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-25",
+        "close": 355.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-27",
+        "close": 358.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-11-30",
+        "close": 354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-01",
+        "close": 351.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-02",
+        "close": 350.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-03",
+        "close": 346.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-04",
+        "close": 345.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-07",
+        "close": 349.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-08",
+        "close": 354.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-09",
+        "close": 352.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-10",
+        "close": 341.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-11",
+        "close": 338.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-14T18:35:53.156017-05:00",
+        "session_date": "2026-12-14",
+        "close": 332.670013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -4.804549,
+        "start_id": "px:AAPL:2026-12-07:close",
+        "end_id": "px:AAPL:2026-12-14:close"
+      },
+      "20": {
+        "pct": -6.624183,
+        "start_id": "px:AAPL:2026-11-13:close",
+        "end_id": "px:AAPL:2026-12-14:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-14"
+  },
+  "articles": [
+    {
+      "id": "144605739",
+      "title": "Apple Delays Controversial Watch AI Listening Features Indefinitely",
+      "summary": "Apple Inc. is indefinitely delaying a set of artificial intelligence-based listening and conversation analysis features for its smartwatches after the technology sparked controversy over its privacy implications.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f73b81d1ef86d11750d3a06c3bd0de279e1b82149695a5ccdc4541d1e9b5aabb",
+      "published_at": "2026-12-15T01:56:09+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.798967,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144605740",
+      "title": "Apple Signs Deal With German Offshore Wind Power Firm Windkraft",
+      "summary": "Better late than never? Apple (AAPL) inked its first offshore wind deal, a 100MW power purchase agreement with German energy giant EnBW, trailing similar moves by tech peers Microsoft (MSFT), Alphabet (GOOGL) and Amazon (AMZN) by several years. The iPhone maker's deal secures around 10% of EnBW's planned capacity at the upcoming He Dreiht farm in the North Sea to...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=998ea9d39124978e4154d1673b0013089d1e14de7a7c6e28b6d5ba824976bdcf",
+      "published_at": "2026-12-15T01:46:15+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.921047,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144606752",
+      "title": "Apple Inks First Offshore Wind Deal, Trailing Microsoft, Alphabet and Amazon",
+      "summary": "Better late than never? Apple (AAPL) inked its first offshore wind deal, a 100MW power purchase agreement with German energy giant EnBW, trailing similar moves by tech peers Microsoft (MSFT), Alphabet (GOOGL) and Amazon (AMZN) by several years. The iPhone maker's deal secures around 10% of EnBW's planned capacity at the upcoming He Dreiht farm in the North Sea to...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=028ce14b48e9ed84d39db663e3d98e6028ad2a638ef831014fb0607a1cfd5ea2",
+      "published_at": "2026-12-15T01:46:15+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.897877,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144605741",
+      "title": "Apple’s Health App Just Got ‘Longevity’ Update: What to Know",
+      "summary": "WSJ’s Julie Jargon visited a lab in Los Angeles where Apple did some of the testing behind the updated Health app.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=71b542b4027aa6935f8b6d4f81016f198cb08dcf329f01ffc418f84a6502f77e",
+      "published_at": "2026-12-15T01:15:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.931907,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-14:1",
+      "text": "Apple Delays Controversial Watch AI Listening Features Indefinitely",
+      "article_ids": [
+        "144605739"
+      ],
+      "published_at": "2026-12-15T01:56:09+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-14:2",
+      "text": "Apple Signs Deal With German Offshore Wind Power Firm Windkraft",
+      "article_ids": [
+        "144605740",
+        "144606752"
+      ],
+      "published_at": "2026-12-15T01:46:15+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:AAPL:2026-12-14:3",
+      "text": "Apple’s Health App Just Got ‘Longevity’ Update: What to Know",
+      "article_ids": [
+        "144605741"
+      ],
+      "published_at": "2026-12-15T01:15:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AAPL",
+    "bundle_id": "AAPL-2026-12-14-5a01190c5fb9",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -4.80%.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-07:close",
+          "px:AAPL:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -6.62%.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-13:close",
+          "px:AAPL:2026-12-14:close"
+        ]
+      },
+      {
+        "text": "Apple Inc. is indefinitely delaying a set of artificial intelligence-based listening and conversation analysis features for its smartwatches after the technology sparked controversy over its privacy implications.",
+        "evidence_ids": [
+          "144605739"
+        ]
+      },
+      {
+        "text": "Apple (AAPL) inked its first offshore wind deal, a 100MW power purchase agreement with German energy giant EnBW, trailing similar moves by tech peers Microsoft (MSFT), Alphabet (GOOGL) and Amazon (AMZN) by several years.",
+        "evidence_ids": [
+          "144605740"
+        ]
+      },
+      {
+        "text": "WSJ’s Julie Jargon visited a lab in Los Angeles where Apple did some of the testing behind the updated Health app.",
+        "evidence_ids": [
+          "144605741"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The indefinite delay of AI listening features may signal product execution risks or regulatory/privacy headwinds that could weigh on near-term sentiment.",
+        "evidence_ids": [
+          "144605739"
+        ]
+      },
+      {
+        "text": "The offshore wind deal is described as trailing peers by several years, suggesting Apple may be lagging in specific sustainability infrastructure commitments compared to competitors.",
+        "evidence_ids": [
+          "144605740",
+          "144606752"
+        ]
+      }
+    ],
+    "limitations": [
+      "The stored sentiment for the offshore wind articles reflects the whole-article text which includes multiple companies (AAPL, MSFT, GOOGL, AMZN), so it does not isolate Apple's specific impact.",
+      "The 5-session and 20-session returns are negative, indicating recent price weakness, but the provided articles do not explicitly link this price action to the specific events mentioned.",
+      "The Health App update article is neutral in sentiment and provides limited detail on financial impact or user adoption metrics."
+    ],
+    "reconsideration": "Reconsider the stance if subsequent data shows a reversal in the 5-session price trend or if the delayed AI features are rescheduled with a clear timeline, mitigating the execution risk."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
