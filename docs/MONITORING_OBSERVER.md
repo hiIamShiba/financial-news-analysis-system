@@ -18,30 +18,35 @@ python -m src.ingestion.monitor_observer --check-sources
 
 A source failure produces a nonzero exit after validation. A confirmed collector failure is a valid observation. A healthy collector alone cannot establish observer availability.
 
-## Storage and access
+## Cloudflare R2 and access
 
-Use a dedicated observer service account with read access to the existing scheduler job, Cloud Run executions and relevant Cloud Logging entries. Restrict workload identity federation to this repository's observer workflow on the main branch. Keep collector secrets, dispatch rights and site deployment credentials out of the observer. GitHub Actions gets read access to contents and Actions and permission to request an identity token. See [Google authentication for GitHub Actions](https://github.com/google-github-actions/auth) and [Cloud SDK setup](https://github.com/google-github-actions/setup-gcloud).
+[System status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) is served independently of Pages. Both R2 Standard buckets are private. The [Worker](../deploy/status/worker.mjs) maps only two paths. Anonymous GET is allowed only on `/status.json`. It cannot list objects. The observer authenticates to read `/history-v1.json` and write either object. The collector's Google model cache stays unchanged.
 
-Configure two distinct buckets. Scope object read and replacement permissions to the designated objects. Verify the history bucket denies unauthenticated access before the first write. Do not grant public access to history or reuse the model bucket.
-
-| Repository variable | Purpose |
+| Configuration | Purpose |
 | --- | --- |
-| `MONITOR_IDENTITY_PROVIDER` | Full workload identity provider resource name |
-| `MONITOR_SERVICE_ACCOUNT` | Dedicated observer identity |
-| `MONITOR_HISTORY_BUCKET` | Private bucket name for `history-v1.json` |
-| `MONITOR_STATUS_BUCKET` | Separate bucket name for `status.json` only |
-| `MONITOR_SCHEDULE_ENABLED` | Only `true` permits scheduled jobs |
-| `MONITOR_WRITES_ENABLED` | Only `true` permits workflow writes. Manual runs additionally require the publish checkbox. |
+| Worker binding `HISTORY` | `financial-news-history` stores private `history-v1.json` |
+| Worker binding `STATUS` | `financial-news-status` stores validated `status.json` |
+| Worker secret `OBSERVER_TOKEN` and GitHub secret `MONITOR_R2_TOKEN` | Matching random 256-bit value scoped to these two routes |
+| GitHub variables `MONITOR_IDENTITY_PROVIDER` and `MONITOR_SERVICE_ACCOUNT` | Keyless Google identity for scheduler details, execution listings and ordinary project logs |
+| GitHub variable `MONITOR_SCHEDULE_ENABLED` | Only `true` permits scheduled jobs |
+| GitHub variable `MONITOR_WRITES_ENABLED` | Only `true` permits workflow writes. Manual runs also require the publish checkbox. |
 
-For local storage checks, install the observer dependency with `python -m pip install "google-cloud-storage>=3,<4"`. Set the two bucket environment variables to bare names and configure application default credentials for the observer identity. Run `python -m src.ingestion.monitor_observer` to read private history and validate a candidate in memory. The explicit local `--publish` option writes both objects. The two enablement variables govern GitHub Actions only.
+The Google provider restricts tokens by numeric repository and owner IDs, main branch, workflow path and manual or scheduled trigger. The custom role grants only `cloudscheduler.jobs.get`, `run.executions.list` and `logging.logEntries.list`. The Worker has no Google credentials. Monitor jobs have read-only GitHub access and permission to request identity tokens.
 
-## Rollout and rollback
+## Rehearsal and rollout
 
-1. Leave both switches unset. Dispatch **Observe collector status** from main with publishing unchecked. Confirm access and compare the observed state and timestamp with the desktop Pipeline view.
-2. Rehearse with restricted test buckets. Check the [project cost constraints](CLOUD_RUN_SETUP.md), then enable scheduled dry runs to measure start delays, including across the daily run window. The schedule targets 30 checks on a normal New York day, hourly plus six additional checks at quarter hours between 18:15 and 20:00. Compare actual check timestamps with the intended times. Review runner use, storage operations, retained object versions, logging reads and outbound traffic. At full cadence a 31-day month with 30 daily checks has 930 checks and up to 1,860 object replacements, before retries or manual runs. This is a workload estimate, not a billing guarantee.
-3. Switch off scheduled jobs before enabling writes for a manual test. Confirm a repeated check keeps one entry per attempt. Verify the history object remains private, the public candidate contains only [approved fields](MONITORING_SPEC.md#public-snapshot-v1), and its expiry is unchanged after a rejected write. A generation conflict requires a fresh run. Never force an overwrite.
-4. After access, timing and cost checks pass, configure production storage. Enable anonymous reads only for the dedicated status feed. Verify `https://storage.googleapis.com/BUCKET/status.json` without credentials, including the intended site's cross-origin read before Phase 3. Set `MONITOR_STATUS_BUCKET` locally before launching the desktop monitor to add **System history**. Check the 30-, 7- and 90-day summaries and the last verified publication, then enable the schedule. A failed public fetch or expired snapshot displays Unknown with the last observation time.
-5. For rollback disable both switches. Keep both objects and their timestamps. The previous public snapshot expires on its original schedule. Unset the desktop bucket variable to hide the optional tab. No change to collection or manual recovery is needed.
+1. Run the Python tests above and `node --test deploy/status/worker.test.mjs`. For Worker changes run `wrangler deploy --config deploy/status/wrangler.toml --dry-run` before deploying the same configuration without `--dry-run`. Deploy only to the designated account. Review both bindings and keep native R2 public access off. For a new installation or rotation, set matching secrets through secure input to Wrangler and GitHub. Do not commit tokens or print them in logs.
+2. With writes disabled, dispatch **Observe collector status** from main. Confirm the hosted identity reads all sources and private history. The CLI without flags performs the same dry run with the `MONITOR_R2_TOKEN` environment variable. The local `--publish` flag explicitly writes both objects independent of the GitHub switches.
+3. Enable writes for a manual publication. Verify the status URL anonymously and confirm the history URL returns HTTP 403. Repeat to check conditional replacement. A missing object requires `If-None-Match: *`. Otherwise the Worker passes the original ETag to R2 with `If-Match`. HTTP 412 requires a fresh observation. A public failure leaves the private observation available for the next run.
+4. Confirm the desktop **System history** tab matches the public observation. Set `MONITOR_SHOW_STATUS=0` before launch to hide the tab. Check the hosted workflow duration and usage before enabling the schedule. Compare actual start times with scheduled times. When a check is delayed past expiry, the reader displays Unknown.
+
+## Cost controls and rollback
+
+The workflow targets 30 checks per ordinary New York day, hourly plus six at quarter hours between 18:15 and 20:00. A 31-day projection of 930 checks uses 1,860 R2 writes and 1,860 reads before retries, manual runs and public traffic. The Worker caps private and public payloads at 8 MiB and 2 MiB respectively. Each accepted public GET makes one R2 read. At the [Workers Free limit](https://developers.cloudflare.com/workers/platform/limits/) of 100,000 requests per UTC day, this route can make at most 3.1 million public reads in 31 days. Exhausting that shared limit can also affect Pages Functions.
+
+[R2 Standard free allowances](https://developers.cloudflare.com/r2/pricing/) are shared across the account. Check the other buckets, storage and operation totals before changes. Keep the Workers Free plan. The Worker limit does not cap unrelated R2 use. Do not assume a billing alert blocks charges. Recheck usage if unrelated workloads grow or the plan changes.
+
+To pause, set both GitHub switches to `false`. Keep the objects and their original timestamps. The last snapshot expires locally. Revoke the Worker secret to stop direct writes if needed. Leave collection, the model cache and manual recovery alone.
 
 ## Interpreting partial history
 
