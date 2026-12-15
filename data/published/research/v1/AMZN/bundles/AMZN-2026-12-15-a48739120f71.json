@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AMZN-2026-12-15-a48739120f71",
+  "ticker": "AMZN",
+  "session_date": "2026-12-15",
+  "issued_at": "2026-12-16T06:36:08.571529+07:00",
+  "cutoff": "2026-12-16T06:36:08.571529+07:00",
+  "collection_at": "2026-12-16T06:36:08.571529+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-15",
+    "snapshot_revision": "4ea0c173fefb",
+    "input_revision_hash": "a48739120f71"
+  },
+  "market": {
+    "ticker": "AMZN",
+    "session_date": "2026-12-15",
+    "as_of": "2026-12-15T18:36:08.571529-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AMZN:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-27",
+        "close": 253.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-28",
+        "close": 254.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-29",
+        "close": 243.789993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-30",
+        "close": 240.350006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-02",
+        "close": 245.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-03",
+        "close": 250.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-04",
+        "close": 266.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-05",
+        "close": 260.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-06",
+        "close": 259.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-09",
+        "close": 266.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-10",
+        "close": 270.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-11",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-12",
+        "close": 267.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-13",
+        "close": 266.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-16",
+        "close": 257.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-17",
+        "close": 257.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-18",
+        "close": 267.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-19",
+        "close": 257.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-20",
+        "close": 246.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-23",
+        "close": 255.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-24",
+        "close": 252.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-27",
+        "close": 254.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-30",
+        "close": 258.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-01",
+        "close": 262.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-02",
+        "close": 262.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-03",
+        "close": 258.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-04",
+        "close": 254.520004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-07",
+        "close": 255.259995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-08",
+        "close": 259.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-09",
+        "close": 257.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-10",
+        "close": 249.889999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-11",
+        "close": 252.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-14",
+        "close": 253.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-15",
+        "close": 250.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.299541,
+        "start_id": "px:AMZN:2026-12-08:close",
+        "end_id": "px:AMZN:2026-12-15:close"
+      },
+      "20": {
+        "pct": -2.669255,
+        "start_id": "px:AMZN:2026-11-16:close",
+        "end_id": "px:AMZN:2026-12-15:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-15"
+  },
+  "articles": [
+    {
+      "id": "144626961",
+      "title": "Prediction: Amazon Stock Will Be Worth This Much by the End of 2027",
+      "summary": "Investors are understandably waiting for something that isn’t likely to happen. They should start realizing it before the end of next year.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e74e65cbb8130825bf19c22c099651a426d435489638248ecd621f6f7e7f1861",
+      "published_at": "2026-12-16T04:24:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.737195,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144625704",
+      "title": "Amazon Stocks Move Higher 0.22% After FT Reports Year-Long Payment Terms on Nvidia Chips",
+      "summary": "The reported 364-day window covers tens of billions of dollars of AI chips; neither company has confirmed it.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b6b109df0f1ccdc5c52bec28aac53f48d299175b825c31dd521e884e7f68e403",
+      "published_at": "2026-12-16T01:56:36+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "NVDA",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.885339,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144626962",
+      "title": "Amazon's Investment Case Depends On AWS, Not Chip Share",
+      "summary": "Mark Gibbens, CIO of Gibbens Capital Management, sees opportunity in beaten-down AI stocks, though his choices carry different risks.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=29fba7582abdfe3838fa41fbfa8b91ed586fad36f856761fe08e9905bb13de69",
+      "published_at": "2026-12-16T01:39:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.777514,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AMZN:2026-12-15:1",
+      "text": "Prediction: Amazon Stock Will Be Worth This Much by the End of 2027",
+      "article_ids": [
+        "144626961"
+      ],
+      "published_at": "2026-12-16T04:24:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-15:2",
+      "text": "Amazon Stocks Move Higher 0.22% After FT Reports Year-Long Payment Terms on Nvidia Chips",
+      "article_ids": [
+        "144625704"
+      ],
+      "published_at": "2026-12-16T01:56:36+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-15:3",
+      "text": "Amazon's Investment Case Depends On AWS, Not Chip Share",
+      "article_ids": [
+        "144626962"
+      ],
+      "published_at": "2026-12-16T01:39:02+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AMZN",
+    "bundle_id": "AMZN-2026-12-15-a48739120f71",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -3.30%.",
+        "evidence_ids": [
+          "px:AMZN:2026-12-08:close",
+          "px:AMZN:2026-12-15:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -2.67%.",
+        "evidence_ids": [
+          "px:AMZN:2026-11-16:close",
+          "px:AMZN:2026-12-15:close"
+        ]
+      },
+      {
+        "text": "Article 144626961 notes that investors are waiting for something that isn't likely to happen, suggesting a lack of immediate catalysts for a price reversal.",
+        "evidence_ids": [
+          "144626961"
+        ]
+      },
+      {
+        "text": "Article 144625704 reports that Amazon stocks moved higher 0.22% following FT reports on year-long payment terms for Nvidia chips, but neither company has confirmed the 364-day window covering tens of billions of dollars of AI chips.",
+        "evidence_ids": [
+          "144625704"
+        ]
+      },
+      {
+        "text": "Article 144626962 highlights that Amazon's investment case depends on AWS rather than chip share, with CIO Mark Gibbens seeing opportunity in beaten-down AI stocks but noting different risks.",
+        "evidence_ids": [
+          "144626962"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The reported 364-day window covers tens of billions of dollars of AI chips, which could potentially improve cash flow or margins if confirmed, though neither company has confirmed it.",
+        "evidence_ids": [
+          "144625704"
+        ]
+      },
+      {
+        "text": "Mark Gibbens, CIO of Gibbens Capital Management, sees opportunity in beaten-down AI stocks, which could support a valuation recovery for Amazon.",
+        "evidence_ids": [
+          "144626962"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 364-day payment terms for Nvidia chips are unconfirmed by either company.",
+      "The investment case relies heavily on AWS performance, which is not directly quantified in the provided articles.",
+      "The 5-session and 20-session returns are negative, indicating recent downward pressure on the stock."
+    ],
+    "reconsideration": "Reconsider the stance if Amazon or Nvidia officially confirms the 364-day payment terms for AI chips, or if AWS reports significant growth that validates the investment case."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

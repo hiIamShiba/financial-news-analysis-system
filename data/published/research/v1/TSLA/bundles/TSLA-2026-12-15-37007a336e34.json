@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "bundle_id": "TSLA-2026-12-15-37007a336e34",
+  "ticker": "TSLA",
+  "session_date": "2026-12-15",
+  "issued_at": "2026-12-16T06:36:08.571529+07:00",
+  "cutoff": "2026-12-16T06:36:08.571529+07:00",
+  "collection_at": "2026-12-16T06:36:08.571529+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-15",
+    "snapshot_revision": "fee24dd10eb7",
+    "input_revision_hash": "37007a336e34"
+  },
+  "market": {
+    "ticker": "TSLA",
+    "session_date": "2026-12-15",
+    "as_of": "2026-12-15T18:36:08.571529-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:TSLA:2026-10-27:close",
+        "observed_at": "2026-10-27T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-27",
+        "close": 407.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-28",
+        "close": 404.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-29",
+        "close": 403.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-10-30",
+        "close": 399.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-02",
+        "close": 403.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-03",
+        "close": 398.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-04",
+        "close": 385.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-05",
+        "close": 343.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-06",
+        "close": 358.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-09",
+        "close": 378.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-10",
+        "close": 379.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-11",
+        "close": 390.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-12",
+        "close": 397.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-13",
+        "close": 390.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-16",
+        "close": 379.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-17",
+        "close": 380.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-18",
+        "close": 383.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-19",
+        "close": 374.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-20",
+        "close": 345.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-23",
+        "close": 385.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-24",
+        "close": 384.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-25",
+        "close": 380.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-27",
+        "close": 400.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-11-30",
+        "close": 413.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-01",
+        "close": 424.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-02",
+        "close": 424.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-03",
+        "close": 424.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-04",
+        "close": 410.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-07",
+        "close": 368.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-08",
+        "close": 364.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-09",
+        "close": 349.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-10",
+        "close": 347.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-11",
+        "close": 349.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-14",
+        "close": 362.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-15T18:36:08.571529-05:00",
+        "session_date": "2026-12-15",
+        "close": 366.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.405808,
+        "start_id": "px:TSLA:2026-12-08:close",
+        "end_id": "px:TSLA:2026-12-15:close"
+      },
+      "20": {
+        "pct": -3.570864,
+        "start_id": "px:TSLA:2026-11-16:close",
+        "end_id": "px:TSLA:2026-12-15:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-15"
+  },
+  "articles": [
+    {
+      "id": "144626996",
+      "title": "Musk Thanks the EU, Which “Voted Overwhelmingly” to Approve FSD. Is Europe Worth $1 Billion a Year to Tesla?",
+      "summary": "Key TakeawaysEU member states voted to approve Tesla’s supervised FSD, and the European Commission plans to adopt its decision in January. To earn $1 billion a year from Europe at €99 a month, Tesla would need about 840,000 paying owners.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f15ad81caeb7669475137fc035ab7a26a960e0aa69b960814f35b17dc9360bfb",
+      "published_at": "2026-12-16T04:20:45+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.699453,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144626997",
+      "title": "Is Tesla Stock a Smart Buy After Its Failed SpaceX Merger?",
+      "summary": "Is Tesla stronger as a standalone company?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=55dbea9413c456698488bd89e4d14edb238f58c742b3c7ef5e8a301b59c9c3fc",
+      "published_at": "2026-12-16T04:15:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.94734,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144626998",
+      "title": "Tesla CEO Elon Musk Eyes FSD Approval In UK By Q1 2027 After EU Greenlight",
+      "summary": "In a reply on X, Musk responded to a British customer expecting delivery of a new vehicle in late February or early March by stating that the system would “probably” be approved in the UK by then.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=526c77a3165723d08fc2855af611b459dcc799e9dd99821775ab9a9b1d08ac2b",
+      "published_at": "2026-12-16T03:19:30+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.780053,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:TSLA:2026-12-15:1",
+      "text": "Musk Thanks the EU, Which “Voted Overwhelmingly” to Approve FSD. Is Europe Worth $1 Billion a Year to Tesla?",
+      "article_ids": [
+        "144626996"
+      ],
+      "published_at": "2026-12-16T04:20:45+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-15:2",
+      "text": "Is Tesla Stock a Smart Buy After Its Failed SpaceX Merger?",
+      "article_ids": [
+        "144626997"
+      ],
+      "published_at": "2026-12-16T04:15:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-15:3",
+      "text": "Tesla CEO Elon Musk Eyes FSD Approval In UK By Q1 2027 After EU Greenlight",
+      "article_ids": [
+        "144626998"
+      ],
+      "published_at": "2026-12-16T03:19:30+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "TSLA",
+    "bundle_id": "TSLA-2026-12-15-37007a336e34",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.41%.",
+        "evidence_ids": [
+          "px:TSLA:2026-12-08:close",
+          "px:TSLA:2026-12-15:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -3.57%.",
+        "evidence_ids": [
+          "px:TSLA:2026-11-16:close",
+          "px:TSLA:2026-12-15:close"
+        ]
+      },
+      {
+        "text": "EU member states voted to approve Tesla’s supervised FSD, and the European Commission plans to adopt its decision in January. To earn $1 billion a year from Europe at €99 a month, Tesla would need about 840,000 paying owners.",
+        "evidence_ids": [
+          "144626996"
+        ]
+      },
+      {
+        "text": "Is Tesla stronger as a standalone company?",
+        "evidence_ids": [
+          "144626997"
+        ]
+      },
+      {
+        "text": "In a reply on X, Musk responded to a British customer expecting delivery of a new vehicle in late February or early March by stating that the system would “probably” be approved in the UK by then.",
+        "evidence_ids": [
+          "144626998"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -3.57%.",
+        "evidence_ids": [
+          "px:TSLA:2026-11-16:close",
+          "px:TSLA:2026-12-15:close"
+        ]
+      },
+      {
+        "text": "To earn $1 billion a year from Europe at €99 a month, Tesla would need about 840,000 paying owners.",
+        "evidence_ids": [
+          "144626996"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return is marginal (+0.41%), offering limited signal for a 5-session horizon.",
+      "The 20-session return is negative (-3.57%), indicating recent underperformance.",
+      "The EU FSD approval is a regulatory milestone, but the financial impact depends on adoption rates (840,000 owners needed for $1B/year).",
+      "The failed SpaceX merger is a significant corporate event, but its long-term impact on Tesla's standalone value is uncertain.",
+      "UK FSD approval is speculative ('probably' by Q1 2027) and not yet confirmed."
+    ],
+    "reconsideration": "Reconsider if EU FSD adoption metrics show rapid growth toward the 840,000 owner target, or if the standalone company narrative post-SpaceX merger failure leads to a re-rating of Tesla's valuation. Monitor UK regulatory developments for Q1 2027."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
