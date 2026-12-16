@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JNJ-2026-12-16-c7f6fb056495",
+  "ticker": "JNJ",
+  "session_date": "2026-12-16",
+  "issued_at": "2026-12-17T06:36:56.385267+07:00",
+  "cutoff": "2026-12-17T06:36:56.385267+07:00",
+  "collection_at": "2026-12-17T06:36:56.385267+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-16",
+    "snapshot_revision": "897c7ec0afe1",
+    "input_revision_hash": "c7f6fb056495"
+  },
+  "market": {
+    "ticker": "JNJ",
+    "session_date": "2026-12-16",
+    "as_of": "2026-12-16T18:36:56.385267-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JNJ:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-28",
+        "close": 271.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-29",
+        "close": 275.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-30",
+        "close": 273.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-02",
+        "close": 270.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-03",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-04",
+        "close": 276.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-05",
+        "close": 272.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-06",
+        "close": 276.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-09",
+        "close": 282.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-10",
+        "close": 280.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-11",
+        "close": 280.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-12",
+        "close": 283.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-13",
+        "close": 285.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-16",
+        "close": 282.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-17",
+        "close": 278.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-18",
+        "close": 272.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-19",
+        "close": 267.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-20",
+        "close": 270.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-23",
+        "close": 270.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-24",
+        "close": 276.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-27",
+        "close": 275.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-30",
+        "close": 270.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-01",
+        "close": 265.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-02",
+        "close": 267.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-03",
+        "close": 264.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-04",
+        "close": 268.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-07",
+        "close": 267.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-08",
+        "close": 267.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-09",
+        "close": 266.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-10",
+        "close": 257.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-11",
+        "close": 258.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-14",
+        "close": 259.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-15",
+        "close": 255.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-16",
+        "close": 253.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -4.90659,
+        "start_id": "px:JNJ:2026-12-09:close",
+        "end_id": "px:JNJ:2026-12-16:close"
+      },
+      "20": {
+        "pct": -9.041985,
+        "start_id": "px:JNJ:2026-11-17:close",
+        "end_id": "px:JNJ:2026-12-16:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-16"
+  },
+  "articles": [
+    {
+      "id": "144646256",
+      "title": "Johnson & Johnson to Host Investor Conference Call on Fourth-Quarter Results",
+      "summary": "NEW BRUNSWICK, N.J., December 16, 2026--Johnson & Johnson (NYSE: JNJ) will host a conference call for investors at 8:30 a.m. (Eastern Time) on Tuesday, January 26th to review fourth-quarter results. Joaquin Duato, Chairman and Chief Executive Officer, Joseph J. Wolk, Executive Vice President and Chief Financial Officer and Ryan Koors, Vice President, Investor Relations will host the call. The question and answer portion of the call will also include additional members of Johnson & Johnson’s exec",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=31a4df212de4e1c556cec0fa97f53423e5b5180457b97cb9d5121f339b60ecbc",
+      "published_at": "2026-12-17T04:30:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.930642,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144645036",
+      "title": "Johnson & Johnson (JNJ) Reports Positive Early Data In Rare Blood Cancers",
+      "summary": "Johnson & Johnson (NYSE:JNJ) reported positive Phase 1 data for JNJ-9968, a CALRmut×CD3 T-cell-engaging antibody in essential thrombocythemia. The company shared encouraging Phase 2 results for bleximenib in relapsed or refractory acute myeloid leukemia, an area of high unmet need. Both JNJ-9968 and bleximenib have received FDA Breakthrough Therapy and Orphan Drug designations for rare blood cancer indications. These new JNJ-9968 and bleximenib data points are important to weigh against the...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6a55823ff036295192505e35c60577ae474c398276e097410b2760f4816e7b7b",
+      "published_at": "2026-12-17T02:13:44+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.926768,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144646257",
+      "title": "Johnson & Johnson Is Up 21% in a Year. Morgan Stanley Sees Another 21%",
+      "summary": "Key TakeawaysMorgan Stanley raised its Johnson & Johnson price target to $310 from $292 on Dec. 15 and kept its Overweight rating.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=951fdbe0c8ab54e9dd8d44241f399680b7b01e7f4f2e46a020314da2ed877286",
+      "published_at": "2026-12-17T02:07:37+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.96676,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JNJ:2026-12-16:1",
+      "text": "Johnson & Johnson to Host Investor Conference Call on Fourth-Quarter Results",
+      "article_ids": [
+        "144646256"
+      ],
+      "published_at": "2026-12-17T04:30:00+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JNJ:2026-12-16:2",
+      "text": "Johnson & Johnson (JNJ) Reports Positive Early Data In Rare Blood Cancers",
+      "article_ids": [
+        "144645036"
+      ],
+      "published_at": "2026-12-17T02:13:44+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JNJ:2026-12-16:3",
+      "text": "Johnson & Johnson Is Up 21% in a Year. Morgan Stanley Sees Another 21%",
+      "article_ids": [
+        "144646257"
+      ],
+      "published_at": "2026-12-17T02:07:37+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JNJ",
+    "bundle_id": "JNJ-2026-12-16-c7f6fb056495",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -4.91%.",
+        "evidence_ids": [
+          "px:JNJ:2026-12-09:close",
+          "px:JNJ:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -9.04%.",
+        "evidence_ids": [
+          "px:JNJ:2026-11-17:close",
+          "px:JNJ:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "Morgan Stanley raised its Johnson & Johnson price target to $310 from $292 on Dec. 15 and kept its Overweight rating, suggesting institutional confidence in the stock's potential despite recent declines.",
+        "evidence_ids": [
+          "144646257"
+        ]
+      },
+      {
+        "text": "Johnson & Johnson reported positive Phase 1 data for JNJ-9968 and encouraging Phase 2 results for bleximenib, both of which have received FDA Breakthrough Therapy and Orphan Drug designations, indicating strong pipeline momentum in rare blood cancers.",
+        "evidence_ids": [
+          "144645036"
+        ]
+      },
+      {
+        "text": "The stock closed at $253.50 on 2026-12-16, representing a significant discount from the $278.70 close on 2026-11-17, creating a potential entry point ahead of the Q4 earnings call.",
+        "evidence_ids": [
+          "px:JNJ:2026-12-16:close",
+          "px:JNJ:2026-11-17:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The stock has experienced a 9.04% decline over the last 20 sessions, indicating sustained downward pressure that may not be fully reversed by short-term positive news.",
+        "evidence_ids": [
+          "px:JNJ:2026-11-17:close",
+          "px:JNJ:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "The upcoming Q4 earnings call on January 26th introduces near-term volatility risk, as market reaction to results could be unpredictable.",
+        "evidence_ids": [
+          "144646256"
+        ]
+      }
+    ],
+    "limitations": [
+      "The positive pipeline data for JNJ-9968 and bleximenib is early-stage (Phase 1/2) and may not translate to near-term revenue impact within the 5-session horizon.",
+      "The Morgan Stanley price target is a forward-looking opinion and does not guarantee price appreciation within the specified timeframe.",
+      "The 5-session horizon is short, and the stock's recent volatility may obscure fundamental value signals."
+    ],
+    "reconsideration": "Reconsider the stance if the Q4 earnings call reveals disappointing guidance or if the stock fails to stabilize above $250 in the immediate sessions following the positive pipeline news."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

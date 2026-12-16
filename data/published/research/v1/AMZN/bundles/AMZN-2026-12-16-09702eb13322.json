@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AMZN-2026-12-16-09702eb13322",
+  "ticker": "AMZN",
+  "session_date": "2026-12-16",
+  "issued_at": "2026-12-17T06:36:56.385267+07:00",
+  "cutoff": "2026-12-17T06:36:56.385267+07:00",
+  "collection_at": "2026-12-17T06:36:56.385267+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-16",
+    "snapshot_revision": "e27fde54a06f",
+    "input_revision_hash": "09702eb13322"
+  },
+  "market": {
+    "ticker": "AMZN",
+    "session_date": "2026-12-16",
+    "as_of": "2026-12-16T18:36:56.385267-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AMZN:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-28",
+        "close": 254.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-29",
+        "close": 243.789993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-30",
+        "close": 240.350006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-02",
+        "close": 245.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-03",
+        "close": 250.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-04",
+        "close": 266.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-05",
+        "close": 260.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-06",
+        "close": 259.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-09",
+        "close": 266.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-10",
+        "close": 270.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-11",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-12",
+        "close": 267.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-13",
+        "close": 266.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-16",
+        "close": 257.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-17",
+        "close": 257.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-18",
+        "close": 267.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-19",
+        "close": 257.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-20",
+        "close": 246.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-23",
+        "close": 255.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-24",
+        "close": 252.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-27",
+        "close": 254.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-30",
+        "close": 258.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-01",
+        "close": 262.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-02",
+        "close": 262.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-03",
+        "close": 258.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-04",
+        "close": 254.520004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-07",
+        "close": 255.259995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-08",
+        "close": 259.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-09",
+        "close": 257.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-10",
+        "close": 249.889999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-11",
+        "close": 252.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-14",
+        "close": 253.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-15",
+        "close": 250.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-16",
+        "close": 250.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -2.818868,
+        "start_id": "px:AMZN:2026-12-09:close",
+        "end_id": "px:AMZN:2026-12-16:close"
+      },
+      "20": {
+        "pct": -2.947001,
+        "start_id": "px:AMZN:2026-11-17:close",
+        "end_id": "px:AMZN:2026-12-16:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-16"
+  },
+  "articles": [
+    {
+      "id": "144646192",
+      "title": "STMicroelectronics Soars 10% on Second Multibillion-Dollar Amazon Laser Deal: “The Only Semiconductor Player Globally”",
+      "summary": "Key TakeawaysSTMicroelectronics shares jumped 10% after a second multiyear, multibillion-dollar deal to supply lasers for Amazon Web Services’ AI data centers. Amazon’s warrants on up to 13.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b36e10142bce1fa9812031db09b2a3fa1b0ee3cfe399996e08f9c2f186233adb",
+      "published_at": "2026-12-17T04:02:31+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.948172,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144644953",
+      "title": "Amazon Stocks Fall 1.31% as AWS Locks In AI Laser Supply With STMicroelectronics Warrants",
+      "summary": "The second multibillion-dollar agreement gives AWS rights to 13.6 million more ST shares, vesting as it buys.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=da795617f90dab53424b720e55257300ee0b221c7fce0015a69c013b17316979",
+      "published_at": "2026-12-17T02:37:48+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.547669,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144644954",
+      "title": "What Does Amazon.com (AMZN) Gain From Its Laser AI Chip Deal?",
+      "summary": "Amazon.com (NasdaqGS:AMZN) has agreed a multibillion dollar, multiyear deal to buy laser based AI chips from STMicroelectronics. The arrangement includes warrants that could give Amazon a significant equity stake in STMicroelectronics if exercised. This chip supply pact moves Amazon beyond its traditional focus on GPU based hardware for training and running AI models. The multibillion dollar laser AI chip agreement with STMicroelectronics only captures part of what could reshape Amazon's AI...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d774040e923118045c1e21a51d7794e8d95556bc986aed6259a791877ba3c4d1",
+      "published_at": "2026-12-17T02:12:19+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.820534,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AMZN:2026-12-16:1",
+      "text": "STMicroelectronics Soars 10% on Second Multibillion-Dollar Amazon Laser Deal: “The Only Semiconductor Player Globally”",
+      "article_ids": [
+        "144646192"
+      ],
+      "published_at": "2026-12-17T04:02:31+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-16:2",
+      "text": "Amazon Stocks Fall 1.31% as AWS Locks In AI Laser Supply With STMicroelectronics Warrants",
+      "article_ids": [
+        "144644953"
+      ],
+      "published_at": "2026-12-17T02:37:48+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-16:3",
+      "text": "What Does Amazon.com (AMZN) Gain From Its Laser AI Chip Deal?",
+      "article_ids": [
+        "144644954"
+      ],
+      "published_at": "2026-12-17T02:12:19+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AMZN",
+    "bundle_id": "AMZN-2026-12-16-09702eb13322",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -2.82%.",
+        "evidence_ids": [
+          "px:AMZN:2026-12-09:close",
+          "px:AMZN:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -2.95%.",
+        "evidence_ids": [
+          "px:AMZN:2026-11-17:close",
+          "px:AMZN:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "Amazon.com (NasdaqGS:AMZN) has agreed a multibillion dollar, multiyear deal to buy laser based AI chips from STMicroelectronics. The arrangement includes warrants that could give Amazon a significant equity stake in STMicroelectronics if exercised. This chip supply pact moves Amazon beyond its traditional focus on GPU based hardware for training and running AI models. The multibillion dollar laser AI chip agreement with STMicroelectronics only captures part of what could reshape Amazon's AI...",
+        "evidence_ids": [
+          "144644954"
+        ]
+      },
+      {
+        "text": "The second multibillion-dollar agreement gives AWS rights to 13.6 million more ST shares, vesting as it buys.",
+        "evidence_ids": [
+          "144644953"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Amazon Stocks Fall 1.31% as AWS Locks In AI Laser Supply With STMicroelectronics Warrants",
+        "evidence_ids": [
+          "144644953"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session and 20-session returns are negative, indicating recent price weakness.",
+      "The whole-article sentiment for the deal announcement is mixed, with one article showing a neutral stance and a 1.31% stock drop."
+    ],
+    "reconsideration": "Reconsider if the stock continues to decline despite the strategic AI chip deal, or if the warrants do not vest as expected."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

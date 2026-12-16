@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JPM-2026-12-16-70980d860aef",
+  "ticker": "JPM",
+  "session_date": "2026-12-16",
+  "issued_at": "2026-12-17T06:36:56.385267+07:00",
+  "cutoff": "2026-12-17T06:36:56.385267+07:00",
+  "collection_at": "2026-12-17T06:36:56.385267+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-16",
+    "snapshot_revision": "0993d99251af",
+    "input_revision_hash": "70980d860aef"
+  },
+  "market": {
+    "ticker": "JPM",
+    "session_date": "2026-12-16",
+    "as_of": "2026-12-16T18:36:56.385267-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JPM:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-28",
+        "close": 339.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-29",
+        "close": 343.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-30",
+        "close": 337.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-02",
+        "close": 340.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-03",
+        "close": 337.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-04",
+        "close": 352.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-05",
+        "close": 337.339996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-06",
+        "close": 334.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-09",
+        "close": 342.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-10",
+        "close": 342.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-11",
+        "close": 343.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-12",
+        "close": 342.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-13",
+        "close": 346.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-16",
+        "close": 338.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-17",
+        "close": 329.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-18",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-19",
+        "close": 320.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-20",
+        "close": 310.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-23",
+        "close": 316.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-24",
+        "close": 317.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-25",
+        "close": 316.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-27",
+        "close": 322.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-30",
+        "close": 322.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-01",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-02",
+        "close": 325.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-03",
+        "close": 320.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-04",
+        "close": 317.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-07",
+        "close": 314.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-08",
+        "close": 311.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-09",
+        "close": 312.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-10",
+        "close": 303.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-11",
+        "close": 302.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-14",
+        "close": 294.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-15",
+        "close": 290.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-16",
+        "close": 292.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -6.613576,
+        "start_id": "px:JPM:2026-12-09:close",
+        "end_id": "px:JPM:2026-12-16:close"
+      },
+      "20": {
+        "pct": -11.501389,
+        "start_id": "px:JPM:2026-11-17:close",
+        "end_id": "px:JPM:2026-12-16:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-16"
+  },
+  "articles": [
+    {
+      "id": "144646247",
+      "title": "Beta Bionics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+      "summary": "IRVINE, Calif., Dec. 16, 2026 (GLOBE NEWSWIRE) -- Beta Bionics, Inc. (Nasdaq: BBNX), a pioneering leader in the development of advanced diabetes management solutions, today announced that management will present at the 45th Annual J.P. Morgan Healthcare Conference on Wednesday, January 13, 2027, at 3:00 p.m. (Pacific Time). The presentation will be webcast live. The link to the webcast will be available on the Company’s website in the “Investors – Events & Presentations” section at https://inves",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=266dc9f0e008546de9118817f68f894af2f5b254ac127bcc2b2406b6f43e3d5b",
+      "published_at": "2026-12-17T04:11:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.904572,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144646248",
+      "title": "SK hynix Keeps Sliding: Why J.P. Morgan Sees 37% Upside Even If Memory Prices Fall in 2028",
+      "summary": "Key TakeawaysSK hynix is 36% below its September closing high, and J. P.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d0cbca0d61c57ec9fd8df31fb8413ed9201a1d7546f5a404d58634c4dde46421",
+      "published_at": "2026-12-17T02:38:55+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.773265,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144645028",
+      "title": "Anthropic Could Become a $1 Trillion Revenue Machine. JPMorgan Sees 5 Years of AI Growth Ahead",
+      "summary": "Quick Read JPMorgan started covering Anthropic (NASDAQ:ANT) with an Overweight rating and a $175 price target for December 2027. It expects revenue to grow 81% a year and pass $1 trillion by 2031. The bank expects growth in coding, workflow...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=1e30ccffc7e5d9d562dba58405b975754d44254a0cc3a8c5950edce58601f080",
+      "published_at": "2026-12-17T01:30:11+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.911735,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JPM:2026-12-16:1",
+      "text": "Beta Bionics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+      "article_ids": [
+        "144646247"
+      ],
+      "published_at": "2026-12-17T04:11:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-16:2",
+      "text": "SK hynix Keeps Sliding: Why J.P. Morgan Sees 37% Upside Even If Memory Prices Fall in 2028",
+      "article_ids": [
+        "144646248"
+      ],
+      "published_at": "2026-12-17T02:38:55+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-16:3",
+      "text": "Anthropic Could Become a $1 Trillion Revenue Machine. JPMorgan Sees 5 Years of AI Growth Ahead",
+      "article_ids": [
+        "144645028"
+      ],
+      "published_at": "2026-12-17T01:30:11+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JPM",
+    "bundle_id": "JPM-2026-12-16-70980d860aef",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -6.61%.",
+        "evidence_ids": [
+          "px:JPM:2026-12-09:close",
+          "px:JPM:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -11.50%.",
+        "evidence_ids": [
+          "px:JPM:2026-11-17:close",
+          "px:JPM:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "JPMorgan's recent research activities, such as starting coverage of Anthropic with an Overweight rating and a $175 price target for December 2027, indicate active and potentially positive engagement in the AI sector, which could be a driver for the bank's investment banking and advisory revenues.",
+        "evidence_ids": [
+          "144645028"
+        ]
+      },
+      {
+        "text": "J.P. Morgan's analysis of SK hynix, where they see 37% upside even if memory prices fall in 2028, suggests the bank is providing detailed and potentially bullish research on specific tech stocks, which could attract institutional clients and generate fees.",
+        "evidence_ids": [
+          "144646248"
+        ]
+      },
+      {
+        "text": "The announcement that Beta Bionics will present at the 45th Annual J.P. Morgan Healthcare Conference highlights the bank's role as a key convener in the healthcare sector, which is a significant part of its investment banking business.",
+        "evidence_ids": [
+          "144646247"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The significant negative returns over both the 5-session and 20-session periods suggest potential underlying issues or market-wide pressures that could affect JPMorgan's stock price and, by extension, its business performance.",
+        "evidence_ids": [
+          "px:JPM:2026-12-09:close",
+          "px:JPM:2026-12-16:close",
+          "px:JPM:2026-11-17:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles focus on JPMorgan's research and conference activities, not directly on its financial performance or earnings.",
+      "The negative stock returns could be due to broader market conditions rather than company-specific issues, which is not clarified in the provided data.",
+      "The sentiment scores of the articles are based on the whole article and may not accurately reflect the specific implications for JPMorgan's stock."
+    ],
+    "reconsideration": "Reconsider the stance if JPMorgan's next earnings report shows strong performance in its investment banking and advisory segments, or if there is a clear reversal in the stock's downward trend. Additionally, monitor the outcomes of the J.P. Morgan Healthcare Conference and the reception of their research on Anthropic and SK hynix for potential positive catalysts."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

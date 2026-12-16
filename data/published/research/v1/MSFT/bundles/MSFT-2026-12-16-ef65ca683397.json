@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-16-ef65ca683397",
+  "ticker": "MSFT",
+  "session_date": "2026-12-16",
+  "issued_at": "2026-12-17T06:36:56.385267+07:00",
+  "cutoff": "2026-12-17T06:36:56.385267+07:00",
+  "collection_at": "2026-12-17T06:36:56.385267+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-16",
+    "snapshot_revision": "17ee229c3a05",
+    "input_revision_hash": "ef65ca683397"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-16",
+    "as_of": "2026-12-16T18:36:56.385267-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-10-28:close",
+        "observed_at": "2026-10-28T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-28",
+        "close": 531.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-29",
+        "close": 530.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-10-30",
+        "close": 521.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-02",
+        "close": 507.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-03",
+        "close": 520.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-04",
+        "close": 555.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-05",
+        "close": 535.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-06",
+        "close": 530.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-09",
+        "close": 545.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-08",
+        "close": 476.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-09",
+        "close": 457.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-10",
+        "close": 441.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-11",
+        "close": 439.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-14",
+        "close": 428.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-15",
+        "close": 422.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-16T18:36:56.385267-05:00",
+        "session_date": "2026-12-16",
+        "close": 422.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -7.774794,
+        "start_id": "px:MSFT:2026-12-09:close",
+        "end_id": "px:MSFT:2026-12-16:close"
+      },
+      "20": {
+        "pct": -16.58304,
+        "start_id": "px:MSFT:2026-11-17:close",
+        "end_id": "px:MSFT:2026-12-16:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-16"
+  },
+  "articles": [
+    {
+      "id": "144646158",
+      "title": "Microsoft Was the One Stock Retirees Never Worried About. It Just Fell 23% in Six Weeks",
+      "summary": "You may own far more Microsoft than you think, spread across funds you assumed kept your risk in check. A quick three-step check shows how much one stock is quietly steering your retirement.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b2ee303df15fb889a0922959c04f61726f2cce46ce759d80cc31e2c3558b2a89",
+      "published_at": "2026-12-17T03:37:48+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.883194,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144645954",
+      "title": "Microsoft’s Satya Nadella Just Poked a Hole in Wall Street’s Trillion-Dollar AI Spending Spree",
+      "summary": "Microsoft's CEO says more computing power is not always the answer, yet his company keeps pouring billions into it. Why Nadella's new essay could unsettle the chipmakers and cloud giants that Wall Street is counting on.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d207edb5ec34c77c854735078f847287206d5497cdca69661a4358aaedd3af98",
+      "published_at": "2026-12-17T03:10:21+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.708942,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144644912",
+      "title": "S&P Tech Is “Supposed to Grow 44%” in Earnings Next Year, per CNBC’s Closing Bell. Can Nvidia, Microsoft Deliver?",
+      "summary": "Key TakeawaysThe bottom-up consensus has S&P 500 tech earnings growing 44% next year, a guest on CNBC’s Closing Bell said last week. Most of that growth has to come from Nvidia, whose consensus EPS rises 72% in its fiscal year ending January 2028.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=00f2c57c390183497c5c6646d0029e950454cf9f781a5dff2bd83c079b398080",
+      "published_at": "2026-12-17T02:47:34+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "MSFT",
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.945693,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, MSFT, NVDA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-16:1",
+      "text": "Microsoft Was the One Stock Retirees Never Worried About. It Just Fell 23% in Six Weeks",
+      "article_ids": [
+        "144646158"
+      ],
+      "published_at": "2026-12-17T03:37:48+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-16:2",
+      "text": "Microsoft’s Satya Nadella Just Poked a Hole in Wall Street’s Trillion-Dollar AI Spending Spree",
+      "article_ids": [
+        "144645954"
+      ],
+      "published_at": "2026-12-17T03:10:21+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-16:3",
+      "text": "S&P Tech Is “Supposed to Grow 44%” in Earnings Next Year, per CNBC’s Closing Bell. Can Nvidia, Microsoft Deliver?",
+      "article_ids": [
+        "144644912"
+      ],
+      "published_at": "2026-12-17T02:47:34+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-16-ef65ca683397",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -7.77%.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-09:close",
+          "px:MSFT:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -16.58%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-17:close",
+          "px:MSFT:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "Microsoft's CEO says more computing power is not always the answer, yet his company keeps pouring billions into it. Why Nadella's new essay could unsettle the chipmakers and cloud giants that Wall Street is counting on.",
+        "evidence_ids": [
+          "144645954"
+        ]
+      },
+      {
+        "text": "You may own far more Microsoft than you think, spread across funds you assumed kept your risk in check. A quick three-step check shows how much one stock is quietly steering your retirement.",
+        "evidence_ids": [
+          "144646158"
+        ]
+      },
+      {
+        "text": "Key TakeawaysThe bottom-up consensus has S&P 500 tech earnings growing 44% next year, a guest on CNBC’s Closing Bell said last week. Most of that growth has to come from Nvidia, whose consensus EPS rises 72% in its fiscal year ending January 2028.",
+        "evidence_ids": [
+          "144644912"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -7.77%.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-09:close",
+          "px:MSFT:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -16.58%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-17:close",
+          "px:MSFT:2026-12-16:close"
+        ]
+      },
+      {
+        "text": "Microsoft's CEO says more computing power is not always the answer, yet his company keeps pouring billions into it. Why Nadella's new essay could unsettle the chipmakers and cloud giants that Wall Street is counting on.",
+        "evidence_ids": [
+          "144645954"
+        ]
+      },
+      {
+        "text": "You may own far more Microsoft than you think, spread across funds you assumed kept your risk in check. A quick three-step check shows how much one stock is quietly steering your retirement.",
+        "evidence_ids": [
+          "144646158"
+        ]
+      },
+      {
+        "text": "Key TakeawaysThe bottom-up consensus has S&P 500 tech earnings growing 44% next year, a guest on CNBC’s Closing Bell said last week. Most of that growth has to come from Nvidia, whose consensus EPS rises 72% in its fiscal year ending January 2028.",
+        "evidence_ids": [
+          "144644912"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided evidence consists of price observations and article summaries without detailed financial statements or specific earnings data for Microsoft.",
+      "Article 144646158 is a shared multi-company article, and its stored sentiment reflects the whole-article text rather than isolated company impact.",
+      "Article 144644912 is a shared multi-company article, and its stored sentiment reflects the whole-article text rather than isolated company impact.",
+      "The 5-session and 20-session returns indicate significant recent price declines, but the underlying fundamental drivers are not explicitly detailed in the provided key observations."
+    ],
+    "reconsideration": "Reconsider the stance if Microsoft provides concrete evidence that its AI spending strategy is yielding higher-than-expected returns or if the market stabilizes and the 5-session return turns positive, indicating a potential bottoming out of the recent decline."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
