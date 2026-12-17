@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-17-517c8f78adb8",
+  "ticker": "MSFT",
+  "session_date": "2026-12-17",
+  "issued_at": "2026-12-18T06:35:36.009117+07:00",
+  "cutoff": "2026-12-18T06:35:36.009117+07:00",
+  "collection_at": "2026-12-18T06:35:36.009117+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-17",
+    "snapshot_revision": "6854e4a6383a",
+    "input_revision_hash": "517c8f78adb8"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-17",
+    "as_of": "2026-12-17T18:35:36.009117-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-29",
+        "close": 530.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-30",
+        "close": 521.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-02",
+        "close": 507.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-03",
+        "close": 520.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-04",
+        "close": 555.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-05",
+        "close": 535.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-06",
+        "close": 530.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-09",
+        "close": 545.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-08",
+        "close": 476.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-09",
+        "close": 457.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-10",
+        "close": 441.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-11",
+        "close": 439.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-14",
+        "close": 428.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-15",
+        "close": 422.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-16",
+        "close": 422.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-17",
+        "close": 439.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.543477,
+        "start_id": "px:MSFT:2026-12-10:close",
+        "end_id": "px:MSFT:2026-12-17:close"
+      },
+      "20": {
+        "pct": -13.592633,
+        "start_id": "px:MSFT:2026-11-18:close",
+        "end_id": "px:MSFT:2026-12-17:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-17"
+  },
+  "articles": [
+    {
+      "id": "144696914",
+      "title": "Top Dow Jones Gainers in Today's US Session",
+      "summary": "Dow Jones top gainers in today's US session, led by NVIDIA (NVDA), Alphabet (GOOGL), Cisco (CSCO), Microsoft (MSFT) and Caterpillar (CAT).",
+      "publisher": "ChartMill",
+      "url": "https://finnhub.io/api/news?id=380fdd77643b7e343888bf829bfeeae2e7feac0fed8aab2c3b174878dfb8bc33",
+      "published_at": "2026-12-18T03:11:09+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA",
+        "GOOGL",
+        "AMZN",
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.627929,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA, GOOGL, AMZN, JPM); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144694964",
+      "title": "Why Microsoft could be the 'best cybersecurity company in the world'",
+      "summary": "Host Kenny Polcari, SlateStone Wealth Chief Market Strategist, and his panel of experts weigh in on Microsoft (MSFT) after its stock got hammered, arguing the stock looks undervalued and that its cybersecurity strength could be a tailwind as enterprise AI agents spread. Today's panel includes Shay Boloor, Futurum Chief Market Strategist; Sarah Kunst, Cleo Capital Managing Director; and Chris Versace, Tematica Research chief investment officer.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=edf11e56ee615253aebd1d9f83cd86d26da96633c3e1ae0598cc941ed9d2b05e",
+      "published_at": "2026-12-18T02:48:27+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.817486,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144694965",
+      "title": "How Power Plant Approval At Chevron (CVX) Has Changed Its Investment Story",
+      "summary": "Chevron and partner Joulent have secured Texas environmental approvals for the 2.7 gigawatt Project Kilby gas plant in the Permian Basin, backed by a 20 year power contract to supply electricity to a Microsoft data center campus starting from expected first power in 2028. The move expands Chevron beyond traditional oil and gas into contracted power generation for data infrastructure. This adds a new revenue stream that is less tied to crude price swings and more closely linked to long term...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=63f48881ca9dc34660e46c955b65539d202947cc2748346b60239ce893418353",
+      "published_at": "2026-12-18T02:22:57+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.846061,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-17:1",
+      "text": "Top Dow Jones Gainers in Today's US Session",
+      "article_ids": [
+        "144696914"
+      ],
+      "published_at": "2026-12-18T03:11:09+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-17:2",
+      "text": "Why Microsoft could be the 'best cybersecurity company in the world'",
+      "article_ids": [
+        "144694964"
+      ],
+      "published_at": "2026-12-18T02:48:27+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-17:3",
+      "text": "How Power Plant Approval At Chevron (CVX) Has Changed Its Investment Story",
+      "article_ids": [
+        "144694965"
+      ],
+      "published_at": "2026-12-18T02:22:57+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-17-517c8f78adb8",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -0.54%.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-10:close",
+          "px:MSFT:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -13.59%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-18:close",
+          "px:MSFT:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "Host Kenny Polcari, SlateStone Wealth Chief Market Strategist, and his panel of experts weigh in on Microsoft (MSFT) after its stock got hammered, arguing the stock looks undervalued and that its cybersecurity strength could be a tailwind as enterprise AI agents spread. Today's panel includes Shay Boloor, Futurum Chief Market Strategist; Sarah Kunst, Cleo Capital Managing Director; and Chris Versace, Tematica Research chief investment officer.",
+        "evidence_ids": [
+          "144694964"
+        ]
+      },
+      {
+        "text": "Chevron and partner Joulent have secured Texas environmental approvals for the 2.7 gigawatt Project Kilby gas plant in the Permian Basin, backed by a 20 year power contract to supply electricity to a Microsoft data center campus starting from expected first power in 2028. The move expands Chevron beyond traditional oil and gas into contracted power generation for data infrastructure. This adds a new revenue stream that is less tied to crude price swings and more closely linked to long term...",
+        "evidence_ids": [
+          "144694965"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -13.59%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-18:close",
+          "px:MSFT:2026-12-17:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 20-session return of -13.59% indicates a significant recent drawdown, which may reflect broader market or sector-specific headwinds not fully captured by the provided articles.",
+      "The sentiment scores for the articles are based on whole-article text and may not accurately reflect the isolated impact on Microsoft's stock price or fundamentals."
+    ],
+    "reconsideration": "Reconsider the stance if the 20-session return continues to decline significantly or if new negative news emerges regarding Microsoft's cybersecurity or data center operations."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

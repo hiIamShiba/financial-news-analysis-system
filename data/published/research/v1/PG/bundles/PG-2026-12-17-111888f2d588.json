@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "bundle_id": "PG-2026-12-17-111888f2d588",
+  "ticker": "PG",
+  "session_date": "2026-12-17",
+  "issued_at": "2026-12-18T06:35:36.009117+07:00",
+  "cutoff": "2026-12-18T06:35:36.009117+07:00",
+  "collection_at": "2026-12-18T06:35:36.009117+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-17",
+    "snapshot_revision": "2895fdd08c62",
+    "input_revision_hash": "111888f2d588"
+  },
+  "market": {
+    "ticker": "PG",
+    "session_date": "2026-12-17",
+    "as_of": "2026-12-17T18:35:36.009117-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:PG:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-29",
+        "close": 160.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-30",
+        "close": 161.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-02",
+        "close": 163.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-03",
+        "close": 162.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-04",
+        "close": 167.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-05",
+        "close": 167.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-06",
+        "close": 165.399994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-09",
+        "close": 168.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-10",
+        "close": 168.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-11",
+        "close": 167.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-12",
+        "close": 168.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-13",
+        "close": 169.800003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-16",
+        "close": 173.020004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-17",
+        "close": 171.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-18",
+        "close": 170.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-19",
+        "close": 167.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-20",
+        "close": 169.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-23",
+        "close": 169.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-24",
+        "close": 172.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-25",
+        "close": 173.229996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-27",
+        "close": 172.860001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-30",
+        "close": 172.960007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-01",
+        "close": 172.020004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-02",
+        "close": 174.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-03",
+        "close": 175.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-04",
+        "close": 175.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-07",
+        "close": 176.770004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-08",
+        "close": 177.080002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-09",
+        "close": 176.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-10",
+        "close": 173.729996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-11",
+        "close": 173.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-14",
+        "close": 172.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-15",
+        "close": 171.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-16",
+        "close": 172.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-17",
+        "close": 171.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -1.05336,
+        "start_id": "px:PG:2026-12-10:close",
+        "end_id": "px:PG:2026-12-17:close"
+      },
+      "20": {
+        "pct": 0.945447,
+        "start_id": "px:PG:2026-11-18:close",
+        "end_id": "px:PG:2026-12-17:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-17"
+  },
+  "articles": [
+    {
+      "id": "144696311",
+      "title": "P&G Adds Drmtlgy, Expanding Skincare Portfolio",
+      "summary": "Derm-backed brands now make up a fifth of U.S. skin care, and Olay's parent wants a bigger piece.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=48d16e604385d9d0528afb94d3523f262961ceb3a313d9e6a6c8103f81dbcb7e",
+      "published_at": "2026-12-18T03:36:39+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.913555,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144694985",
+      "title": "Here's Where I Think Procter & Gamble Stock Will Be in 5 Years",
+      "summary": "The Tide maker's earnings have grown faster than its stock price for five years, and I expect that to continue.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=adf8b6056f078bd3181d8ffcb1dfa39ace562c7cccc3996fa5ca456def99ca31",
+      "published_at": "2026-12-18T02:49:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "NVDA",
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.909555,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, PG); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144693870",
+      "title": "Walmart Closes Measurement Loop",
+      "summary": "Closed-loop measurement at Walmart has moved beyond traditional digital advertising and into creator marketing by connecting influencer and creator content to product sales in a pilot with Procter & Gamble.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e236232222bc2e2bee4f13f5ab2f8558a9b4024452c7ae0dbb1092bf8a527277",
+      "published_at": "2026-12-17T22:50:10+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT",
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.860963,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (WMT, PG); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:PG:2026-12-17:1",
+      "text": "P&G Adds Drmtlgy, Expanding Skincare Portfolio",
+      "article_ids": [
+        "144696311"
+      ],
+      "published_at": "2026-12-18T03:36:39+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:PG:2026-12-17:2",
+      "text": "Here's Where I Think Procter & Gamble Stock Will Be in 5 Years",
+      "article_ids": [
+        "144694985"
+      ],
+      "published_at": "2026-12-18T02:49:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:PG:2026-12-17:3",
+      "text": "Walmart Closes Measurement Loop",
+      "article_ids": [
+        "144693870"
+      ],
+      "published_at": "2026-12-17T22:50:10+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "PG",
+    "bundle_id": "PG-2026-12-17-111888f2d588",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -1.05%.",
+        "evidence_ids": [
+          "px:PG:2026-12-10:close",
+          "px:PG:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +0.95%.",
+        "evidence_ids": [
+          "px:PG:2026-11-18:close",
+          "px:PG:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "P&G Adds Drmtlgy, Expanding Skincare Portfolio: Derm-backed brands now make up a fifth of U.S. skin care, and Olay's parent wants a bigger piece.",
+        "evidence_ids": [
+          "144696311"
+        ]
+      },
+      {
+        "text": "Here's Where I Think Procter & Gamble Stock Will Be in 5 Years: The Tide maker's earnings have grown faster than its stock price for five years, and I expect that to continue.",
+        "evidence_ids": [
+          "144694985"
+        ]
+      },
+      {
+        "text": "Walmart Closes Measurement Loop: Closed-loop measurement at Walmart has moved beyond traditional digital advertising and into creator marketing by connecting influencer and creator content to product sales in a pilot with Procter & Gamble.",
+        "evidence_ids": [
+          "144693870"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -1.05%, indicating recent short-term price weakness.",
+        "evidence_ids": [
+          "px:PG:2026-12-10:close",
+          "px:PG:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "Article 144694985 is a shared multi-company article (NVDA, PG); stored sentiment reflects whole-article text rather than isolated company impact, limiting the specificity of the positive sentiment score for PG alone.",
+        "evidence_ids": [
+          "144694985"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return is negative, suggesting potential short-term volatility or lack of immediate momentum.",
+      "Sentiment scores for articles 144694985 and 144693870 are derived from whole-article text in multi-company contexts, which may not accurately reflect PG-specific implications.",
+      "The evidence base relies on recent news and price data without fundamental financial statement details (e.g., revenue, EPS) to corroborate the earnings growth claims."
+    ],
+    "reconsideration": "Reconsider the stance if the 5-session negative trend continues beyond the 5-session horizon, or if subsequent articles clarify that the Drmtlgy acquisition or Walmart pilot has negative financial implications for PG's margins or cash flow."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

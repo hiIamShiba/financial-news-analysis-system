@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "bundle_id": "LLY-2026-12-17-8aabff62e779",
+  "ticker": "LLY",
+  "session_date": "2026-12-17",
+  "issued_at": "2026-12-18T06:35:36.009117+07:00",
+  "cutoff": "2026-12-18T06:35:36.009117+07:00",
+  "collection_at": "2026-12-18T06:35:36.009117+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-17",
+    "snapshot_revision": "bb43c693c228",
+    "input_revision_hash": "8aabff62e779"
+  },
+  "market": {
+    "ticker": "LLY",
+    "session_date": "2026-12-17",
+    "as_of": "2026-12-17T18:35:36.009117-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:LLY:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-29",
+        "close": 1373.699951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-30",
+        "close": 1417.540039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-02",
+        "close": 1410.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-03",
+        "close": 1409.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-04",
+        "close": 1417.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-05",
+        "close": 1364.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-06",
+        "close": 1354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-09",
+        "close": 1411.949951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-10",
+        "close": 1432.290039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-11",
+        "close": 1437.290039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-12",
+        "close": 1427.280029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-13",
+        "close": 1443.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-16",
+        "close": 1431.670044,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-17",
+        "close": 1415.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-18",
+        "close": 1382.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-19",
+        "close": 1351.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-20",
+        "close": 1347.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-23",
+        "close": 1364.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-24",
+        "close": 1407.589966,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-25",
+        "close": 1392.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-27",
+        "close": 1392.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-30",
+        "close": 1394.319946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-01",
+        "close": 1376.939941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-02",
+        "close": 1410.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-03",
+        "close": 1390.949951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-04",
+        "close": 1424.069946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-07",
+        "close": 1428.540039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-08",
+        "close": 1424.099976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-09",
+        "close": 1407.689941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-10",
+        "close": 1369.97998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-11",
+        "close": 1374.859985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-14",
+        "close": 1363.349976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-15",
+        "close": 1347.47998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-16",
+        "close": 1331.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-17",
+        "close": 1325.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.283258,
+        "start_id": "px:LLY:2026-12-10:close",
+        "end_id": "px:LLY:2026-12-17:close"
+      },
+      "20": {
+        "pct": -4.17646,
+        "start_id": "px:LLY:2026-11-18:close",
+        "end_id": "px:LLY:2026-12-17:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-17"
+  },
+  "articles": [
+    {
+      "id": "144696256",
+      "title": "Eli Lilly Is Trying to Disrupt Its Own Business. Here's Why That's Great News for Investors",
+      "summary": "Can anyone seriously challenge Eli Lilly in its most important area?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=45b903d301d8e8b56d5da9d1a13d5a6fd6ed13d1f0d99f8c5fa993dee7456e0e",
+      "published_at": "2026-12-18T04:05:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.463231,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144696257",
+      "title": "Iambic Therapeutics Soars 30% on AI-Designed Cancer Drug Filing: CEO Sees a “Holy Grail” Profile",
+      "summary": "Key TakeawaysIambic Therapeutics jumped 30% after filing to start human trials of IAM-C1, its third AI-designed drug candidate, and earning a $4 million Takeda milestone. In preclinical tests, IAM-C1 beat Pfizer’s Ibrance on tumors that resist drugs like Ibrance and Eli Lilly’s Verzenio.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e1bccff915f2c4c9297155f9c10112f25880fb7d8bab7ca9b260befbd6d7ef33",
+      "published_at": "2026-12-18T03:14:07+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.818035,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144695042",
+      "title": "Eli Lilly vs. Pfizer: Which Pharma Giant Is Seeing the Better Revenue Trend?",
+      "summary": "Pfizer's revenue peaked in the quarter ended December 2024, while Eli Lilly's climbed through most of the recent period.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=290a0d4cf1a0cf6cdf98f99191c76be8e944d05fc767bc0511e20e29ae0301be",
+      "published_at": "2026-12-18T01:20:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.871765,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:LLY:2026-12-17:1",
+      "text": "Eli Lilly Is Trying to Disrupt Its Own Business. Here's Why That's Great News for Investors",
+      "article_ids": [
+        "144696256"
+      ],
+      "published_at": "2026-12-18T04:05:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:LLY:2026-12-17:2",
+      "text": "Iambic Therapeutics Soars 30% on AI-Designed Cancer Drug Filing: CEO Sees a “Holy Grail” Profile",
+      "article_ids": [
+        "144696257"
+      ],
+      "published_at": "2026-12-18T03:14:07+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:LLY:2026-12-17:3",
+      "text": "Eli Lilly vs. Pfizer: Which Pharma Giant Is Seeing the Better Revenue Trend?",
+      "article_ids": [
+        "144695042"
+      ],
+      "published_at": "2026-12-18T01:20:02+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "LLY",
+    "bundle_id": "LLY-2026-12-17-8aabff62e779",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -3.28%.",
+        "evidence_ids": [
+          "px:LLY:2026-12-10:close",
+          "px:LLY:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -4.18%.",
+        "evidence_ids": [
+          "px:LLY:2026-11-18:close",
+          "px:LLY:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "Eli Lilly's revenue climbed through most of the recent period, indicating a strong fundamental trend compared to competitors.",
+        "evidence_ids": [
+          "144695042"
+        ]
+      },
+      {
+        "text": "Eli Lilly is actively disrupting its own business, which is viewed as a positive long-term strategy for investors.",
+        "evidence_ids": [
+          "144696256"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Iambic Therapeutics' AI-designed drug candidate IAM-C1 beat Eli Lilly's Verzenio in preclinical tests on resistant tumors, posing a potential competitive threat.",
+        "evidence_ids": [
+          "144696257"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session and 20-session returns are negative, indicating recent price weakness.",
+      "The competitive threat from Iambic Therapeutics is based on preclinical data and may not translate to market impact in the short term."
+    ],
+    "reconsideration": "Reconsider if Iambic Therapeutics' clinical trials show significant efficacy against Verzenio, or if Eli Lilly's revenue growth stalls."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

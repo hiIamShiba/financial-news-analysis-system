@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-17-f8c391dbc92b",
+  "ticker": "AAPL",
+  "session_date": "2026-12-17",
+  "issued_at": "2026-12-18T06:35:36.009117+07:00",
+  "cutoff": "2026-12-18T06:35:36.009117+07:00",
+  "collection_at": "2026-12-18T06:35:36.009117+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-17",
+    "snapshot_revision": "43786912d7cd",
+    "input_revision_hash": "f8c391dbc92b"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-17",
+    "as_of": "2026-12-17T18:35:36.009117-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-29",
+        "close": 348.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-30",
+        "close": 344.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-02",
+        "close": 338.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-03",
+        "close": 331.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-04",
+        "close": 349.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-05",
+        "close": 344.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-06",
+        "close": 342.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-09",
+        "close": 350.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-10",
+        "close": 348.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-11",
+        "close": 355.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-12",
+        "close": 354.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-13",
+        "close": 356.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-16",
+        "close": 352.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-17",
+        "close": 351.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-18",
+        "close": 352.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-19",
+        "close": 349.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-20",
+        "close": 342.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-23",
+        "close": 349.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-24",
+        "close": 354.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-25",
+        "close": 355.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-27",
+        "close": 358.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-30",
+        "close": 354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-01",
+        "close": 351.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-02",
+        "close": 350.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-03",
+        "close": 346.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-04",
+        "close": 345.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-07",
+        "close": 349.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-08",
+        "close": 354.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-09",
+        "close": 352.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-10",
+        "close": 341.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-11",
+        "close": 338.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-14",
+        "close": 332.670013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-15",
+        "close": 327.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-16",
+        "close": 326.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-17",
+        "close": 328.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.719645,
+        "start_id": "px:AAPL:2026-12-10:close",
+        "end_id": "px:AAPL:2026-12-17:close"
+      },
+      "20": {
+        "pct": -6.730033,
+        "start_id": "px:AAPL:2026-11-18:close",
+        "end_id": "px:AAPL:2026-12-17:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-17"
+  },
+  "articles": [
+    {
+      "id": "144696195",
+      "title": "The Nasdaq Is Back in the Green for 2026, but Tech Stocks Are Still 22% Off Their High",
+      "summary": "A blockbuster Apple and Micron deal lit up chip stocks, yet it skips the one product driving the memory shortage. With Micron earnings due next, one price level will show whether the selloff is fading or just pausing.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4dc73166ca794c420b9a134345d310dba08e471ded0de94a722a4b5896a05799",
+      "published_at": "2026-12-18T02:58:30+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.587052,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144694958",
+      "title": "Micron Stocks Rise 2.01% Ahead of $61.5 Billion Quarter Test Tonight",
+      "summary": "Fresh off an $8.5 billion Apple supply deal, the memory maker reports after the bell with expectations set above guidance.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b5bdb1feeb81771804e3a01410e805ddf594c232f8d943a82498f108100a253e",
+      "published_at": "2026-12-18T00:58:25+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.959991,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144693712",
+      "title": "Hennion & Walsh’s Kevin Mahn ‘Follow the Money’ Proved Accurate Theme in 2026",
+      "summary": "Where should investors focus as Wall Street prepares for 2027, and how could artificial intelligence, Federal Reserve policy, and cybersecurity shape the next phase of market growth? In this NYSE Live interview, Kristen Scholer spoke with Kevin Mahn, President + CIO, Hennion & Walsh Asset Management, about his \"follow the money\" investment thesis, the AI infrastructure build-out, global interest-rate decisions, cybersecurity risks, and the outlook for financial markets heading into 2027. A major theme throughout the conversation is artificial intelligence. Kevin Mahn explains why continued investment in AI infrastructure remains an important market theme, even as investors question how long the current spending cycle can continue. The interview explores recent developments involving Apple, Micron, and Taiwan Semiconductor, highlighting how investments in semiconductor manufacturing, memory chips, and domestic production capacity could support the broader AI ecosystem. Another key topic is Mahn's \"follow the money\" strategy. Mahn discusses the importance of identifying where corporations are directing significant capital expenditures and how those investments may create opportunities across industries. He identifies AI infrastructure and power generation as two areas connected by the growing electricity requirements of artificial intelligence. A significant focus is energy demand. The conversation examines how the expansion of data centers, semiconductor manufacturing, and AI computing capabilities is increasing demand for reliable electricity and supporting infrastructure. Mahn believes companies providing the technologies and power solutions necessary to support AI development could remain important participants in the investment landscape. Another major theme is Federal Reserve policy. The interview explores the Fed's projections for additional interest-rate increases in 2027 and whether policymakers may need to reconsider their approach if inflation continues moderating. Mahn expresses concern that excessive monetary tightening could slow economic growth and place additional pressure on the housing market. He also discusses the possibility that the Federal Reserve could eventually shift toward interest-rate cuts later in 2027. Another key topic is global monetary policy. The conversation examines recent decisions by the Bank of England and European Central Bank, highlighting how policymakers are responding to inflation, economic uncertainty, and changing energy prices. Mahn emphasizes the challenges central banks face when making policy decisions based on historical economic data during periods of rapidly changing market conditions. A significant focus is geopolitical developments. The interview explores how changes in oil prices, tensions involving Iran, and activity around the Strait of Hormuz could influence inflation and future central bank decisions. Mahn argues that policymakers should remain flexible as energy markets and global economic conditions evolve. Another important theme is cybersecurity. The discussion examines how increasingly sophisticated cyberattacks are creating new challenges for businesses, governments, and financial institutions. Mahn highlights the growing role of AI-powered cyber threats and the need for organizations to invest in advanced cybersecurity defenses. The conversation also explores how major cyber incidents can disrupt business operations, undermine confidence, and contribute to financial market volatility. A significant focus is diversification. While Mahn remains constructive on long-term opportunities associated with artificial intelligence, he emphasizes the importance of maintaining diversification as investors navigate changing market conditions. Looking ahead, Kevin Mahn, President + CIO, Hennion & Walsh Asset Management, identifies three major themes to watch in 2027: AI infrastructure: Continued investment in semiconductors, memory chips, data centers, and supporting technologies. Power solutions: Growing electricity demand associated with AI computing and infrastructure expansion. Cybersecurity: Increased spending on technologies designed to protect organizations against evolving digital threats. Throughout the discussion, Kevin Mahn shares insights on artificial intelligence, semiconductor manufacturing, energy infrastructure, Federal Reserve policy, global interest rates, inflation, cybersecurity, geopolitical developments, portfolio diversification, and the outlook for 2027. Disclaimer: Informational content only. NYSE does not endorse or recommend investments, securities, companies, products, services, or strategies discussed. #NYSE #NYSELive #KevinMahn #HennionAndWalsh #KristenScholer #ArtificialIntelligence #AIInfrastructure #FederalReserve #Cybersecurity #Semiconductors #EnergyInfrastructure #StockMarket #Investing #MarketOutlook",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=69d7179f6589b896d4181c6696febb2be811d3f768e9da6f3d4300c6428281eb",
+      "published_at": "2026-12-17T23:40:47+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.672705,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-17:1",
+      "text": "The Nasdaq Is Back in the Green for 2026, but Tech Stocks Are Still 22% Off Their High",
+      "article_ids": [
+        "144696195"
+      ],
+      "published_at": "2026-12-18T02:58:30+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:AAPL:2026-12-17:2",
+      "text": "Micron Stocks Rise 2.01% Ahead of $61.5 Billion Quarter Test Tonight",
+      "article_ids": [
+        "144694958"
+      ],
+      "published_at": "2026-12-18T00:58:25+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-17:3",
+      "text": "Hennion & Walsh’s Kevin Mahn ‘Follow the Money’ Proved Accurate Theme in 2026",
+      "article_ids": [
+        "144693712"
+      ],
+      "published_at": "2026-12-17T23:40:47+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "AAPL",
+    "bundle_id": "AAPL-2026-12-17-f8c391dbc92b",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -3.72%.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-10:close",
+          "px:AAPL:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -6.73%.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-18:close",
+          "px:AAPL:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "A blockbuster Apple and Micron deal lit up chip stocks, yet it skips the one product driving the memory shortage. With Micron earnings due next, one price level will show whether the selloff is fading or just pausing.",
+        "evidence_ids": [
+          "144696195"
+        ]
+      },
+      {
+        "text": "Fresh off an $8.5 billion Apple supply deal, the memory maker reports after the bell with expectations set above guidance.",
+        "evidence_ids": [
+          "144694958"
+        ]
+      },
+      {
+        "text": "The interview explores recent developments involving Apple, Micron, and Taiwan Semiconductor, highlighting how investments in semiconductor manufacturing, memory chips, and domestic production capacity could support the broader AI ecosystem.",
+        "evidence_ids": [
+          "144693712"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -3.72%.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-10:close",
+          "px:AAPL:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -6.73%.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-18:close",
+          "px:AAPL:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "A blockbuster Apple and Micron deal lit up chip stocks, yet it skips the one product driving the memory shortage. With Micron earnings due next, one price level will show whether the selloff is fading or just pausing.",
+        "evidence_ids": [
+          "144696195"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided evidence does not contain specific financial metrics (revenue, earnings, margins) for Apple itself, only mentions of supply deals and market sentiment.",
+      "The article sentiment scores are for the whole article and may not reflect specific implications for Apple's stock price direction in the short term.",
+      "The 'Wait' stance is chosen due to the recent negative returns and upcoming earnings event for a key supplier (Micron), which introduces uncertainty."
+    ],
+    "reconsideration": "Reconsider if Micron's earnings report (due after the bell on 2026-12-17) confirms strong demand and if Apple's stock stabilizes or rebounds, indicating the selloff is fading. Also, monitor the broader tech sector performance as noted in the article about tech stocks being 22% off their high."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "bundle_id": "WMT-2026-12-17-141a45135b9e",
+  "ticker": "WMT",
+  "session_date": "2026-12-17",
+  "issued_at": "2026-12-18T06:35:36.009117+07:00",
+  "cutoff": "2026-12-18T06:35:36.009117+07:00",
+  "collection_at": "2026-12-18T06:35:36.009117+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-17",
+    "snapshot_revision": "4295a18e9c77",
+    "input_revision_hash": "141a45135b9e"
+  },
+  "market": {
+    "ticker": "WMT",
+    "session_date": "2026-12-17",
+    "as_of": "2026-12-17T18:35:36.009117-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:WMT:2026-10-29:close",
+        "observed_at": "2026-10-29T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-29",
+        "close": 121.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-10-30",
+        "close": 123.510002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-02",
+        "close": 127.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-03",
+        "close": 124.860001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-04",
+        "close": 129.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-05",
+        "close": 127.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-06",
+        "close": 125.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-09",
+        "close": 125.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-10",
+        "close": 125.550003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-11",
+        "close": 125.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-12",
+        "close": 126.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-13",
+        "close": 128.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-16",
+        "close": 128.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-17",
+        "close": 127.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-18",
+        "close": 127.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-19",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-20",
+        "close": 127.949997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-23",
+        "close": 129.580002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-24",
+        "close": 132.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-25",
+        "close": 131.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-27",
+        "close": 133.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-11-30",
+        "close": 130.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-01",
+        "close": 127.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-02",
+        "close": 126.639999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-03",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-04",
+        "close": 126.760002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-07",
+        "close": 125.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-08",
+        "close": 126.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-09",
+        "close": 126.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-10",
+        "close": 124.620003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-11",
+        "close": 124.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-14",
+        "close": 122.599998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-15",
+        "close": 120.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-16",
+        "close": 119.43,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-17T18:35:36.009117-05:00",
+        "session_date": "2026-12-17",
+        "close": 120.120003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.610977,
+        "start_id": "px:WMT:2026-12-10:close",
+        "end_id": "px:WMT:2026-12-17:close"
+      },
+      "20": {
+        "pct": -5.684672,
+        "start_id": "px:WMT:2026-11-18:close",
+        "end_id": "px:WMT:2026-12-17:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-17"
+  },
+  "articles": [
+    {
+      "id": "144696302",
+      "title": "Why Walmart is throwing its weight behind ‘pay by bank’",
+      "summary": "The retail giant has partnered with Fiserv to embed account-to-account payments into its website and OnePay mobile application in a move that many see as the first step to making the alternative payment method more ubiquitous in the U.S.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=45d88326fc3798d9dfa0db18ea7ae07fb272e6ba989ed960b1c992379ed8941a",
+      "published_at": "2026-12-18T04:08:45+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.529502,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144696232",
+      "title": "Why Toys “R” Us Is Suddenly Everywhere Again",
+      "summary": "Toys \"R\" Us went bankrupt, shut down 800+ stores, and vanished from American malls. Now it's opening 120 new ones. The Toys \"R\" Us comeback has less to do with toys than with who's actually running the stores. Tory takes a deep dive into the retail strategies behind the Toys \"R\" Us comeback.*Get the business comeback playbook:* https://clickhubspot.com/xdj2At its peak, Toys \"R\" Us sold about 1 in 5 toys in America from stores as big as 50,000 square feet. Competition from Walmart and Amazon, a battle with the FTC, a $6.6 billion leveraged buyout, and the 2008 financial crisis resulted in America's favorite toy store closing it's doors for good... or so it seemed.So how does a company that collapsed under its own debt, bankruptcy, and giant stores come back? Smaller footprints, shop-in-shops inside Macy's, and a surge of adult collectors passionate about Lego, with childless households now driving more than half of U.S. toy spending. Tory breaks down the brand-licensing playbook behind the revival, who is really running these new stores, and whether the comeback can survive Walmart, Target, and Amazon.Chapters:0:00 Toys R Us is back0:32 Toy kingdom2:48 Walmart strikes4:09 Caught rigging5:20 Amazon betrayal6:07 Debt bomb6:51 Game over7:31 Zombie brand8:02 Shrink or die9:07 Kidults and Lego11:26 The comeback12:21 Brand in disguise14:14 Will it last?Get the 5-minute newsletter keeping 2M+ innovators in the loop: https://thehustle.co/join-free-2",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=84d1ca60a1c1fb0d8e7c081ee1ce766e2dc67f4bd71f959af0fb025c40c247fa",
+      "published_at": "2026-12-18T03:33:12+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN",
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.789507,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, WMT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144693709",
+      "title": "Senator calls on retailers to keep tariff refunds out of executive pay packages",
+      "summary": "Edward Markey of Massachusetts sent letters to the leadership at companies with the biggest reimbursements, including Amazon, Walmart and Target.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=5e51337b3ad73de41e4f9d5b74653a4ca5fa11b23efeede96f8eec0756e50408",
+      "published_at": "2026-12-18T00:13:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL",
+        "AMZN",
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.888739,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, AMZN, WMT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:WMT:2026-12-17:1",
+      "text": "Why Walmart is throwing its weight behind ‘pay by bank’",
+      "article_ids": [
+        "144696302"
+      ],
+      "published_at": "2026-12-18T04:08:45+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-17:2",
+      "text": "Why Toys “R” Us Is Suddenly Everywhere Again",
+      "article_ids": [
+        "144696232"
+      ],
+      "published_at": "2026-12-18T03:33:12+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:WMT:2026-12-17:3",
+      "text": "Senator calls on retailers to keep tariff refunds out of executive pay packages",
+      "article_ids": [
+        "144693709"
+      ],
+      "published_at": "2026-12-18T00:13:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "WMT",
+    "bundle_id": "WMT-2026-12-17-141a45135b9e",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -3.61%.",
+        "evidence_ids": [
+          "px:WMT:2026-12-10:close",
+          "px:WMT:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -5.68%.",
+        "evidence_ids": [
+          "px:WMT:2026-11-18:close",
+          "px:WMT:2026-12-17:close"
+        ]
+      },
+      {
+        "text": "Walmart has partnered with Fiserv to embed account-to-account payments into its website and OnePay mobile application, a move seen as a step toward making this alternative payment method more ubiquitous in the U.S.",
+        "evidence_ids": [
+          "144696302"
+        ]
+      },
+      {
+        "text": "The close price on 2026-12-17 was 120.120003 USD on a split-adjusted basis.",
+        "evidence_ids": [
+          "px:WMT:2026-12-17:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Senator Edward Markey sent letters to leadership at companies including Walmart, calling on retailers to keep tariff refunds out of executive pay packages.",
+        "evidence_ids": [
+          "144693709"
+        ]
+      },
+      {
+        "text": "Toys \"R\" Us is opening 120 new stores, with the article noting that competition from Walmart and Amazon was a factor in its previous collapse, and questioning whether the comeback can survive Walmart, Target, and Amazon.",
+        "evidence_ids": [
+          "144696232"
+        ]
+      }
+    ],
+    "limitations": [
+      "The article regarding Toys \"R\" Us is a shared multi-company article, and its stored negative sentiment reflects the whole-article text rather than isolated company impact on WMT.",
+      "The article regarding tariff refunds is a shared multi-company article, and its stored neutral sentiment reflects the whole-article text rather than isolated company impact on WMT.",
+      "The 5-session and 20-session returns indicate a downward trend, but the specific drivers of this price action are not detailed in the provided key observations."
+    ],
+    "reconsideration": "Reconsider the stance if the partnership with Fiserv leads to measurable transaction volume growth or if the political pressure regarding tariff refunds results in specific regulatory changes affecting executive compensation structures."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
