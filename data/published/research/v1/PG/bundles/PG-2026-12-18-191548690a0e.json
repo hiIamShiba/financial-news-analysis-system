@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "bundle_id": "PG-2026-12-18-191548690a0e",
+  "ticker": "PG",
+  "session_date": "2026-12-18",
+  "issued_at": "2026-12-19T06:36:58.988297+07:00",
+  "cutoff": "2026-12-19T06:36:58.988297+07:00",
+  "collection_at": "2026-12-19T06:36:58.988297+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-18",
+    "snapshot_revision": "23960e0218c4",
+    "input_revision_hash": "191548690a0e"
+  },
+  "market": {
+    "ticker": "PG",
+    "session_date": "2026-12-18",
+    "as_of": "2026-12-18T18:36:58.988297-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:PG:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-10-30",
+        "close": 161.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-02",
+        "close": 163.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-03",
+        "close": 162.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-04",
+        "close": 167.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-05",
+        "close": 167.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-06",
+        "close": 165.399994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-09",
+        "close": 168.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-10",
+        "close": 168.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-11",
+        "close": 167.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-12",
+        "close": 168.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-13",
+        "close": 169.800003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-16",
+        "close": 173.020004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-17",
+        "close": 171.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-18",
+        "close": 170.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-19",
+        "close": 167.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-20",
+        "close": 169.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-23",
+        "close": 169.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-24",
+        "close": 172.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-25",
+        "close": 173.229996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-27",
+        "close": 172.860001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-30",
+        "close": 172.960007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-01",
+        "close": 172.020004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-02",
+        "close": 174.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-03",
+        "close": 175.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-04",
+        "close": 175.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-07",
+        "close": 176.770004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-08",
+        "close": 177.080002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-09",
+        "close": 176.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-10",
+        "close": 173.729996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-11",
+        "close": 173.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-14",
+        "close": 172.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-15",
+        "close": 171.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-16",
+        "close": 172.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-17",
+        "close": 171.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-18",
+        "close": 174.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.704958,
+        "start_id": "px:PG:2026-12-11:close",
+        "end_id": "px:PG:2026-12-18:close"
+      },
+      "20": {
+        "pct": 3.830797,
+        "start_id": "px:PG:2026-11-19:close",
+        "end_id": "px:PG:2026-12-18:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-18"
+  },
+  "articles": [
+    {
+      "id": "144733329",
+      "title": "Procter & Gamble or Portland General Electric: The One Dividend Stock I’d Hold for the Next 10 Years",
+      "summary": "Key TakeawaysPortland General Electric raised its dividend 5% on Oct. 29, the same day it cut its 2026 earnings guidance because of unusually mild weather.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7296d80c5e03c7361d6825b34c31912fdffd6964f6f3961e57d9c6670a0eb81b",
+      "published_at": "2026-12-19T02:07:46+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.742974,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144734500",
+      "title": "Procter & Gamble: Further Uptick Unlikely",
+      "summary": "Procter & Gamble is rated a Hold, as although the recent gains outpaced consumer-goods peers, the rich valuations constrain upside.",
+      "publisher": "SeekingAlpha",
+      "url": "https://finnhub.io/api/news?id=a591630b446f935d1c3aab4439001a9f4d94ed238b0e9404ef87cd2baf372ca2",
+      "published_at": "2026-12-19T00:41:57+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.492782,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144731843",
+      "title": "Coca-Cola, Procter & Gamble Lead Consumer Staples' 2026 Gains, BofA Says",
+      "summary": "Coca-Cola (KO), Procter & Gamble (PG), Philip Morris International (PM) and Altria Group (MO) accoun",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e5fb53f208168d5eada3b2d83d759f8d0350b935c7cd1ea7ee6c4d22d7de9d5c",
+      "published_at": "2026-12-19T00:06:35+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.926302,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:PG:2026-12-18:1",
+      "text": "Procter & Gamble or Portland General Electric: The One Dividend Stock I’d Hold for the Next 10 Years",
+      "article_ids": [
+        "144733329"
+      ],
+      "published_at": "2026-12-19T02:07:46+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:PG:2026-12-18:2",
+      "text": "Procter & Gamble: Further Uptick Unlikely",
+      "article_ids": [
+        "144734500"
+      ],
+      "published_at": "2026-12-19T00:41:57+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:PG:2026-12-18:3",
+      "text": "Coca-Cola, Procter & Gamble Lead Consumer Staples' 2026 Gains, BofA Says",
+      "article_ids": [
+        "144731843"
+      ],
+      "published_at": "2026-12-19T00:06:35+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "PG",
+    "bundle_id": "PG-2026-12-18-191548690a0e",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.70%.",
+        "evidence_ids": [
+          "px:PG:2026-12-11:close",
+          "px:PG:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +3.83%.",
+        "evidence_ids": [
+          "px:PG:2026-11-19:close",
+          "px:PG:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "Procter & Gamble is rated a Hold, as although the recent gains outpaced consumer-goods peers, the rich valuations constrain upside.",
+        "evidence_ids": [
+          "144734500"
+        ]
+      },
+      {
+        "text": "Coca-Cola (KO), Procter & Gamble (PG), Philip Morris International (PM) and Altria Group (MO) accoun",
+        "evidence_ids": [
+          "144731843"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Procter & Gamble or Portland General Electric: The One Dividend Stock I’d Hold for the Next 10 Years",
+        "evidence_ids": [
+          "144733329"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return of +0.70% is modest and may not reflect a strong momentum signal for a 5-session horizon.",
+      "The 20-session return of +3.83% indicates positive momentum, but the current stance is for a 5-session horizon, making longer-term trends less directly applicable.",
+      "Article 144734500 explicitly rates the stock as a Hold due to rich valuations, which directly contradicts a 'Consider buying' stance.",
+      "The sentiment score for article 144734500 is Positive (0.492782) but the label is Positive, while the summary suggests constrained upside, creating a potential conflict between sentiment model output and analyst recommendation."
+    ],
+    "reconsideration": "Reconsider if PG's valuation metrics improve or if new earnings guidance indicates stronger growth prospects that justify the current premium. Also, monitor if the 5-session momentum accelerates beyond the current +0.70% trend."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

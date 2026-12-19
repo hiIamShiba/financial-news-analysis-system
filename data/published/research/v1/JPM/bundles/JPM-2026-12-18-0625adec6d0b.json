@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JPM-2026-12-18-0625adec6d0b",
+  "ticker": "JPM",
+  "session_date": "2026-12-18",
+  "issued_at": "2026-12-19T06:36:58.988297+07:00",
+  "cutoff": "2026-12-19T06:36:58.988297+07:00",
+  "collection_at": "2026-12-19T06:36:58.988297+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-18",
+    "snapshot_revision": "1a69fc135ba8",
+    "input_revision_hash": "0625adec6d0b"
+  },
+  "market": {
+    "ticker": "JPM",
+    "session_date": "2026-12-18",
+    "as_of": "2026-12-18T18:36:58.988297-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JPM:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-10-30",
+        "close": 337.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-02",
+        "close": 340.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-03",
+        "close": 337.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-04",
+        "close": 352.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-05",
+        "close": 337.339996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-06",
+        "close": 334.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-09",
+        "close": 342.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-10",
+        "close": 342.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-11",
+        "close": 343.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-12",
+        "close": 342.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-13",
+        "close": 346.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-16",
+        "close": 338.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-17",
+        "close": 329.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-18",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-19",
+        "close": 320.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-20",
+        "close": 310.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-23",
+        "close": 316.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-24",
+        "close": 317.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-25",
+        "close": 316.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-27",
+        "close": 322.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-30",
+        "close": 322.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-01",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-02",
+        "close": 325.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-03",
+        "close": 320.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-04",
+        "close": 317.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-07",
+        "close": 314.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-08",
+        "close": 311.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-09",
+        "close": 312.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-10",
+        "close": 303.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-11",
+        "close": 302.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-14",
+        "close": 294.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-15",
+        "close": 290.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-16",
+        "close": 292.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-17",
+        "close": 300.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-18",
+        "close": 304.230011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.439094,
+        "start_id": "px:JPM:2026-12-11:close",
+        "end_id": "px:JPM:2026-12-18:close"
+      },
+      "20": {
+        "pct": -4.993439,
+        "start_id": "px:JPM:2026-11-19:close",
+        "end_id": "px:JPM:2026-12-18:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-18"
+  },
+  "articles": [
+    {
+      "id": "144733990",
+      "title": "JPMorganChase to Host Fourth-Quarter and Full-Year 2026 Earnings Call",
+      "summary": "NEW YORK, December 18, 2026--As previously announced, JPMorgan Chase & Co. (NYSE: JPM) (\"JPMorganChase\" or the \"Firm\") will host a conference call to review fourth-quarter and full-year 2026 financial results on Thursday, January 14, 2027 at 8:30 a.m. (ET). The results are scheduled to be released at approximately 7:00 a.m. (ET). The live audio webcast and presentation slides will be available on www.jpmorganchase.com under Investor Relations, Events & Presentations.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7aba117dc6d62286faa8a079009a701d4dd0fe4debf276763f6aac85e2065773",
+      "published_at": "2026-12-19T04:42:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.930804,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144733991",
+      "title": "$140 Billion of Stock Buying Could Be Coming Before Year-End, JPMorgan Says",
+      "summary": "A brutal quarter has left pension funds and balanced portfolios badly out of balance, and the fix forces them to buy what everyone fears. With a record options expiration and a thin holiday week ahead, the timing could matter more than the size.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a365c068082c2a5acf4f3ffbc0faa2cf4c78e0d9cd1ad0fa503d3e56f8f89c2f",
+      "published_at": "2026-12-19T04:32:16+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.70771,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144731818",
+      "title": "A Covered Call Is One Way To Boost JPMorgan Stock's Dividend",
+      "summary": "JPMorgan currently pays a 2.2% dividend and we can increase that yield by trading a long-term covered call strategy.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=fdb3e24c62b334fc6b34e4ae55ad88c9541160b463bdfa0fe5f94d65d829ff79",
+      "published_at": "2026-12-18T23:18:42+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.946697,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JPM:2026-12-18:1",
+      "text": "JPMorganChase to Host Fourth-Quarter and Full-Year 2026 Earnings Call",
+      "article_ids": [
+        "144733990"
+      ],
+      "published_at": "2026-12-19T04:42:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-18:2",
+      "text": "$140 Billion of Stock Buying Could Be Coming Before Year-End, JPMorgan Says",
+      "article_ids": [
+        "144733991"
+      ],
+      "published_at": "2026-12-19T04:32:16+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-18:3",
+      "text": "A Covered Call Is One Way To Boost JPMorgan Stock's Dividend",
+      "article_ids": [
+        "144731818"
+      ],
+      "published_at": "2026-12-18T23:18:42+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JPM",
+    "bundle_id": "JPM-2026-12-18-0625adec6d0b",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.44%.",
+        "evidence_ids": [
+          "px:JPM:2026-12-11:close",
+          "px:JPM:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -4.99%.",
+        "evidence_ids": [
+          "px:JPM:2026-11-19:close",
+          "px:JPM:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "JPMorgan Chase & Co. will host a conference call to review fourth-quarter and full-year 2026 financial results on Thursday, January 14, 2027 at 8:30 a.m. (ET).",
+        "evidence_ids": [
+          "144733990"
+        ]
+      },
+      {
+        "text": "A brutal quarter has left pension funds and balanced portfolios badly out of balance, and the fix forces them to buy what everyone fears.",
+        "evidence_ids": [
+          "144733991"
+        ]
+      },
+      {
+        "text": "JPMorgan currently pays a 2.2% dividend and we can increase that yield by trading a long-term covered call strategy.",
+        "evidence_ids": [
+          "144731818"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -4.99%, indicating a significant recent decline in stock price.",
+        "evidence_ids": [
+          "px:JPM:2026-11-19:close",
+          "px:JPM:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "The article notes that 'the timing could matter more than the size' regarding the potential $140 billion of stock buying, suggesting uncertainty in the near-term price impact.",
+        "evidence_ids": [
+          "144733991"
+        ]
+      }
+    ],
+    "limitations": [
+      "The earnings call is scheduled for January 14, 2027, which is outside the 5-session horizon, meaning fundamental results will not be available during the assessment period.",
+      "The potential $140 billion in stock buying is a forecast by JPMorgan and may not materialize as expected or within the 5-session window.",
+      "The covered call strategy mentioned is a specific trading tactic and does not necessarily reflect the intrinsic value or growth potential of the stock itself."
+    ],
+    "reconsideration": "Reconsider the stance if the stock price stabilizes or shows a clear upward trend in the next 5 sessions, or if there are unexpected positive developments in the market that align with the predicted institutional buying."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

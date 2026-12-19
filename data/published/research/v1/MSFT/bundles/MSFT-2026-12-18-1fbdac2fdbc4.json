@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-18-1fbdac2fdbc4",
+  "ticker": "MSFT",
+  "session_date": "2026-12-18",
+  "issued_at": "2026-12-19T06:36:58.988297+07:00",
+  "cutoff": "2026-12-19T06:36:58.988297+07:00",
+  "collection_at": "2026-12-19T06:36:58.988297+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-18",
+    "snapshot_revision": "bb9a5e8dc2dd",
+    "input_revision_hash": "1fbdac2fdbc4"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-18",
+    "as_of": "2026-12-18T18:36:58.988297-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-10-30",
+        "close": 521.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-02",
+        "close": 507.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-03",
+        "close": 520.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-04",
+        "close": 555.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-05",
+        "close": 535.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-06",
+        "close": 530.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-09",
+        "close": 545.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-08",
+        "close": 476.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-09",
+        "close": 457.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-10",
+        "close": 441.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-11",
+        "close": 439.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-14",
+        "close": 428.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-15",
+        "close": 422.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-16",
+        "close": 422.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-17",
+        "close": 439.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-18",
+        "close": 452.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.782385,
+        "start_id": "px:MSFT:2026-12-11:close",
+        "end_id": "px:MSFT:2026-12-18:close"
+      },
+      "20": {
+        "pct": -9.261488,
+        "start_id": "px:MSFT:2026-11-19:close",
+        "end_id": "px:MSFT:2026-12-18:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-18"
+  },
+  "articles": [
+    {
+      "id": "144733891",
+      "title": "B2B Enterprise and Industrial Wearables Market Forecast to Grow from $12.55 Billion (2025) to $44.14 Billion by 2035, Profiling Google, Microsoft, RealWear & 6 Other Key Players",
+      "summary": "AI-powered smart glasses, AR remote assistance and exoskeletons are moving from pilots to scaled deployments in manufacturing, logistics and field service, with North America the largest market.Dublin, Dec. 18, 2026 (GLOBE NEWSWIRE) -- \"B2B Enterprise and Industrial Wearables Market Size and Share - Growth Analysis Report and Forecast Trends (2026-2035)\" has been added to ResearchAndMarkets.com's offering. The global B2B enterprise and industrial wearables market reached USD 12.55 billion in 202",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=cce43c0a397be884bf0dab144d96d9a4260577c067e21c044551d570224503fc",
+      "published_at": "2026-12-19T04:50:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.833702,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144733892",
+      "title": "4K UHD AI-Powered Webcam Market Forecast to Grow from $1.08 Billion (2026) to $2.48 Billion by 2032, Profiling Logitech, Microsoft, Sony & 22 Other Key Players",
+      "summary": "Hybrid work, online education, telehealth and creator livestreaming are lifting demand for webcams with automatic framing, speaker tracking and low-light enhancement, alongside stronger privacy controls.Dublin, Dec. 18, 2026 (GLOBE NEWSWIRE) -- \"4K UHD AI-Powered Webcam Market - Global Forecast 2026-2032\" has been added to ResearchAndMarkets.com's offering. This market research report examines the rapidly evolving 4K UHD AI-powered webcam market across workplace collaboration, education, healthc",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c27c27bc47d9a651617e2715acc7abddd908d13df604d989bff192fd2003d79d",
+      "published_at": "2026-12-19T04:28:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.921219,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144733893",
+      "title": "Mobile Security Software Market Forecast to Grow from $12.70 Billion (2025) to $44.37 Billion by 2034, Profiling Microsoft, Palo Alto Networks, CrowdStrike & 7 Other Key Players",
+      "summary": "Rising smartphone use, BYOD policies, mobile banking and AI-driven phishing and scam threats are driving demand for mobile threat defense, with Asia Pacific emerging as a key growth market.Dublin, Dec. 18, 2026 (GLOBE NEWSWIRE) -- \"Mobile Security Software Market Size and Forecast (2021 - 2034), Global and Regional Share, Trend, and Growth Opportunity Analysis\" has been added to ResearchAndMarkets.com's offering. Mobile Security Software Market Projected to Reach US$ 44.37 Billion by 2034 as AI-",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f8ffbdb3d1ef752ab0fcc22aa55a71df9697b15ee53f92d8544f70f069c2a5e1",
+      "published_at": "2026-12-19T04:03:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.921315,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-18:1",
+      "text": "B2B Enterprise and Industrial Wearables Market Forecast to Grow from $12.55 Billion (2025) to $44.14 Billion by 2035, Profiling Google, Microsoft, RealWear & 6 Other Key Players",
+      "article_ids": [
+        "144733891"
+      ],
+      "published_at": "2026-12-19T04:50:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-18:2",
+      "text": "4K UHD AI-Powered Webcam Market Forecast to Grow from $1.08 Billion (2026) to $2.48 Billion by 2032, Profiling Logitech, Microsoft, Sony & 22 Other Key Players",
+      "article_ids": [
+        "144733892"
+      ],
+      "published_at": "2026-12-19T04:28:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-18:3",
+      "text": "Mobile Security Software Market Forecast to Grow from $12.70 Billion (2025) to $44.37 Billion by 2034, Profiling Microsoft, Palo Alto Networks, CrowdStrike & 7 Other Key Players",
+      "article_ids": [
+        "144733893"
+      ],
+      "published_at": "2026-12-19T04:03:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-18-1fbdac2fdbc4",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.78%.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-11:close",
+          "px:MSFT:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -9.26%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-19:close",
+          "px:MSFT:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "The B2B Enterprise and Industrial Wearables Market is forecast to grow from $12.55 Billion (2025) to $44.14 Billion by 2035, with Microsoft profiled as a key player.",
+        "evidence_ids": [
+          "144733891"
+        ]
+      },
+      {
+        "text": "The 4K UHD AI-Powered Webcam Market is forecast to grow from $1.08 Billion (2026) to $2.48 Billion by 2032, with Microsoft profiled as a key player.",
+        "evidence_ids": [
+          "144733892"
+        ]
+      },
+      {
+        "text": "The Mobile Security Software Market is forecast to grow from $12.70 Billion (2025) to $44.37 Billion by 2034, with Microsoft profiled as a key player.",
+        "evidence_ids": [
+          "144733893"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -9.26%, indicating a significant recent drawdown.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-19:close",
+          "px:MSFT:2026-12-18:close"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are multi-company market forecasts; the stored sentiment reflects the whole article rather than isolated company impact for Microsoft.",
+      "The 5-session return is positive, but the 20-session return is negative, suggesting volatility and potential ongoing downward pressure.",
+      "The market forecasts are long-term (2032-2035) and may not reflect near-term (5-session) price action or immediate company-specific risks."
+    ],
+    "reconsideration": "Reconsider if the 20-session negative trend continues or if company-specific news emerges that contradicts the positive market forecasts. Monitor the 5-session return for sustained positive momentum."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

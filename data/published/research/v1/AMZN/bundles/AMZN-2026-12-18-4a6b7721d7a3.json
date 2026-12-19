@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AMZN-2026-12-18-4a6b7721d7a3",
+  "ticker": "AMZN",
+  "session_date": "2026-12-18",
+  "issued_at": "2026-12-19T06:36:58.988297+07:00",
+  "cutoff": "2026-12-19T06:36:58.988297+07:00",
+  "collection_at": "2026-12-19T06:36:58.988297+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-18",
+    "snapshot_revision": "531a9a824cf8",
+    "input_revision_hash": "4a6b7721d7a3"
+  },
+  "market": {
+    "ticker": "AMZN",
+    "session_date": "2026-12-18",
+    "as_of": "2026-12-18T18:36:58.988297-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AMZN:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-10-30",
+        "close": 240.350006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-02",
+        "close": 245.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-03",
+        "close": 250.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-04",
+        "close": 266.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-05",
+        "close": 260.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-06",
+        "close": 259.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-09",
+        "close": 266.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-10",
+        "close": 270.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-11",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-12",
+        "close": 267.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-13",
+        "close": 266.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-16",
+        "close": 257.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-17",
+        "close": 257.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-18",
+        "close": 267.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-19",
+        "close": 257.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-20",
+        "close": 246.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-23",
+        "close": 255.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-24",
+        "close": 252.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-27",
+        "close": 254.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-30",
+        "close": 258.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-01",
+        "close": 262.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-02",
+        "close": 262.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-03",
+        "close": 258.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-04",
+        "close": 254.520004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-07",
+        "close": 255.259995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-08",
+        "close": 259.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-09",
+        "close": 257.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-10",
+        "close": 249.889999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-11",
+        "close": 252.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-14",
+        "close": 253.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-15",
+        "close": 250.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-16",
+        "close": 250.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-17",
+        "close": 259.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-18",
+        "close": 264.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 4.750587,
+        "start_id": "px:AMZN:2026-12-11:close",
+        "end_id": "px:AMZN:2026-12-18:close"
+      },
+      "20": {
+        "pct": 2.723709,
+        "start_id": "px:AMZN:2026-11-19:close",
+        "end_id": "px:AMZN:2026-12-18:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-18"
+  },
+  "articles": [
+    {
+      "id": "144732988",
+      "title": "Own Amazon? Its Anthropic Profit Isn't Cash",
+      "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=cacee7dd2cc25ff47166dc8cbbb59d197b4727adbec26e6fbe02c244f61854af",
+      "published_at": "2026-12-19T02:21:34+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.482537,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144733922",
+      "title": "Amazon Taps Rival Zipline for Drone Deliveries Starting in 2027",
+      "summary": "Amazon.com Inc. is turning to Zipline to handle some deliveries, the first time the company has tapped a rival drone builder to help ship packages by air.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4adf854d6fb365b00d8c728e13c5dc437635238ff15fb6e30a0b732ffb5bda3a",
+      "published_at": "2026-12-19T01:59:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.760322,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144732994",
+      "title": "Solomon Partners' Scott Moses Revisits Grocery's Future in Second Edition of \"A 'Grocery' Christmas Carol\"",
+      "summary": "New epilogue examines the accelerating pressures on America’s supermarket grocers since the Kroger-Albertsons merger was blocked Scott Moses Partner and Head of Grocery, Pharmacy & Restaurants at Solomon Partners QR Code Scan to View the Book on Amazon NEW YORK, Dec. 18, 2026 (GLOBE NEWSWIRE) -- Scott Moses, a Partner and Head of Grocery, Pharmacy & Restaurants at Solomon Partners, a leading investment bank, today announced the publication of the second edition of his book, “A ‘Grocery’ Christma",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=982fc16f4ad1575cfc420e2c7567b8b7b53f6029eaa8e71ab41ebf1ab40e13b5",
+      "published_at": "2026-12-19T01:30:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN",
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.930237,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, WMT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144731705",
+      "title": "Can Amazon Stock Gain 30% In Three Years?",
+      "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=9cd8a29d99a90c453de830b81e0c05c1d3f443f190749ec163a0d99423eea5d6",
+      "published_at": "2026-12-18T22:54:42+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.523196,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144727980",
+      "title": "Amazon Stock: Can AWS Reach $1 Trillion In Time?",
+      "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=847f7d0036c571142983e6380b0b08bf691737625c912f5053719219c61de5c4",
+      "published_at": "2026-12-18T20:14:41+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL",
+        "AMZN",
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.421283,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL, AMZN, WMT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144726446",
+      "title": "Amazon's STMicro Deal: 11 Of 19 Past Suppliers Fell",
+      "summary": "Today's big story: Congress Just Voted To Ban Chinese Cars. Tesla Has $21 Billion Riding On China's Answer.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4409c2732636c54f687ad7e0a06c0983b12b6230150680f117f97fe1f62bdd94",
+      "published_at": "2026-12-18T19:30:17+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.554352,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AMZN:2026-12-18:1",
+      "text": "Own Amazon? Its Anthropic Profit Isn't Cash",
+      "article_ids": [
+        "144732988",
+        "144731705",
+        "144727980",
+        "144726446"
+      ],
+      "published_at": "2026-12-19T02:21:34+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-18:2",
+      "text": "Amazon Taps Rival Zipline for Drone Deliveries Starting in 2027",
+      "article_ids": [
+        "144733922"
+      ],
+      "published_at": "2026-12-19T01:59:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-18:3",
+      "text": "Solomon Partners' Scott Moses Revisits Grocery's Future in Second Edition of \"A 'Grocery' Christmas Carol\"",
+      "article_ids": [
+        "144732994"
+      ],
+      "published_at": "2026-12-19T01:30:00+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "AMZN",
+    "bundle_id": "AMZN-2026-12-18-4a6b7721d7a3",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +4.75%.",
+        "evidence_ids": [
+          "px:AMZN:2026-12-11:close",
+          "px:AMZN:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +2.72%.",
+        "evidence_ids": [
+          "px:AMZN:2026-11-19:close",
+          "px:AMZN:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "Article 144733922 reports that Amazon is turning to Zipline to handle some deliveries, the first time the company has tapped a rival drone builder to help ship packages by air.",
+        "evidence_ids": [
+          "144733922"
+        ]
+      },
+      {
+        "text": "Article 144732988 discusses the nature of Amazon's Anthropic profit, noting it is not cash.",
+        "evidence_ids": [
+          "144732988"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Article 144726446 highlights that 11 of 19 past suppliers fell in relation to Amazon's STMicro deal, with a whole-article sentiment labeled Negative.",
+        "evidence_ids": [
+          "144726446"
+        ]
+      },
+      {
+        "text": "Article 144727980 questions if AWS can reach $1 Trillion in time, with a whole-article sentiment labeled Negative.",
+        "evidence_ids": [
+          "144727980"
+        ]
+      }
+    ],
+    "limitations": [
+      "Stored sentiment for articles 144731705, 144727980, and 144732994 reflects whole-article text rather than isolated company impact due to shared multi-company coverage.",
+      "The 5-session return of +4.75% may reflect short-term volatility rather than sustained fundamental improvement.",
+      "Article 144732988 indicates that Anthropic profit is not cash, which limits the immediate liquidity benefit of this partnership."
+    ],
+    "reconsideration": "Reassess if Amazon demonstrates cash flow conversion from its Anthropic partnership or if the Zipline drone delivery partnership shows measurable cost savings or service improvements within the 5-session horizon."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

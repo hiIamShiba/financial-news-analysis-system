@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "bundle_id": "V-2026-12-18-1dcb3a4b791f",
+  "ticker": "V",
+  "session_date": "2026-12-18",
+  "issued_at": "2026-12-19T06:36:58.988297+07:00",
+  "cutoff": "2026-12-19T06:36:58.988297+07:00",
+  "collection_at": "2026-12-19T06:36:58.988297+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-18",
+    "snapshot_revision": "8fade5d1fdb9",
+    "input_revision_hash": "1dcb3a4b791f"
+  },
+  "market": {
+    "ticker": "V",
+    "session_date": "2026-12-18",
+    "as_of": "2026-12-18T18:36:58.988297-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:V:2026-10-30:close",
+        "observed_at": "2026-10-30T16:00:00-04:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-10-30",
+        "close": 413.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-02",
+        "close": 425.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-03",
+        "close": 420.420013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-04",
+        "close": 436.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-05",
+        "close": 422.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-06",
+        "close": 422.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-09",
+        "close": 422.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-10",
+        "close": 423.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-11",
+        "close": 425.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-12",
+        "close": 420.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-13",
+        "close": 425.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-16",
+        "close": 426.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-17",
+        "close": 416.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-18",
+        "close": 415.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-19",
+        "close": 402.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-20",
+        "close": 401.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-23",
+        "close": 409.399994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-24",
+        "close": 416.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-25",
+        "close": 424.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-27",
+        "close": 429.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-11-30",
+        "close": 428.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-01",
+        "close": 424.970001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-02",
+        "close": 433.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-03",
+        "close": 430.329987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-04",
+        "close": 430.970001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-07",
+        "close": 433.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-08",
+        "close": 437.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-09",
+        "close": 439.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-10",
+        "close": 430.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-11",
+        "close": 429.399994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-14",
+        "close": 428.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-15",
+        "close": 417.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-16",
+        "close": 418.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-17",
+        "close": 423.640015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:V:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-18T18:36:58.988297-05:00",
+        "session_date": "2026-12-18",
+        "close": 428.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.277132,
+        "start_id": "px:V:2026-12-11:close",
+        "end_id": "px:V:2026-12-18:close"
+      },
+      "20": {
+        "pct": 6.453696,
+        "start_id": "px:V:2026-11-19:close",
+        "end_id": "px:V:2026-12-18:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-18"
+  },
+  "articles": [
+    {
+      "id": "144734662",
+      "title": "What Visa (V) Got for Roughly $2.4 Billion",
+      "summary": "We just published a list of the Hedge Funds’ 10 Favorite Stocks Right Now and Visa Inc. (NYSE:V) ranked 8th on this list. Chris Hohn’s TCI Fund Management generated $18.9 billion in profits for investors in 2025, according to Institutional Investor, and The Wall Street Journal reported that made it the most profitable hedge-fund firm […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=777b2b62de87248ba59b38aea03ce0d85281509504e6ba1c833a9fabb1f497b4",
+      "published_at": "2026-12-19T05:37:37+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "V"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.795866,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144733996",
+      "title": "Visa Powers Higher After Earnings Beat; Stock Primed For Agentic Payments",
+      "summary": "Dow Jones titan Visa is in a flat base with an entry at 442.23 after an earnings beat. Visa stock has an ideal Composite Rating of 99.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7ed641525d72546dabc831a69ee6a74e30c91adb63c02d902a16bd1a55b8e6f7",
+      "published_at": "2026-12-19T03:49:22+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "V",
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.765085,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (V, MA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144706783",
+      "title": "Visa (V) Reaches 1 Billion Tap To Phone Payments As AI Commerce Scales",
+      "summary": "Visa (NYSE:V) reports its Tap to Phone technology has processed more than 1b contactless transactions across global markets. CloudWalk says its JIM.com platform has completed over 2.6 million AI-driven commerce tasks through payment flows integrated with Visa Intelligent Commerce. Both Tap to Phone and JIM.com use existing Visa rails to extend payment acceptance for small merchants and AI-driven agents. Visa's Tap to Phone milestone and CloudWalk's JIM.com rollout connect to wider payment...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=fe4e452add9cb9fdf146bf37f93ab915b32ca8fbd7dbd87cf0813329b1b1386d",
+      "published_at": "2026-12-18T11:23:19+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "V"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.843107,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:V:2026-12-18:1",
+      "text": "What Visa (V) Got for Roughly $2.4 Billion",
+      "article_ids": [
+        "144734662"
+      ],
+      "published_at": "2026-12-19T05:37:37+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:V:2026-12-18:2",
+      "text": "Visa Powers Higher After Earnings Beat; Stock Primed For Agentic Payments",
+      "article_ids": [
+        "144733996"
+      ],
+      "published_at": "2026-12-19T03:49:22+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:V:2026-12-18:3",
+      "text": "Visa (V) Reaches 1 Billion Tap To Phone Payments As AI Commerce Scales",
+      "article_ids": [
+        "144706783"
+      ],
+      "published_at": "2026-12-18T11:23:19+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "V",
+    "bundle_id": "V-2026-12-18-1dcb3a4b791f",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 20-session return was +6.45%.",
+        "evidence_ids": [
+          "px:V:2026-11-19:close",
+          "px:V:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "The 5-session return was -0.28%.",
+        "evidence_ids": [
+          "px:V:2026-12-11:close",
+          "px:V:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "Visa (NYSE:V) reports its Tap to Phone technology has processed more than 1b contactless transactions across global markets. CloudWalk says its JIM.com platform has completed over 2.6 million AI-driven commerce tasks through payment flows integrated with Visa Intelligent Commerce. Both Tap to Phone and JIM.com use existing Visa rails to extend payment acceptance for small merchants and AI-driven agents. Visa's Tap to Phone milestone and CloudWalk's JIM.com rollout connect to wider payment...",
+        "evidence_ids": [
+          "144706783"
+        ]
+      },
+      {
+        "text": "Dow Jones titan Visa is in a flat base with an entry at 442.23 after an earnings beat. Visa stock has an ideal Composite Rating of 99.",
+        "evidence_ids": [
+          "144733996"
+        ]
+      },
+      {
+        "text": "We just published a list of the Hedge Funds’ 10 Favorite Stocks Right Now and Visa Inc. (NYSE:V) ranked 8th on this list. Chris Hohn’s TCI Fund Management generated $18.9 billion in profits for investors in 2025, according to Institutional Investor, and The Wall Street Journal reported that made it the most profitable hedge-fund firm […]",
+        "evidence_ids": [
+          "144734662"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -0.28%.",
+        "evidence_ids": [
+          "px:V:2026-12-11:close",
+          "px:V:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "Dow Jones titan Visa is in a flat base with an entry at 442.23 after an earnings beat. Visa stock has an ideal Composite Rating of 99.",
+        "evidence_ids": [
+          "144733996"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return was -0.28%.",
+      "The 20-session return was +6.45%.",
+      "Visa (NYSE:V) reports its Tap to Phone technology has processed more than 1b contactless transactions across global markets. CloudWalk says its JIM.com platform has completed over 2.6 million AI-driven commerce tasks through payment flows integrated with Visa Intelligent Commerce. Both Tap to Phone and JIM.com use existing Visa rails to extend payment acceptance for small merchants and AI-driven agents. Visa's Tap to Phone milestone and CloudWalk's JIM.com rollout connect to wider payment...",
+      "Dow Jones titan Visa is in a flat base with an entry at 442.23 after an earnings beat. Visa stock has an ideal Composite Rating of 99.",
+      "We just published a list of the Hedge Funds’ 10 Favorite Stocks Right Now and Visa Inc. (NYSE:V) ranked 8th on this list. Chris Hohn’s TCI Fund Management generated $18.9 billion in profits for investors in 2025, according to Institutional Investor, and The Wall Street Journal reported that made it the most profitable hedge-fund firm […]"
+    ],
+    "reconsideration": "Reconsider if the 5-session return was -0.28% trend continues or if the 20-session return was +6.45% momentum reverses. Monitor the impact of Visa (NYSE:V) reports its Tap to Phone technology has processed more than 1b contactless transactions across global markets. CloudWalk says its JIM.com platform has completed over 2.6 million AI-driven commerce tasks through payment flows integrated with Visa Intelligent Commerce. Both Tap to Phone and JIM.com use existing Visa rails to extend payment acceptance for small merchants and AI-driven agents. Visa's Tap to Phone milestone and CloudWalk's JIM.com rollout connect to wider payment... and Dow Jones titan Visa is in a flat base with an entry at 442.23 after an earnings beat. Visa stock has an ideal Composite Rating of 99. and We just published a list of the Hedge Funds’ 10 Favorite Stocks Right Now and Visa Inc. (NYSE:V) ranked 8th on this list. Chris Hohn’s TCI Fund Management generated $18.9 billion in profits for investors in 2025, according to Institutional Investor, and The Wall Street Journal reported that made it the most profitable hedge-fund firm […]."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
