@@ -105,6 +105,11 @@ test('System Status shows the verified evidence and reads only the anonymous pub
     ['Scheduler', 'Collection', 'Classification', 'Research', 'Snapshot', 'Checks', 'Publication']);
   assert.match(stages.children[1].textContent, /1m 2s/);
   assert.match(stages.children[2].textContent, /Skipped/);
+  assert.match(stages.children[3].textContent, /US markets were closed/);
+  const research = main.querySelector('.research-summary');
+  assert.match(research.textContent, /18 Dec 2026/);
+  assert.equal(research.querySelectorAll('dd')[1].textContent.trim(), '15');
+  assert.equal(research.querySelector('time').textContent, '22 Dec 2026, 06:30 ICT');
   assert.deepEqual([...main.querySelectorAll('button')].map(node => node.textContent.trim()), ['Refresh']);
   assert.equal(requests.length, 1);
   assert.equal(requests[0].url.href, feed);
@@ -265,6 +270,9 @@ test('changing the history window updates charts, reliability and attempts toget
     assert.equal(document.querySelector('h2.health-state').textContent.trim(), 'Degraded');
   }
   checkWindow(30);
+  const classification = () => document.querySelectorAll('.metric-grid .metric')[2].textContent;
+  assert.match(classification(), /Partial history/);
+  assert.match(classification(), /3,717 of 3,717 new articles scored/);
   assert.match(volume.parentElement.textContent, /Not available/);
   assert.match(attempts()[0].querySelector('summary').textContent, /Attempt #22/);
   assert.ok(attempts().some(node => /Manual/i.test(node.querySelector('summary').textContent)));
@@ -277,11 +285,14 @@ test('changing the history window updates charts, reliability and attempts toget
   radios[0].click();
   await waitFor(() => attempts().length === 6, 'Expected only attempts from the last seven New York dates');
   checkWindow(7);
+  assert.doesNotMatch(classification(), /Partial history/);
+  assert.match(classification(), /2,953 of 2,953 new articles scored/);
   assert.match(document.querySelector('main').textContent, /6 of 6/);
 
   radios[2].click();
   await waitFor(() => attempts().length === 22, 'Expected all available attempts within 90 days');
   checkWindow(90);
+  assert.match(classification(), /Partial history/);
   assert.match(document.querySelector('main').textContent, /11 of 18/);
 });
 

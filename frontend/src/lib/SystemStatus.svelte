@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import StatusHistory from './StatusHistory.svelte';
+  import { researchReason, researchSummary } from './status-research.js';
   import { createStatusReader, reasonText } from './status.js';
   import { capitalize, duration, formatTime, stageNames } from './statusFormat.js';
 
@@ -17,6 +18,7 @@
   const freshness = $derived(snapshot?.ranges['30'].freshness);
   const collection = $derived(snapshot?.stages?.collection?.counts);
   const stats = $derived(attempt?.counts);
+  const research = $derived(snapshot && researchSummary(snapshot));
   const health = $derived(feed.failed || feed.expired ? 'unknown' : snapshot?.health);
   const loading = $derived(!snapshot && feed.loading && !feed.failed);
   const emptyQueries = $derived(attempt?.alerts?.filter(alert => alert.code === 'zero_fetched').length);
@@ -103,13 +105,23 @@
               <strong>{name}</strong>
               <span class="outcome">{capitalize(state)}</span>
               <span>{stage?.duration_s == null ? 'No timing' : duration(stage.duration_s)}</span>
-              <span>{stage?.reason ? reasonText(stage.reason) : 'No evidence available'}</span>
+              <span>{key === 'research' ? researchReason(snapshot.stages) : reasonText(stage.reason)}</span>
             </li>
           {/each}
         </ol>
       {:else}
         <p>No attempt has been recorded.</p>
       {/if}
+      <dl class="research-summary" aria-label="Research schedule">
+        <div><dt>Latest published research</dt><dd>{research.latest ? research.latest + ' · US session' : 'No verified session in history'}</dd></div>
+        <div><dt>Reports generated that session</dt><dd>{research.generated ?? 'Unavailable'}{#if research.reused} · {research.reused} reused{/if}</dd></div>
+        <div><dt>Next expected research run</dt><dd>
+          {#if research.next && !feed.failed && !feed.expired}
+            <time datetime={research.next.run}>{formatTime(research.next.run)}</time>
+            <span>{research.next.label} US session</span>
+          {:else}Unavailable{/if}
+        </dd></div>
+      </dl>
     </section>
     <StatusHistory {snapshot} />
   {/if}
@@ -150,6 +162,8 @@
   dt, .heading span, li { color: var(--muted); font-size: .875rem; }
   dd { margin-top: 3px; font-weight: 650; }
   .pipeline { padding: 22px 24px; }
+  .research-summary { margin-top: 20px; padding: 16px 0 0; border-top: 1px solid var(--rule); }
+  .research-summary span { display: block; color: var(--muted); font-size: .84rem; font-weight: 400; }
   .metrics { grid-template-columns: repeat(4, 1fr); padding-inline: 0; border-bottom: 1px solid var(--rule); }
   .metrics dd { font-size: 1.55rem; letter-spacing: -.025em; }
   .metrics .quiet { font-size: 1rem; line-height: 2.3; }
@@ -171,7 +185,7 @@
   @media (max-width: 700px) {
     .freshness { padding-inline: 16px; }
     .status-dashboard { margin-top: 20px; gap: 14px; }
-    .times, .metrics { grid-template-columns: 1fr; }
+    .times, .metrics, .research-summary { grid-template-columns: 1fr; }
     .banner, .pipeline, .times { padding: 16px; }
     .banner { align-items: flex-start; gap: 10px; }
     .symbol { width: 30px; height: 30px; font-size: 1.15rem; }

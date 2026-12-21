@@ -2,6 +2,7 @@
   import StatusChart from './StatusChart.svelte';
   import { reasonText } from './status.js';
   import { selectHistory } from './status-history.js';
+  import { researchReason } from './status-research.js';
   import { capitalize, duration, formatTime, stageNames } from './statusFormat.js';
 
   let { snapshot } = $props();
@@ -9,6 +10,7 @@
   let days = $state(30);
   const history = $derived(selectHistory(snapshot, days));
   const range = $derived(history.range);
+  const classification = $derived(history.classification);
   const num = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
   const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
   const fullDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -108,19 +110,23 @@
     </section>
     <section class="panel metric">
       <h3>Classification coverage</h3>
-      <div class="metric-value" class:unavailable={range.classification.rate == null}>
-        {#if range.classification.new_articles === 0}
+      <div class="metric-value" class:unavailable={classification.rate == null}>
+        {#if classification.new_articles === 0}
           No new articles
-        {:else if range.classification.rate == null}
+        {:else if classification.rate == null}
           Coverage unavailable
         {:else}
-          {rate(range.classification.rate)}
+          {rate(classification.rate)}
+          {#if classification.measuredDays}<span class="partial">Partial history</span>{/if}
         {/if}
       </div>
-      {#if range.classification.rate != null}
-        <p>{coverage(range.classification.scored_articles, range.classification.new_articles)} new articles scored</p>
-      {:else if range.classification.new_articles > 0}
-        <p>{count(range.classification.new_articles)} new articles · Scored count unavailable</p>
+      {#if classification.rate != null}
+        <p>{coverage(classification.scored_articles, classification.new_articles)} new articles scored</p>
+        {#if classification.measuredDays}
+          <p>Based on {classification.measuredDays} {classification.measuredDays === 1 ? 'day' : 'days'} with new articles and complete counts. Missing counts are excluded.</p>
+        {/if}
+      {:else if classification.new_articles !== 0}
+        <p>No complete counts of new and scored articles in this range.</p>
       {/if}
     </section>
     <section class="panel metric">
@@ -219,7 +225,7 @@
                         <tr>
                           <th scope="row">{label}</th>
                           <td>{capitalize(stage.state)}</td>
-                          <td>{reasonText(stage.reason)}</td>
+                          <td>{key === 'research' ? researchReason(attempt.stages) : reasonText(stage.reason)}</td>
                           <td>{duration(stage.duration_s)}</td>
                         </tr>
                       {/if}
@@ -286,6 +292,7 @@
   .metric h3 { font: 650 .88rem/1.3 "Instrument Sans", "Segoe UI", system-ui, sans-serif; letter-spacing: 0; margin: 0; }
   .metric-value { margin: 6px 0 4px; color: var(--green); font: 500 1.8rem/1.15 Georgia, serif; font-variant-numeric: tabular-nums; }
   .metric-value.unavailable { font-size: 1.1rem; line-height: 1.4; }
+  .partial { display: inline-block; vertical-align: middle; font: 650 .75rem/1.5 "Segoe UI", sans-serif; padding: 2px 7px; border-radius: 5px; background: #fff5da; color: #774707; }
   .metric p { color: var(--muted); font-size: .82rem; margin: 3px 0 0; }
   summary { font-weight: 650; cursor: pointer; }
   .duration-details { padding-block: 14px; }
