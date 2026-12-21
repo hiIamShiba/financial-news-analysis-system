@@ -49,6 +49,32 @@ The cron dispatcher executes 33 UTC triggers per day (~0.03% of the 100,000/day 
 
 To pause, set both GitHub switches to `false` (this stops scheduled dispatches immediately without modifying Cloudflare). Keep the objects and their original timestamps. The last snapshot expires locally. Revoke `OBSERVER_TOKEN` or `GITHUB_DISPATCH_TOKEN` to stop direct writes or scheduled dispatches if needed. Leave collection, the model cache and manual recovery alone.
 
+## Phase 4 rollout
+
+The three optional [snapshot sections](MONITORING_SPEC.md#public-snapshot-v1) use the existing status endpoint. Older readers reject extra fields. The hosted workflow keeps the original public fields until the repository variable `MONITOR_PHASE4_ENABLED` is `true`. Private incident tracking starts with the first successful write using the updated observer. Dry runs validate the full schema. A local `--publish` bypasses repository switches, so use `--core-only` with it during reader rollout.
+
+1. Run the offline monitoring tests above and `npm test` in `frontend`. Deploy the dashboard, update the desktop reader and verify both can read the original snapshot. Rebuild the [Cloud Run collector image](CLOUD_RUN_SETUP.md) to pick up the wrapper that forwards stage measurements when a job cannot commit its report. The manual workflow reads its wrapper from the repository.
+2. Run **Observe collector status** without publishing. Confirm the existing public observation is unchanged. After the reader deployment passes production verification, enable `MONITOR_PHASE4_ENABLED` and compare the next public observation with **System history** on the desktop. Reload tabs opened before the deployment. To roll back, disable the variable, verify a fresh core-only observation and then restore older readers.
+3. Check the latest scoring date and checkpoint before interpreting class shares. Only newly instrumented reports provide [M8 evidence](MONITORING_SPEC.md#m8-model-output-monitoring). Older reports can still provide duration, request and scoring counts. A missing measurement stays unavailable.
+
+### Review incident observations
+
+With the observer's existing private read access, run the following command to see one row per recorded daily slot. It reads history without polling the collector or writing either object.
+
+```sh
+python -m src.ingestion.monitor_observer --review-incidents
+```
+
+Review at least 14 distinct daily slots. Compare openings and recoveries against scheduler, stage and production verification times. Investigate missing slots, incomplete reads and gaps before counting them as evidence. Record the dates, false alarms, missed incidents, threshold changes and the decision on delivery. Repeated checks of a slot count once toward the review. A missing source and a gap after expiry are separate monitoring incidents.
+
+The desktop keeps transition keys in `.finnhub-cache/incident-transitions.json`. The first fresh observation establishes a baseline. Reopening the app or re-enabling the notification preference does not replay old transitions. New incident delivery remains off through `INCIDENT_NOTIFICATIONS_ENABLED` in [the Windows monitor](../tools/finnhub_monitor.pyw). The public rollout switch does not enable notifications.
+
+### Resource estimates
+
+Leave the optional `MONITOR_RESOURCE_RATES` GitHub secret unset until the rate assumptions have been checked against a dated usage sample. The observer accepts a private JSON object with `currency` set to `USD`, `rate_date` in YYYY-MM-DD format and a `rates` object. Provide `finnhub_request` per HTTP attempt and the applicable effective prices per wall second under `cloud_run_execution_second` and `github_actions_execution_second`. Record a zero only for a verified zero rate. Never include credentials or account information.
+
+The dashboard reports the last 30 New York dates. It multiplies request and execution counts by the corresponding rates, including costs of failed attempts. It divides the total by distinct new articles from committed revisions and scales by 1,000. No estimate appears if pricing, required measurements or source access are incomplete, or no new articles were committed. The public estimate excludes research providers, storage, deployment, monitoring, taxes, credits and active or unobserved attempts. It cannot reconcile an invoice.
+
 ## Automatic collection recovery
 
 The observer stays read-only toward collection. A separate [recovery workflow](../.github/workflows/recover-collection.yml) runs after a successful observation on main. Its standard Ubuntu runner checks the validated public snapshot and the recent collection workflow list. It uses no Google credentials or R2 write access. Set the repository variable `COLLECTION_RECOVERY_DISABLED=true` to pause automatic dispatch without stopping observation, scheduled collection or manual recovery.

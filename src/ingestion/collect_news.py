@@ -4,7 +4,6 @@ import json
 import os
 import time
 from datetime import date, datetime, timedelta, timezone
-from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
@@ -35,10 +34,12 @@ def company_news(symbol, start, end, key, api_stats=None):
     url = "https://finnhub.io/api/v1/company-news?" + urlencode(
         {"symbol": symbol, "from": start, "to": end})
     request = Request(url, headers={"X-Finnhub-Token": key})
-    if api_stats is not None:
-        api_stats["requests"] = api_stats.get("requests", 0) + 1
     for attempt in range(5):
         time.sleep(1.1)
+        if api_stats is not None:
+            field = "retries" if attempt else "requests"
+            api_stats[field] = api_stats.get(field, 0) + 1
+            api_stats["http_attempts"] = api_stats.get("http_attempts", 0) + 1
         try:
             with urlopen(request, timeout=45) as response:
                 rows = json.load(response)
@@ -48,14 +49,10 @@ def company_news(symbol, start, end, key, api_stats=None):
         except HTTPError as error:
             if attempt == 4 or (error.code != 429 and error.code < 500):
                 raise
-            if api_stats is not None:
-                api_stats["retries"] = api_stats.get("retries", 0) + 1
             time.sleep(max(2 ** attempt, int(error.headers.get("Retry-After", "60"))))
         except (URLError, TimeoutError):
             if attempt == 4:
                 raise
-            if api_stats is not None:
-                api_stats["retries"] = api_stats.get("retries", 0) + 1
             time.sleep(2 ** attempt)
 
 
@@ -82,9 +79,15 @@ def merge(articles, symbol, rows, recovered=None):
 def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
     # Scope the request cache to this day. A peer shared by several companies
     # (or already queried as a primary feed) only costs one Finnhub request.
-    @lru_cache(maxsize=None)
+    day_cache = {}
+
     def daily(symbol):
-        return fetch(symbol, day, day)
+        if symbol in day_cache:
+            if api_stats is not None:
+                api_stats["memory_cache_hits"] = api_stats.get("memory_cache_hits", 0) + 1
+        else:
+            day_cache[symbol] = fetch(symbol, day, day)
+        return day_cache[symbol]
 
     midnight = datetime.combine(day, datetime.min.time(), timezone.utc).astimezone(LOCAL_TIME)
     start = midnight.strftime("%Y-%m-%d %H:%M:%S")
@@ -188,7 +191,11 @@ def main():
     today = datetime.now(timezone.utc).date()
     started_at = datetime.now(LOCAL_TIME).isoformat()
     t0 = time.monotonic()
-    api_stats = {"requests": 0, "cache_hits": 0, "peer_requests": 0, "retries": 0}
+    cpu_start = time.process_time()
+    api_stats = dict.fromkeys(
+        ("requests", "http_attempts", "cache_hits", "memory_cache_hits", "peer_requests", "retries", "empty_retries"),
+        0,
+    )
 
     def fetch(symbol, first, last):
         path = CACHE / f"{symbol}_{first}_{last}.json"
@@ -203,37 +210,50 @@ def main():
             write_json(path, rows)
         return rows
 
-    articles = read_snapshot(RAW)
-    if args.report:
-        before_ids, before_links = snapshot_baseline(articles)
-    day_stats = collect_window(articles, start, args.through, fetch, api_stats)
-    print(f"Collected through {args.through}; {len(articles)} total IDs", flush=True)
-    write_snapshot(RAW, articles)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        report = build_collection_report(
-            before_ids,
-            before_links,
-            articles,
-            tickers=TICKERS,
-            window_from=start.isoformat(),
-            window_to=args.through.isoformat(),
-            day_stats=day_stats,
-            api_stats=api_stats,
-            started_at=started_at,
-            duration_s=time.monotonic() - t0,
-            run_id=os.environ.get("GITHUB_RUN_ID"),
-            event=os.environ.get("GITHUB_EVENT_NAME"),
-            identity=execution_identity(os.environ),
-            collection_finished_at=datetime.now(LOCAL_TIME).isoformat(),
-        )
-        write_json(args.report, report)
-    # The cursor is the last write. A failed report or interrupted write
-    # must leave the previous date available for the next catch-up.
-    with NamedTemporaryFile(mode="w", dir=CURSOR.parent, delete=False, encoding="ascii",
-                            newline="\n") as handle:
-        handle.write(args.through.isoformat() + "\n")
-    Path(handle.name).replace(CURSOR)
+    try:
+        articles = read_snapshot(RAW)
+        if args.report:
+            before_ids, before_links = snapshot_baseline(articles)
+        day_stats = collect_window(articles, start, args.through, fetch, api_stats)
+        print(f"Collected through {args.through}; {len(articles)} total IDs", flush=True)
+        write_snapshot(RAW, articles)
+        if args.report:
+            report = build_collection_report(
+                before_ids,
+                before_links,
+                articles,
+                tickers=TICKERS,
+                window_from=start.isoformat(),
+                window_to=args.through.isoformat(),
+                day_stats=day_stats,
+                api_stats=api_stats,
+                started_at=started_at,
+                duration_s=time.monotonic() - t0,
+                run_id=os.environ.get("GITHUB_RUN_ID"),
+                event=os.environ.get("GITHUB_EVENT_NAME"),
+                identity=execution_identity(os.environ),
+                collection_finished_at=datetime.now(LOCAL_TIME).isoformat(),
+            )
+            report["durations_s"]["collect_cpu"] = time.process_time() - cpu_start
+            write_json(args.report, report)
+        # The cursor is the last write. A failed report or interrupted write
+        # must leave the previous date available for the next catch-up.
+        with NamedTemporaryFile(mode="w", dir=CURSOR.parent, delete=False, encoding="ascii",
+                                newline="\n") as handle:
+            handle.write(args.through.isoformat() + "\n")
+        Path(handle.name).replace(CURSOR)
+    except Exception:
+        if args.report:
+            try:
+                write_json(args.report, {
+                    "api": api_stats,
+                    "durations_s": {"collect": time.monotonic() - t0, "collect_cpu": time.process_time() - cpu_start},
+                })
+            except OSError:
+                pass  # Preserve the original failure if the evidence path is unavailable.
+        raise
 
 
 if __name__ == "__main__":

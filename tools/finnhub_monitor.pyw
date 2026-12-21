@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
 
 from src.ingestion import monitor_evidence as evidence
 from src.ingestion.monitor_evidence import VN, history_key, merge_run_records, parse_history_jsonl, parse_iso
+from src.ingestion.monitor_export import read_snapshot
 from src.ingestion.monitor_summary import summarize
 from src.ingestion.monitor_reader import fetch_status, status_text
 
@@ -34,6 +35,8 @@ from src.ingestion.monitor_sources import (
 
 CACHE = ROOT / ".finnhub-cache" / "desktop-status.json"
 SHOW_STATUS = os.getenv("MONITOR_SHOW_STATUS", "1") != "0"
+# Keep new incident notifications in observation mode until the 14-slot review.
+INCIDENT_NOTIFICATIONS_ENABLED = False
 BG = "#f1f4f3"
 CARD = "#ffffff"
 INK = "#18312d"
@@ -120,6 +123,79 @@ def send_windows_toast(title, message):
         )
     except OSError:
         pass
+
+
+def observe_incident_transitions(payload, now, *, path, enabled, notify=None):
+    """Record deduplicated transitions before any Windows delivery attempt."""
+    snapshot = read_snapshot(payload, now)
+    observed = snapshot.get("observed_at")
+    if not observed or "snapshot_expired" in snapshot["reasons"] or "incidents" not in snapshot:
+        return []
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+        previous = parse_iso(state["observed_at"])
+        known = state["transitions"]
+        if previous is None or not isinstance(known, dict):
+            raise ValueError("Invalid incident transition ledger")
+    except (FileNotFoundError, ValueError, KeyError, TypeError):
+        # Bootstrap without replaying existing alerts if local state is lost.
+        previous, known = None, {}
+    except OSError:
+        return []
+    if previous is not None and parse_iso(observed) <= previous:
+        return []
+
+    transitions = {}
+    notifications = []
+    for row in snapshot["incidents"]:
+        identity = (row["stage"], row["reason"], row["detected_at"])
+        for event, timestamp in (("opened", row["detected_at"]), ("recovered", row["recovered_at"])):
+            if timestamp is None:
+                continue
+            key = "|".join((*identity, event))
+            if key in known:
+                transitions[key] = known[key]
+                continue
+            if previous is None or parse_iso(timestamp) <= previous:
+                disposition = "baseline"
+            elif not enabled:
+                disposition = "preference_disabled"
+            elif notify is None:
+                disposition = "observed"
+            else:
+                disposition = "delivery_attempted"
+                stage, reason, _ = identity
+                title = "Finnhub incident opened" if event == "opened" else "Finnhub incident recovered"
+                notifications.append((parse_iso(timestamp), event == "recovered", title,
+                                      f"{stage.capitalize()} · {reason.replace('_', ' ')}"))
+            transitions[key] = {"at": timestamp, "disposition": disposition}
+
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps({"observed_at": observed, "transitions": transitions}), encoding="utf-8")
+        temp.replace(path)
+    except OSError:
+        return []
+    for _, _, title, message in sorted(notifications):
+        notify(title, message)
+    return sorted(transitions.keys() - known.keys())
+
+
+def collection_completion(item, last_verified):
+    stages = item.get("stages", {})
+    publication = stages.get("publication", {})
+    if evidence.is_preview(item):
+        return "Preview complete · No publication"
+    if publication.get("state") == "passed" and parse_iso(publication.get("finished_at")):
+        return "Production verified"
+    if (stages.get("snapshot", {}).get("reason") == "snapshot_unchanged" and
+            last_verified.get("unchanged_checked_at") and
+            last_verified["unchanged_checked_at"] == evidence.collection_time(item)):
+        return "Published snapshot confirmed current"
+    if publication.get("state") in ("pending", "running") or stages.get("checks", {}).get("state") == "pending":
+        return "Awaiting publication"
+    return "Publication unverified"
 
 
 if tk is not None:
@@ -866,20 +942,21 @@ if tk is not None:
                 rid = item["run_id"]
                 if r.get("status") == "completed" and history_key(rid, r.get("attempt")) not in prev_completed:
                     if r.get("conclusion") == "success":
+                        publication = collection_completion(item, new_data.get("last_verified") or {})
                         if item["telemetry"]:
                             t = item["telemetry"].get("totals", {})
                             msg = (
                                 f"+{t.get('new_ids', 0):,} new, {t.get('linked_existing', 0):,} linked, "
-                                f"Deploy: {item['deploy_label']}"
+                                f"{publication}"
                             )
                             if item["warn_count"]:
                                 msg += f" ({item['warn_count']} alert)"
                         else:
-                            msg = f"Completed · Deploy: {item['deploy_label']}"
+                            msg = publication
                             if evidence.is_preview(item):
                                 msg = f"Preview · {number(item['new_count'])} new · No publication"
                         send_windows_toast("Finnhub collection completed", msg)
-                    else:
+                    elif not (INCIDENT_NOTIFICATIONS_ENABLED and SHOW_STATUS):
                         send_windows_toast("Finnhub collection failed", f"Run #{rid} ended with {status(r)}")
                     break
 
@@ -891,6 +968,11 @@ if tk is not None:
                         self.status_failed = payload is None
                         if payload is not None:
                             self.status_payload = payload
+                            observe_incident_transitions(
+                                payload, datetime.now(VN), path=CACHE.with_name("incident-transitions.json"),
+                                enabled=self.notify_var.get(),
+                                notify=send_windows_toast if INCIDENT_NOTIFICATIONS_ENABLED else None,
+                            )
                         self.draw_status()
                         continue
                     if kind in ("data", "error"):

@@ -8,7 +8,10 @@ import os
 from src.ingestion.monitor_export import build_snapshot, encode_snapshot
 from src.ingestion.monitor_health import _clock
 from src.ingestion.monitor_history import reconcile
+from src.ingestion.monitor_incidents import update_incidents
 from src.ingestion.monitor_metrics import metrics
+from src.ingestion.monitor_model import build_model
+from src.ingestion.monitor_resources import build_resources
 from src.ingestion.monitor_summary import history_summary
 from src.ingestion.monitor_reader import STATUS_HOST
 
@@ -50,7 +53,7 @@ class StatusObject:
             raise RuntimeError(f"R2 write failed for {self.path} (HTTP {status})")
 
 
-def run_check(private, public, observe, clock, *, publish=False):
+def run_check(private, public, observe, clock, *, publish=False, core_only=False, resource_rates=None):
     """On an ETag conflict stop. A retry must start with fresh reads."""
     previous, etag = private.read() if private is not None else (None, None)
     reading = observe(previous or {})
@@ -62,6 +65,15 @@ def run_check(private, public, observe, clock, *, publish=False):
         print("Unavailable sources", ", ".join(history["unavailable"]))
     summary, scheduler, verified = history_summary(history, now)
     snapshot = build_snapshot(history, now, summary, scheduler, verified, metrics(history, now))
+    # Keep recording transitions in private history during a public reader rollout.
+    incidents = update_incidents(history, snapshot)
+    if not core_only:
+        sections = {
+            "incidents": incidents,
+            "model": build_model(history, now),
+            "resources": build_resources(history, now, rates=resource_rates),
+        }
+        snapshot.update({name: value for name, value in sections.items() if value is not None})
     payload = encode_snapshot(snapshot)
     if publish:
         private.replace(json.dumps(history, allow_nan=False, separators=(",", ":")).encode(), etag)
@@ -74,11 +86,26 @@ def run_check(private, public, observe, clock, *, publish=False):
     return snapshot
 
 
+def review_incidents(private):
+    """List persisted observations for manual review without polling providers or writing."""
+    history, _ = private.read()
+    monitor = (history or {}).get("incident_monitor", {})
+    slots = monitor.get("review", {})
+    print("Recorded daily slots", len(slots), "· Review at least 14 before enabling alerts")
+    print("Slot (UTC)             Checks  Incomplete  Gaps  Opened  Recovered")
+    for slot, row in sorted(slots.items()):
+        stamp = _clock(slot).strftime("%Y-%m-%d %H:%M")
+        print(f"{stamp} {row['checks']:12d} {row['incomplete_checks']:11d} {row['observation_gaps']:5d} "
+              f"{row['opened']:7d} {row['recovered']:10d}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--publish", action="store_true", help="Persist history and replace status.json")
     modes.add_argument("--check-sources", action="store_true", help="Validate live evidence without storage")
+    modes.add_argument("--review-incidents", action="store_true", help="Read private per-slot observation counts only")
+    parser.add_argument("--core-only", action="store_true", help="Omit optional sections for older readers")
     args = parser.parse_args()
     from src.ingestion.monitor_sources import observe
 
@@ -88,8 +115,18 @@ def main():
         if not token:
             parser.error("Set MONITOR_R2_TOKEN or use --check-sources")
         history = StatusObject("history-v1.json", token)
+        if args.review_incidents:
+            review_incidents(history)
+            return
         status = StatusObject("status.json", token)
-    snapshot = run_check(history, status, observe, lambda: datetime.now(timezone.utc), publish=args.publish)
+    rates = None
+    if not args.core_only and os.getenv("MONITOR_RESOURCE_RATES"):
+        try:
+            rates = json.loads(os.environ["MONITOR_RESOURCE_RATES"])
+        except ValueError:
+            print("Ignoring malformed resource rates. No cost estimate will be published.")
+    snapshot = run_check(history, status, observe, lambda: datetime.now(timezone.utc),
+                         publish=args.publish, core_only=args.core_only, resource_rates=rates)
     print("Published" if args.publish else "Dry run", snapshot["observed_at"], snapshot["health"],
           "expires", snapshot["expires_at"], "attempts", len(snapshot["history"]["attempts"]))
     if "monitor_source_unavailable" in snapshot["reasons"]:

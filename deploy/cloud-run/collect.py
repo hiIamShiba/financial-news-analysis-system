@@ -3,8 +3,10 @@
 import argparse
 from datetime import datetime, timezone
 import json
+from math import isfinite
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -84,23 +86,60 @@ def counts_from(values, keys):
     return {key: values[key] for key in keys if type(values.get(key)) is int and values[key] >= 0}
 
 
+def duration_counters(values, fields):
+    return {field: values[key] for field, key in fields
+            if type(values.get(key)) in (int, float) and 0 <= values[key] <= 2**53 - 1 and isfinite(values[key])}
+
+
+def collection_usage(report):
+    api = report.get("api")
+    durations = report.get("durations_s")
+    usage = duration_counters(durations, (("collection_s", "collect"), ("collection_cpu_s", "collect_cpu"))) \
+        if isinstance(durations, dict) else {}
+    counts = counts_from(api, ("requests", "http_attempts", "retries", "cache_hits",
+                               "memory_cache_hits", "empty_retries")) if isinstance(api, dict) else {}
+    return {"api": counts, "usage": usage}
+
+
 def classification_evidence(checkout):
     report = read_json(checkout / REPORT)
     classification = report.get("classification")
     if not isinstance(classification, dict):
-        return "unknown", "classification_evidence_unavailable", {}
+        return "unknown", "classification_evidence_unavailable", {}, {}
     state, reason = classification.get("state"), classification.get("reason")
     if (state not in ("passed", "skipped", "failed", "unknown")
             or not isinstance(reason, str) or reason not in CLASSIFICATION_REASONS):
-        return "unknown", "classification_evidence_unavailable", {}
+        return "unknown", "classification_evidence_unavailable", {}, {}
     counts = counts_from(classification, ("new_scored", "edited_scored", "invalid_predictions"))
     if type(classification.get("ids_match")) is bool:
         counts["ids_match"] = classification["ids_match"]
     if state in ("passed", "skipped") and (
         len(counts) != 4 or not counts["ids_match"] or counts["invalid_predictions"]
     ):
-        return "unknown", "classification_evidence_unavailable", {}
-    return state, reason, counts
+        return "unknown", "classification_evidence_unavailable", {}, {}
+    durations = report.get("durations_s")
+    usage = duration_counters(durations, (("inference_s", "inference"), ("inference_cpu_s", "inference_cpu"))) \
+        if isinstance(durations, dict) else {}
+    totals = report.get("totals")
+    if isinstance(totals, dict):
+        scored = counts_from(totals, ("classified",))
+        if "classified" in scored:
+            usage["scored_articles"] = scored["classified"]
+    details = {"usage": usage}
+    # Successful output comes from the committed report. A rejected batch has
+    # no accepted scores. Never pass a free-form report object into job logs.
+    output = report.get("model_output")
+    if state == "failed" and reason in ("invalid_predictions", "inference_failed") and isinstance(output, dict):
+        checkpoint, missing = output.get("checkpoint"), output.get("missing_scores")
+        if (isinstance(checkpoint, str) and
+                re.fullmatch(r"PhongTuThe/finbert-financial-sentiment@[0-9a-f]{40}", checkpoint)
+                and type(missing) is int and 0 < missing <= 2**53 - 1):
+            details["model_output"] = {
+                "checkpoint": checkpoint, "scored": 0, "missing_scores": missing, "edited_scored": 0,
+                "classes": {"Positive": 0, "Neutral": 0, "Negative": 0}, "score_sum": 0,
+                "score_buckets": [0] * 10, "below_060": 0, "ticker_counts": {},
+            }
+    return state, reason, counts, details
 
 
 def research_evidence(checkout, shadow):
@@ -161,12 +200,19 @@ def collect(checkout, publish, *, github=False):
         subprocess.run(args, cwd=checkout, check=True, **kwargs)
 
     started = now()
+    report_path = checkout / REPORT
+    try:
+        report_path.unlink(missing_ok=True)
+    except OSError:
+        fail("collection", "collection_failed", started_at=started)
+        raise
     try:
         run(sys.executable, "src/ingestion/collect_news.py", "--report", REPORT)
     except (OSError, subprocess.CalledProcessError):
-        fail("collection", "collection_failed", started_at=started)
+        fail("collection", "collection_failed", started_at=started, **collection_usage(read_json(report_path)))
         raise
-    report = read_json(checkout / REPORT)
+    report = read_json(report_path)
+    usage = collection_usage(report)
     if (all(isinstance(report.get(key), dict) and report[key] for key in ("window", "totals", "by_ticker"))
             and {"from", "to"} <= report["window"].keys()):
         counts = counts_from(report["totals"], (
@@ -185,11 +231,11 @@ def collect(checkout, publish, *, github=False):
         if {"archive_ids", "new_ids"} <= counts.keys() and counts["queried_tickers"] == counts["configured_tickers"]:
             emit("collection", "passed", "collected", started_at=report.get("started_at") or started,
                  finished_at=report.get("collection_finished_at"), counts=counts,
-                 window={key: report["window"][key] for key in ("from", "to")}, by_ticker=by_ticker)
+                 window={key: report["window"][key] for key in ("from", "to")}, by_ticker=by_ticker, **usage)
         else:
-            emit("collection", "unknown", "collection_evidence_unavailable", started_at=started, counts=counts)
+            emit("collection", "unknown", "collection_evidence_unavailable", started_at=started, counts=counts, **usage)
     else:
-        emit("collection", "unknown", "collection_evidence_unavailable", started_at=started)
+        emit("collection", "unknown", "collection_evidence_unavailable", started_at=started, **usage)
 
     started = now()
     try:
@@ -197,15 +243,15 @@ def collect(checkout, publish, *, github=False):
         run(sys.executable, "src/ingestion/sentiment_inference.py", "--published",
             "--report", REPORT, "--history", HISTORY, *summary)
     except (OSError, subprocess.CalledProcessError):
-        state, reason, counts = classification_evidence(checkout)
+        state, reason, counts, details = classification_evidence(checkout)
         fail("classification", reason if state == "failed" else "inference_failed",
-             started_at=started, counts=counts)
+             started_at=started, counts=counts, **details)
         raise
-    state, reason, counts = classification_evidence(checkout)
+    state, reason, counts, details = classification_evidence(checkout)
     if state == "failed":
-        fail("classification", reason, started_at=started, counts=counts)
+        fail("classification", reason, started_at=started, counts=counts, **details)
         raise RuntimeError("Classification validation failed")
-    emit("classification", state, reason, started_at=started, counts=counts)
+    emit("classification", state, reason, started_at=started, counts=counts, **details)
 
     started = now()
     refresh = ["--refresh-session"] if os.environ.get("REFRESH_SESSION") == "1" else []

@@ -7,6 +7,9 @@ import re
 
 from src.ingestion.monitor_evidence import collection_time, is_preview
 from src.ingestion.monitor_health import FRESHNESS_LIMIT, PIPELINE_STAGES, expected_slots, observation_expires_at
+from src.ingestion.monitor_incidents import validate_incidents
+from src.ingestion.monitor_model import validate_model
+from src.ingestion.monitor_resources import validate_resources
 
 
 HEALTH_STATES = {"unknown", "failed", "stale", "running", "degraded", "operational"}
@@ -84,6 +87,7 @@ STAGE_COUNTS = {
 ATTEMPT_COUNTS = ("new_articles", "linked_articles", "scored_articles", "edited_articles",
                   "capped_ticker_days", "retries", "warnings", "informational_alerts")
 ALERT_KINDS = {"capped", "zero_fetched", "zero_new", "low_volume", "api_retries"}
+OPTIONAL_SECTIONS = ("model", "incidents", "resources")
 
 _UTC_TIMESTAMP = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\+00:00)")
 _SENSITIVE_TEXT = re.compile(
@@ -476,8 +480,10 @@ def _validate_operational(snapshot, observed):
 
 
 def _validate(snapshot):
+    _require(type(snapshot) is dict, "snapshot")
+    optional = [key for key in OPTIONAL_SECTIONS if key in snapshot]
     _keys(snapshot, ("schema_version", "observed_at", "expires_at", "health", "reasons", "next_due_at",
-                     "last_verified", "latest_attempt", "stages", "daily", "ranges", "history"), "snapshot")
+                     "last_verified", "latest_attempt", "stages", "daily", "ranges", "history", *optional), "snapshot")
     _require(type(snapshot["schema_version"]) is int and snapshot["schema_version"] == 1, "schema version")
     observed = _timestamp(snapshot["observed_at"])
     expiry = _timestamp(snapshot["expires_at"])
@@ -505,6 +511,18 @@ def _validate(snapshot):
     if snapshot["health"] == "operational":
         _validate_operational(snapshot, observed)
     _metrics(snapshot, observed)
+    if "model" in snapshot:
+        validate_model(snapshot["model"])
+        _require(snapshot["model"]["day"] <= snapshot["ranges"]["90"]["end_date"], "model date")
+    if "incidents" in snapshot:
+        validate_incidents(snapshot["incidents"], snapshot["observed_at"])
+    if "resources" in snapshot:
+        resources = snapshot["resources"]
+        validate_resources(resources)
+        _require(_timestamp(resources["period_end_at"]) == observed, "resource observation")
+        evidence = {row["sequence"]: (row["started_at"], row["state"]) for row in attempts}
+        for row in resources["attempts"]:
+            _require(evidence.get(row["sequence"]) == (row["started_at"], row["outcome"]), "resource attempt")
     return observed, expiry
 
 

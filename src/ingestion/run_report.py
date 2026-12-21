@@ -1,7 +1,9 @@
 """Structured per-run telemetry, anomaly detection, and summaries for Finnhub collection."""
 import json
+from bisect import bisect_right
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from math import fsum
 from pathlib import Path
 from statistics import median
 from tempfile import NamedTemporaryFile
@@ -10,6 +12,8 @@ SCHEMA_VERSION = 2
 VN = timezone(timedelta(hours=7))
 DEFAULT_HISTORY = Path(__file__).resolve().parents[2] / "data/raw/collection_runs.jsonl"
 SENTIMENT_LABELS = ("Positive", "Neutral", "Negative")
+PUBLISHED_MODEL = "PhongTuThe/finbert-financial-sentiment"
+SCORE_CUTS = tuple(step / 10 for step in range(1, 10))
 
 
 def _parse_run_id(value):
@@ -362,13 +366,50 @@ def detect_anomalies(report, history=()):
     return anomalies
 
 
+def _model_output(checkpoint, articles, new_ids, edits, pending, tickers, state):
+    """Measure only new work for this checkpoint and record missing scores explicitly."""
+    new_pending = pending & new_ids
+    edited_pending = pending & edits
+    if not checkpoint or not (new_pending or edited_pending):
+        return None
+    if state not in ("passed", "failed"):
+        return None
+
+    label_counts = dict.fromkeys(SENTIMENT_LABELS, 0)
+    buckets = [0] * 10
+    ticker_counts = Counter()
+    scores = []
+    edited_scored = 0
+    if state == "passed":
+        for key in new_pending | edited_pending:
+            row = articles.get(key, {})
+            if row.get("sentiment_model") != checkpoint or not valid_prediction(row):
+                continue
+            if key in edited_pending:
+                edited_scored += 1
+                continue
+            score = row["sentiment_score"]
+            scores.append(score)
+            label_counts[row["sentiment"]] += 1
+            buckets[bisect_right(SCORE_CUTS, score)] += 1
+            ticker_counts.update(tickers.intersection(row.get("affected_tickers", ())))
+    return {
+        "checkpoint": checkpoint, "scored": len(scores),
+        "missing_scores": len(new_pending) - len(scores), "edited_scored": edited_scored,
+        "classes": label_counts, "score_sum": fsum(scores), "score_buckets": buckets,
+        "below_060": sum(buckets[:6]), "ticker_counts": dict(sorted(ticker_counts.items())),
+    }
+
+
 def finalize_report(
     report, articles, pending_ids, *, inference_duration_s, finished_at=None, history=(),
     raw_ids=None, processed_ids=None, edited_ids=None, inference_started_at=None, failure_reason=None,
+    model_checkpoint=None, inference_cpu_s=None,
 ):
     """Finalize a collection report after sentiment inference and run anomaly checks."""
     finalized = json.loads(json.dumps(report))
     raw_new_ids = finalized.pop("_new_ids", None)
+    finalized.pop("model_output", None)
 
     current_schema = finalized.get("schema_version") == SCHEMA_VERSION
     pending_set = set(pending_ids)
@@ -418,11 +459,21 @@ def finalize_report(
             "invalid_predictions": invalid,
             "ids_match": ids_match,
         }
+        # Snapshot integrity errors do not establish missing model predictions.
+        if state == "passed" or reason in ("invalid_predictions", "inference_failed"):
+            model_output = _model_output(
+                model_checkpoint, articles, new_ids, edits, pending_set,
+                set(finalized.get("by_ticker", {})), state,
+            )
+            if model_output is not None:
+                finalized["model_output"] = model_output
 
     durations = dict(finalized.get("durations_s", {}))
     collect_s = float(durations.get("collect", 0.0))
     infer_s = round(float(inference_duration_s), 2)
     durations["inference"] = infer_s
+    if inference_cpu_s is not None:
+        durations["inference_cpu"] = round(inference_cpu_s, 4)
     total_s = round(collect_s + infer_s, 2)
     started_str = finalized.get("started_at")
     if started_str and finished_at:

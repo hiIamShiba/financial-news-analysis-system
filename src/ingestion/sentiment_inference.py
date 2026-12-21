@@ -9,19 +9,18 @@ from pathlib import Path
 if __package__:
     from .collect_news import ROOT, RAW, read_snapshot, write_snapshot
     from .run_report import (
-        VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
+        PUBLISHED_MODEL, VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
     )
     from .snapshot import write_json
 else:
     from collect_news import ROOT, RAW, read_snapshot, write_snapshot
     from run_report import (
-        VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
+        PUBLISHED_MODEL, VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
     )
     from snapshot import write_json
 
 OUTPUT = ROOT / "data/processed/news_with_sentiment.json"
 LOCAL_MODEL = ROOT / "model/finbert_fine_tuned"
-PUBLISHED_MODEL = "PhongTuThe/finbert-financial-sentiment"
 REVISION = "5d87bdaec1c997dd8d8feb0750343191b06131af"
 
 
@@ -98,17 +97,20 @@ def main():
     pending_ids = []
     edited_ids = []
     elapsed = 0.0
+    cpu_elapsed = None
     failure_reason = None
     try:
         articles = read_snapshot(RAW)
         raw_ids = set(articles)
         previous = read_snapshot(OUTPUT) if OUTPUT.exists() else {}
         t0 = time.monotonic()
+        cpu_start = time.process_time()
         try:
             count = update(articles, previous, classify, model_id, pending_out=pending_ids,
                            edited_out=edited_ids)
         finally:
             elapsed = time.monotonic() - t0
+            cpu_elapsed = time.process_time() - cpu_start
         del previous
         write_snapshot(OUTPUT, articles)
         try:
@@ -133,6 +135,7 @@ def main():
                 report, articles, pending_ids, inference_duration_s=elapsed, history=prior_history,
                 raw_ids=raw_ids, processed_ids=processed_ids, edited_ids=edited_ids,
                 inference_started_at=inference_started_at, failure_reason=failure_reason,
+                model_checkpoint=model_id if args.published else None, inference_cpu_s=cpu_elapsed,
             )
             write_json(args.report, finalized)
             classification = finalized.get("classification", {})

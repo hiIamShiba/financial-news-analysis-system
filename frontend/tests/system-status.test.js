@@ -8,6 +8,7 @@ const dist = new URL('../dist/', import.meta.url);
 const origin = 'https://dashboard.test';
 const feed = 'https://financial-news-status.tuthephong4629.workers.dev/status.json';
 const fixture = JSON.parse(await readFile(new URL('fixtures/status.json', import.meta.url), 'utf8'));
+const phase4 = JSON.parse(await readFile(new URL('fixtures/status-phase4.json', import.meta.url), 'utf8'));
 const freshAt = Date.parse(fixture.observed_at) + 60_000;
 const operational = { ...fixture, health: 'operational', reasons: [] };
 const browserClock = new Intl.DateTimeFormat('en-GB', {
@@ -19,7 +20,7 @@ function json(payload) {
   return { ok: true, status: 200, json: async () => structuredClone(payload) };
 }
 
-async function mountStatus(t, fetchStatus, { path = '/?view=status', fakeTimers = false } = {}) {
+async function mountStatus(t, fetchStatus, { path = '/?view=status', fakeTimers = false, start = freshAt } = {}) {
   const html = await readFile(new URL('index.html', dist), 'utf8');
   const { window } = new JSDOM(html, { runScripts: 'outside-only', url: origin + path, pretendToBeVisual: true });
   t.after(() => window.close());
@@ -27,7 +28,7 @@ async function mountStatus(t, fetchStatus, { path = '/?view=status', fakeTimers 
   const { document } = window;
   const script = document.querySelector('script[type="module"]').getAttribute('src');
   const requests = [];
-  let now = freshAt;
+  let now = start;
   const timers = new Map();
   window.Date.now = () => now;
   if (fakeTimers) {
@@ -117,6 +118,34 @@ test('System Status shows the verified evidence and reads only the anonymous pub
   assert.equal(requests[0].options.credentials, 'omit');
   const headers = await readFile(new URL('_headers', dist), 'utf8');
   assert.ok(headers.split('\n').some(line => line.includes('connect-src') && line.includes(new URL(feed).origin)));
+});
+
+test('the observer fixture shows verified recovery, a new baseline and unpriced usage', async t => {
+  const { document } = await mountStatus(t, () => json(phase4), { start: Date.parse(phase4.observed_at) + 1000 });
+  await health(document, 'Degraded');
+  const panel = document.querySelector('section[aria-labelledby="incidents"]');
+  assert.match(panel.textContent, /0 open at last check/);
+  assert.match(panel.textContent, /6 min across 1 resolved/);
+  panel.querySelector('summary').click();
+  assert.ok(panel.querySelector('details').open);
+  assert.match(panel.textContent, /Publication failed/);
+  assert.match(panel.textContent, /Recovered in 6 min/);
+  assert.match(document.querySelector('.model').textContent, /Building baseline/);
+  assert.equal(document.querySelectorAll('.model .histogram li').length, 10);
+  assert.match(document.querySelector('.resources').textContent, /Cost estimate unavailable/);
+  assert.equal(document.querySelector('.resources tbody td').textContent, '4');
+});
+
+test('open duration stops at observation time and excludes unresolved incidents from the mean', async t => {
+  const issue = { stage: 'monitoring', reason: 'monitor_source_unavailable', scheduled_at: null,
+    detected_at: '2026-12-12T23:49:00Z', last_observed_at: phase4.observed_at, recovered_at: null };
+  const feed = { ...phase4, incidents: [issue, ...phase4.incidents], health: 'unknown', reasons: [issue.reason] };
+  const { document } = await mountStatus(t, () => json(feed), { start: Date.parse(phase4.observed_at) + 120_000 });
+  await health(document, 'Unknown');
+  const panel = document.querySelector('section[aria-labelledby="incidents"]');
+  assert.match(panel.textContent, /1 open at last check/);
+  assert.match(panel.textContent, /Open for 3 min/);
+  assert.match(panel.textContent, /6 min across 1 resolved/);
 });
 
 test('a loading status becomes Unknown on a first failure and can be retried in place', async t => {

@@ -1,6 +1,6 @@
 # How to deliver production monitoring
 
-**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. **Phase 3 is complete.** The [System Status dashboard](https://financial-news-replay.pages.dev/?view=status) is live and verified. Phase 4 remains proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
+**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. **Phase 3 is complete.** The [System Status dashboard](https://financial-news-replay.pages.dev/?view=status) is live and verified. Phase 4 has passed local acceptance fixtures. Production rollout and the 14-slot review remain open. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
 
 ## Scope and delivery order
 
@@ -119,6 +119,22 @@ The [dashboard](../frontend/src/lib/SystemStatus.svelte) displays Vietnam timest
 4. Run alerts in observation mode first. Review false alarms over at least 14 daily slots. Document thresholds, missing data and any changes before enabling notifications.
 
 **Exit check.** Pass cases N–P. Reproduce one distribution change, one deployment failure followed by recovery, and one incomplete cost estimate from fixtures. Publish the metric definitions with the dashboard.
+
+### Phase 4 verification on December 22, 2026
+
+The [Phase 3 release workflow](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/50851678384) verified production at `6ca0624`. Local Phase 4 changes based on that revision passed 211 Python tests, 43 frontend tests, 5 Worker tests and the production frontend build. The raw and processed archives contained the same 131,450 IDs.
+
+| Case | Evidence |
+| --- | --- |
+| N — Model output | The [checkpoint fixtures](../tests/test_monitor_model.py) compared 46 positive predictions out of 100 against 360 out of 1,200 over 14 prior days. The 16 percentage point increase triggered review. A new checkpoint showed **Building baseline**. |
+| O — Incident recovery | The [incident replay](../tests/test_monitor_incidents.py) repeated a publication failure three times before a verified retry. A simulated Windows sender recorded one opening and one recovery across restarts. |
+| P — Incomplete cost estimate | The [usage fixtures](../tests/test_monitor_resources.py) retained measurements and withheld the estimate for a missing rate or zero new articles. A separate complete fixture included failed-attempt usage. |
+
+The [integrated replay](../tests/test_monitor_phase4.py) starts with a failed publication while the observer is serving the original fields. It then verifies recovery six minutes later. The [built dashboard](../frontend/tests/system-status.test.js) consumes that same fixture. The retry warning remains visible after recovery.
+
+At 00:03 ICT on December 22, a read-only check against production sources validated 23 attempts. The latest attempt recorded 45 HTTP requests, zero retries, zero disk cache hits and 232 scored articles in 18.04 inference seconds (12.86 per second). These historical reports lack the new checkpoint aggregates. No rates were supplied and no cost was estimated. The check wrote no monitoring objects and contributes no slots to the alert review.
+
+**Before sign-off**, follow the [Phase 4 rollout](MONITORING_OBSERVER.md#phase-4-rollout). Verify both readers against the published data, review actual alerts across at least 14 daily slots and record false alarms and any threshold changes. Keep new incident notifications disabled during review. Validate dated rates against measured usage before displaying any cost estimate.
 
 ## Release and rollback
 

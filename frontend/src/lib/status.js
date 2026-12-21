@@ -1,3 +1,6 @@
+import { validateModel } from './status-model.js';
+import { validateResources } from './status-resources.js';
+
 export const STATUS_URL = 'https://financial-news-status.tuthephong4629.workers.dev/status.json';
 
 const MINUTE_MS = 60 * 1000;
@@ -340,9 +343,47 @@ function operational(snapshot, observed, dueDay) {
       verified.unchanged_checked_at === current.collection.finished_at));
 }
 
+const incidentReasons = new Map(Object.entries({
+  scheduler: ['scheduler_paused', 'scheduler_update_failed', 'scheduler_invocation_failed', 'scheduled_start_missed'],
+  execution: ['execution_failed', 'refresh_overdue'],
+  collection: ['collection_failed', 'checkout_failed', 'setup_failed', 'legacy_step_failed'],
+  classification: ['classification_failed', 'inference_failed', 'invalid_predictions', 'snapshot_id_mismatch', 'legacy_step_failed'],
+  research: ['research_failed', 'missing_research_coverage', 'legacy_step_failed'],
+  snapshot: ['snapshot_failed', 'snapshot_base_unverified', 'legacy_step_failed'],
+  checks: ['checks_failed', 'workflow_failed', 'ci_dispatch_failed'],
+  publication: ['publication_failed', 'verified_data_stale'],
+  monitoring: ['monitor_source_unavailable', 'observer_observation_gap'],
+}));
+
+function incidents(rows, observed) {
+  requireValid(Array.isArray(rows));
+  const active = new Set();
+  let previous = Infinity;
+  let previousCause = '';
+  for (const row of rows) {
+    const times = ['scheduled_at', 'detected_at', 'last_observed_at', 'recovered_at'];
+    keys(row, ['stage', 'reason', ...times]);
+    requireValid(incidentReasons.get(row.stage)?.includes(row.reason));
+    requireValid(row.stage !== 'monitoring' || row.scheduled_at === null);
+    requireValid(times.every(key => row[key] === null || (typeof row[key] === 'string' && row[key].endsWith('Z'))));
+    orderedTimes(row, times, observed);
+    const detected = timestamp(row.detected_at);
+    requireValid(row.last_observed_at !== null);
+    const cause = row.stage + '/' + row.reason;
+    requireValid(detected < previous || (detected === previous && cause < previousCause));
+    previous = detected;
+    previousCause = cause;
+    if (row.recovered_at === null) {
+      requireValid(!active.has(cause));
+      active.add(cause);
+    }
+  }
+}
+
 function validateSnapshot(snapshot, now) {
+  const optional = ['incidents', 'model', 'resources'].filter(key => Object.hasOwn(snapshot, key));
   keys(snapshot, ['schema_version', 'observed_at', 'expires_at', 'health', 'reasons', 'next_due_at',
-    'last_verified', 'latest_attempt', 'stages', 'daily', 'ranges', 'history']);
+    'last_verified', 'latest_attempt', 'stages', 'daily', 'ranges', 'history', ...optional]);
   requireValid(snapshot.schema_version === 1 && HEALTH_STATES.includes(snapshot.health));
   const observed = timestamp(snapshot.observed_at);
   const expiry = timestamp(snapshot.expires_at);
@@ -368,6 +409,20 @@ function validateSnapshot(snapshot, now) {
     operational(snapshot, observed, currentClock.day - (beforeSlot ? DAY_MS : 0));
   }
   metrics(snapshot, observed);
+  if (optional.includes('incidents')) incidents(snapshot.incidents, observed);
+  if (optional.includes('model')) {
+    validateModel(snapshot.model);
+    requireValid(snapshot.model.day <= snapshot.ranges['90'].end_date);
+  }
+  if (optional.includes('resources')) {
+    validateResources(snapshot.resources);
+    requireValid(timestamp(snapshot.resources.period_end_at) === observed);
+    const attempts = new Map(snapshot.history.attempts.map(row => [row.sequence, row]));
+    for (const row of snapshot.resources.attempts) {
+      const attempt = attempts.get(row.sequence);
+      requireValid(attempt && attempt.started_at === row.started_at && attempt.state === row.outcome);
+    }
+  }
   return { observed, expiry };
 }
 

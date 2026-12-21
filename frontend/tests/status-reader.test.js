@@ -87,6 +87,34 @@ test('rejects malformed or non-public data while retaining the last accepted sna
   assert.deepEqual(current(), { snapshot: accepted, loading: false, failed: false, expired: false });
 });
 
+test('invalid optional evidence fails closed and retains the previous observation', async t => {
+  const sample = JSON.parse(await readFile(new URL('./fixtures/status-phase4.json', import.meta.url), 'utf8'));
+  const { reader, current } = setup(t, Date.parse(sample.observed_at) + 60_000);
+  let payload = sample;
+  t.mock.method(globalThis, 'fetch', async () => success(payload));
+  await reader.start();
+  assert.deepEqual(current().snapshot, sample);
+  for (const alter of [
+    row => { row.incidents[0].reference = 'private'; },
+    row => { row.incidents[0].reason = 'research_failed'; },
+    row => { row.incidents[0].recovered_at = '2026-12-13T00:00:00Z'; },
+    row => { row.incidents.push(row.incidents[0]); },
+    row => { row.resources.attempts[0].sequence = 999; },
+    row => { row.resources.attempts[0].outcome = 'failed'; },
+    row => { row.resources.account = 'private'; },
+    row => { row.model.day = '2026-12-13'; },
+    row => { row.model.revisions[0].state = 'review'; },
+  ]) {
+    payload = structuredClone(sample);
+    payload.observed_at = '2026-12-12T23:52:30Z';
+    payload.resources.period_end_at = payload.observed_at;
+    alter(payload);
+    await reader.refresh();
+    assert.equal(current().failed, true);
+    assert.deepEqual(current().snapshot, sample);
+  }
+});
+
 test('preserves the observation and its original expiry after failed, older, and changed duplicate responses', async t => {
   const { reader, current } = setup(t);
   let response = success();

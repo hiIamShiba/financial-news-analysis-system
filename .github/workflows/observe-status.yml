@@ -47,8 +47,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MONITOR_R2_TOKEN: ${{ secrets.MONITOR_R2_TOKEN }}
+          MONITOR_RESOURCE_RATES: ${{ secrets.MONITOR_RESOURCE_RATES }}
+          PHASE4: ${{ vars.MONITOR_PHASE4_ENABLED == 'true' }}
           PUBLISH: ${{ vars.MONITOR_WRITES_ENABLED == 'true' && inputs.publish }}
         run: |
           args=()
           if [[ "$PUBLISH" == true ]]; then args+=(--publish); fi
+          # Dry runs exercise the full contract. Publish it only after reader rollout.
+          if [[ "$PUBLISH" == true && "$PHASE4" != true ]]; then args+=(--core-only); fi
           python -m src.ingestion.monitor_observer "${args[@]}"

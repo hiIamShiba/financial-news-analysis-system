@@ -114,15 +114,21 @@ Group new predictions by exact checkpoint revision. Report class shares, mean pr
 
 Compare each class share with the pooled share from the preceding 28 days for the same revision. Require at least 100 new scored articles today and 1,000 baseline predictions across 14 observed days. Otherwise display “Building baseline”. Flag a change of at least 15 percentage points for review. A checkpoint change starts a separate baseline. A distribution shift alone cannot establish an accuracy change.
 
+The [model panel](../frontend/src/lib/StatusModel.svelte) labels the latest New York scoring date with evidence. A baseline day must have at least one accepted score. Edited articles, missing scores and older reports without a checkpoint stay out of both denominators. For rejected inference batches, the missing count represents pending new predictions without accepted scores. A single story can contribute to several ticker counts. Check the ticker mix and sample size before investigating a shift.
+
 ## M9. Incidents and notifications
 
 Open an incident at the first confirmed failure or overdue deadline. Track lost monitoring separately. Group repeated observations by affected stage and unresolved cause. Record first detection, last observation, affected slot, recovery time and approved reason. Resolve on verified recovery of that condition. Show open duration separately from mean recovery time across resolved incidents.
+
+The [incident panel](../frontend/src/lib/StatusIncidents.svelte) measures open duration through the observation timestamp, so a cached response never implies ongoing verification. It averages detection-to-recovery times across resolved incidents retained for 91 days. Open incidents persist until resolved. A monitoring gap starts at expiry and ends when observations resume.
 
 Honor the existing desktop notification preference. Notify once per transition, including downstream failure and recovery. Persist delivery keys across restarts. Label collection completion as awaiting publication when applicable. Never announce publication before verification. The public history shows timestamps and sanitized reasons only.
 
 ## M10. Resources and estimates
 
 Show requests, retries, cache hits, scored articles per inference second and available compute usage per attempt. Calculate estimated cost per 1,000 new articles as total estimated cost for covered attempts divided by their total new articles, multiplied by 1,000. Include failed-attempt costs in the same window. Show currency, included services, rate date, observation period and exclusions. Suppress the total when required inputs are missing or the denominator is zero. Keep estimates distinct from invoices.
+
+The [resource panel](../frontend/src/lib/StatusResources.svelte) covers completed attempts that started in the last 30 New York dates. HTTP requests include retries. Empty probe rounds and response reuse from memory or disk are counted separately. Throughput divides accepted scores, including edited articles, by measured inference wall time. Process CPU time can exceed wall time. See the [rate inputs and exclusions](MONITORING_OBSERVER.md#resource-estimates).
 
 ## Acceptance matrix
 

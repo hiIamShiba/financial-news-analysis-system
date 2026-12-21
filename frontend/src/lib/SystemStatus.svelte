@@ -1,6 +1,9 @@
 <script>
   import { onMount } from 'svelte';
   import StatusHistory from './StatusHistory.svelte';
+  import StatusIncidents from './StatusIncidents.svelte';
+  import StatusModel from './StatusModel.svelte';
+  import StatusResources from './StatusResources.svelte';
   import { researchReason, researchSummary } from './status-research.js';
   import { createStatusReader, reasonText } from './status.js';
   import { capitalize, duration, formatTime, stageNames } from './statusFormat.js';
@@ -123,6 +126,11 @@
         </dd></div>
       </dl>
     </section>
+    {#if snapshot.incidents}
+      <StatusIncidents incidents={snapshot.incidents} observedAt={snapshot.observed_at} />
+    {/if}
+    {#if snapshot.model}<StatusModel model={snapshot.model} />{/if}
+    {#if snapshot.resources}<StatusResources resources={snapshot.resources} />{/if}
     <StatusHistory {snapshot} />
   {/if}
 </main>
