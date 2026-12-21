@@ -1,0 +1,58 @@
+import json
+import tempfile
+import unittest
+from datetime import date, datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from src.ingestion import collect_news as news
+
+
+class EmptyCollectionTests(unittest.TestCase):
+    day = date(2026, 12, 19)
+    row = dict(id=42, datetime=int(datetime(2026, 12, 19, 8, tzinfo=timezone.utc).timestamp()),
+               headline="Company update", source="News", url="https://example.org/42")
+
+    def test_empty_window_preserves_checkpoint_and_raw_snapshot(self):
+        with tempfile.TemporaryDirectory() as root:
+            cursor = Path(root, "cursor")
+            raw = Path(root, "news.json")
+            cursor.write_text("2026-12-21")
+            raw.write_text("{}")
+            with patch.multiple(news, RAW=raw, CURSOR=cursor, CACHE=Path(root)), \
+                 patch.dict(news.os.environ, FINNHUB_API_KEY="fixture", FINNHUB_BACKFILL_FROM="2026-12-19"), \
+                 patch("sys.argv", ["collect", "--through", "2026-12-21"]), \
+                 patch.object(news, "company_news", return_value=[]) as fetch, \
+                 patch.object(news, "EMPTY_RETRY_DELAYS", (0, 0, 0)), \
+                 patch.object(news, "write_snapshot") as write, \
+                 patch.object(news, "datetime", wraps=datetime) as clock:
+                clock.now.return_value = datetime(2026, 12, 21, tzinfo=timezone.utc)
+                with self.assertRaisesRegex(RuntimeError, "checkpoint unchanged"):
+                    news.main()
+                self.assertEqual(fetch.call_count, 45 + 9)
+                self.assertEqual(fetch.call_args_list[0].args[1], self.day)
+                write.assert_not_called()
+                self.assertEqual(cursor.read_text(), "2026-12-21")
+                self.assertEqual(json.loads(raw.read_text()), {})
+
+    def test_recovered_probe_requires_full_sweep_and_duplicate_is_valid(self):
+        calls, waits, stats, articles = [], [], {}, {}
+
+        def fetch(symbol, first, last):
+            calls.append(symbol)
+            return [self.row] if len(calls) > 18 and symbol == "AAPL" else []
+
+        result = news.collect_window(articles, self.day, self.day, fetch, stats, sleep=waits.append)
+        self.assertEqual(waits, [60, 180])
+        self.assertEqual(stats["empty_retries"], 2)
+        self.assertEqual(len(calls), 15 + 3 + 1 + 15)
+        self.assertEqual(result[0]["fetched"]["AAPL"], 1)
+        news.collect_window(articles, self.day, self.day, fetch, {}, sleep=self.fail)
+        self.assertEqual(list(articles), ["42"])
+
+    def test_positive_probe_alone_cannot_advance_checkpoint(self):
+        with patch.object(news, "collect_day", return_value={"fetched": {"AAPL": 0}}):
+            waits = []
+            with self.assertRaises(RuntimeError):
+                news.collect_window({}, self.day, self.day, lambda *_: [self.row], {}, sleep=waits.append)
+            self.assertEqual(waits, [60, 180, 300])

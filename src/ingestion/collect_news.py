@@ -25,6 +25,8 @@ CURSOR = ROOT / "data/raw/finnhub_through.txt"
 CACHE = ROOT / ".finnhub-cache"
 TICKERS = "AAPL MSFT NVDA GOOGL AMZN META TSLA BRK-B LLY V JPM WMT JNJ MA PG".split()
 DAY = timedelta(days=1)
+EMPTY_RETRY_DELAYS = (60, 180, 300)
+PROBES = ("AAPL", "MSFT", "NVDA")
 LOCAL_TIME = timezone(timedelta(hours=7))
 
 
@@ -131,6 +133,33 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
     }
 
 
+def collect_window(articles, start, end, fetch, api_stats, *, sleep=time.sleep):
+    """Confirm an empty response across all feeds before allowing any writes."""
+    days = [start + i * DAY for i in range((end - start).days + 1)]
+
+    def sweep():
+        return [collect_day(articles, day, fetch, api_stats=api_stats) for day in days]
+
+    def populated(stats):
+        return any(any(row["fetched"].values()) for row in stats)
+
+    stats = sweep()
+    if populated(stats):
+        return stats
+    # A scheduled execution can be querying tomorrow in UTC. Probe the
+    # most recent completed UTC day in the window, bypassing the disk cache.
+    probe_day = max(start, min(end, datetime.now(timezone.utc).date() - DAY))
+    for attempt, delay in enumerate(EMPTY_RETRY_DELAYS, 1):
+        print(f"All feeds empty. Probe {attempt} in {delay}s; checkpoint held.", flush=True)
+        sleep(delay)
+        api_stats["empty_retries"] = attempt
+        if any(fetch(symbol, probe_day, probe_day) for symbol in PROBES):
+            stats = sweep()
+            if populated(stats):
+                return stats
+    raise RuntimeError("All Finnhub feeds empty after retries; archive and checkpoint unchanged")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", type=date.fromisoformat, default=datetime.now(LOCAL_TIME).date())
@@ -144,6 +173,12 @@ def main():
         parser.error("Set FINNHUB_API_KEY in the environment")
     previous = date.fromisoformat(CURSOR.read_text().strip())
     start = previous - DAY  # Revisit late arrivals and the previous partial day.
+    backfill = os.environ.get("FINNHUB_BACKFILL_FROM")
+    if backfill:
+        requested = date.fromisoformat(backfill)
+        if requested < previous - 7 * DAY or requested > start:
+            parser.error("Backfill must extend the normal window by at most six days")
+        start = requested
     if args.through > datetime.now(LOCAL_TIME).date():
         parser.error("--through cannot be in the future")
     if args.through < previous:
@@ -156,25 +191,21 @@ def main():
 
     def fetch(symbol, first, last):
         path = CACHE / f"{symbol}_{first}_{last}.json"
-        cacheable = last < today - 2 * DAY
+        cacheable = not backfill and not api_stats.get("empty_retries") and last < today - 2 * DAY
         if cacheable and path.exists():
-            api_stats["cache_hits"] += 1
-            return json.loads(path.read_text(encoding="utf-8"))
+            cached = json.loads(path.read_text(encoding="utf-8"))
+            if cached:
+                api_stats["cache_hits"] += 1
+                return cached
         rows = company_news(symbol, first, last, key, api_stats=api_stats)
-        if cacheable:
+        if cacheable and rows:
             write_json(path, rows)
         return rows
 
     articles = read_snapshot(RAW)
     if args.report:
         before_ids, before_links = snapshot_baseline(articles)
-        day_stats = []
-    day = start
-    while day <= args.through:
-        stats = collect_day(articles, day, fetch, api_stats=api_stats)
-        if args.report:
-            day_stats.append(stats)
-        day += DAY
+    day_stats = collect_window(articles, start, args.through, fetch, api_stats)
     print(f"Collected through {args.through}; {len(articles)} total IDs", flush=True)
     write_snapshot(RAW, articles)
     CURSOR.write_text(args.through.isoformat() + "\n", encoding="ascii")

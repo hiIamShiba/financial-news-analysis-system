@@ -2,6 +2,11 @@ name: Collect Finnhub news
 
 on:
   workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: Optional earlier UTC start date (YYYY-MM-DD, up to six extra days)
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -53,6 +58,7 @@ jobs:
         id: pipeline
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FINNHUB_BACKFILL_FROM: ${{ inputs.backfill_from }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_API_KEY_BACKUP: ${{ secrets.GROQ_API_KEY_BACKUP }}
         run: python deploy/cloud-run/collect.py --github
