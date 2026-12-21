@@ -1,6 +1,6 @@
 # How to deliver production monitoring
 
-**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. **Phase 3 is complete.** The [System Status dashboard](https://financial-news-replay.pages.dev/?view=status) is live and verified. Phase 4 has passed local acceptance fixtures. Production rollout and the 14-slot review remain open. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
+**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. **Phase 3 is complete.** The [System Status dashboard](https://financial-news-replay.pages.dev/?view=status) is live and verified. Phase 4 is deployed and the [14-day observation period](#production-observation-started-on-december-22-2026) is underway. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
 
 ## Scope and delivery order
 
@@ -134,7 +134,17 @@ The [integrated replay](../tests/test_monitor_phase4.py) starts with a failed pu
 
 At 00:03 ICT on December 22, a read-only check against production sources validated 23 attempts. The latest attempt recorded 45 HTTP requests, zero retries, zero disk cache hits and 232 scored articles in 18.04 inference seconds (12.86 per second). These historical reports lack the new checkpoint aggregates. No rates were supplied and no cost was estimated. The check wrote no monitoring objects and contributes no slots to the alert review.
 
-**Before sign-off**, follow the [Phase 4 rollout](MONITORING_OBSERVER.md#phase-4-rollout). Verify both readers against the published data, review actual alerts across at least 14 daily slots and record false alarms and any threshold changes. Keep new incident notifications disabled during review. Validate dated rates against measured usage before displaying any cost estimate.
+### Production observation started on December 22, 2026
+
+The [release workflow for `6b7b56c`](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/50854092192) passed all 259 tests, deployed the dashboard and verified the production files. The new collector image reused the previous runtime layers. Cloud Run reported generation 3 ready with the same daily schedule, service account, mounts, retry policy and resource limits.
+
+The hosted collector preview succeeded in 362 seconds. Collection queried 15 tickers and made 45 HTTP requests without retries. FinBERT scored all 272 new articles in 204.74 inference seconds with matching raw and processed IDs and zero invalid predictions. No research session was due. The preview skipped publication and left the scheduled job in publication mode. Preview data is excluded from the archive and monitoring totals.
+
+After the [hosted dry run](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/50854540441), the [first publication](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/50855006837) recorded the observation at **00:12:29 ICT on December 22**. The private review ledger and public feed agreed on the timestamp. The first check recorded zero gaps, incomplete reads or incidents. Anonymous access to private history returned HTTP 403. The deployed frontend bundle and desktop reader both reported Operational. The dashboard listed 23 attempts with resource data and 131,450 archived articles.
+
+The [post-preview observation](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/50856649479) at 00:20:56 ICT confirmed the same archive size and 23 attempts. The private ledger recorded two checks in one daily slot with zero incomplete reads, gaps or incidents.
+
+The 14-day observation period runs through **00:12:29 ICT on January 5, 2027**. The first check fell partway through the prior daily slot. Review the 14 scheduled starts from December 22 through January 4 at 06:30 ICT. Use the [incident review procedure](MONITORING_OBSERVER.md#review-incident-observations) to investigate gaps and record false alarms, missed incidents and any threshold changes. Extend the review if coverage is insufficient. New Windows incident notifications remain disabled pending review. Cost estimates remain unavailable until dated rates and usage are verified.
 
 ## Release and rollback
 
