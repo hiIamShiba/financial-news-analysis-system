@@ -1,6 +1,6 @@
 # How to deliver production monitoring
 
-**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. Phase 3 is implemented and tested locally, with production verification pending. Phase 4 remains proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
+**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. **Phase 3 is complete.** The [System Status dashboard](https://financial-news-replay.pages.dev/?view=status) is live and verified. Phase 4 remains proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
 
 ## Scope and delivery order
 
@@ -89,16 +89,25 @@ Follow-up fixes in `42954d7` and `602ea6c` reconciled blocked CI retries, aligne
 
 **Exit check.** Pass cases L–M. Ask a reviewer to identify the last verified publication, current issue and next scheduled run within 30 seconds. Record any incorrect answers and revise the labels.
 
-### Phase 3 verification on December 21, 2026
+### Phase 3 completed on December 21, 2026
 
 Select **System Status** in Market Desk or open `/?view=status`. The [reader](../frontend/src/lib/status.js) checks the public observation every five minutes while visible, on return to the tab and on demand. The latest valid observation stays in memory while the page is open. A failed request marks it cached and changes health to Unknown. Expiry also changes health to Unknown, even without another response.
 
 The [dashboard](../frontend/src/lib/SystemStatus.svelte) displays Vietnam timestamps. The [history view](../frontend/src/lib/StatusHistory.svelte) uses New York calendar dates and the observer's precomputed ranges. Unknown observations are gaps. Expand the table below either chart for its values, or a run for evidence and warnings.
 
-- Local work based on `d42bc69` passed 179 Python tests and the production frontend build with 30 tests. Run `npm test` from `frontend` for the [reader](../frontend/tests/status-reader.test.js) and [built dashboard](../frontend/tests/system-status.test.js) checks, including invalid payloads, expiry, recovery, empty history and research navigation.
+- The [production workflow for `59c8637`](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/50752826168) passed 187 Python tests, 33 frontend tests and 5 Worker tests. It deployed the tested build to Cloudflare Pages and verified the production files. Run `npm test` from `frontend` for the [reader](../frontend/tests/status-reader.test.js) and [built dashboard](../frontend/tests/system-status.test.js) checks, including invalid payloads, expiry, recovery, empty history and research navigation.
 - The [public fixture](../frontend/tests/fixtures/status.json) and desktop reader agreed on Degraded, 11 successful scheduled runs among 11 known outcomes and 18 due slots in 30 days. A simulated healthy response and failed publication also matched. The failure preserved the prior verified publication at 06:39 ICT on December 20.
 - Chrome previews at 360 and 1280 pixels used the public feed. An independent AI reviewer identified all three items within 30 seconds from the desktop screenshot. Publication was verified at 06:35 ICT on December 21, 15 queries returned no articles, and the next scheduled run was 06:30 ICT on December 22.
-- Before release, complete the human walkthrough including mobile keyboard navigation. After deployment, verify the tested files through the production workflow, open the deep link, confirm the status request is allowed and return to company research.
+- The [production workflow for e5a98a0](https://github.com/hiIamShiba/financial-news-analysis-system/actions/runs/50747427613) passed frontend, Worker and offline checks, deployed to Cloudflare Pages and compared the production files with the tested build.
+- Automated Chrome checks at 1280 and 360 pixels opened the live deep link and matched the public feed's 14:01 ICT observation, including Degraded health, the verified publication and the next scheduled run. Refresh, keyboard range selection, chart tables, run details, the December 18 AAPL research session, archive links and navigation back to status passed.
+
+**Exit check passed.** The [acceptance matrix](MONITORING_SPEC.md#acceptance-matrix) and timed review results are recorded below.
+
+| Check | Result |
+| --- | --- |
+| L — Reject private data | The [export tests](../tests/test_monitor_export.py) rejected unexpected fields and secrets. The [observer tests](../tests/test_monitor_observer.py) confirmed that the previous snapshot kept its original expiry. |
+| M — Keep research accessible | The [dashboard tests](../frontend/tests/system-status.test.js) confirmed that empty history is explained, a failed request offers a retry and invalid data leaves company research usable. The automated Chrome checks above covered keyboard navigation at 360 pixels. |
+| Timed human review | The project owner reported that one reviewer correctly identified the last verified publication, the current issue or absence of one, and the next scheduled run in **27 seconds** against a 30-second limit. All three answers were correct. No label changes were needed. |
 
 ## Phase 4 — Investigate changes and incidents
 
