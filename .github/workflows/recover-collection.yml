@@ -1,0 +1,41 @@
+name: Check for collection recovery
+
+on:
+  workflow_run:
+    workflows: ["Observe collector status"]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: check-collection-recovery
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # Only trusted main-branch observations in this public project. Never
+    # check out a triggering revision or consume a triggering run's artifacts.
+    if: >-
+      github.repository == 'hiIamShiba/financial-news-analysis-system' &&
+      github.event.repository.private == false &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      vars.MONITOR_SCHEDULE_ENABLED == 'true' && vars.MONITOR_WRITES_ENABLED == 'true' &&
+      vars.COLLECTION_RECOVERY_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            data/reference
+      - name: Retry only a confirmed, unresolved collection failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m src.ingestion.recover_collection

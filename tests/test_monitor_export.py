@@ -39,11 +39,12 @@ def metrics_fixture():
             start_date=(DAY - timedelta(days=days - 1)).isoformat()) for days in (7, 30, 90)}}
 
 
-def build_fixture(summary=None, *, now=NOW):
+def build_fixture(summary=None, *, now=NOW, empty_retries=0):
     run = {"databaseId": "private-execution", "status": "completed", "conclusion": "success", "event": "schedule",
            "createdAt": STARTED, "updatedAt": FINISHED, "url": PRIVATE_LINK}
     telemetry = {"schema_version": 2, "started_at": STARTED, "collection_finished_at": FINISHED,
-                 "totals": {"archive_ids": 50, "new_ids": 0, "linked_existing": 6}, "api": {"retries": 0},
+                 "totals": {"archive_ids": 50, "new_ids": 0, "linked_existing": 6},
+                 "api": {"retries": 0, "empty_retries": empty_retries},
                  "by_ticker": {"AAPL": {"fetched_rows": 25}, "AMZN": {"fetched_rows": 0}},
                  "anomalies": [{"kind": "zero_new", "severity": "info", "detail": PRIVATE_SECRET}],
                  "top_publishers": [["Private publisher", 1]], "private_research": {"prompt": PRIVATE_SECRET}}
@@ -71,6 +72,11 @@ def build_fixture(summary=None, *, now=NOW):
 
 
 class MonitorExportTests(unittest.TestCase):
+    def test_empty_feed_retries_visible_on_recovered_attempt(self):
+        snapshot = build_fixture(empty_retries=2)
+        self.assertEqual(snapshot["latest_attempt"]["counts"]["retries"], 2)
+        self.assertEqual(snapshot["history"]["attempts"][0]["counts"]["retries"], 2)
+
     def test_cached_success_expires_at_the_pre_start_cutoff(self):
         payload = encode_snapshot(build_fixture())
         before_expiry = read_snapshot(payload, NOW + timedelta(minutes=44, seconds=59))

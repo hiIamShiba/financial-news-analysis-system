@@ -49,6 +49,16 @@ The cron dispatcher executes 33 UTC triggers per day (~0.03% of the 100,000/day 
 
 To pause, set both GitHub switches to `false` (this stops scheduled dispatches immediately without modifying Cloudflare). Keep the objects and their original timestamps. The last snapshot expires locally. Revoke `OBSERVER_TOKEN` or `GITHUB_DISPATCH_TOKEN` to stop direct writes or scheduled dispatches if needed. Leave collection, the model cache and manual recovery alone.
 
+## Automatic collection recovery
+
+The observer stays read-only toward collection. A separate [recovery workflow](../.github/workflows/recover-collection.yml) runs after a successful observation on main. Its standard Ubuntu runner checks the validated public snapshot and the recent collection workflow list. It uses no Google credentials or R2 write access. Set the repository variable `COLLECTION_RECOVERY_DISABLED=true` to pause automatic dispatch without stopping observation, scheduled collection or manual recovery.
+
+The [recovery check](../src/ingestion/recover_collection.py) requires a failed current scheduled slot and a failed collection stage with reason `collection_failed`. This reason includes exhausted [empty-feed probes](../src/ingestion/AGENTS.md#daily-refresh) and other collector process errors. A publication or model error alone does not qualify. Expired evidence, a missing source, an active run, a successful collection or the final three hours before the next scheduled slot suppress dispatch.
+
+The first observation after each threshold of 30 minutes, 2 hours and 6 hours from failure can trigger **Collect Finnhub news**. Actual times depend on observer and queue delays. Missed thresholds do not cause a burst. A manual run counts toward the limit of three attempts. Each run reads the existing checkpoint, so late stories are merged by ID. Recovery is a separate attempt and the scheduled failure stays in the historical denominator.
+
+Empty-response probe rounds appear in `api.empty_retries` on successful collection reports. Public retry totals include these rounds plus HTTP retries. Exhaustion is visible in the failed execution log. The existing 40-minute Cloud Run timeout and single scheduled execution remain unchanged. The three immediate waits total at most nine minutes. Delayed runs use [standard public GitHub runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions), with no new scheduler, image or cloud task. The gate is disabled for private repositories. Keep the existing provider pacing and free-plan accounts.
+
 ## Interpreting partial history
 
 Private schema v1 keys attempts by source, execution ID and attempt number. It retains today and the previous 90 New York dates plus the preceding verified publication when known. A cold read requests up to 150 Cloud executions, 100 GitHub collector runs and 30 days of cloud stage markers. Later reads overlap earlier log queries. The observer checks recent CI runs and looks up incomplete publications by full revision. A shallow checkout cannot attribute historical additions at its boundary. Missing evidence stays unknown.

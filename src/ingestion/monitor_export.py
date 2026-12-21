@@ -176,6 +176,10 @@ def _attempt_summary(item):
         linked = 0
     warnings = item.get("warn_count") if item.get("telemetry") is not None else None
     info = item.get("info_count") if item.get("telemetry") is not None else None
+    api = telemetry.get("api") or {}
+    retries = api.get("retries")
+    if retries is not None:
+        retries += api.get("empty_retries", 0)
     return {
         "sequence": item["sequence"], "trigger": trigger, "state": state,
         "scheduled_at": _iso(item.get("scheduled_at")) if trigger == "scheduled" else None,
@@ -186,7 +190,7 @@ def _attempt_summary(item):
         "duration_s": item.get("duration_s"),
         "counts": dict(zip(ATTEMPT_COUNTS, (item.get("new_count"), linked,
                        item.get("classified_count"), totals.get("edited_ids"), item.get("capped_count"),
-                       (telemetry.get("api") or {}).get("retries"), warnings, info))),
+                       retries, warnings, info))),
         "alerts": [{"code": row["kind"], "severity": row["severity"]} for row in item.get("anomalies", ())
                    if row.get("kind") in ALERT_KINDS and row.get("severity") in {"warn", "info"}],
     }

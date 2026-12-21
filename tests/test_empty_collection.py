@@ -13,14 +13,33 @@ class EmptyCollectionTests(unittest.TestCase):
     row = dict(id=42, datetime=int(datetime(2026, 12, 19, 8, tzinfo=timezone.utc).timestamp()),
                headline="Company update", source="News", url="https://example.org/42")
 
+    def test_report_failure_keeps_checkpoint_and_backfill_can_be_repeated(self):
+        with tempfile.TemporaryDirectory() as root:
+            cursor, raw, report = [Path(root, name) for name in ("cursor", "news.json", "report.json")]
+            raw.write_text("{}")
+            cursor.write_text("2026-12-21")
+            with patch.multiple(news, RAW=raw, CURSOR=cursor, CACHE=Path(root)), \
+                 patch.dict(news.os.environ, FINNHUB_API_KEY="fixture", FINNHUB_BACKFILL_FROM="2026-12-19"), \
+                 patch("sys.argv", ["collect", "--through", "2026-12-22", "--report", str(report)]), \
+                 patch.object(news, "company_news", return_value=[self.row]), \
+                 patch.object(news, "datetime", wraps=datetime) as clock:
+                clock.now.return_value = datetime(2026, 12, 22, tzinfo=timezone.utc)
+                with patch.object(news, "write_json", side_effect=OSError), self.assertRaises(OSError):
+                    news.main()
+                self.assertEqual(cursor.read_text(), "2026-12-21")
+                news.main()
+                self.assertEqual(cursor.read_text().strip(), "2026-12-22")
+                self.assertEqual(json.loads(report.read_text())["window"]["from"], "2026-12-19")
+                self.assertEqual(list(news.read_snapshot(raw)), ["42"])
+
     def test_empty_window_preserves_checkpoint_and_raw_snapshot(self):
         with tempfile.TemporaryDirectory() as root:
             cursor = Path(root, "cursor")
             raw = Path(root, "news.json")
-            cursor.write_text("2026-12-21")
+            cursor.write_text("2026-12-20")
             raw.write_text("{}")
             with patch.multiple(news, RAW=raw, CURSOR=cursor, CACHE=Path(root)), \
-                 patch.dict(news.os.environ, FINNHUB_API_KEY="fixture", FINNHUB_BACKFILL_FROM="2026-12-19"), \
+                 patch.dict(news.os.environ, FINNHUB_API_KEY="fixture", FINNHUB_BACKFILL_FROM=""), \
                  patch("sys.argv", ["collect", "--through", "2026-12-21"]), \
                  patch.object(news, "company_news", return_value=[]) as fetch, \
                  patch.object(news, "EMPTY_RETRY_DELAYS", (0, 0, 0)), \
@@ -32,7 +51,7 @@ class EmptyCollectionTests(unittest.TestCase):
                 self.assertEqual(fetch.call_count, 45 + 9)
                 self.assertEqual(fetch.call_args_list[0].args[1], self.day)
                 write.assert_not_called()
-                self.assertEqual(cursor.read_text(), "2026-12-21")
+                self.assertEqual(cursor.read_text(), "2026-12-20")
                 self.assertEqual(json.loads(raw.read_text()), {})
 
     def test_recovered_probe_requires_full_sweep_and_duplicate_is_valid(self):

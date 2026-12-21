@@ -6,6 +6,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -146,14 +147,14 @@ def collect_window(articles, start, end, fetch, api_stats, *, sleep=time.sleep):
     stats = sweep()
     if populated(stats):
         return stats
-    # A scheduled execution can be querying tomorrow in UTC. Probe the
-    # most recent completed UTC day in the window, bypassing the disk cache.
-    probe_day = max(start, min(end, datetime.now(timezone.utc).date() - DAY))
+    # The end date can be tomorrow in UTC. Include the overlap so a quiet
+    # Sunday alone cannot prevent recovery. The full sweep is still per day.
     for attempt, delay in enumerate(EMPTY_RETRY_DELAYS, 1):
         print(f"All feeds empty. Probe {attempt} in {delay}s; checkpoint held.", flush=True)
         sleep(delay)
         api_stats["empty_retries"] = attempt
-        if any(fetch(symbol, probe_day, probe_day) for symbol in PROBES):
+        probe_end = min(end, datetime.now(timezone.utc).date())
+        if any(fetch(symbol, start, probe_end) for symbol in PROBES):
             stats = sweep()
             if populated(stats):
                 return stats
@@ -208,7 +209,6 @@ def main():
     day_stats = collect_window(articles, start, args.through, fetch, api_stats)
     print(f"Collected through {args.through}; {len(articles)} total IDs", flush=True)
     write_snapshot(RAW, articles)
-    CURSOR.write_text(args.through.isoformat() + "\n", encoding="ascii")
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         report = build_collection_report(
@@ -228,6 +228,12 @@ def main():
             collection_finished_at=datetime.now(LOCAL_TIME).isoformat(),
         )
         write_json(args.report, report)
+    # The cursor is the last write. A failed report or interrupted write
+    # must leave the previous date available for the next catch-up.
+    with NamedTemporaryFile(mode="w", dir=CURSOR.parent, delete=False, encoding="ascii",
+                            newline="\n") as handle:
+        handle.write(args.through.isoformat() + "\n")
+    Path(handle.name).replace(CURSOR)
 
 
 if __name__ == "__main__":
