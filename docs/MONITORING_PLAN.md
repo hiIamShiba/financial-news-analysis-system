@@ -1,6 +1,6 @@
 # How to deliver production monitoring
 
-**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. Phases 3–4 remain proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
+**December 2026.** Phase 1 evidence has been observed in production. The [Phase 2 observer](MONITORING_OBSERVER.md) publishes [status JSON](https://financial-news-status.tuthephong4629.workers.dev/status.json) independently of the site. Phase 3 is implemented and tested locally, with production verification pending. Phase 4 remains proposed. The [feature specifications](MONITORING_SPEC.md) define the states, metrics and examples for each phase.
 
 ## Scope and delivery order
 
@@ -88,6 +88,17 @@ Follow-up fixes in `42954d7` and `602ea6c` reconciled blocked CI retries, aligne
 5. Preview against sanitized production evidence. Check one normal run and a simulated incident against the desktop view. Release the navigation entry after the checks pass.
 
 **Exit check.** Pass cases L–M. Ask a reviewer to identify the last verified publication, current issue and next scheduled run within 30 seconds. Record any incorrect answers and revise the labels.
+
+### Phase 3 verification on December 21, 2026
+
+Select **System Status** in Market Desk or open `/?view=status`. The [reader](../frontend/src/lib/status.js) checks the public observation every five minutes while visible, on return to the tab and on demand. The latest valid observation stays in memory while the page is open. A failed request marks it cached and changes health to Unknown. Expiry also changes health to Unknown, even without another response.
+
+The [dashboard](../frontend/src/lib/SystemStatus.svelte) displays Vietnam timestamps. The [history view](../frontend/src/lib/StatusHistory.svelte) uses New York calendar dates and the observer's precomputed ranges. Unknown observations are gaps. Expand the table below either chart for its values, or a run for evidence and warnings.
+
+- Local work based on `d42bc69` passed 179 Python tests and the production frontend build with 30 tests. Run `npm test` from `frontend` for the [reader](../frontend/tests/status-reader.test.js) and [built dashboard](../frontend/tests/system-status.test.js) checks, including invalid payloads, expiry, recovery, empty history and research navigation.
+- The [public fixture](../frontend/tests/fixtures/status.json) and desktop reader agreed on Degraded, 11 successful scheduled runs among 11 known outcomes and 18 due slots in 30 days. A simulated healthy response and failed publication also matched. The failure preserved the prior verified publication at 06:39 ICT on December 20.
+- Chrome previews at 360 and 1280 pixels used the public feed. An independent AI reviewer identified all three items within 30 seconds from the desktop screenshot. Publication was verified at 06:35 ICT on December 21, 15 queries returned no articles, and the next scheduled run was 06:30 ICT on December 22.
+- Before release, complete the human walkthrough including mobile keyboard navigation. After deployment, verify the tested files through the production workflow, open the deep link, confirm the status request is allowed and return to company research.
 
 ## Phase 4 — Investigate changes and incidents
 
