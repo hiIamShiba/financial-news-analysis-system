@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-21-6937175f8d89",
+  "ticker": "AAPL",
+  "session_date": "2026-12-21",
+  "issued_at": "2026-12-22T06:36:06.385490+07:00",
+  "cutoff": "2026-12-22T06:36:06.385490+07:00",
+  "collection_at": "2026-12-22T06:36:06.385490+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-21",
+    "snapshot_revision": "e5506b8cc740",
+    "input_revision_hash": "6937175f8d89"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-21",
+    "as_of": "2026-12-21T18:36:06.385490-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-02",
+        "close": 338.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-03",
+        "close": 331.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-04",
+        "close": 349.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-05",
+        "close": 344.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-06",
+        "close": 342.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-09",
+        "close": 350.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-10",
+        "close": 348.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-11",
+        "close": 355.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-12",
+        "close": 354.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-13",
+        "close": 356.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-16",
+        "close": 352.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-17",
+        "close": 351.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-18",
+        "close": 352.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-19",
+        "close": 349.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-20",
+        "close": 342.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-23",
+        "close": 349.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-24",
+        "close": 354.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-25",
+        "close": 355.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-27",
+        "close": 358.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-30",
+        "close": 354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-01",
+        "close": 351.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-02",
+        "close": 350.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-03",
+        "close": 346.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-04",
+        "close": 345.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-07",
+        "close": 349.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-08",
+        "close": 354.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-09",
+        "close": 352.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-10",
+        "close": 341.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-11",
+        "close": 338.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-14",
+        "close": 332.670013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-15",
+        "close": 327.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-16",
+        "close": 326.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-17",
+        "close": 328.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-18",
+        "close": 337.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-21",
+        "close": 342.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.807586,
+        "start_id": "px:AAPL:2026-12-14:close",
+        "end_id": "px:AAPL:2026-12-21:close"
+      },
+      "20": {
+        "pct": -0.160552,
+        "start_id": "px:AAPL:2026-11-20:close",
+        "end_id": "px:AAPL:2026-12-21:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-21"
+  },
+  "articles": [
+    {
+      "id": "144788269",
+      "title": "From $1,000 to More Than $12,000 in a Decade: Apple’s Run Continues, With Shares Up More Than 20% in 2026",
+      "summary": "Apple rewarded patient shareholders handsomely, but the same stock now trades at a premium with memory costs squeezing margins and a new CEO betting on foldables and Siri AI. Can the next decade possibly keep pace?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=23ec94544d84559ecd52bbfd0fedd81df1c27a3555bc7455d3425fb47f99e629",
+      "published_at": "2026-12-22T04:51:48+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.790623,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144788271",
+      "title": "Apple CEO John Ternus Just Made an $8.5 Billion Deal With Micron. Is Apple Stock a Buy in December?",
+      "summary": "Securing a critical component years in advance is smart, but it might not help shareholders anytime soon.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e23d161a78829f95d6cf56b05ff60e1dec38294fd9f247951767030d1ecda9df",
+      "published_at": "2026-12-22T03:50:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.650911,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144788272",
+      "title": "What Could Apple (AAPL) Opening iPhone Replies to Rival Watches Mean in Japan?",
+      "summary": "Apple (NasdaqGS:AAPL) will let rival smartwatches reply to iPhone notifications in Japan, loosening a long held Apple Watch advantage. The change follows similar functionality adjustments Apple made for users in the European Union under regional regulatory pressure. Third party wearable makers gain new access to iPhone messaging style features that were previously reserved for Apple hardware. Apple opening iPhone notification replies to competing watches in Japan fits into wider shifts our...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a46c9bbae51da273974d4aacb243c6d85cd5be2dcdc99a6a2928a4d4e8c6e0e4",
+      "published_at": "2026-12-22T03:06:27+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.660107,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-21:1",
+      "text": "From $1,000 to More Than $12,000 in a Decade: Apple’s Run Continues, With Shares Up More Than 20% in 2026",
+      "article_ids": [
+        "144788269"
+      ],
+      "published_at": "2026-12-22T04:51:48+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-21:2",
+      "text": "Apple CEO John Ternus Just Made an $8.5 Billion Deal With Micron. Is Apple Stock a Buy in December?",
+      "article_ids": [
+        "144788271"
+      ],
+      "published_at": "2026-12-22T03:50:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-21:3",
+      "text": "What Could Apple (AAPL) Opening iPhone Replies to Rival Watches Mean in Japan?",
+      "article_ids": [
+        "144788272"
+      ],
+      "published_at": "2026-12-22T03:06:27+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AAPL",
+    "bundle_id": "AAPL-2026-12-21-6937175f8d89",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.81%.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-14:close",
+          "px:AAPL:2026-12-21:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -0.16%.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-20:close",
+          "px:AAPL:2026-12-21:close"
+        ]
+      },
+      {
+        "text": "Apple rewarded patient shareholders handsomely, but the same stock now trades at a premium with memory costs squeezing margins and a new CEO betting on foldables and Siri AI. Can the next decade possibly keep pace?",
+        "evidence_ids": [
+          "144788269"
+        ]
+      },
+      {
+        "text": "Securing a critical component years in advance is smart, but it might not help shareholders anytime soon.",
+        "evidence_ids": [
+          "144788271"
+        ]
+      },
+      {
+        "text": "Apple (NasdaqGS:AAPL) will let rival smartwatches reply to iPhone notifications in Japan, loosening a long held Apple Watch advantage. The change follows similar functionality adjustments Apple made for users in the European Union under regional regulatory pressure. Third party wearable makers gain new access to iPhone messaging style features that were previously reserved for Apple hardware. Apple opening iPhone notification replies to competing watches in Japan fits into wider shifts our...",
+        "evidence_ids": [
+          "144788272"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -0.16%.",
+        "evidence_ids": [
+          "px:AAPL:2026-11-20:close",
+          "px:AAPL:2026-12-21:close"
+        ]
+      },
+      {
+        "text": "Apple rewarded patient shareholders handsomely, but the same stock now trades at a premium with memory costs squeezing margins and a new CEO betting on foldables and Siri AI. Can the next decade possibly keep pace?",
+        "evidence_ids": [
+          "144788269"
+        ]
+      },
+      {
+        "text": "Securing a critical component years in advance is smart, but it might not help shareholders anytime soon.",
+        "evidence_ids": [
+          "144788271"
+        ]
+      },
+      {
+        "text": "Apple (NasdaqGS:AAPL) will let rival smartwatches reply to iPhone notifications in Japan, loosening a long held Apple Watch advantage. The change follows similar functionality adjustments Apple made for users in the European Union under regional regulatory pressure. Third party wearable makers gain new access to iPhone messaging style features that were previously reserved for Apple hardware. Apple opening iPhone notification replies to competing watches in Japan fits into wider shifts our...",
+        "evidence_ids": [
+          "144788272"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return of +2.81% may not be indicative of the 5-session forward horizon due to recent volatility.",
+      "The 20-session return of -0.16% suggests a flat trend over the longer term, which may not align with the 5-session horizon.",
+      "The article sentiment is positive, but the specific implications for the 5-session horizon are unclear.",
+      "The $8.5 billion deal with Micron may not have an immediate impact on the 5-session horizon.",
+      "The opening of iPhone replies to rival watches in Japan may not have a significant impact on the 5-session horizon."
+    ],
+    "reconsideration": "Reconsider if the 5-session return shows a consistent upward trend, if the $8.5 billion deal with Micron has a positive impact on margins, or if the opening of iPhone replies to rival watches in Japan leads to increased adoption of Apple products."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

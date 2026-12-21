@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "bundle_id": "TSLA-2026-12-21-9aecbec9294b",
+  "ticker": "TSLA",
+  "session_date": "2026-12-21",
+  "issued_at": "2026-12-22T06:36:06.385490+07:00",
+  "cutoff": "2026-12-22T06:36:06.385490+07:00",
+  "collection_at": "2026-12-22T06:36:06.385490+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-21",
+    "snapshot_revision": "78f0f89703ca",
+    "input_revision_hash": "9aecbec9294b"
+  },
+  "market": {
+    "ticker": "TSLA",
+    "session_date": "2026-12-21",
+    "as_of": "2026-12-21T18:36:06.385490-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:TSLA:2026-11-02:close",
+        "observed_at": "2026-11-02T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-02",
+        "close": 403.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-03",
+        "close": 398.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-04",
+        "close": 385.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-05",
+        "close": 343.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-06",
+        "close": 358.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-09",
+        "close": 378.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-10",
+        "close": 379.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-11",
+        "close": 390.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-12",
+        "close": 397.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-13",
+        "close": 390.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-16",
+        "close": 379.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-17",
+        "close": 380.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-18",
+        "close": 383.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-19",
+        "close": 374.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-20",
+        "close": 345.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-23",
+        "close": 385.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-24",
+        "close": 384.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-25",
+        "close": 380.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-27",
+        "close": 400.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-11-30",
+        "close": 413.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-01",
+        "close": 424.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-02",
+        "close": 424.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-03",
+        "close": 424.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-04",
+        "close": 410.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-07",
+        "close": 368.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-08",
+        "close": 364.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-09",
+        "close": 349.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-10",
+        "close": 347.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-11",
+        "close": 349.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-14",
+        "close": 362.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-15",
+        "close": 366.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-16",
+        "close": 363.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-17",
+        "close": 376.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-18",
+        "close": 393.329987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-21T18:36:06.385490-05:00",
+        "session_date": "2026-12-21",
+        "close": 391.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 7.990182,
+        "start_id": "px:TSLA:2026-12-14:close",
+        "end_id": "px:TSLA:2026-12-21:close"
+      },
+      "20": {
+        "pct": 13.220751,
+        "start_id": "px:TSLA:2026-11-20:close",
+        "end_id": "px:TSLA:2026-12-21:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-21"
+  },
+  "articles": [
+    {
+      "id": "144788291",
+      "title": "$500 a Month in Tesla Stock Starting in January: Here's What It Could Grow to in 10 Years",
+      "summary": "Gradually investing in Tesla through dollar-cost averaging could help smooth volatility, but it’s unclear whether the EV maker’s growth pivot will yield strong, satisfactory, or weak returns.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c012da9f3695cedc1d8b57c7130866a64f267bba1c202daa632d6bae4e75536a",
+      "published_at": "2026-12-22T04:05:01+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "NVDA",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.424742,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144788340",
+      "title": "UBER Stock Faces Concerns Over ‘Terminal Value’ As Waymo, Tesla Roll Out Robotaxis Faster; Analyst Slashes Price Target",
+      "summary": "Truist Securities cut its price target on the ride-hailing giant’s stock to $94 from $112.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=caf80e0d0114d5fd75757788d9ac79c8c0f0a13b5b191983a226952fad744049",
+      "published_at": "2026-12-22T04:03:57+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.811331,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144788341",
+      "title": "Tesla lands $40M state grant for $8B chipmaking expansion at Austin Gigafactory",
+      "summary": "Elon Musk and 1 Tesla Road (Getty, Google Maps)Elon Musk’s Tesla locked in public incentives to assist with its massive semiconductor research and fabrication facility, dubbed Giga Texas, that’s set to rise as an expansion of the company’s Gigafactory at 1 Tesla Road in Austin. The addition of public cash is the latest in a long line of moves Tesla has made over 2026, which includes massive advancements in Central Texas and the Houston area. Outgoing Gov. Greg Abbott announced that Tesla has bee",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=602cda14198ff2a6af7dabbcb0b3f256eef068309342fa6ac22f17a050635f70",
+      "published_at": "2026-12-22T04:00:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.800496,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:TSLA:2026-12-21:1",
+      "text": "$500 a Month in Tesla Stock Starting in January: Here's What It Could Grow to in 10 Years",
+      "article_ids": [
+        "144788291"
+      ],
+      "published_at": "2026-12-22T04:05:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-21:2",
+      "text": "UBER Stock Faces Concerns Over ‘Terminal Value’ As Waymo, Tesla Roll Out Robotaxis Faster; Analyst Slashes Price Target",
+      "article_ids": [
+        "144788340"
+      ],
+      "published_at": "2026-12-22T04:03:57+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-21:3",
+      "text": "Tesla lands $40M state grant for $8B chipmaking expansion at Austin Gigafactory",
+      "article_ids": [
+        "144788341"
+      ],
+      "published_at": "2026-12-22T04:00:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "TSLA",
+    "bundle_id": "TSLA-2026-12-21-9aecbec9294b",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +7.99%.",
+        "evidence_ids": [
+          "px:TSLA:2026-12-14:close",
+          "px:TSLA:2026-12-21:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +13.22%.",
+        "evidence_ids": [
+          "px:TSLA:2026-11-20:close",
+          "px:TSLA:2026-12-21:close"
+        ]
+      },
+      {
+        "text": "Tesla lands $40M state grant for $8B chipmaking expansion at Austin Gigafactory, indicating significant capital investment and government support for semiconductor capabilities.",
+        "evidence_ids": [
+          "144788341"
+        ]
+      },
+      {
+        "text": "The stock closed at $391.54 on 2026-12-21, reflecting recent upward momentum from the $362.57 close on 2026-12-14.",
+        "evidence_ids": [
+          "px:TSLA:2026-12-21:close",
+          "px:TSLA:2026-12-14:close"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "UBER Stock Faces Concerns Over ‘Terminal Value’ As Waymo, Tesla Roll Out Robotaxis Faster; Analyst Slashes Price Target, suggesting competitive pressure in the autonomous vehicle space.",
+        "evidence_ids": [
+          "144788340"
+        ]
+      },
+      {
+        "text": "Gradually investing in Tesla through dollar-cost averaging could help smooth volatility, but it’s unclear whether the EV maker’s growth pivot will yield strong, satisfactory, or weak returns.",
+        "evidence_ids": [
+          "144788291"
+        ]
+      }
+    ],
+    "limitations": [
+      "The sentiment for article 144788291 is neutral and reflects a shared multi-company article, making it difficult to isolate specific Tesla implications.",
+      "The negative sentiment in article 144788340 is primarily focused on Uber, with Tesla mentioned in the context of competitive rollout speed rather than direct financial impact.",
+      "The 5-session and 20-session returns indicate past performance, which is not necessarily indicative of future results."
+    ],
+    "reconsideration": "Reconsider the stance if the competitive pressure from Waymo and other robotaxi providers leads to a significant reduction in Tesla's market share or if the $8B chipmaking expansion faces delays or cost overruns. Additionally, monitor the clarity of Tesla's growth pivot and its impact on returns over the next few quarters."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
