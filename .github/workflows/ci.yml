@@ -39,14 +39,6 @@ jobs:
           path: frontend/dist/
           if-no-files-found: error
           retention-days: 7
-      - name: Save Pages Functions for /api/quote
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: pages-functions
-          path: frontend/functions/
-          if-no-files-found: ignore
-          retention-days: 7
 
   publish:
     needs: [public-replay, offline-checks]
@@ -69,34 +61,68 @@ jobs:
       - name: Verify production files
         shell: bash
         run: |
-          set -euo pipefail
-          base=https://financial-news-replay.pages.dev
-          for attempt in {1..12}; do
-            verified=true
-            while IFS= read -r -d '' file; do
-              path=${file#frontend/dist/}
-              case "$path" in
-                _headers|_redirects|_routes.json) continue ;;
-                index.html) path="" ;;
-                */index.html) path="${path%index.html}" ;;
-              esac
-              if ! curl --fail --location --silent --show-error --max-time 15 "$base/$path?revision=$GITHUB_SHA" | cmp --silent "$file" -; then
-                echo "Mismatch on $path (attempt $attempt)" >&2
-                verified=false
-                break
-              fi
-            done < <(find frontend/dist -type f -print0)
-            if [[ "$verified" == true ]]; then exit 0; fi
-            sleep 5
-          done
-          echo "Production files did not match the tested build." >&2
-          exit 1
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+
+          base = "https://financial-news-replay.pages.dev"
+          sha = os.environ["GITHUB_SHA"]
+          dist = Path("frontend/dist")
+          skip = {"_headers", "_redirects", "_routes.json"}
+
+          remaining = []
+          for file_path in sorted(dist.rglob("*")):
+              if not file_path.is_file():
+                  continue
+              rel = file_path.relative_to(dist).as_posix()
+              if rel in skip:
+                  continue
+              if rel == "index.html":
+                  url_path = ""
+              elif rel.endswith("/index.html"):
+                  url_path = rel[:-len("index.html")]
+              else:
+                  url_path = rel
+              remaining.append((file_path, url_path))
+
+          total = len(remaining)
+
+          def check(item):
+              file_path, url_path = item
+              url = f"{base}/{url_path}?revision={sha}"
+              proc = subprocess.run(
+                  ["curl", "--fail", "--location", "--silent", "--show-error", "--max-time", "15", url],
+                  capture_output=True,
+              )
+              if proc.returncode == 0 and proc.stdout == file_path.read_bytes():
+                  return None
+              return item
+
+          for attempt in range(1, 13):
+              with ThreadPoolExecutor(max_workers=12) as pool:
+                  mismatches = [item for item in pool.map(check, remaining) if item is not None]
+              if not mismatches:
+                  print(f"Verified {total} production files on attempt {attempt}.")
+                  sys.exit(0)
+              print(f"Attempt {attempt}: {len(mismatches)} of {len(remaining)} files mismatched", file=sys.stderr)
+              remaining = mismatches
+              if attempt < 12:
+                  time.sleep(5)
+
+          for _, url_path in remaining[:20]:
+              print(f"Mismatch: {url_path}", file=sys.stderr)
+          print(f"Production files did not match the tested build ({len(remaining)} remaining).", file=sys.stderr)
+          sys.exit(1)
+          PY
 
   offline-checks:
     runs-on: ubuntu-latest
     env:
       HF_HUB_OFFLINE: "1"
-      ANONYMIZED_TELEMETRY: "False"
 
     steps:
       - name: Checkout repository

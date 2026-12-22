@@ -1,5 +1,7 @@
 # Market Data & Frontend Handoff (Agent 1)
 
+> **Historical handoff.** This records the initial dashboard integration; for current architecture and build commands, see [ARCHITECTURE.md](ARCHITECTURE.md), [QUICKSTART.md](QUICKSTART.md), and [src/app/AGENTS.md](../src/app/AGENTS.md).
+
 This document summarizes the build invocation, artifact paths, secrets, provider modes, and release conditions for Agent 1's deliverables in the Ticker Research Dashboard.
 
 ## 1. Build Invocation & Test Commands

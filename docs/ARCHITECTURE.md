@@ -24,7 +24,7 @@ flowchart LR
 
 ### Company Research
 
-[The publisher](../src/app/publish_research.py) builds each session from [market observations](../src/app/dashboard_market.py) and a [company news brief](../src/app/company_brief.py). [Assessment validation](../src/app/assessment_pipeline.py) checks evidence and separates public and private results. The website reads indexes and reports under `data/published/research/v1/`. A live quote from [the Pages Function](../frontend/functions/api/quote.js) is independent of the saved session.
+[The publisher](../src/app/publish_research.py) builds each session from [market observations](../src/app/dashboard_market.py) and a [company news brief](../src/app/company_brief.py). [Assessment validation](../src/app/assessment_pipeline.py) checks evidence and separates public and private results. The website reads indexes and reports under `data/published/research/v1/`; the build validates all files in that directory but emits only `index.json` and the indexed bundles into the static site while keeping immutable bundles and `.history.json` on disk for rollback. A live quote from [the Pages Function](../frontend/functions/api/quote.js) is independent of the saved session.
 
 ### Archive Replay
 

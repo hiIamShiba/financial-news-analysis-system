@@ -30,7 +30,7 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
 
 ```powershell
 # Run Agent 2 offline test suite + replay & news store regression tests
-.\.venv\Scripts\python.exe -m unittest tests/test_company_brief.py tests/test_assessment_pipeline.py tests/test_publish_research.py tests/test_dashboard_eval.py tests/test_news_store.py tests/test_replay_ui.py -v
+.\.venv\Scripts\python.exe -m unittest tests/test_company_brief.py tests/test_assessment_pipeline.py tests/test_publish_research.py tests/test_dashboard_eval.py tests/test_news_store.py -v
 
 # Regenerate the dated Gate A / Gate B scorecard against the v1 fixtures
 .\.venv\Scripts\python.exe evaluation/dashboard_eval.py --publish-dir data/fixtures/reports --scorecard docs/DASHBOARD_SCORECARD.md
@@ -46,9 +46,9 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
 
 - `.github/workflows/ci.yml`:
   - `offline-checks` verifies Python AST syntax across `src/`, `evaluation/`, `tests/`, snapshot article ID parity, zero shadow/credential leakage across `data/fixtures/reports` and `data/published`, and runs `python -m unittest discover -s tests -p "test_*.py" -v`.
-  - `public-replay` and `publish` upload and deploy `frontend/dist/` alongside `frontend/functions/` (when present) to Cloudflare Pages.
+  - `public-replay` uploads `frontend/dist/` (`replay-dist`), and `publish` deploys `frontend/dist/` together with the checked-out `frontend/functions/` to Cloudflare Pages, then verifies the deployed public files concurrently.
 - `.github/workflows/collect-news.yml`:
-  - Runs an idempotent post-collection publication step with `--allow-public-stance --llm-delay-seconds 8.0` (`gate_status: "pending"` until `--gate-verified` is enabled after Gate A & Gate B pass) and stages only `data/published/research/v1` (never `data/shadow/`).
+  - Runs `deploy/cloud-run/collect.py --github`, which executes an idempotent post-collection publication step with `--allow-public-stance --llm-delay-seconds 65` (`gate_status: "pending"` until `--gate-verified` is enabled after Gate A & Gate B pass) and stages only `data/published/research/v1` (never `data/shadow/`).
 
 ## 6. Security & Free-Tier Rate-Limit Runbook
 

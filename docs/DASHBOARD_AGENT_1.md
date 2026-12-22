@@ -1,5 +1,7 @@
 # Agent 1 · Company page and market data
 
+> **Historical brief.** This workstream has shipped; for the current system and workflows, see [ARCHITECTURE.md](ARCHITECTURE.md), [QUICKSTART.md](QUICKSTART.md), and [src/app/AGENTS.md](../src/app/AGENTS.md).
+
 Build the production company dashboard and the market-data path that powers its price header and chart. The deployed application is the [Svelte frontend](../frontend/src/App.svelte). Read the [product spec](TICKER_DASHBOARD_SPEC.md) and the [integration contract and release criteria](TICKER_DASHBOARD_PLAN.md) before implementation.
 
 **Ownership.** Own `frontend/`, the security catalog, the server-side quote endpoint and its cache, Python market adapters, market fixtures and their tests. Own endpoint-specific configuration. Give Agent 2 the build invocation, artifact paths and secret names needed by the shared deployment workflow. Agent 2 owns that workflow, news selection, LLM outputs and publication jobs. Keep the existing historical news replay reachable.

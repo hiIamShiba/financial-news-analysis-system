@@ -1,5 +1,7 @@
 # Daily news collection on Cloud Run
 
+> **Historical rollout plan.** For the current deployed Cloud Run configuration and rehearsal record, see [CLOUD_RUN_SETUP.md](CLOUD_RUN_SETUP.md).
+
 ## Free-tier-only deployment decision
 
 Start locally. A paid billing account can incur overages even with a budget alert. Trial credits expire and do not establish that the production job fits the ongoing free allowances. Keep production on its current scheduler until the full path fits the available allowances and the account meets the zero-charge requirement. See [the setup guide](CLOUD_RUN_SETUP.md).

@@ -1,5 +1,7 @@
 # Agent 2 · News, assessments and publication
 
+> **Historical brief.** This workstream has shipped; for the current system and workflows, see [ARCHITECTURE.md](ARCHITECTURE.md), [QUICKSTART.md](QUICKSTART.md), and [src/app/AGENTS.md](../src/app/AGENTS.md).
+
 Build the pipeline that turns the processed article archive and Agent 1's session market data into a reproducible company brief and a validated purchase assessment. Read the [product spec](TICKER_DASHBOARD_SPEC.md), [integration contract and evaluation gates](TICKER_DASHBOARD_PLAN.md), [application guide](../src/app/AGENTS.md) and [ingestion guide](../src/ingestion/AGENTS.md).
 
 **Ownership.** Own news retrieval and grouping, report generation and validation, historical bundles and public indexes, assessment evaluation, shared CI/publication workflows, monitoring and release evidence. Agent 1 owns the public frontend, market endpoint, market callable and catalog. Consume those interfaces through the shared contract. Stage report assets during the build so you can deliver them without editing Agent 1's frontend source. Preserve existing in-progress evaluation work in the checkout.

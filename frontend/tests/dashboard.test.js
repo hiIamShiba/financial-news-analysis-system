@@ -16,6 +16,7 @@ test('built site contains the indexed research sessions and excludes the retired
   for (const ticker of tickers) {
     const index = JSON.parse(await readFile(new URL(`${ticker}/index.json`, root), 'utf8'));
     assert.equal(index.ticker, ticker);
+    const expectedBundles = [];
     for (const session of index.sessions) {
       const asset = resolveResearchPath(ticker, session.path).slice(1);
       const report = JSON.parse(await readFile(new URL(asset, dist), 'utf8'));
@@ -23,7 +24,10 @@ test('built site contains the indexed research sessions and excludes the retired
       assert.equal(report.bundle_id, session.bundle_id, asset);
       assert.equal(report.session_date, session.session_date, asset);
       assert.equal(report.collection_at ?? null, session.collection_at, asset);
+      expectedBundles.push(path.posix.basename(asset));
     }
+    const actualBundles = (await readdir(new URL(`${ticker}/bundles/`, root))).sort();
+    assert.deepEqual(actualBundles, expectedBundles.sort(), ticker);
   }
 });
 
@@ -271,10 +275,26 @@ async function mountBuiltDashboard(url, customFetch, now = '2026-12-09T17:00:00Z
 test('loadResearchAssets rejects shadow fields and credentials while loading valid public JSON', async () => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'research-assets-'));
   try {
-    await mkdir(path.join(tmpDir, 'AAPL'), { recursive: true });
-    await writeFile(path.join(tmpDir, 'AAPL', 'index.json'), JSON.stringify({ schema_version: 1, sessions: [] }));
+    await mkdir(path.join(tmpDir, 'AAPL', 'bundles'), { recursive: true });
+    await writeFile(
+      path.join(tmpDir, 'AAPL', 'bundles', 'current.json'),
+      JSON.stringify({ bundle_id: 'current', collection_at: '2026-12-04T21:00:00Z' }),
+    );
+    await writeFile(
+      path.join(tmpDir, 'AAPL', 'bundles', 'superseded.json'),
+      JSON.stringify({ bundle_id: 'superseded', collection_at: '2026-12-04T20:00:00Z' }),
+    );
+    await writeFile(
+      path.join(tmpDir, 'AAPL', 'index.json'),
+      JSON.stringify({
+        schema_version: 1,
+        sessions: [{ session_date: '2026-12-04', bundle_id: 'current', path: 'bundles/current.json' }],
+      }),
+    );
     const loaded = loadResearchAssets(tmpDir);
     assert.ok(loaded.has('research/v1/AAPL/index.json'));
+    assert.ok(loaded.has('research/v1/AAPL/bundles/current.json'));
+    assert.ok(!loaded.has('research/v1/AAPL/bundles/superseded.json'));
 
     await writeFile(
       path.join(tmpDir, 'AAPL', 'bad.json'),
@@ -287,6 +307,16 @@ test('loadResearchAssets rejects shadow fields and credentials while loading val
       JSON.stringify({ bundle_id: 'x', note: 'leaked FINNHUB_API_KEY' }),
     );
     assert.throws(() => loadResearchAssets(tmpDir), /FINNHUB_API_KEY/);
+
+    await rm(path.join(tmpDir, 'AAPL', 'bad.json'));
+    await writeFile(
+      path.join(tmpDir, 'AAPL', 'index.json'),
+      JSON.stringify({
+        schema_version: 1,
+        sessions: [{ session_date: '2026-12-04', bundle_id: 'missing', path: 'bundles/missing.json' }],
+      }),
+    );
+    assert.throws(() => loadResearchAssets(tmpDir), /Missing indexed research bundle/);
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
   }

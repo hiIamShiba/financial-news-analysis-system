@@ -82,8 +82,11 @@ function assertNoPrivateData(value, sourceLabel) {
 }
 
 export function loadResearchAssets(researchDir = resolveResearchDataDir()) {
+  const allAssets = new Map();
   const researchAssets = new Map();
   if (!researchDir || !existsSync(researchDir)) return researchAssets;
+  // Validate every file on disk (including superseded bundles and dotfiles
+  // excluded by collectFilesRecursively) before selecting only indexed assets.
   for (const { abs, rel } of collectFilesRecursively(researchDir)) {
     const raw = readFileSync(abs, 'utf8');
     for (const pattern of CREDENTIAL_PATTERNS) {
@@ -96,18 +99,25 @@ export function loadResearchAssets(researchDir = resolveResearchDataDir()) {
       assertNoPrivateData(parsed, rel);
     }
     const assetPath = `research/v1/${rel.replaceAll('\\', '/')}`;
-    researchAssets.set(assetPath, raw);
+    allAssets.set(assetPath, raw);
   }
-  // Include collection times in the static index so the dashboard can choose a
-  // post-close report without downloading every historical bundle.
-  for (const [key, raw] of researchAssets) {
+  // Emit only index.json and the bundles it references so superseded bundles
+  // stay on disk for rollback without bloating the static site. Include
+  // collection times in each index so the dashboard can choose a post-close
+  // report without downloading every historical bundle.
+  for (const [key, raw] of allAssets) {
     if (!key.endsWith('/index.json')) continue;
     const index = JSON.parse(raw);
     const ticker = path.posix.basename(path.posix.dirname(key));
-    for (const entry of index.sessions) {
+    for (const entry of index.sessions || []) {
       const bundleKey = resolveResearchPath(ticker, entry.path).slice(1);
-      const bundle = JSON.parse(researchAssets.get(bundleKey));
+      const bundleRaw = allAssets.get(bundleKey);
+      if (bundleRaw == null) {
+        throw new Error(`Missing indexed research bundle "${bundleKey}" referenced by ${key}`);
+      }
+      const bundle = JSON.parse(bundleRaw);
       entry.collection_at = bundle.collection_at ?? null;
+      researchAssets.set(bundleKey, bundleRaw);
     }
     researchAssets.set(key, JSON.stringify(index));
   }

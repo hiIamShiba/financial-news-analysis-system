@@ -2,7 +2,7 @@
 
 ## Public replay deployment
 
-The [published website](https://financial-news-replay.pages.dev/) and the local preview use the same Svelte application. The build reads the security catalog, the published research indexes and reports, and the base and monthly files in `data/processed/`. Archive Replay loads the selected company's coverage and applies the cutoff in the browser.
+The [published website](https://financial-news-replay.pages.dev/) and the local preview use the same Svelte application. The build reads the security catalog, the published research indexes and their referenced bundles (excluding superseded bundles kept on disk for rollback), and the base and monthly files in `data/processed/`. Archive Replay loads the selected company's coverage and applies the cutoff in the browser.
 
 With Node.js 22.12 or newer, run these commands from the repository root:
 

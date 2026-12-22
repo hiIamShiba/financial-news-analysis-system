@@ -1,5 +1,7 @@
 # Portfolio roadmap for the bilingual financial-news dashboard
 
+> **Historical note.** Milestones 1–4 are complete and superseded by the published Cloudflare Pages website (Streamlit and ChromaDB have been retired; see [ARCHITECTURE.md](ARCHITECTURE.md) and [QUICKSTART.md](QUICKSTART.md)). Milestones 5–6 remain the open NLP evaluation work.
+
 For collector reliability and the proposed public System Status page, see the [production monitoring plan](MONITORING_PLAN.md) and [feature specifications](MONITORING_SPEC.md).
 
 Build a dashboard where a reviewer can pick a company and a historical date, read the news published by then, and open the article behind each claim in the summary. Pair that demo with a reproducible English–Vietnamese sentiment evaluation. The intended audience is a hiring team for an applied AI or ML engineering role.
