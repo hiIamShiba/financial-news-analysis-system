@@ -1,7 +1,14 @@
 """Read the original news archive and its monthly JSON files."""
 import json
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data/raw/bert_news_db.json"
+SNAPSHOT_PATH = ROOT / "data/processed/news_with_sentiment.json"
+COLLECTION_RUNS_PATH = ROOT / "data/raw/collection_runs.jsonl"
 
 
 def read_snapshot(path, through_month=None):
@@ -18,11 +25,24 @@ def read_snapshot(path, through_month=None):
     return rows
 
 
+@contextmanager
+def atomic_text_writer(path):
+    """Replace a file only after a successful write and close, including on Windows."""
+    handle = NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8",
+                                newline="\n", prefix=f".{path.name}.", suffix=".tmp")
+    temporary = Path(handle.name)
+    try:
+        with handle:
+            yield handle
+        temporary.replace(path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
 def write_json(path, data, indent=None):
-    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8",
-                            newline="\n") as handle:
+    with atomic_text_writer(path) as handle:
         json.dump(data, handle, ensure_ascii=False, indent=indent)
-    Path(handle.name).replace(path)
 
 
 def write_snapshot(path, rows):

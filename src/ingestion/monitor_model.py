@@ -6,7 +6,7 @@ import math
 import re
 
 from src.app.dashboard_market import get_ny_timezone
-from src.ingestion.collect_news import TICKERS
+from src.app.securities import TICKERS_LIST
 from src.ingestion.monitor_evidence import is_preview
 from src.ingestion.monitor_health import _clock, _instant
 from src.ingestion.run_report import PUBLISHED_MODEL, SENTIMENT_LABELS
@@ -57,7 +57,7 @@ def _distribution(row):
         _count(count)
     _require(sum(buckets) == scored and sum(buckets[:6]) == row["below_060"])
     ticker_counts = row["ticker_counts"]
-    _require(type(ticker_counts) is dict and ticker_counts.keys() <= set(TICKERS))
+    _require(type(ticker_counts) is dict and ticker_counts.keys() <= set(TICKERS_LIST))
     for count in ticker_counts.values():
         _count(count)
         _require(0 < count <= scored)

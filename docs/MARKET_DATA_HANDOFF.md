@@ -23,7 +23,7 @@ npm test
 .\.venv\Scripts\python.exe -m unittest tests/test_dashboard_market.py -v
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
 ```
-- All Python market modules (`src/app/securities.py`, `src/app/dashboard_market.py`, `src/app/get_stock_price.py`, `src/app/get_stock_trend.py`) import optional dependencies (`yfinance`, `finnhub`, `dotenv`, `pandas`) lazily inside live-call functions so offline CI (`requirements-ci.txt`) passes using only the Python standard library.
+- The Python session adapter imports `yfinance` only when fetching market history. The website requests live quotes through the Pages Function.
 
 ## 2. Artifact & Contract Paths
 
@@ -33,8 +33,7 @@ npm test
 | Key-free session market fixture (29 trading days through `2026-12-04`) | `data/fixtures/market/sessions.json` |
 | Degraded market edge-case fixtures | `data/fixtures/market/degraded.json` |
 | Python security catalog & alias resolver | `src/app/securities.py` |
-| Python point-in-time market & quote adapter | `src/app/dashboard_market.py` |
-| Legacy quote & trend wrappers | `src/app/get_stock_price.py`, `src/app/get_stock_trend.py` |
+| Python point-in-time market adapter | `src/app/dashboard_market.py` |
 | Server-side quote endpoint (Cloudflare Pages Function) | `frontend/functions/api/quote.js` |
 | Pure ESM quote handler (Node + Cloudflare) | `frontend/lib/quote-handler.js` |
 | Vite build & dev/preview middleware | `frontend/vite.config.js` |
@@ -52,7 +51,7 @@ npm test
 
 | Secret Name | Where Configured | Used By |
 | --- | --- | --- |
-| `FINNHUB_API_KEY` | Cloudflare Pages Function environment secret (and server `.env` / shell env for local `vite dev` / `vite preview` or live Python CLI/Streamlit) | `frontend/functions/api/quote.js` -> `frontend/lib/quote-handler.js`, `src/app/dashboard_market.py`, `src/app/get_stock_price.py` |
+| `FINNHUB_API_KEY` | Cloudflare Pages Function secret or local server environment | `frontend/functions/api/quote.js` and `frontend/lib/quote-handler.js` |
 
 - `FINNHUB_API_KEY` is read strictly server-side from `env` and sent to Finnhub via the `X-Finnhub-Token` header. It is never embedded into `frontend/dist/`, URLs, or error payloads.
 - When `FINNHUB_API_KEY` is absent, `/api/quote` returns HTTP `200` with `status: "unavailable"` so key-free offline demos and previews remain clean.
@@ -63,7 +62,7 @@ npm test
   - `provider="fixture"` (default): deterministic key-free closes from `data/fixtures/market/sessions.json`.
   - `provider="yfinance"`: lazily imports `yfinance` with timeout handling (`auto_adjust=False` split-adjusted `Close`).
   - Uses US equity exchange calendar (weekends + NYSE/NASDAQ holidays including Thanksgiving `2026-11-26`), `America/New_York` timezone with DST-aware fallback if `tzdata` is absent, `split_adjusted_close` basis validation, and suppresses affected `5`/`20` session returns with explicit `gaps` entries when endpoints, intermediate bars, or corporate action adjustments fail validation.
-- **`GET /api/quote?ticker=...` & `get_live_quote(...)`**:
+- **`GET /api/quote?ticker=...`**:
   - Normalizes aliases (e.g., `BRK.B` / `BRK/B` -> `BRK-B`, `GOOG` -> `GOOGL`) against `data/reference/securities.json`; rejects unknown tickers with HTTP `400`.
   - Computes `change` and `change_pct` before rounding; nonpositive `previous_close` yields `status: "unavailable"`.
   - Enforces per-ticker isolated cache (`300s` TTL default), sliding-window rate limiting (`60 req / 60s` default, HTTP `429`), and `AbortController` timeouts (`5000ms` default, returning `stale` if cached else `unavailable`).

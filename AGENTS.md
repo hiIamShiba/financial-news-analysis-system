@@ -1,17 +1,17 @@
 # Working in this repository
 
-This is a Python research project with a Streamlit application. Start in the directory that owns the behavior you want to change. Paths and commands in this file assume the repository root.
+The published website uses Svelte and a Python data pipeline. Start in the directory that owns the behavior you want to change. Paths and commands in this file assume the repository root.
 
 | Task | Start here |
 | --- | --- |
 | Portfolio milestones, acceptance checks, or the first implementation tasks | [Development roadmap](docs/ROADMAP.md) |
-| Dashboard, CLI, report generation, or online sentiment inference | [Application guide](src/app/AGENTS.md) |
-| Finnhub collection, offline sentiment labeling, or Chroma indexing | [Ingestion guide](src/ingestion/AGENTS.md) |
+| Website views and research publication | [Application guide](src/app/AGENTS.md) |
+| Finnhub collection and offline sentiment labeling | [Ingestion guide](src/ingestion/AGENTS.md) |
 | English-to-Vietnamese translation and checkpoints | [Augmentation guide](src/augmentation/AGENTS.md) |
 | Baselines, model training, splits, or benchmark reproduction | [Notebook guide](notebooks/AGENTS.md) |
 | Installing and launching the app | [Offline quickstart](docs/QUICKSTART.md) |
 
-The application reads a historical news index and calls live quote and LLM providers. The training corpus contains labeled sentences. The news corpus contains articles and model predictions. Keep that distinction when evaluating models or describing results.
+The website reads published research and news files, requests quotes through a Pages Function and reads a separate status feed. The Python publisher calls the LLM. The training corpus contains labeled sentences. The news corpus contains articles and model predictions. Keep that distinction when evaluating models or describing results.
 
 ## Offline checks
 
@@ -22,7 +22,7 @@ python -c "import ast, pathlib; files = list(pathlib.Path('src').rglob('*.py'));
 python -c "from src.ingestion.snapshot import read_snapshot as load; raw = load('data/raw/bert_news_db.json'); processed = load('data/processed/news_with_sentiment.json'); assert raw.keys() == processed.keys(), 'Article IDs differ'; print(len(raw), 'matching article IDs')"
 ```
 
-Install the dependencies in `requirements-ci.txt` and run `python -m unittest discover -s tests -v` to exercise the offline CI suite. For a behavior change, exercise the affected entry point or use a small fixture that covers the changed contract. Report which checks ran and whether models, the local index, or live providers were involved.
+Run `npm test` in `frontend/` to build and exercise all three views. From the repository root, install the dependencies in `requirements-ci.txt` and run `python -m unittest discover -s tests -v` to exercise the offline CI suite. For a behavior change, exercise the affected entry point or use a small fixture that covers the changed contract. Report which checks ran and whether models, the local index, or live providers were involved.
 
 ## Library documentation
 

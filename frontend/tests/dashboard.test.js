@@ -1,10 +1,31 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
 import { loadResearchAssets } from '../vite.config.js';
+import { resolveResearchPath } from '../src/lib/research.js';
+
+test('built site contains the indexed research sessions and excludes the retired prototype', async () => {
+  const dist = new URL('../dist/', import.meta.url);
+  assert.ok(!(await readdir(dist)).includes('prototype'));
+  const root = new URL('research/v1/', dist);
+  const tickers = await readdir(root);
+  assert.ok(tickers.includes('AAPL'));
+  for (const ticker of tickers) {
+    const index = JSON.parse(await readFile(new URL(`${ticker}/index.json`, root), 'utf8'));
+    assert.equal(index.ticker, ticker);
+    for (const session of index.sessions) {
+      const asset = resolveResearchPath(ticker, session.path).slice(1);
+      const report = JSON.parse(await readFile(new URL(asset, dist), 'utf8'));
+      assert.equal(report.ticker, ticker, asset);
+      assert.equal(report.bundle_id, session.bundle_id, asset);
+      assert.equal(report.session_date, session.session_date, asset);
+      assert.equal(report.collection_at ?? null, session.collection_at, asset);
+    }
+  }
+});
 
 function makeObservations(ticker, startPrice, endPrice) {
   const dates = [

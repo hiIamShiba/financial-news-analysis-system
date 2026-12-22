@@ -1,38 +1,18 @@
 # Financial News Analysis System
 
-[Open the public financial news replay](https://financial-news-replay.pages.dev/) · Browse historical company news, refreshed daily from Finnhub.
+[Company Research](https://financial-news-replay.pages.dev/) · [Archive Replay](https://financial-news-replay.pages.dev/?view=replay) · [System Status](https://financial-news-replay.pages.dev/?view=status)
 
-An end-to-end financial NLP platform that combines a **FinBERT-labeled news corpus**, point-in-time historical replay with article-level citations, an optional live LLM analysis agent, and a reproducible English–Vietnamese sentiment benchmark.
+Market Desk combines daily financial news, FinBERT sentiment predictions and company research for 15 US securities.
 
-**Tech stack:** Python 3.10 · PyTorch · Hugging Face Transformers (FinBERT, RoBERTa, PhoBERT) · scikit-learn · ChromaDB · Streamlit · Groq (Llama 3.3 70B) · Finnhub · Yahoo Finance
+- **Company Research** shows saved market observations, a cited news brief and a validated assessment for the selected session. The live quote loads separately.
+- **Archive Replay** filters the article archive by company, publication cutoff and sentiment. Headline citations link to article cards and publisher sources.
+- **System Status** shows collection progress, publication checks, incidents and model output from the independent status feed.
 
-![Recorded AAPL historical replay showing a citation, a date change, and an English–Vietnamese prediction example](docs/media/historical-replay.gif)
-
-*Historical replay demo: inspecting a cited May 12, 2026 AAPL story, stepping back to May 11 to verify cutoff filtering, and viewing a parallel English/Vietnamese sentiment prediction.*
-
-## Key Highlights
-
-- **Point-in-time retrieval without lookahead leakage:** Exact ticker-membership filtering and calendar-day cutoffs over the tracked articles with deterministic tie-breaking and clickable headline-to-source citations.
-- **Offline-first demo & CI suite:** Launch the full historical replay dashboard with zero API keys or GPU dependencies, backed by automated unit tests for retrieval, summary citations, ChromaDB idempotency, and evaluation integrity.
-- **Live agentic analysis (optional):** Combines Finnhub quotes, 30-day Yahoo Finance history, FinBERT sentiment, and Groq Llama 3.3 70B structured financial reasoning via Streamlit or CLI.
-- **Audited bilingual evaluation:** Single-command benchmark comparing held-out TF-IDF baselines against revision-pinned FinBERT, RoBERTa, and PhoBERT checkpoints with per-class metrics, confusion matrices, and latency measurements.
-
-## System Architecture
-
-```mermaid
-flowchart LR
-    A["Finnhub Company News"] --> B["FinBERT Labeling<br/>& Deduplication"]
-    B --> C["Processed Snapshot<br/>& Optional ChromaDB"]
-    C --> D["Offline Historical Replay<br/>(Streamlit + Citations)"]
-    C --> E["Live Analysis Agent<br/>(Finnhub + Yahoo + Groq)"]
-    F["Parallel EN–VI Corpus<br/>(4,800 clean pairs)"] --> G["Reproducible Benchmark<br/>(TF-IDF, FinBERT, RoBERTa, PhoBERT)"]
-```
-
-For detailed module responsibilities, ChromaDB indexing, and GPU/live-mode setup, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See the [architecture guide](docs/ARCHITECTURE.md) for the data pipeline and the [quickstart](docs/QUICKSTART.md) for local development.
 
 ## Sentiment Evaluation
 
-The news dashboard classifies English articles with **FinBERT**. Separately, the benchmark below compares English classifiers against a Vietnamese **PhoBERT** track built to test whether LLM-translated data can train a Vietnamese financial sentiment model.
+The ingestion pipeline classifies English articles with **FinBERT**. Separately, the benchmark below compares English classifiers against a Vietnamese **PhoBERT** track built to test whether LLM-translated data can train a Vietnamese financial sentiment model.
 
 All five models are evaluated strictly **held-out** on **4,800 conflict-free English–Vietnamese sentence pairs** (`3,842` train / `479` validation / `479` test) published at [PhongTuThe/bilingual-financial-sentiment](https://huggingface.co/datasets/PhongTuThe/bilingual-financial-sentiment). Each transformer was fine-tuned from scratch on `train`, selected on `validation` by macro-F1 (without touching `test`), and verified against the exact split SHA-256 via `training_manifest.json`. Each row reports metrics on 479 held-out test sentences in the indicated language:
 
@@ -57,22 +37,18 @@ Every transformer outperforms its language's TF-IDF baseline by **+6.1 to +9.0 m
 
 ## Quickstart
 
-The [public replay quickstart](docs/QUICKSTART.md#public-replay-deployment) builds
-a static Svelte app for Cloudflare Pages with ticker and date filters,
-headline citations, and links to the source articles. Both replays use the same research snapshot.
-
-### 1. Offline Historical Replay (No API Keys)
-
-Requires Python 3.10+ in an activated virtual environment:
+With Node.js 22.12 or newer, run the following from the repository root.
 
 ```sh
-python -m pip install -r requirements-demo.txt
-python -m streamlit run src/app/app.py
+cd frontend
+npm ci
+npm test
+npm run preview
 ```
 
-Open the local URL printed by Streamlit. Start with **AAPL · May 12, 2026**, move the cutoff back to **May 11, 2026** to see citations and cards update, or select **BRK-B** with a January 1, 2026 cutoff to inspect missing-coverage handling. See [docs/QUICKSTART.md](docs/QUICKSTART.md) for full setup and CI commands.
+Open the URL printed by Vite. Saved research and the archive work without provider credentials. Live quotes need a Finnhub key and System Status needs access to its public feed.
 
-### 2. Reproduce the Sentiment Benchmark
+### Reproduce the Sentiment Benchmark
 
 Install the pinned evaluation dependencies listed in [docs/BENCHMARKS.md](docs/BENCHMARKS.md) in a separate environment, then run:
 
@@ -80,23 +56,21 @@ Install the pinned evaluation dependencies listed in [docs/BENCHMARKS.md](docs/B
 python -m evaluation.run
 ```
 
-### 3. Live Analysis Mode (Optional)
-
-To enable real-time quotes, 30-day trend charts, and Groq LLM reports, install `src/app/requirements.txt`, configure `FINNHUB_API_KEY` and `GROQ_API_KEY` in `.env`, and switch the sidebar to **Live analysis** (or run `python src/app/main_agent.py`). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#full--gpu-environment-setup) for CUDA setup details.
-
 ## Project Structure
 
 ```text
 .
-├── data/               # Tracked raw and FinBERT-labeled news snapshots
-├── docs/               # Architecture, benchmarks, quickstart, and demo media
-├── evaluation/         # Reproducible split preparation, model runners, and verified reports
-├── notebooks/          # Training notebooks for Baseline, FinBERT, RoBERTa, and PhoBERT
+├── frontend/           # Svelte views, quote endpoint and website tests
+├── deploy/             # Cloud Run collector and status Workers
+├── data/               # News snapshots, security catalog, research and fixtures
+├── docs/               # Architecture, quickstart, operations and benchmarks
+├── evaluation/         # Dashboard checks and bilingual evaluation
+├── notebooks/          # Training experiments
 ├── src/
-│   ├── app/            # Streamlit replay/live UI, point-in-time store, and Groq CLI agent
-│   ├── augmentation/   # English-to-Vietnamese Gemini translation pipeline
-│   └── ingestion/      # Finnhub news collection, FinBERT labeling, and ChromaDB indexing
-└── tests/              # Offline unit and Streamlit UI regression tests
+│   ├── app/            # Market sessions, company briefs and research publication
+│   ├── augmentation/   # English-to-Vietnamese translation pipeline
+│   └── ingestion/      # Collection, FinBERT labeling, monitoring and recovery
+└── tests/              # Offline Python regression tests
 ```
 
 ---

@@ -5,6 +5,8 @@ import unicodedata
 from collections import defaultdict
 from difflib import SequenceMatcher
 
+from src.app.securities import finnhub_symbol
+
 # Company names and US Finnhub feeds to check. Short or ambiguous bare symbols
 # require a cashtag or exchange prefix. Common nouns use company-specific context.
 PROFILES = {
@@ -81,7 +83,7 @@ def recover(articles, symbol, day, day_ids, known_urls, peer_rows):
         if matches_company(symbol, row["title"]):
             candidates[key] = row
             evidence = row.get("ticker_evidence", {})
-            feeds[key].update("BRK.B" if s == "BRK-B" else s for s in row["affected_tickers"] if s not in evidence)
+            feeds[key].update(finnhub_symbol(s) for s in row["affected_tickers"] if s not in evidence)
             for entry in evidence.values():
                 feeds[key].update(entry["finnhub_source_symbols"])
 

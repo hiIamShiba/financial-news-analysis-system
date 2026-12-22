@@ -6,6 +6,7 @@ from pathlib import Path
 from src.app.assessment_pipeline import (
     _build_assessment_prompt,
     build_bundle,
+    finalize_assessment,
     find_shadow_leakage,
     generate_shadow_assessment,
     to_public_bundle,
@@ -219,8 +220,10 @@ class AssessmentPipelineTests(unittest.TestCase):
 
         shadow = generate_shadow_assessment(bundle, llm_client=failing_llm)
         self.assertEqual(shadow["status"], "outage")
-        bundle["shadow"] = shadow
-        public = to_public_bundle(bundle, allow_public_stance=True)
+        public = finalize_assessment(bundle, shadow, allow_public_stance=True)
+        self.assertIn("model_outage", [gap["code"] for gap in public["gaps"]])
+        self.assertNotIn("Groq timeout", json.dumps(public))
+        self.assertEqual(bundle["shadow"]["error"], "Groq timeout")
         self.assertEqual(public["assessment_status"], "unavailable")
         self.assertIsNone(public["assessment"])
         self.assertEqual(len(public["articles"]), 1)

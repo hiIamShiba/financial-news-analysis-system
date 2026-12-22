@@ -12,76 +12,30 @@ import time
 import uuid
 from datetime import date, datetime, time as dt_time, timedelta
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
-if __package__:
-    from .assessment_pipeline import (
-        DEFAULT_GROQ_MODEL,
-        SCHEMA_VERSION,
-        build_bundle,
-        find_shadow_leakage,
-        generate_shadow_assessment,
-        to_public_bundle,
-        validate_assessment,
-    )
-    from .dashboard_market import is_us_trading_day, us_session_close
-    from .company_brief import build_company_brief
-    from .news_store import (
-        COLLECTION_RUNS_PATH,
-        NY_TZ,
-        SNAPSHOT_PATH,
-        VN_TZ,
-        load_articles,
-        parse_snapshot_timestamp,
-    )
-else:
-    _APP_ROOT = Path(__file__).resolve().parent
-    if str(_APP_ROOT) not in sys.path:
-        sys.path.insert(0, str(_APP_ROOT))
-    from assessment_pipeline import (
-        DEFAULT_GROQ_MODEL,
-        SCHEMA_VERSION,
-        build_bundle,
-        find_shadow_leakage,
-        generate_shadow_assessment,
-        to_public_bundle,
-        validate_assessment,
-    )
-    from dashboard_market import is_us_trading_day, us_session_close
-    from company_brief import build_company_brief
-    from news_store import (
-        COLLECTION_RUNS_PATH,
-        NY_TZ,
-        SNAPSHOT_PATH,
-        VN_TZ,
-        load_articles,
-        parse_snapshot_timestamp,
-    )
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+from src.app.assessment_pipeline import (
+    DEFAULT_GROQ_MODEL, SCHEMA_VERSION, build_bundle, finalize_assessment, find_shadow_leakage,
+    generate_shadow_assessment, validate_assessment,
+)
+from src.app.company_brief import build_company_brief
+from src.app.dashboard_market import get_session_market, is_us_trading_day, unavailable_market, us_session_close
+from src.app.news_store import NY_TZ, VN_TZ, load_articles, parse_snapshot_timestamp
+from src.app.securities import TICKERS_LIST
+from src.ingestion.snapshot import COLLECTION_RUNS_PATH, ROOT as REPO_ROOT, SNAPSHOT_PATH, atomic_text_writer
+
 DEFAULT_PUBLISH_DIR = REPO_ROOT / "data" / "published"
 DEFAULT_SHADOW_DIR = REPO_ROOT / "data" / "shadow"
-DEFAULT_TICKERS = (
-    "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "BRK-B",
-    "LLY", "V", "JPM", "WMT", "JNJ", "MA", "PG",
-)
+DEFAULT_TICKERS = tuple(TICKERS_LIST)
 
 
 def _atomic_write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(
-        mode="w",
-        dir=path.parent,
-        prefix=f".{path.name}.",
-        suffix=".tmp",
-        delete=False,
-        encoding="utf-8",
-        newline="\n",
-    ) as handle:
+    with atomic_text_writer(path) as handle:
         json.dump(payload, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
-        tmp_path = Path(handle.name)
-    tmp_path.replace(path)
 
 
 def _append_jsonl(path: Path, record: dict) -> None:
@@ -90,41 +44,9 @@ def _append_jsonl(path: Path, record: dict) -> None:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def _load_tracked_tickers() -> tuple[str, ...]:
-    try:
-        if __package__:
-            from .securities import load_securities
-        else:
-            from securities import load_securities
-        catalog = load_securities()
-        if isinstance(catalog, dict) and catalog:
-            return tuple(catalog.keys())
-        if isinstance(catalog, list) and catalog:
-            return tuple(item["ticker"] for item in catalog if isinstance(item, dict) and "ticker" in item)
-    except Exception:
-        pass
-    return DEFAULT_TICKERS
-
-
 def _default_cutoff(session_date_str: str) -> str:
     sess = date.fromisoformat(session_date_str)
     return datetime.combine(sess, dt_time(18, 30), tzinfo=NY_TZ).astimezone(VN_TZ).isoformat()
-
-
-def _unavailable_market_record(ticker: str, session_date_str: str, as_of_str: str, reason: str) -> dict:
-    return {
-        "ticker": ticker,
-        "session_date": session_date_str,
-        "as_of": as_of_str,
-        "status": "unavailable",
-        "observations": [],
-        "returns": {
-            "5": {"pct": None, "start_id": None, "end_id": None},
-            "20": {"pct": None, "start_id": None, "end_id": None},
-        },
-        "gaps": [{"code": "market_provider_error", "reason": reason}],
-        "revision": "unavailable",
-    }
 
 
 def _fetch_market_snapshot(
@@ -160,20 +82,14 @@ def _fetch_market_snapshot(
                     if isinstance(payload, dict) and session_date_str in payload:
                         return payload[session_date_str], round((time.perf_counter() - started) * 1000.0, 2), None
 
-        if __package__:
-            from .dashboard_market import get_session_market
-        else:
-            from dashboard_market import get_session_market
-
-        sig = inspect.signature(get_session_market)
-        if "provider" in sig.parameters:
-            record = get_session_market(ticker, session_date_str, as_of_str, provider=market_provider)
-        else:
-            record = get_session_market(ticker, session_date_str, as_of_str)
+        record = get_session_market(ticker, session_date_str, as_of_str, provider=market_provider)
         return record, round((time.perf_counter() - started) * 1000.0, 2), None
     except Exception as exc:
         latency = round((time.perf_counter() - started) * 1000.0, 2)
-        return _unavailable_market_record(ticker, session_date_str, as_of_str, str(exc)), latency, str(exc)
+        record = unavailable_market(
+            ticker, session_date_str, as_of_str, code="market_provider_error", reason=str(exc),
+        )
+        return record, latency, str(exc)
 
 
 def verify_public_bundle(public_bundle: dict) -> None:
@@ -373,33 +289,8 @@ def publish_ticker_session(
                 model_id=model_id,
                 api_key=api_key,
             )
-        bundle["shadow"] = shadow_result
-
-        if shadow_result["status"] == "rate_limited":
-            bundle["gaps"].append({
-                "code": "provider_rate_limited",
-                "reason": (
-                    "Assessment provider rate limit reached; showing market data and cited news "
-                    "brief while quota resets."
-                ),
-            })
-            bundle["assessment_status"] = "unavailable"
-            bundle["assessment"] = None
-        elif shadow_result["status"] == "outage":
-            bundle["gaps"].append({
-                "code": "model_outage",
-                "reason": "Assessment model provider is currently unavailable.",
-            })
-            bundle["assessment_status"] = "unavailable"
-            bundle["assessment"] = None
-        else:
-            bundle["assessment"] = shadow_result["validated"]
-            bundle["assessment_status"] = "published" if allow_public_stance else "withheld"
-
-        public_bundle = to_public_bundle(
-            bundle,
-            allow_public_stance=allow_public_stance,
-            gate_verified=gate_verified,
+        public_bundle = finalize_assessment(
+            bundle, shadow_result, allow_public_stance=allow_public_stance, gate_verified=gate_verified,
         )
         verify_public_bundle(public_bundle)
 
@@ -589,7 +480,7 @@ def publish_batch(
     sleep_fn=time.sleep,
 ) -> dict:
     """Publish a batch of ticker/session bundles and record run telemetry."""
-    target_tickers = tuple(t.strip().upper() for t in (tickers or _load_tracked_tickers()))
+    target_tickers = tuple(t.strip().upper() for t in (tickers or DEFAULT_TICKERS))
     target_dates = [d.isoformat() if isinstance(d, date) else str(d).strip() for d in session_dates]
 
     started_dt = datetime.now(VN_TZ)
@@ -838,7 +729,7 @@ def main(argv: list[str] | None = None) -> int:
         args.dates = [day.isoformat()]
         args.cutoff = report["finished_at"]
         root = Path(args.publish_dir) / "research" / "v1"
-        requested_tickers = args.tickers or _load_tracked_tickers()
+        requested_tickers = args.tickers or DEFAULT_TICKERS
         args.tickers = [t for t in requested_tickers
                         if args.refresh_session or needs_post_close_report(root / t, day)]
         reused_reports = len(requested_tickers) - len(args.tickers)

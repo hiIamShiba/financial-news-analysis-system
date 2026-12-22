@@ -2,32 +2,27 @@
 import argparse
 import json
 import os
+import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-if __package__:
-    from .capped_news import PROFILES, StoryIndex, recover
-    from .run_report import build_collection_report, execution_identity, snapshot_baseline
-    from .snapshot import read_snapshot, write_snapshot, write_json
-else:
-    from capped_news import PROFILES, StoryIndex, recover
-    from run_report import build_collection_report, execution_identity, snapshot_baseline
-    from snapshot import read_snapshot, write_snapshot, write_json
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data/raw/bert_news_db.json"
+from src.app.securities import TICKERS_LIST as TICKERS, finnhub_symbol
+from src.ingestion.capped_news import PROFILES, StoryIndex, recover
+from src.ingestion.run_report import VN as LOCAL_TIME, build_collection_report, execution_identity, snapshot_baseline
+from src.ingestion.snapshot import RAW, ROOT, atomic_text_writer, read_snapshot, write_json, write_snapshot
+
 CURSOR = ROOT / "data/raw/finnhub_through.txt"
 CACHE = ROOT / ".finnhub-cache"
-TICKERS = "AAPL MSFT NVDA GOOGL AMZN META TSLA BRK-B LLY V JPM WMT JNJ MA PG".split()
 DAY = timedelta(days=1)
 EMPTY_RETRY_DELAYS = (60, 180, 300)
 PROBES = ("AAPL", "MSFT", "NVDA")
-LOCAL_TIME = timezone(timedelta(hours=7))
 
 
 def company_news(symbol, start, end, key, api_stats=None):
@@ -101,7 +96,7 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
     fetched = {}
     capped = []
     for symbol in tickers:
-        provider_symbol = "BRK.B" if symbol == "BRK-B" else symbol
+        provider_symbol = finnhub_symbol(symbol)
         queried_symbols.add(provider_symbol)
         rows = daily(provider_symbol)
         fetched[symbol] = len(rows)
@@ -123,7 +118,7 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
         day_ids = {key for key, row in articles.items() if start <= row["pubDate"] < end}
         known_urls = {row["link"] for row in articles.values() if row["link"]}
         for symbol in capped:
-            sources = PROFILES[symbol][1].split()
+            sources = map(finnhub_symbol, PROFILES[symbol][1].split())
             peers = ((peer, *article(row)) for peer in sources for row in peer_daily(peer)
                      if datetime.fromtimestamp(row["datetime"], timezone.utc).date() == day)
             added, linked = recover(articles, symbol, day, day_ids, known_urls, peers)
@@ -157,7 +152,7 @@ def collect_window(articles, start, end, fetch, api_stats, *, sleep=time.sleep):
         sleep(delay)
         api_stats["empty_retries"] = attempt
         probe_end = min(end, datetime.now(timezone.utc).date())
-        if any(fetch(symbol, start, probe_end) for symbol in PROBES):
+        if any(fetch(finnhub_symbol(symbol), start, probe_end) for symbol in PROBES):
             stats = sweep()
             if populated(stats):
                 return stats
@@ -240,17 +235,8 @@ def main():
             write_json(args.report, report)
         # The cursor is the last write. A failed report or interrupted write
         # must leave the previous date available for the next catch-up.
-        temp_cursor = None
-        try:
-            with NamedTemporaryFile(mode="w", dir=CURSOR.parent, delete=False, encoding="ascii",
-                                    newline="\n") as handle:
-                temp_cursor = Path(handle.name)
-                handle.write(args.through.isoformat() + "\n")
-            temp_cursor.replace(CURSOR)
-            temp_cursor = None
-        finally:
-            if temp_cursor is not None:
-                temp_cursor.unlink(missing_ok=True)
+        with atomic_text_writer(CURSOR) as handle:
+            handle.write(args.through.isoformat() + "\n")
     except Exception:
         if args.report:
             try:

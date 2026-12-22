@@ -8,34 +8,14 @@ from datetime import date, datetime, time, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 
-if __package__:
-    from ..ingestion.capped_news import PROFILES, matches_company, normalized, similar
-    from .dashboard_market import us_session_close
-    from .news_store import (
-        COLLECTION_RUNS_PATH,
-        NY_TZ,
-        SNAPSHOT_PATH,
-        VN_TZ,
-        load_articles,
-        parse_snapshot_timestamp,
-        read_collection_runs,
-    )
-else:
-    _SRC_ROOT = Path(__file__).resolve().parents[1]
-    for _sub in (_SRC_ROOT / "ingestion", _SRC_ROOT / "app"):
-        if str(_sub) not in sys.path:
-            sys.path.insert(0, str(_sub))
-    from capped_news import PROFILES, matches_company, normalized, similar
-    from dashboard_market import us_session_close
-    from news_store import (
-        COLLECTION_RUNS_PATH,
-        NY_TZ,
-        SNAPSHOT_PATH,
-        VN_TZ,
-        load_articles,
-        parse_snapshot_timestamp,
-        read_collection_runs,
-    )
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.app.dashboard_market import us_session_close
+from src.app.news_store import (
+    COLLECTION_RUNS_PATH, NY_TZ, VN_TZ, load_articles, parse_snapshot_timestamp, read_collection_runs,
+)
+from src.ingestion.capped_news import PROFILES, matches_company, normalized, similar
 
 METHOD_VERSION = "capped_news.v1"
 DEFAULT_COLLECTION_RUNS_PATH = COLLECTION_RUNS_PATH

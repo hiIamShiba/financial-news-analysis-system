@@ -6,11 +6,11 @@ from datetime import date, datetime, timedelta, timezone
 from math import fsum
 from pathlib import Path
 from statistics import median
-from tempfile import NamedTemporaryFile
+
+from .snapshot import atomic_text_writer
 
 SCHEMA_VERSION = 2
 VN = timezone(timedelta(hours=7))
-DEFAULT_HISTORY = Path(__file__).resolve().parents[2] / "data/raw/collection_runs.jsonl"
 SENTIMENT_LABELS = ("Positive", "Neutral", "Negative")
 PUBLISHED_MODEL = "PhongTuThe/finbert-financial-sentiment"
 SCORE_CUTS = tuple(step / 10 for step in range(1, 10))
@@ -522,23 +522,26 @@ def finalize_report(
     return finalized
 
 
-def read_history(path):
-    """Read newline-delimited run summaries from path, skipping blank or invalid lines."""
-    path = Path(path)
-    if not path.exists():
-        return []
-    records = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        text = line.strip()
-        if not text:
+def iter_history_records(lines):
+    """Read usable run records from a file or a remote JSONL response."""
+    for line in lines:
+        if not line.strip():
             continue
         try:
-            item = json.loads(text)
+            item = json.loads(line)
         except ValueError:
             continue
         if isinstance(item, dict):
-            records.append(item)
-    return records
+            yield item
+
+
+def read_history(path):
+    """Read newline-delimited run summaries, skipping blank or invalid lines."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as lines:
+        return list(iter_history_records(lines))
 
 
 def append_history(path, report):
@@ -552,9 +555,8 @@ def append_history(path, report):
         records = [record for record in records if _history_key(record) != key]
     records.append(clean)
     payload = "\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in records) + "\n"
-    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8", newline="\n") as handle:
+    with atomic_text_writer(path) as handle:
         handle.write(payload)
-    Path(handle.name).replace(path)
 
 
 def format_markdown_summary(report):

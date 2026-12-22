@@ -1,5 +1,7 @@
 # Parallel work plan
 
+This historical plan covers the original research demo. For the current website, follow the [quickstart](QUICKSTART.md) and [application guide](../src/app/AGENTS.md).
+
 **Start A through H together.** A, C, and D deliver the first usable historical replay. E, F, and G deliver the bilingual evaluation on a separate path. B makes ingestion repeatable. H provides continuous checks. I integrates the results and publishes the evidence required by the [portfolio roadmap](ROADMAP.md).
 
 If you have **four agents**, start **A, D, E, and F** to retire retrieval, UI startup, dataset availability, and model-provenance risks early. As slots free up, assign C and G, then B and H. With more agents, dispatch all eight immediately. Each agent can implement against the contracts below with small local fixtures. Dependencies in the table specify when its result can be accepted.

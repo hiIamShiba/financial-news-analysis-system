@@ -4,7 +4,7 @@ This document covers Agent 2's news selection, assessment validation, atomic pub
 
 ## 1. Release Status & Public Stance Policy
 
-- **Engineering Complete:** Yes. The point-in-time brief selector (`src/app/company_brief.py`), assessment validator (`src/app/assessment_pipeline.py`), idempotent publisher and rollback (`src/app/publish_research.py`), CLI/Streamlit adapters (`src/app/main_agent.py`, `src/app/live_ui.py`), CI checks, and Gate A/B evaluator (`evaluation/dashboard_eval.py`) are implemented and tested offline.
+- **Engineering Complete:** Yes. The point-in-time brief selector (`src/app/company_brief.py`), assessment validator (`src/app/assessment_pipeline.py`), idempotent publisher and rollback (`src/app/publish_research.py`), CI checks, and Gate A/B evaluator (`evaluation/dashboard_eval.py`) are implemented and tested offline.
 - **Public Stance Approved:** **RESEARCH PREVIEW (Gate A/B Pending)**. Published assessments render publicly with the amber `Research preview · Gate A/B pending (not investment advice)` badge (`gate_status: "pending"`) while Gate A human claim adjudication and Gate B's 60-session prospective forward paper run remain in progress. Once both gates pass, passing `--gate-verified` to `publish_research.py` flips published bundles to `gate_status: "verified"` (`Verified · Gate A & B passed`). See [DASHBOARD_SCORECARD.md](DASHBOARD_SCORECARD.md).
 
 ## 2. First Handoff Report Fixtures (`data/fixtures/reports/research/v1/`)
@@ -58,7 +58,7 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
   - Concurrent cache misses for the same ticker coalesce into a single upstream Finnhub request (`inFlight` map).
   - Enforces a per-IP limit (`20 req / 60s` default) and conservative global upstream budget (`30 req / 60s`, leaving Finnhub headroom for scheduled news collection).
   - Supports optional backup keys (`FINNHUB_API_KEY_BACKUP` or comma-separated `FINNHUB_API_KEYS`) and enters an automatic upstream cooldown circuit breaker on HTTP `429` — serving stale cached quotes with a friendly notice or HTTP `429` (`Retry-After`) while keeping the saved session close and news brief usable.
-  - Frontend [CompanyResearch.svelte](file:///c:/Users/admin/Documents/financial-news-analysis-system/frontend/src/lib/CompanyResearch.svelte) displays a calm cooldown notice and disables manual refresh (`Wait Xs` for `30s` or server `retry_after_seconds`) to prevent accidental spam.
+  - [CompanyResearch.svelte](../frontend/src/lib/CompanyResearch.svelte) displays a cooldown notice and disables manual refresh for 30 seconds or the server-provided `retry_after_seconds`.
 - **Groq & `yfinance` Batch Pacing (`src/app/assessment_pipeline.py`, `src/app/publish_research.py`):**
   - Supports optional `GROQ_API_KEY_BACKUP` / `GROQ_API_KEYS` rotation, bounded `Retry-After` backoff on HTTP `429`, `--llm-delay-seconds` pacing (`2.5s` default, `3.0s` in CI), and a batch circuit breaker that preserves live `yfinance` closes and Finnhub news briefs for remaining tickers whenever Groq hits a rate limit (`provider_rate_limited`).
 

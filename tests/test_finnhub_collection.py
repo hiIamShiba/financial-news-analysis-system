@@ -5,14 +5,48 @@ import tempfile
 import unittest
 from pathlib import Path
 from datetime import date, datetime, timezone
+from unittest.mock import patch
 
+from src.app.securities import load_securities
 from src.ingestion.capped_news import PROFILES, matches_company
 from src.ingestion.collect_news import collect_day, TICKERS
 from src.ingestion.sentiment_inference import update
-from src.ingestion.snapshot import read_snapshot, write_snapshot
+from src.ingestion.snapshot import read_snapshot, write_json, write_snapshot
 
 
 class FinnhubCollectionTests(unittest.TestCase):
+    def test_collector_queries_catalog_feeds_and_keeps_canonical_tickers(self):
+        catalog = load_securities()
+        feeds = []
+        articles = {}
+        day = date(2026, 6, 1)
+
+        def fetch(symbol, first, last):
+            feeds.append(symbol)
+            if symbol != "BRK.B":
+                return []
+            return [dict(id=12, datetime=int(datetime(2026, 6, 1, tzinfo=timezone.utc).timestamp()),
+                         headline="Berkshire Hathaway", source="Wire", url="https://example.com/12")]
+
+        stats = collect_day(articles, day, fetch)
+        self.assertEqual(feeds, [entry["provider_symbols"]["finnhub"] for entry in catalog])
+        self.assertEqual(list(stats["fetched"]), [entry["ticker"] for entry in catalog])
+        self.assertEqual(stats["fetched"]["BRK-B"], 1)
+        self.assertEqual(articles["12"]["affected_tickers"], ["BRK-B"])
+
+    def test_failed_snapshot_writes_preserve_original_and_remove_temporary_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory, "snapshot.json")
+            path.write_text('{"old": true}', encoding="utf-8")
+            with self.assertRaises(TypeError):
+                write_json(path, {"invalid": object()})
+            self.assertEqual(list(path.parent.iterdir()), [path])
+            with patch.object(Path, "replace", side_effect=PermissionError("locked")):
+                with self.assertRaises(PermissionError):
+                    write_json(path, {"new": True})
+            self.assertEqual(list(path.parent.iterdir()), [path])
+            self.assertEqual(read_snapshot(path), {"old": True})
+
     def test_recovers_truncated_day_and_preserves_shared_articles_on_retry(self):
         def row(key, day, hour):
             published = datetime(2026, 5, day, hour, tzinfo=timezone.utc)

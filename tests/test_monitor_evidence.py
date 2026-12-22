@@ -47,6 +47,19 @@ class EvidenceTests(unittest.TestCase):
         return evidence.merge_run_records([self.run], {"sample": self.record}, ci,
                                           {"sample": {"events": self.events}})[0]
 
+    def test_historical_counts_preserve_unknown_values(self):
+        self.assertIsNone(evidence.ticker_queried({"fetched_rows": 0}))
+        self.assertIs(evidence.ticker_queried({"fetched_rows": 3}), True)
+        self.assertIs(evidence.ticker_queried({"queried": False, "fetched_rows": 0}), False)
+        self.assertIsNone(evidence.linked_article_count({"linked_existing": 5}, {}))
+        self.assertEqual(evidence.linked_article_count({}, {"linked_existing": 0}), 0)
+        self.assertEqual(evidence.linked_article_count({"linked_articles": 2}, {"linked_existing": 5}), 2)
+
+    def test_partial_history_skips_invalid_lines_and_retains_both_schemas(self):
+        text = '\n'.join(['', '{', '[]', 'null', '{"run_id": 8}', json.dumps(self.record)])
+        records = evidence.parse_history_jsonl(text, include_unidentified=True)
+        self.assertEqual(records, {"8": {"run_id": 8}, "sample": self.record})
+
     def summary(self, item, failed=False):
         data = {"checked": NOW, "merged": [item], "runs": [self.run], "executions_observed_at": NOW,
                 "scheduler": {"observed_at": NOW, "state": "ENABLED", "schedule": "30 18 * * *",

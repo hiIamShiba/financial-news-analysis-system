@@ -1,4 +1,4 @@
-"""Canonical 15-security catalog loader, alias resolver, and search helpers."""
+"""Security catalog, alias resolution and data provider symbols."""
 
 from __future__ import annotations
 
@@ -84,36 +84,11 @@ def get_security(ticker: str | None, *, path: str | Path | None = None) -> dict[
     return None
 
 
-def search_securities(query: str | None = None, *, path: str | Path | None = None) -> list[dict[str, Any]]:
-    """Search covered securities by ticker, alias, company name, or exchange."""
-    securities = load_securities(path)
-    if not isinstance(query, str) or not query.strip():
-        return securities
-
-    needle = query.strip().casefold()
-    norm_needle = _normalize_symbol_token(query).casefold()
-    exact_matches: list[dict[str, Any]] = []
-    prefix_matches: list[dict[str, Any]] = []
-    substring_matches: list[dict[str, Any]] = []
-
-    for entry in securities:
-        ticker = entry["ticker"]
-        aliases = [str(item) for item in entry.get("aliases", ())]
-        provider_syms = [str(item) for item in entry.get("provider_symbols", {}).values()]
-        fields = [ticker, entry["name"], entry["exchange"], *aliases, *provider_syms]
-        lower_fields = [f.casefold() for f in fields]
-        norm_fields = [_normalize_symbol_token(f).casefold() for f in (ticker, *aliases, *provider_syms)]
-
-        if needle in lower_fields or norm_needle in norm_fields:
-            exact_matches.append(entry)
-        elif any(f.startswith(needle) for f in lower_fields) or any(f.startswith(norm_needle) for f in norm_fields):
-            prefix_matches.append(entry)
-        elif any(needle in f for f in lower_fields) or any(norm_needle in f for f in norm_fields):
-            substring_matches.append(entry)
-
-    return exact_matches + prefix_matches + substring_matches
-
-
 _DEFAULT_SECURITIES = load_securities()
 TICKERS_LIST: list[str] = [entry["ticker"] for entry in _DEFAULT_SECURITIES]
-COMPANY_NAMES: dict[str, str] = {entry["ticker"]: entry["name"] for entry in _DEFAULT_SECURITIES}
+_FINNHUB_SYMBOLS = {entry["ticker"]: entry["provider_symbols"]["finnhub"] for entry in _DEFAULT_SECURITIES}
+
+
+def finnhub_symbol(ticker: str) -> str:
+    """Translate a tracked ticker, leaving external peer feed symbols intact."""
+    return _FINNHUB_SYMBOLS.get(ticker, ticker)

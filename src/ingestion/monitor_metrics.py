@@ -5,7 +5,7 @@ from datetime import datetime, time, timedelta, timezone
 from statistics import median
 
 from src.app.dashboard_market import get_ny_timezone
-from src.ingestion.monitor_evidence import is_preview, last_verified, parse_iso
+from src.ingestion.monitor_evidence import is_preview, last_verified, linked_article_count, parse_iso, ticker_queried
 from src.ingestion.monitor_health import _clock, _instant
 
 WINDOWS = (7, 30, 90)
@@ -83,9 +83,7 @@ def _volume(telemetry, stages, unchanged):
     collected = stages.get("collection", {}).get("counts", {})
     classification = stages.get("classification", {}).get("counts", {})
     new = _count(totals.get("new_ids", collected.get("new_ids")))
-    linked = _count(totals.get("linked_articles", collected.get("linked_articles")))
-    if linked is None and totals.get("linked_existing", collected.get("linked_existing")) == 0:
-        linked = 0
+    linked = _count(linked_article_count(totals, collected))
     edited = _count(totals.get("edited_ids"))
     scored = _count(totals.get("classified_new", classification.get("new_scored")))
     if unchanged and stages.get("collection", {}).get("state") == "passed":
@@ -106,10 +104,8 @@ def _ticker(telemetry):
     for stats in by_ticker.values():
         fetched = _count(stats.get("fetched_rows"))
         new = _count(stats.get("new_articles"))
-        did_query = stats.get("queried")
-        if did_query is None and fetched:
-            did_query = True
-        queried.append(int(did_query) if type(did_query) is bool else None)
+        did_query = ticker_queried(stats)
+        queried.append(did_query)
         if did_query is False:
             zero_fetched.append(0)
             zero_new.append(0)

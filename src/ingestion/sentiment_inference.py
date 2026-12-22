@@ -2,24 +2,19 @@
 import argparse
 import json
 import os
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
 
-if __package__:
-    from .collect_news import ROOT, RAW, read_snapshot, write_snapshot
-    from .run_report import (
-        PUBLISHED_MODEL, VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
-    )
-    from .snapshot import write_json
-else:
-    from collect_news import ROOT, RAW, read_snapshot, write_snapshot
-    from run_report import (
-        PUBLISHED_MODEL, VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
-    )
-    from snapshot import write_json
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-OUTPUT = ROOT / "data/processed/news_with_sentiment.json"
+from src.ingestion.run_report import (
+    PUBLISHED_MODEL, VN, append_history, finalize_report, format_markdown_summary, read_history, valid_prediction,
+)
+from src.ingestion.snapshot import RAW, ROOT, SNAPSHOT_PATH as OUTPUT, read_snapshot, write_json, write_snapshot
+
 LOCAL_MODEL = ROOT / "model/finbert_fine_tuned"
 REVISION = "5d87bdaec1c997dd8d8feb0750343191b06131af"
 

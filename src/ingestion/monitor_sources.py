@@ -10,13 +10,12 @@ import subprocess
 
 from src.ingestion import monitor_evidence as evidence
 from src.ingestion.monitor_evidence import VN, history_key, merge_run_records, parse_history_jsonl, parse_iso
+from src.ingestion.snapshot import COLLECTION_RUNS_PATH as LOCAL_HISTORY, ROOT
 
 REPO = "hiIamShiba/financial-news-analysis-system"
 WORKFLOW = "collect-news.yml"
 CI_WORKFLOW = "ci.yml"
-ROOT = Path(__file__).resolve().parents[2]
-HISTORY_PATH = "data/raw/collection_runs.jsonl"
-LOCAL_HISTORY = ROOT / HISTORY_PATH
+HISTORY_PATH = LOCAL_HISTORY.relative_to(ROOT).as_posix()
 FIELDS = "databaseId,event,status,conclusion,createdAt,updatedAt,url,attempt"
 CLOUD = "Cloud Run"
 GITHUB = "GitHub Actions"

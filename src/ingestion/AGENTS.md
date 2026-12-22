@@ -6,7 +6,6 @@ Each stage is a standalone script. Paths in the table are relative to the reposi
 | --- | --- | --- |
 | [collect_news.py](collect_news.py) | Finnhub company news, `FINNHUB_API_KEY`, existing raw snapshot | Merges by article ID into the raw archive. Starts one day before the last successful query date and collects through the current Vietnam calendar date. Override the end with `--through YYYY-MM-DD`. |
 | [sentiment_inference.py](sentiment_inference.py) | Raw and processed snapshots, local checkpoint or `--published` | Classifies new or changed text and refreshes ticker membership. Selects CPU or CUDA at runtime. |
-| [chroma_ingestion.py](chroma_ingestion.py) | Processed snapshot and MiniLM embeddings | Upserts collection `financial_news` in `data/chroma_db` using source `news_id` as the Chroma record ID. Selects CUDA when available, otherwise CPU (override via `--device`). |
 
 ## Daily refresh
 
@@ -26,26 +25,4 @@ The base JSON files hold articles through May 2026. Later articles live in sibli
 
 For recovered articles, `ticker_evidence.<ticker>` records associations identified from a headline. The company names, ticker matching rules, and peer lists are in [capped_news.py](capped_news.py). Its `finnhub_source_symbols` identifies the company feeds that supplied the story. The original Finnhub article ID and source link identify each record.
 
-The Chroma writer embeds `title` plus `summary`, stores `affected_tickers` as comma-separated text, and adds exact-membership boolean flags (`ticker_<SYMBOL>`, such as `ticker_AAPL` and `ticker_BRK_B`) so utilities like [retrieve_database.py](../app/retrieve_database.py) can filter exact tickers without substring collisions. Each record uses `str(news_id)` as its Chroma ID and `collection.upsert(...)` so repeated runs update metadata in place instead of creating duplicates.
-
-The raw and processed snapshots are tracked. The index and checkpoint are local, Git-ignored assets. When testing index changes, point the writer at a disposable directory (`--persist-dir`) and use a small sample (`--input`). Compare IDs, ticker membership, and counts after two imports to check repeatability.
-
-## Rebuilding a legacy generated-ID index
-
-Older runs of `chroma_ingestion.py` called `add_documents` without supplying `ids`, which left `data/chroma_db` populated with random generated UUIDs. Upserting by `news_id` into that legacy collection cannot deduplicate the existing UUID records in place.
-
-To rebuild `data/chroma_db` cleanly from the tracked processed snapshot (run from the repository root):
-
-```bash
-python src/ingestion/chroma_ingestion.py --reset
-```
-
-Add `--device cpu` if you want to force CPU embedding generation. You can also remove `data/chroma_db` first and run `python src/ingestion/chroma_ingestion.py`.
-
-Verify the rebuilt index with the inspection utility:
-
-```bash
-python src/app/check_data_type.py
-```
-
-Confirm that collection `financial_news` matches the record count in `data/processed/news_with_sentiment.json`, includes `affected_tickers` and `ticker_*` metadata keys, and shows matching `id` and `news_id` values without a legacy-ID warning.
+The raw and processed snapshots are tracked. Keep local checkpoints out of Git. The published Archive Replay reads the processed files through [the frontend snapshot loader](../../frontend/snapshot.js).

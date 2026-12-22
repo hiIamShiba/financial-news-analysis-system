@@ -3,7 +3,7 @@ import math
 import sys
 import types
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -62,13 +62,6 @@ class SecurityCatalogTests(unittest.TestCase):
         self.assertIsNone(securities.resolve_ticker("UNKNOWN"))
         self.assertIsNone(securities.resolve_ticker(""))
         self.assertIsNone(securities.resolve_ticker(None))
-
-    def test_search_securities_matches_symbols_aliases_and_names(self):
-        self.assertEqual(len(securities.search_securities("")), 15)
-        self.assertEqual([s["ticker"] for s in securities.search_securities("BRK.B")], ["BRK-B"])
-        self.assertEqual([s["ticker"] for s in securities.search_securities("Google")], ["GOOGL"])
-        self.assertEqual([s["ticker"] for s in securities.search_securities("Johnson & Johnson")], ["JNJ"])
-        self.assertEqual(securities.search_securities("NO_SUCH_TICKER"), [])
 
 
 class DailyMoveTests(unittest.TestCase):
@@ -214,130 +207,7 @@ class SessionMarketTests(unittest.TestCase):
         self.assertEqual(snap["status"], "unavailable")
         self.assertEqual(snap["gaps"][0]["code"], "provider_timeout")
 
-
-class LiveQuoteTests(unittest.TestCase):
-    def setUp(self):
-        dashboard_market.clear_market_caches()
-
-    def tearDown(self):
-        dashboard_market.clear_market_caches()
-
-    def test_live_quote_up_down_flat_and_zero_denominator(self):
-        now = datetime(2026, 12, 4, 11, 0, tzinfo=dashboard_market.get_ny_timezone())
-        for key in ("up_move", "down_move", "flat_move", "zero_denominator"):
-            dashboard_market.clear_market_caches()
-            case = DEGRADED["quotes"][key]
-            quote = dashboard_market.get_live_quote(
-                case["ticker"],
-                fetch_fn=lambda sym, api_key, timeout, raw=case["raw"]: raw,
-                api_key="test-key",
-                now_fn=lambda: now,
-            )
-            self.assertEqual(
-                set(quote.keys()),
-                {
-                    "ticker", "price", "previous_close", "change", "change_pct",
-                    "currency", "observed_at", "fetched_at", "session", "delay_minutes", "status",
-                },
-            )
-            self.assertEqual(quote["status"], case["expected"]["status"])
-            self.assertEqual(quote["change"], case["expected"]["change"])
-            self.assertEqual(quote["change_pct"], case["expected"]["change_pct"])
-            self.assertEqual(quote["session"], "regular")
-
-    def test_cache_isolation_across_tickers_and_alias_mapping(self):
-        now = datetime(2026, 12, 4, 11, 0, tzinfo=dashboard_market.get_ny_timezone())
-        seen_symbols = []
-
-        def fake_fetch(sym, api_key, timeout):
-            seen_symbols.append(sym)
-            if sym == "AAPL":
-                return {"c": 102.5, "pc": 100.0, "t": int(now.timestamp())}
-            if sym == "BRK.B":
-                return {"c": 470.0, "pc": 465.0, "t": int(now.timestamp())}
-            return {"c": 425.0, "pc": 420.0, "t": int(now.timestamp())}
-
-        q1 = dashboard_market.get_live_quote("AAPL", fetch_fn=fake_fetch, api_key="k", now_fn=lambda: now)
-        q2 = dashboard_market.get_live_quote("MSFT", fetch_fn=fake_fetch, api_key="k", now_fn=lambda: now)
-        q3 = dashboard_market.get_live_quote("BRK.B", fetch_fn=fake_fetch, api_key="k", now_fn=lambda: now)
-        q4 = dashboard_market.get_live_quote("BRK-B", fetch_fn=fake_fetch, api_key="k", now_fn=lambda: now)
-
-        self.assertEqual(q1["ticker"], "AAPL")
-        self.assertEqual(q1["price"], 102.5)
-        self.assertEqual(q2["ticker"], "MSFT")
-        self.assertEqual(q2["price"], 425.0)
-        self.assertEqual(q3["ticker"], "BRK-B")
-        self.assertEqual(q4["ticker"], "BRK-B")
-        self.assertEqual(seen_symbols, ["AAPL", "MSFT", "BRK.B"])
-
-    def test_timeout_returns_stale_if_cached_else_unavailable(self):
-        t0 = datetime(2026, 12, 4, 11, 0, tzinfo=dashboard_market.get_ny_timezone())
-        t1 = datetime(2026, 12, 4, 11, 10, tzinfo=dashboard_market.get_ny_timezone())
-
-        # Uncached timeout -> unavailable
-        unavail = dashboard_market.get_live_quote(
-            "NVDA",
-            fetch_fn=lambda sym, key, timeout: (_ for _ in ()).throw(TimeoutError("timeout")),
-            api_key="k",
-            now_fn=lambda: t0,
-        )
-        self.assertEqual(unavail["status"], "unavailable")
-        self.assertIsNone(unavail["price"])
-
-        # Seed AAPL cache, expire TTL, then timeout -> stale
-        dashboard_market.get_live_quote(
-            "AAPL",
-            fetch_fn=lambda sym, key, timeout: {"c": 102.5, "pc": 100.0, "t": int(t0.timestamp())},
-            api_key="k",
-            now_fn=lambda: t0,
-            cache_ttl=300.0,
-        )
-        stale = dashboard_market.get_live_quote(
-            "AAPL",
-            fetch_fn=lambda sym, key, timeout: (_ for _ in ()).throw(TimeoutError("timeout")),
-            api_key="k",
-            now_fn=lambda: t1,
-            cache_ttl=300.0,
-        )
-        self.assertEqual(stale["status"], "stale")
-        self.assertEqual(stale["price"], 102.5)
-
-    def test_rate_limit_blocks_excess_fetches(self):
-        t0 = datetime(2026, 12, 4, 11, 0, tzinfo=dashboard_market.get_ny_timezone())
-        calls = 0
-
-        def fake_fetch(sym, key, timeout):
-            nonlocal calls
-            calls += 1
-            return {"c": 102.5, "pc": 100.0, "t": int(t0.timestamp())}
-
-        q1 = dashboard_market.get_live_quote(
-            "AAPL", fetch_fn=fake_fetch, api_key="k", now_fn=lambda: t0,
-            cache_ttl=0.0, rate_limit_max=1, rate_limit_window=60.0,
-        )
-        q2 = dashboard_market.get_live_quote(
-            "AAPL", fetch_fn=fake_fetch, api_key="k", now_fn=lambda: t0,
-            cache_ttl=0.0, rate_limit_max=1, rate_limit_window=60.0,
-        )
-        q3 = dashboard_market.get_live_quote(
-            "MSFT", fetch_fn=fake_fetch, api_key="k", now_fn=lambda: t0,
-            cache_ttl=0.0, rate_limit_max=1, rate_limit_window=60.0,
-        )
-        self.assertEqual(calls, 1)
-        self.assertEqual(q1["status"], "ok")
-        self.assertEqual(q2["status"], "stale")
-        self.assertEqual(q3["status"], "unavailable")
-
-    def test_session_detection_and_timezone_fallback(self):
-        ny = dashboard_market.get_ny_timezone()
-        self.assertEqual(dashboard_market.detect_market_session(datetime(2026, 12, 4, 8, 0, tzinfo=ny)), "pre_market")
-        self.assertEqual(dashboard_market.detect_market_session(datetime(2026, 12, 4, 10, 0, tzinfo=ny)), "regular")
-        self.assertEqual(dashboard_market.detect_market_session(datetime(2026, 12, 4, 17, 0, tzinfo=ny)), "after_hours")
-        self.assertEqual(dashboard_market.detect_market_session(datetime(2026, 12, 4, 21, 0, tzinfo=ny)), "closed")
-        self.assertEqual(dashboard_market.detect_market_session(datetime(2026, 11, 26, 12, 0, tzinfo=ny)), "closed")
-        self.assertEqual(dashboard_market.detect_market_session(datetime(2026, 12, 5, 12, 0, tzinfo=ny)), "weekend")
-
-        # Verify fallback tz works if ZoneInfo fails.
+    def test_timezone_fallback_tracks_daylight_saving(self):
         import zoneinfo
 
         with patch.object(zoneinfo, "ZoneInfo", side_effect=RuntimeError("no tzdata")):
@@ -346,15 +216,6 @@ class LiveQuoteTests(unittest.TestCase):
             winter = datetime(2026, 12, 4, 12, 0, tzinfo=tz)
             self.assertEqual(summer.utcoffset().total_seconds(), -4 * 3600)
             self.assertEqual(winter.utcoffset().total_seconds(), -5 * 3600)
-
-    def test_optional_dependencies_are_not_required_at_import_time(self):
-        blocked = {name: None for name in ("yfinance", "finnhub", "pandas", "dotenv")}
-        with patch.dict(sys.modules, blocked):
-            from src.app import get_stock_price, get_stock_trend
-
-            self.assertIn("AAPL", get_stock_price.TICKERS_LIST)
-            self.assertIsNone(get_stock_trend.get_stock_historical_trend("AAPL"))
-            self.assertIn("Missing live quote dependency", get_stock_price.get_realtime_stock_price("AAPL"))
 
 
 if __name__ == "__main__":

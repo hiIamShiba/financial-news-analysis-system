@@ -7,20 +7,12 @@ import hashlib
 import json
 import os
 import re
-import sys
 import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime
-from pathlib import Path
 
-if __package__:
-    from .news_store import VN_TZ, parse_snapshot_timestamp
-else:
-    _APP_ROOT = Path(__file__).resolve().parent
-    if str(_APP_ROOT) not in sys.path:
-        sys.path.insert(0, str(_APP_ROOT))
-    from news_store import VN_TZ, parse_snapshot_timestamp
+from .news_store import VN_TZ, parse_snapshot_timestamp
 
 SCHEMA_VERSION = 1
 ALLOWED_STANCES = (
@@ -825,6 +817,33 @@ def generate_shadow_assessment(
         "validation_errors": validation["errors"],
         "provenance": provenance,
     }
+
+
+def finalize_assessment(
+    bundle: dict, shadow: dict, *, allow_public_stance: bool, gate_verified: bool = False,
+) -> dict:
+    """Record the private result on the bundle and return its sanitized public view."""
+    bundle["shadow"] = shadow
+    if shadow["status"] == "rate_limited":
+        bundle["gaps"].append({
+            "code": "provider_rate_limited",
+            "reason": (
+                "Assessment provider rate limit reached; showing market data and cited news "
+                "brief while quota resets."
+            ),
+        })
+    elif shadow["status"] == "outage":
+        bundle["gaps"].append({
+            "code": "model_outage",
+            "reason": "Assessment model provider is currently unavailable.",
+        })
+
+    public = to_public_bundle(
+        bundle, allow_public_stance=allow_public_stance, gate_verified=gate_verified,
+    )
+    bundle["assessment_status"] = public["assessment_status"]
+    bundle["assessment"] = None if public["assessment_status"] == "unavailable" else shadow["validated"]
+    return public
 
 
 def _strip_shadow_fields(value):

@@ -5,7 +5,7 @@ import json
 import math
 import re
 
-from src.ingestion.monitor_evidence import collection_time, is_preview
+from src.ingestion.monitor_evidence import collection_time, is_preview, linked_article_count, ticker_queried
 from src.ingestion.monitor_health import FRESHNESS_LIMIT, PIPELINE_STAGES, expected_slots, observation_expires_at
 from src.ingestion.monitor_incidents import validate_incidents
 from src.ingestion.monitor_model import validate_model
@@ -142,7 +142,7 @@ def _attempt_stages(item):
     counts = {**totals, **(collection.get("counts") or {})}
     if ticker_rows:
         counts.setdefault("configured_tickers", len(ticker_rows))
-        queried = [_ticker_queried(row) for row in ticker_rows.values()]
+        queried = [ticker_queried(row) for row in ticker_rows.values()]
         counts.setdefault("queried_tickers", sum(queried) if None not in queried else None)
     started_at = collection.get("started_at") or telemetry.get("started_at")
     finished_at = collection.get("finished_at") or telemetry.get("collection_finished_at")
@@ -151,14 +151,6 @@ def _attempt_stages(item):
     collection = {**collection, "started_at": started_at, "finished_at": finished_at, "counts": counts}
     return {name: _stage_summary(name, collection if name == "collection" else private.get(name) or {})
             for name in PIPELINE_STAGES}
-
-
-def _ticker_queried(row):
-    queried = row.get("queried")
-    if type(queried) is bool:
-        return queried
-    fetched = row.get("fetched_rows")
-    return True if type(fetched) is int and fetched > 0 else None
 
 
 def _attempt_summary(item):
@@ -175,9 +167,7 @@ def _attempt_summary(item):
     telemetry = item.get("telemetry") or {}
     totals = telemetry.get("totals") or {}
     collected = item["stages"].get("collection", {}).get("counts") or {}
-    linked = totals.get("linked_articles", collected.get("linked_articles"))
-    if linked is None and totals.get("linked_existing", collected.get("linked_existing")) == 0:
-        linked = 0
+    linked = linked_article_count(totals, collected)
     warnings = item.get("warn_count") if item.get("telemetry") is not None else None
     info = item.get("info_count") if item.get("telemetry") is not None else None
     api = telemetry.get("api") or {}

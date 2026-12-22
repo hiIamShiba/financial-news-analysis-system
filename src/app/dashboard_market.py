@@ -1,21 +1,15 @@
-"""Market data adapter for live quotes and point-in-time session closes."""
+"""Point-in-time market sessions, closing prices and returns for research reports."""
 
 from __future__ import annotations
 
 import copy
 import json
 import math
-import os
-import threading
-import time
-from datetime import date, datetime, time as dt_time, timedelta, timezone, tzinfo
+from datetime import date, datetime, time as dt_time, timedelta, tzinfo
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
-try:
-    from src.app.securities import get_security, resolve_ticker
-except ImportError:
-    from securities import get_security, resolve_ticker
+from .securities import get_security
 
 FIXTURES_DIR = Path(__file__).resolve().parents[2] / "data" / "fixtures" / "market"
 DEFAULT_SESSIONS_FILE = "sessions.json"
@@ -25,10 +19,6 @@ PRICE_BASIS = "split_adjusted_close"
 SPECIAL_MARKET_CLOSURES: frozenset[str] = frozenset({
     "2025-01-09",  # National Day of Mourning for President Jimmy Carter
 })
-
-_CACHE_LOCK = threading.Lock()
-_QUOTE_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
-_RATE_LIMIT_HISTORY: list[float] = []
 
 
 class _EasternFallbackTz(tzinfo):
@@ -189,24 +179,6 @@ def trading_days_in_range(start_day: date, end_day: date) -> list[date]:
             days.append(cur)
         cur += timedelta(days=1)
     return days
-
-
-def detect_market_session(moment: datetime | str | None = None) -> str:
-    """Classify a timestamp in America/New_York into market session status."""
-    ny_dt = _to_ny_datetime(moment)
-    day = ny_dt.date()
-    if day.weekday() >= 5:
-        return "weekend"
-    if is_us_market_holiday(day):
-        return "closed"
-    current_time = ny_dt.time()
-    if dt_time(4, 0) <= current_time < dt_time(9, 30):
-        return "pre_market"
-    if dt_time(9, 30) <= current_time < dt_time(16, 0):
-        return "regular"
-    if dt_time(16, 0) <= current_time < dt_time(20, 0):
-        return "after_hours"
-    return "closed"
 
 
 def _is_finite_number(value: Any) -> bool:
@@ -438,6 +410,26 @@ def _compute_window_return(
     }
 
 
+def unavailable_market(
+    ticker: str, session_date: str, as_of: str, *, code: str, reason: str,
+    field: str | None = None, revision: str = "unavailable",
+) -> dict[str, Any]:
+    """Keep the market contract intact when a source cannot supply a series."""
+    gap = {"code": code, "reason": reason}
+    if field is not None:
+        gap["field"] = field
+    return {
+        "ticker": ticker,
+        "session_date": session_date,
+        "as_of": as_of,
+        "status": "unavailable",
+        "observations": [],
+        "returns": _empty_returns(),
+        "gaps": [gap],
+        "revision": revision,
+    }
+
+
 def get_session_market(
     ticker: str,
     session_date: str | date,
@@ -454,22 +446,11 @@ def get_session_market(
 
     security = get_security(ticker)
     if security is None:
-        return {
-            "ticker": str(ticker).strip().upper(),
-            "session_date": session_date_str,
-            "as_of": as_of_iso,
-            "status": "unavailable",
-            "observations": [],
-            "returns": _empty_returns(),
-            "gaps": [
-                {
-                    "code": "unsupported_ticker",
-                    "field": "ticker",
-                    "reason": f"Ticker {ticker!r} is not in the covered security catalog.",
-                }
-            ],
-            "revision": f"{provider}:unavailable",
-        }
+        return unavailable_market(
+            str(ticker).strip().upper(), session_date_str, as_of_iso,
+            code="unsupported_ticker", field="ticker", revision=f"{provider}:unavailable",
+            reason=f"Ticker {ticker!r} is not in the covered security catalog.",
+        )
 
     canonical = security["ticker"]
     currency = security["currency"]
@@ -485,59 +466,26 @@ def get_session_market(
                 Path(fixture_dir) if fixture_dir is not None else None,
             )
         except Exception as exc:
-            return {
-                "ticker": canonical,
-                "session_date": session_date_str,
-                "as_of": as_of_iso,
-                "status": "unavailable",
-                "observations": [],
-                "returns": _empty_returns(),
-                "gaps": [{"code": "fixture_error", "field": "observations", "reason": str(exc)}],
-                "revision": "fixture:unavailable",
-            }
+            return unavailable_market(
+                canonical, session_date_str, as_of_iso, code="fixture_error",
+                field="observations", reason=str(exc), revision="fixture:unavailable",
+            )
     elif provider == "yfinance":
         yf_symbol = security["provider_symbols"]["yfinance"]
         try:
             raw_series, revision = _fetch_yfinance_series(yf_symbol, session_date_str, timeout=timeout)
-        except TimeoutError as exc:
-            return {
-                "ticker": canonical,
-                "session_date": session_date_str,
-                "as_of": as_of_iso,
-                "status": "unavailable",
-                "observations": [],
-                "returns": _empty_returns(),
-                "gaps": [{"code": "provider_timeout", "field": "observations", "reason": str(exc)}],
-                "revision": f"yfinance:{session_date_str}:timeout",
-            }
         except Exception as exc:
-            return {
-                "ticker": canonical,
-                "session_date": session_date_str,
-                "as_of": as_of_iso,
-                "status": "unavailable",
-                "observations": [],
-                "returns": _empty_returns(),
-                "gaps": [{"code": "provider_error", "field": "observations", "reason": str(exc)}],
-                "revision": f"yfinance:{session_date_str}:error",
-            }
+            failure = "timeout" if isinstance(exc, TimeoutError) else "error"
+            return unavailable_market(
+                canonical, session_date_str, as_of_iso, code=f"provider_{failure}",
+                field="observations", reason=str(exc), revision=f"yfinance:{session_date_str}:{failure}",
+            )
     else:
-        return {
-            "ticker": canonical,
-            "session_date": session_date_str,
-            "as_of": as_of_iso,
-            "status": "unavailable",
-            "observations": [],
-            "returns": _empty_returns(),
-            "gaps": [
-                {
-                    "code": "unsupported_provider",
-                    "field": "provider",
-                    "reason": f"Unsupported market history provider: {provider!r}.",
-                }
-            ],
-            "revision": f"{provider}:unsupported",
-        }
+        return unavailable_market(
+            canonical, session_date_str, as_of_iso, code="unsupported_provider",
+            field="provider", reason=f"Unsupported market history provider: {provider!r}.",
+            revision=f"{provider}:unsupported",
+        )
 
     normalized_by_date: dict[str, dict[str, Any]] = {}
     for item in raw_series:
@@ -616,168 +564,3 @@ def get_session_market(
         "gaps": gaps,
         "revision": revision,
     }
-
-
-def clear_market_caches() -> None:
-    """Clear the in-memory live quote cache and rate-limit history (for tests)."""
-    with _CACHE_LOCK:
-        _QUOTE_CACHE.clear()
-        _RATE_LIMIT_HISTORY.clear()
-
-
-def _fetch_finnhub_quote(provider_symbol: str, api_key: str, timeout: float) -> dict[str, Any]:
-    """Fetch a raw quote payload via finnhub-python or stdlib urllib fallback."""
-    try:
-        import finnhub  # Lazy import so offline CI runs without finnhub-python.
-    except ModuleNotFoundError:
-        import urllib.parse
-        import urllib.request
-
-        url = f"https://finnhub.io/api/v1/quote?symbol={urllib.parse.quote_plus(provider_symbol)}"
-        req = urllib.request.Request(
-            url,
-            headers={"X-Finnhub-Token": api_key, "Accept": "application/json"},
-            method="GET",
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-
-    client = finnhub.Client(api_key=api_key)
-    # Finnhub python client stores a requests.Session on client.session.
-    if hasattr(client, "session") and hasattr(client.session, "timeout"):
-        client.session.timeout = timeout
-    return client.quote(provider_symbol)
-
-
-def _unavailable_quote(
-    ticker: str,
-    currency: str,
-    fetched_at: str,
-    session: str,
-) -> dict[str, Any]:
-    return {
-        "ticker": ticker,
-        "price": None,
-        "previous_close": None,
-        "change": None,
-        "change_pct": None,
-        "currency": currency,
-        "observed_at": None,
-        "fetched_at": fetched_at,
-        "session": session,
-        "delay_minutes": None,
-        "status": "unavailable",
-    }
-
-
-def _stale_from_cache(cached: dict[str, Any], fetched_at: str, session: str) -> dict[str, Any]:
-    stale = copy.deepcopy(cached)
-    stale["fetched_at"] = fetched_at
-    stale["session"] = session
-    stale["status"] = "stale"
-    return stale
-
-
-def get_live_quote(
-    ticker: str,
-    *,
-    fetch_fn: Callable[[str, str, float], dict[str, Any]] | None = None,
-    api_key: str | None = None,
-    now_fn: Callable[[], datetime] | None = None,
-    timeout: float = 5.0,
-    cache_ttl: float = 300.0,
-    rate_limit_max: int = 60,
-    rate_limit_window: float = 60.0,
-) -> dict[str, Any]:
-    """Fetch a live headline quote with per-ticker caching, rate limiting, and timeouts."""
-    now_dt = _to_ny_datetime(now_fn() if now_fn is not None else None)
-    now_ts = now_dt.timestamp()
-    fetched_at = now_dt.isoformat()
-    session = detect_market_session(now_dt)
-
-    security = get_security(ticker)
-    if security is None:
-        return _unavailable_quote(str(ticker).strip().upper(), "USD", fetched_at, session)
-
-    canonical = security["ticker"]
-    currency = security["currency"]
-    provider_symbol = security["provider_symbols"]["finnhub"]
-
-    with _CACHE_LOCK:
-        cached_entry = _QUOTE_CACHE.get(canonical)
-        if cached_entry is not None and cache_ttl > 0 and (now_ts - cached_entry[0]) < cache_ttl:
-            return copy.deepcopy(cached_entry[1])
-
-        # Enforce upstream rate limit only on cache miss.
-        cutoff_ts = now_ts - rate_limit_window
-        _RATE_LIMIT_HISTORY[:] = [ts for ts in _RATE_LIMIT_HISTORY if ts > cutoff_ts]
-        if len(_RATE_LIMIT_HISTORY) >= rate_limit_max:
-            if cached_entry is not None:
-                return _stale_from_cache(cached_entry[1], fetched_at, session)
-            return _unavailable_quote(canonical, currency, fetched_at, session)
-
-        resolved_key = api_key
-        if resolved_key is None and fetch_fn is None:
-            try:
-                from dotenv import load_dotenv
-
-                load_dotenv()
-            except ModuleNotFoundError:
-                pass
-            resolved_key = os.getenv("FINNHUB_API_KEY")
-
-        if fetch_fn is None and not resolved_key:
-            if cached_entry is not None:
-                return _stale_from_cache(cached_entry[1], fetched_at, session)
-            return _unavailable_quote(canonical, currency, fetched_at, session)
-
-        _RATE_LIMIT_HISTORY.append(now_ts)
-
-    caller = fetch_fn or _fetch_finnhub_quote
-    try:
-        raw = caller(provider_symbol, resolved_key or "", timeout)
-    except Exception:
-        with _CACHE_LOCK:
-            cached_entry = _QUOTE_CACHE.get(canonical)
-            if cached_entry is not None:
-                return _stale_from_cache(cached_entry[1], fetched_at, session)
-        return _unavailable_quote(canonical, currency, fetched_at, session)
-
-    if not isinstance(raw, dict):
-        return _unavailable_quote(canonical, currency, fetched_at, session)
-
-    price_raw = raw.get("c", raw.get("price"))
-    prev_raw = raw.get("pc", raw.get("previous_close"))
-    move = compute_daily_move(price_raw, prev_raw)
-    if move["status"] != "ok" or float(price_raw) <= 0:
-        return _unavailable_quote(canonical, currency, fetched_at, session)
-
-    raw_ts = raw.get("t")
-    if _is_finite_number(raw_ts) and float(raw_ts) > 0:
-        observed_at = datetime.fromtimestamp(float(raw_ts), tz=timezone.utc).astimezone(get_ny_timezone()).isoformat()
-    elif isinstance(raw.get("observed_at"), str) and raw["observed_at"].strip():
-        observed_at = _to_ny_datetime(raw["observed_at"]).isoformat()
-    else:
-        observed_at = fetched_at
-
-    delay_raw = raw.get("delay_minutes")
-    delay_minutes = int(delay_raw) if _is_finite_number(delay_raw) else None
-
-    result = {
-        "ticker": canonical,
-        "price": round(float(price_raw), 6),
-        "previous_close": round(float(prev_raw), 6),
-        "change": move["change"],
-        "change_pct": move["change_pct"],
-        "currency": currency,
-        "observed_at": observed_at,
-        "fetched_at": fetched_at,
-        "session": session,
-        "delay_minutes": delay_minutes,
-        "status": "ok",
-    }
-
-    with _CACHE_LOCK:
-        _QUOTE_CACHE[canonical] = (now_ts, copy.deepcopy(result))
-
-    return result

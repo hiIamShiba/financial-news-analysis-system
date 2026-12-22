@@ -1,9 +1,9 @@
 """Pure correlation of private collector, CI and deployment evidence."""
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 
-VN = timezone(timedelta(hours=7))
+from src.ingestion.run_report import VN, iter_history_records
 
 
 def history_key(run_id, attempt=None):
@@ -24,16 +24,7 @@ def parse_iso(value):
 
 def parse_history_jsonl(text, include_unidentified=False):
     records = {}
-    for line in (text or "").splitlines():
-        raw = line.strip()
-        if not raw:
-            continue
-        try:
-            item = json.loads(raw)
-        except ValueError:
-            continue
-        if not isinstance(item, dict):
-            continue
+    for item in iter_history_records((text or "").splitlines()):
         if item.get("schema_version") == 2:
             if not item.get("execution_id") or type(item.get("attempt")) is not int or item["attempt"] < 1:
                 continue
@@ -47,6 +38,23 @@ def parse_history_jsonl(text, include_unidentified=False):
         elif include_unidentified and parse_iso(item.get("started_at")):
             records[f"{item['started_at']}:{len(records)}"] = item
     return records
+
+
+def ticker_queried(row):
+    """Older reports prove a query only when they recorded fetched rows."""
+    queried = row.get("queried")
+    if type(queried) is bool:
+        return queried
+    fetched = row.get("fetched_rows")
+    return True if type(fetched) is int and fetched > 0 else None
+
+
+def linked_article_count(totals, collected):
+    """A positive association count alone cannot establish a distinct article count."""
+    linked = totals.get("linked_articles", collected.get("linked_articles"))
+    if linked is None and totals.get("linked_existing", collected.get("linked_existing")) == 0:
+        return 0
+    return linked
 
 
 def _extract_legacy_counts(detail_text):
