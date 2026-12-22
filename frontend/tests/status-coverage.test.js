@@ -40,3 +40,28 @@ test('expected research skips market closures and follows New York DST', () => {
   assert.equal(next('2026-12-25T23:30:00Z'), '2026-12-28T18:30:00-05:00');
   assert.equal(next('2026-03-07T23:30:00Z'), '2026-03-09T18:30:00-04:00');
 });
+
+test('expected research predicts weekend catch-up after an unrecovered Friday failure', () => {
+  const run = (day, published) => ({
+    stages: {
+      collection: { finished_at: `${day}T23:35:00Z` },
+      classification: { finished_at: `${day}T23:36:00Z` },
+      research: { state: 'passed', counts: { valid_reports: 15, reused_reports: 0 } },
+      publication: { state: published ? 'passed' : 'failed' },
+    },
+  });
+  const catchUp = researchSummary({
+    next_due_at: '2026-12-19T23:30:00Z',
+    history: { attempts: [run('2026-12-18', false), run('2026-12-17', true)] },
+  });
+  assert.equal(catchUp.latest, '17 Dec 2026');
+  assert.equal(catchUp.next.run, '2026-12-19T18:30:00-05:00');
+  assert.equal(catchUp.next.label, '18 Dec 2026');
+
+  const normalWeekend = researchSummary({
+    next_due_at: '2026-12-19T23:30:00Z',
+    history: { attempts: [run('2026-12-18', true)] },
+  });
+  assert.equal(normalWeekend.latest, '18 Dec 2026');
+  assert.equal(normalWeekend.next.run, '2026-12-21T18:30:00-05:00');
+});

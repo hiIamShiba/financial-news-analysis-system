@@ -198,3 +198,15 @@ class ResourceReportingTests(unittest.TestCase):
         self.assertEqual(event["state"], "failed")
         self.assertEqual(event["api"], {"http_attempts": 5, "retries": 4, "cache_hits": 0})
         self.assertEqual(event["usage"], {"collection_s": 9, "collection_cpu_s": 0.1})
+
+    def test_failed_snapshot_without_revision_counts_zero_new_articles_and_keeps_estimate(self):
+        failed_push = attempt(3, "github", False)
+        failed_push["stages"]["collection"].update(state="passed")
+        failed_push["stages"]["snapshot"] = {"state": "failed", "reason": "snapshot_failed"}
+        self.history["attempts"]["failed_push"] = failed_push
+        section = build_resources(self.history, NOW, rates=RATES)
+        validate_resources(section)
+        row = next(entry for entry in section["attempts"] if entry["sequence"] == 3)
+        self.assertEqual(row["new_articles"], 0)
+        self.assertIsNotNone(section["estimate"])
+        self.assertEqual(section["estimate"]["attempts"], 3)

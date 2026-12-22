@@ -374,6 +374,8 @@ def _model_output(checkpoint, articles, new_ids, edits, pending, tickers, state)
         return None
     if state not in ("passed", "failed"):
         return None
+    if state == "failed" and not new_pending:
+        return None
 
     label_counts = dict.fromkeys(SENTIMENT_LABELS, 0)
     buckets = [0] * 10
@@ -393,9 +395,12 @@ def _model_output(checkpoint, articles, new_ids, edits, pending, tickers, state)
             label_counts[row["sentiment"]] += 1
             buckets[bisect_right(SCORE_CUTS, score)] += 1
             ticker_counts.update(tickers.intersection(row.get("affected_tickers", ())))
+    missing_scores = len(new_pending) - len(scores)
+    if not (scores or missing_scores or edited_scored):
+        return None
     return {
         "checkpoint": checkpoint, "scored": len(scores),
-        "missing_scores": len(new_pending) - len(scores), "edited_scored": edited_scored,
+        "missing_scores": missing_scores, "edited_scored": edited_scored,
         "classes": label_counts, "score_sum": fsum(scores), "score_buckets": buckets,
         "below_060": sum(buckets[:6]), "ticker_counts": dict(sorted(ticker_counts.items())),
     }

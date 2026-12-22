@@ -147,3 +147,72 @@ class IncidentTests(TestCase):
                     [dict(row, reason="private error")], [dict(row, recovered_at=NOW)]):
             with self.assertRaises(ValueError):
                 validate_incidents(bad)
+
+    def test_verified_healthy_skips_recover_stage_incidents_while_unverified_or_no_session_do_not(self):
+        failed = attempt("failed-stages", day="2026-12-12", conclusion="failure", revision="b" * 40)
+        failed["extra"]["events"].update({
+            "classification": {"state": "failed", "reason": "inference_failed"},
+            "research": {"state": "failed", "reason": "missing_research_coverage"},
+            "snapshot": {"state": "failed", "reason": "snapshot_failed"},
+        })
+        opened = self.observe(cloud=[failed])
+        self.assertEqual({(row["stage"], row["reason"]) for row in opened["incidents"]}, {
+            ("classification", "inference_failed"),
+            ("research", "missing_research_coverage"),
+            ("snapshot", "snapshot_failed"),
+        })
+
+        # Unverified snapshot_unchanged (no baseline) must not clear open incidents.
+        unverified_skip = attempt("unverified-skip", day="2026-12-12", createdAt="2026-12-12T23:46:10Z",
+                                  updatedAt="2026-12-12T23:46:50Z", collected_at="2026-12-12T23:46:40Z",
+                                  revision="b" * 40)
+        unverified_skip["extra"]["events"].update({
+            "classification": {"state": "skipped", "reason": "no_text_to_score"},
+            "research": {"state": "skipped", "reason": "research_current"},
+            "snapshot": {"state": "skipped", "reason": "snapshot_unchanged", "base_revision": "c" * 40},
+        })
+        still_open = self.observe("2026-12-12T23:47:00Z", cloud=[failed, unverified_skip])
+        self.assertTrue(all(row["recovered_at"] is None for row in still_open["incidents"]))
+
+        # A verified run with no_session_due recovers classification/snapshot but not research.
+        baseline_rev = "d" * 40
+        verified_base = attempt("verified-base", day="2026-12-11", createdAt="2026-12-11T23:31:00Z",
+                                updatedAt="2026-12-11T23:35:00Z", collected_at="2026-12-11T23:34:00Z",
+                                revision=baseline_rev)
+        base_ci = dict(ci(), databaseId="22", headSha=baseline_rev, createdAt="2026-12-11T23:35:00Z")
+        base_ci["jobs"][-1]["steps"][0]["completedAt"] = "2026-12-11T23:40:00Z"
+        no_session_skip = attempt("no-session-skip", day="2026-12-12", createdAt="2026-12-12T23:47:10Z",
+                                  updatedAt="2026-12-12T23:47:50Z", collected_at="2026-12-12T23:47:40Z",
+                                  revision=baseline_rev)
+        no_session_skip["extra"]["events"].update({
+            "classification": {"state": "skipped", "reason": "no_text_to_score"},
+            "research": {"state": "skipped", "reason": "no_session_due"},
+            "snapshot": {"state": "skipped", "reason": "snapshot_unchanged", "base_revision": baseline_rev},
+        })
+        partial = self.observe("2026-12-12T23:48:00Z", cloud=[failed, verified_base, no_session_skip],
+                               ci_runs=[base_ci])
+        by_stage = {row["stage"]: row for row in partial["incidents"]}
+        self.assertEqual(by_stage["classification"]["recovered_at"], partial["observed_at"])
+        self.assertEqual(by_stage["snapshot"]["recovered_at"], partial["observed_at"])
+        self.assertIsNone(by_stage["research"]["recovered_at"])
+
+        # Verified research_current clears the remaining research incident.
+        current_skip = dict(no_session_skip)
+        current_skip["run"] = dict(no_session_skip["run"], databaseId="current-skip",
+                                   createdAt="2026-12-12T23:48:10Z", updatedAt="2026-12-12T23:48:50Z")
+        current_skip["extra"] = dict(
+            no_session_skip["extra"],
+            started_at="2026-12-12T23:48:10Z",
+            finished_at="2026-12-12T23:48:50Z",
+            collected_at="2026-12-12T23:48:40Z",
+            events={
+                **no_session_skip["extra"]["events"],
+                "research": {"state": "skipped", "reason": "research_current"},
+            },
+        )
+        recovered = self.observe("2026-12-12T23:49:00Z", cloud=[failed, verified_base, no_session_skip, current_skip],
+                                 ci_runs=[base_ci])
+        by_stage = {row["stage"]: row for row in recovered["incidents"]}
+        self.assertEqual(by_stage["classification"]["recovered_at"], partial["observed_at"])
+        self.assertEqual(by_stage["snapshot"]["recovered_at"], partial["observed_at"])
+        self.assertEqual(by_stage["research"]["recovered_at"], recovered["observed_at"])

@@ -57,7 +57,7 @@ test('rejects malformed or non-public data while retaining the last accepted sna
   const changes = [
     snapshot => { snapshot.schema_version = 2; },
     snapshot => { snapshot.expires_at = '2026-02-30T08:00:00Z'; },
-    snapshot => { snapshot.observed_at = new Date(observed + 1000).toISOString(); },
+    snapshot => { snapshot.observed_at = new Date(observed + 61_000).toISOString(); },
     snapshot => { snapshot.reasons = ['unexpected_private_details']; },
     snapshot => { snapshot.history.attempts[0].stages.collection.counts.private_log = 'private'; },
     snapshot => { snapshot.ranges['7'].scheduled.rate = 2; },
@@ -256,4 +256,21 @@ test('aborts requests on stop and discards their late responses after restarting
   await first;
   assert.strictEqual(current().snapshot, accepted);
   assert.equal(states.length, count);
+});
+
+test('allows up to 60 seconds of lagging browser clock skew and rejects larger future timestamps', async t => {
+  const skewStart = Date.parse(fixture.observed_at) - 30_000;
+  const { reader, current } = setup(t, skewStart);
+  t.mock.method(globalThis, 'fetch', async () => success());
+  await reader.start();
+  assert.equal(current().failed, false);
+  assert.deepEqual(current().snapshot, fixture);
+});
+
+test('rejects snapshots more than 60 seconds ahead of the browser clock', async t => {
+  const { reader, current } = setup(t, Date.parse(fixture.observed_at) - 61_000);
+  t.mock.method(globalThis, 'fetch', async () => success());
+  await reader.start();
+  assert.equal(current().failed, true);
+  assert.equal(current().snapshot, null);
 });

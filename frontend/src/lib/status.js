@@ -4,6 +4,7 @@ import { validateResources } from './status-resources.js';
 export const STATUS_URL = 'https://financial-news-status.tuthephong4629.workers.dev/status.json';
 
 const MINUTE_MS = 60 * 1000;
+const MAX_CLOCK_SKEW_MS = 60 * 1000;
 const POLL_MS = 5 * MINUTE_MS;
 const TIMEOUT_MS = 15 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -388,7 +389,7 @@ function validateSnapshot(snapshot, now) {
   const observed = timestamp(snapshot.observed_at);
   const expiry = timestamp(snapshot.expires_at);
   const next = timestamp(snapshot.next_due_at);
-  requireValid(observed <= now && observed < expiry && observed < next);
+  requireValid(observed <= now + MAX_CLOCK_SKEW_MS && observed < expiry && observed < next);
   // Check the writer's expiry and scheduled slot without extending either timestamp.
   const currentClock = nyTime(observed);
   const nextClock = nyTime(next);

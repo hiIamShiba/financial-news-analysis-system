@@ -144,6 +144,18 @@ def _summarize(revision, attempts, prior, observed_days):
     }
 
 
+def _effective_outputs(entries):
+    passed = [(finished, seq, output) for finished, seq, ok, output in entries if ok]
+    failed = [(finished, seq, output) for finished, seq, ok, output in entries if not ok]
+    selected = [output for _, _, output in passed]
+    if failed:
+        latest_failed = max(failed, key=lambda row: (row[0], row[1]))
+        latest_passed = max(passed, key=lambda row: (row[0], row[1])) if passed else None
+        if latest_passed is None or (latest_failed[0], latest_failed[1]) > (latest_passed[0], latest_passed[1]):
+            selected.append(latest_failed[2])
+    return selected
+
+
 def build_model(history, now):
     """Use the latest evidenced New York day and its preceding 28 calendar days."""
     clock = _clock(now)
@@ -162,7 +174,9 @@ def build_model(history, now):
                 _require(not output["scored"] and not output["edited_scored"])
         except ValueError:
             continue
-        batches[finished.astimezone(zone).date()][revision].append(output)
+        batches[finished.astimezone(zone).date()][revision].append(
+            (finished, item.get("sequence", 0), classification["state"] == "passed", output)
+        )
     if not batches:
         return None
 
@@ -174,11 +188,11 @@ def build_model(history, now):
         for prior_day, outputs in batches.items():
             if not 1 <= (day - prior_day).days <= BASELINE_DAYS:
                 continue
-            scored_outputs = [row for row in outputs.get(revision, ()) if row["scored"]]
+            scored_outputs = [output for _, _, ok, output in outputs.get(revision, ()) if ok and output["scored"]]
             observed_days += bool(scored_outputs)
             for output in scored_outputs:
                 prior.update(output["classes"])
-        row = _summarize(revision, attempts, prior, observed_days)
+        row = _summarize(revision, _effective_outputs(attempts), prior, observed_days)
         row["state"] = _state(row)
         revisions.append(row)
     model = {"day": day.isoformat(), "revisions": revisions}

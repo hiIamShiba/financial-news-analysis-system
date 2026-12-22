@@ -75,3 +75,28 @@ class EmptyCollectionTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 news.collect_window({}, self.day, self.day, lambda *_: [self.row], {}, sleep=waits.append)
             self.assertEqual(waits, [60, 180, 300])
+
+    def test_cursor_replace_failure_cleans_up_temp_file(self):
+        with tempfile.TemporaryDirectory() as root:
+            cursor, raw = Path(root, "cursor"), Path(root, "news.json")
+            raw.write_text("{}", encoding="utf-8")
+            cursor.write_text("2026-12-20", encoding="utf-8")
+            real_replace = Path.replace
+
+            def fail_cursor_replace(self, target):
+                if Path(target) == cursor:
+                    raise OSError("locked")
+                return real_replace(self, target)
+
+            with patch.multiple(news, RAW=raw, CURSOR=cursor, CACHE=Path(root)), \
+                 patch.dict(news.os.environ, FINNHUB_API_KEY="fixture", FINNHUB_BACKFILL_FROM=""), \
+                 patch("sys.argv", ["collect", "--through", "2026-12-21"]), \
+                 patch.object(news, "company_news", return_value=[self.row]), \
+                 patch.object(news, "datetime", wraps=datetime) as clock, \
+                 patch.object(Path, "replace", fail_cursor_replace), \
+                 self.assertRaises(OSError):
+                clock.now.return_value = datetime(2026, 12, 21, tzinfo=timezone.utc)
+                news.main()
+            self.assertEqual(cursor.read_text(encoding="utf-8"), "2026-12-20")
+            self.assertEqual(sorted(p.name for p in Path(root).iterdir()),
+                             ["cursor", "news.2026-12.json", "news.json"])

@@ -116,3 +116,40 @@ class ModelMonitoringTests(TestCase):
                 malformed["revisions"][0][field] = value
                 with self.assertRaises(ValueError):
                     validate_model(malformed)
+
+    def test_same_day_recovery_and_repeated_failures_do_not_sum_missing_scores(self):
+        def failed_row(minutes_ago, sequence, missing):
+            finished = (CLOCK - timedelta(minutes=minutes_ago)).isoformat()
+            return {"sequence": sequence, "run": {}, "stages": {"classification": {
+                "state": "failed", "reason": "invalid_predictions", "finished_at": finished,
+                "model_output": {
+                    "checkpoint": checkpoint(REVISION), "scored": 0, "missing_scores": missing, "edited_scored": 0,
+                    "classes": {"Positive": 0, "Neutral": 0, "Negative": 0}, "score_sum": 0,
+                    "score_buckets": [0] * 10, "below_060": 0, "ticker_counts": {},
+                },
+            }}}
+
+        def passed_row(minutes_ago, sequence, scored):
+            row = evidence(0, scored // 2, scored)
+            row["sequence"] = sequence
+            row["telemetry"]["classification"]["finished_at"] = (CLOCK - timedelta(minutes=minutes_ago)).isoformat()
+            return row
+
+        # Failed batch followed later same day by recovery -> missing_scores == 0.
+        recovered = summarize(failed_row(120, 1, 50), passed_row(30, 2, 50))["revisions"][0]
+        self.assertEqual((recovered["scored"], recovered["missing_scores"]), (50, 0))
+
+        # Multiple failed batches without recovery -> keep latest failed missing_scores.
+        repeated = summarize(failed_row(120, 1, 50), failed_row(60, 2, 40), failed_row(30, 3, 55))["revisions"][0]
+        self.assertEqual((repeated["scored"], repeated["missing_scores"]), (0, 55))
+
+        # Passed batch followed later same day by a newer failed batch -> keep both.
+        regressed = summarize(passed_row(120, 1, 50), failed_row(30, 2, 12))["revisions"][0]
+        self.assertEqual((regressed["scored"], regressed["missing_scores"]), (50, 12))
+
+    def test_failed_inference_with_only_edits_omits_model_output(self):
+        report = {"schema_version": 2, "_new_ids": [], "by_ticker": {"AAPL": {}}}
+        final = finalize_report(report, {}, ["edit1"], edited_ids=["edit1"], failure_reason="inference_failed",
+                                finished_at=CLOCK.isoformat(), inference_duration_s=1,
+                                model_checkpoint=checkpoint(REVISION))
+        self.assertNotIn("model_output", final)

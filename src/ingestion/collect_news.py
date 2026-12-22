@@ -240,10 +240,17 @@ def main():
             write_json(args.report, report)
         # The cursor is the last write. A failed report or interrupted write
         # must leave the previous date available for the next catch-up.
-        with NamedTemporaryFile(mode="w", dir=CURSOR.parent, delete=False, encoding="ascii",
-                                newline="\n") as handle:
-            handle.write(args.through.isoformat() + "\n")
-        Path(handle.name).replace(CURSOR)
+        temp_cursor = None
+        try:
+            with NamedTemporaryFile(mode="w", dir=CURSOR.parent, delete=False, encoding="ascii",
+                                    newline="\n") as handle:
+                temp_cursor = Path(handle.name)
+                handle.write(args.through.isoformat() + "\n")
+            temp_cursor.replace(CURSOR)
+            temp_cursor = None
+        finally:
+            if temp_cursor is not None:
+                temp_cursor.unlink(missing_ok=True)
     except Exception:
         if args.report:
             try:

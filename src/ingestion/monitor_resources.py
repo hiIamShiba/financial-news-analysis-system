@@ -65,6 +65,8 @@ def _revision(item):
 def _article_count(item, telemetry, collection, first_by_revision):
     stages = item["stages"]
     snapshot = stages.get("snapshot", {})
+    if snapshot.get("state") == "failed" and not snapshot.get("revision"):
+        return 0
     if snapshot.get("state") == "skipped" and (
         snapshot.get("reason") == "snapshot_unchanged"
         or any(stages.get(stage, {}).get("state") == "failed"

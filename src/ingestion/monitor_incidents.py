@@ -22,6 +22,13 @@ INCIDENT_REASONS = {
     "publication": {"publication_failed", "verified_data_stale"},
     "monitoring": {"monitor_source_unavailable", "observer_observation_gap"},
 }
+VERIFIED_RECOVERY_SKIPS = {
+    "classification": {"no_text_to_score"},
+    "research": {"research_current"},
+    "snapshot": {"snapshot_unchanged"},
+    "checks": {"snapshot_unchanged"},
+    "publication": {"snapshot_unchanged"},
+}
 FIELDS = ("stage", "reason", "detected_at", "last_observed_at", "scheduled_at", "recovered_at")
 UTC = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z")
 WINDOW = timedelta(days=91)
@@ -84,7 +91,10 @@ def _attempt_conditions(snapshot):
             newer_verified = True
             recoveries.setdefault("execution", order)
             for stage in PIPELINE_STAGES:
-                if stages[stage]["state"] == "passed":
+                stage_state = stages[stage]["state"]
+                if (stage_state == "passed" or
+                        (stage_state == "skipped" and
+                         stages[stage]["reason"] in VERIFIED_RECOVERY_SKIPS.get(stage, ()))):
                     recoveries.setdefault(stage, order)
         if newer_verified:
             continue

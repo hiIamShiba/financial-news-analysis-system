@@ -37,6 +37,17 @@ export function researchReason(stages) {
   return reasonText(reason);
 }
 
+function nextResearchRun(due, latestDay) {
+  if (latestDay) {
+    const covered = sessionNear(due, -1);
+    if (covered && covered.day > latestDay) {
+      const dueLocal = formatNyTimestamp(due);
+      return { day: covered.day, label: covered.label, run: dueLocal.slice(0, 10) + 'T18:30:00' + dueLocal.slice(-6) };
+    }
+  }
+  return sessionNear(due, 1, latestDay);
+}
+
 export function researchSummary(snapshot) {
   const due = Date.parse(snapshot.next_due_at);
   for (const { stages } of snapshot.history.attempts) {
@@ -48,7 +59,7 @@ export function researchSummary(snapshot) {
     const cutoff = Date.parse(stages.classification.finished_at ?? collection.finished_at);
     if (!Number.isFinite(cutoff)) continue;
     const session = sessionNear(cutoff, -1);
-    if (session) return { next: sessionNear(due, 1, session.day), latest: session.label, generated: valid_reports - reused_reports,
+    if (session) return { next: nextResearchRun(due, session.day), latest: session.label, generated: valid_reports - reused_reports,
       reused: reused_reports };
   }
   return { next: sessionNear(due, 1) };
