@@ -386,11 +386,17 @@ test('company research dashboard supports alias search, deep links, date switchi
     document.querySelector('a[href="#article-144332090"]').click();
     assert.equal(storyDetails.open, true);
 
-    // Verify #obs- anchor exists with full provenance
+    // Verify #obs- anchor exists with full provenance and citation click opens enclosing details
     const obsNode = document.getElementById('obs-px:AAPL:2026-12-04:close');
     assert.ok(obsNode);
     assert.match(obsNode.textContent, /split_adjusted_close/);
     assert.match(obsNode.textContent, /fixture/);
+    const obsDetails = obsNode.closest('details');
+    assert.ok(obsDetails);
+    assert.equal(obsDetails.open, false);
+    document.querySelector('a[href="#obs-px:AAPL:2026-12-04:close"]').click();
+    assert.equal(obsDetails.open, true);
+    assert.equal(document.activeElement, obsNode);
 
     // Switch session date back to 2026-12-03 -> day-2 story disappears
     const daySel = document.getElementById('session-date');

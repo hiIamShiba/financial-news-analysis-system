@@ -245,8 +245,9 @@
     const targetEl = document.getElementById(targetId);
     if (!targetEl) return;
     event.preventDefault();
-    if (targetEl.tagName === 'DETAILS') {
-      targetEl.open = true;
+    const detailsEl = targetEl.closest?.('details') ?? (targetEl.tagName === 'DETAILS' ? targetEl : null);
+    if (detailsEl) {
+      detailsEl.open = true;
     }
     targetEl.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     targetEl.focus?.();
