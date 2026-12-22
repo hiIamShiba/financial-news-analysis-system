@@ -147,6 +147,29 @@ class ModelMonitoringTests(TestCase):
         regressed = summarize(passed_row(120, 1, 50), failed_row(30, 2, 12))["revisions"][0]
         self.assertEqual((regressed["scored"], regressed["missing_scores"]), (50, 12))
 
+    def test_edit_only_success_does_not_clear_missing_new_predictions(self):
+        model_id = checkpoint(REVISION)
+        failed = finalize_report(
+            {"schema_version": 2, "_new_ids": ["a", "b"]}, {}, ["a", "b"],
+            failure_reason="inference_failed", finished_at=(CLOCK - timedelta(hours=1)).isoformat(),
+            inference_duration_s=1, model_checkpoint=model_id,
+        )
+        failure = {"run": {}, "stages": {"classification": {
+            **failed["classification"], "model_output": failed["model_output"],
+        }}}
+        articles = {"edit": {"sentiment": "Neutral", "sentiment_score": 0.8, "sentiment_model": model_id}}
+        edits = finalize_report(
+            {"schema_version": 2, "_new_ids": []}, articles, ["edit"], edited_ids=["edit"],
+            raw_ids=set(articles), processed_ids=set(articles), finished_at=(CLOCK - timedelta(minutes=30)).isoformat(),
+            inference_duration_s=1, model_checkpoint=model_id,
+        )
+        edit_only = {"run": {}, "telemetry": edits}
+        pending = summarize(failure, edit_only)["revisions"][0]
+        self.assertEqual((pending["scored"], pending["edited_scored"], pending["missing_scores"]), (0, 1, 2))
+
+        recovered = summarize(failure, edit_only, evidence(0, 1, 2))["revisions"][0]
+        self.assertEqual((recovered["scored"], recovered["edited_scored"], recovered["missing_scores"]), (2, 1, 0))
+
     def test_failed_inference_with_only_edits_omits_model_output(self):
         report = {"schema_version": 2, "_new_ids": [], "by_ticker": {"AAPL": {}}}
         final = finalize_report(report, {}, ["edit1"], edited_ids=["edit1"], failure_reason="inference_failed",

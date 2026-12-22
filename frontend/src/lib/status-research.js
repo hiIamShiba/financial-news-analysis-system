@@ -50,17 +50,26 @@ function nextResearchRun(due, latestDay) {
 
 export function researchSummary(snapshot) {
   const due = Date.parse(snapshot.next_due_at);
+  let coveredDay = '';
   for (const { stages } of snapshot.history.attempts) {
     const { research, publication, collection } = stages;
     const { valid_reports, reused_reports } = research.counts;
-    if (publication.state !== 'passed' || research.state !== 'passed' ||
-        valid_reports == null || reused_reports == null || valid_reports <= reused_reports) continue;
+    if (publication.state !== 'passed' || valid_reports == null || reused_reports == null) continue;
+    const generated = research.state === 'passed' && valid_reports > reused_reports;
+    const current = research.state === 'skipped' && research.reason === 'research_current' &&
+      valid_reports > 0 && valid_reports === reused_reports;
+    if (!generated && !current) continue;
     // The publisher selects the latest completed session at inference finish.
     const cutoff = Date.parse(stages.classification.finished_at ?? collection.finished_at);
     if (!Number.isFinite(cutoff)) continue;
     const session = sessionNear(cutoff, -1);
-    if (session) return { next: nextResearchRun(due, session.day), latest: session.label, generated: valid_reports - reused_reports,
-      reused: reused_reports };
+    if (!session) continue;
+    // Newest first. Verified reuse covers the session without generating new reports.
+    coveredDay ||= session.day;
+    if (generated) return {
+      next: nextResearchRun(due, coveredDay), latest: session.label,
+      generated: valid_reports - reused_reports, reused: reused_reports,
+    };
   }
-  return { next: sessionNear(due, 1) };
+  return { next: nextResearchRun(due, coveredDay) };
 }

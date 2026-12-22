@@ -41,6 +41,20 @@ test('expected research skips market closures and follows New York DST', () => {
   assert.equal(next('2026-03-07T23:30:00Z'), '2026-03-09T18:30:00-04:00');
 });
 
+test('verified Saturday reuse covers Friday without scheduling another catch-up on Sunday', () => {
+  const s = structuredClone(fixture);
+  s.next_due_at = '2026-12-20T23:30:00Z';
+  s.history.attempts.shift(); // Observe after Saturday, before the Sunday run.
+  const [saturday, friday] = s.history.attempts;
+  friday.stages.publication.state = 'failed';
+  const summary = researchSummary(s);
+  assert.equal(summary.next.run, '2026-12-21T18:30:00-05:00');
+  assert.equal(summary.next.label, '21 Dec 2026');
+
+  saturday.stages.publication.state = 'failed';
+  assert.equal(researchSummary(s).next.run, '2026-12-20T18:30:00-05:00');
+});
+
 test('expected research predicts weekend catch-up after an unrecovered Friday failure', () => {
   const run = (day, published) => ({
     stages: {

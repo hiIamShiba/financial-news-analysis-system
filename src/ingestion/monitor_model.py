@@ -150,8 +150,10 @@ def _effective_outputs(entries):
     selected = [output for _, _, output in passed]
     if failed:
         latest_failed = max(failed, key=lambda row: (row[0], row[1]))
-        latest_passed = max(passed, key=lambda row: (row[0], row[1])) if passed else None
-        if latest_passed is None or (latest_failed[0], latest_failed[1]) > (latest_passed[0], latest_passed[1]):
+        # Edits contribute to usage but cannot resolve missing predictions for new articles.
+        latest_scoring = max(((finished, seq) for finished, seq, output in passed if output["scored"]),
+                             default=None)
+        if latest_scoring is None or latest_failed[:2] > latest_scoring:
             selected.append(latest_failed[2])
     return selected
 
