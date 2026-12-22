@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-22-b93b8f00d3ae",
+  "ticker": "MSFT",
+  "session_date": "2026-12-22",
+  "issued_at": "2026-12-23T06:35:33.526053+07:00",
+  "cutoff": "2026-12-23T06:35:33.526053+07:00",
+  "collection_at": "2026-12-23T06:35:33.526053+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-22",
+    "snapshot_revision": "25ab202b7759",
+    "input_revision_hash": "b93b8f00d3ae"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-22",
+    "as_of": "2026-12-22T18:35:33.526053-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-03",
+        "close": 520.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-04",
+        "close": 555.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-05",
+        "close": 535.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-06",
+        "close": 530.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-09",
+        "close": 545.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-08",
+        "close": 476.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-09",
+        "close": 457.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-10",
+        "close": 441.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-11",
+        "close": 439.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-14",
+        "close": 428.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-15",
+        "close": 422.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-16",
+        "close": 422.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-17",
+        "close": 439.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-18",
+        "close": 452.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-21",
+        "close": 458.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-22",
+        "close": 458.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 8.674341,
+        "start_id": "px:MSFT:2026-12-15:close",
+        "end_id": "px:MSFT:2026-12-22:close"
+      },
+      "20": {
+        "pct": -6.820304,
+        "start_id": "px:MSFT:2026-11-23:close",
+        "end_id": "px:MSFT:2026-12-22:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-22"
+  },
+  "articles": [
+    {
+      "id": "144819139",
+      "title": "A $93 Billion Hedge Fund Bought These 3 Stocks Last Quarter",
+      "summary": "Key TakeawaysA firm managing $92. 71 billion more than doubled its Microsoft stake and added to Meta Platforms and Intel in the third quarter, its latest 13F shows.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=081c9801c0465f2ec629cf38c16de4bab072dd0763086b9cd50e56c7302e9d44",
+      "published_at": "2026-12-23T01:05:39+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.959533,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144817845",
+      "title": "IREN Sinks 10% as Chip Bill Targets GPU Rentals: China Warns U.S. Is “Hurting Itself”",
+      "summary": "Key TakeawaysIREN fell 10% today after the House sent President Trump a chip bill that would license remote GPU rentals to users in China and other restricted markets. IREN’s biggest renters are Microsoft and Nvidia, so this looks like a selloff by association.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=22bd12b7a31e78e4ec58c0680c99d5aa84bcb8a190b937850adf4b9aebab71ae",
+      "published_at": "2026-12-23T00:48:35+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.804132,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144817849",
+      "title": "Acora One Launches Four New AI Services to Help UK SMEs Adopt Microsoft Copilot Safely",
+      "summary": "Acora One, the SME-focused managed IT services provider within the Acora Group and an accredited Microsoft Solutions Partner, has launched four AI Enablement services for UK small and medium-sized businesses. The services help SMEs move beyond buying AI tools to getting measurable value from Microsoft Copilot, safely. They are packaged and delivered by AI adoption specialist Modivus, and sold and supported by Acora One.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a463de2b3fe048b273b490ba73720d1a3a265bef1de5790b221063965e50b958",
+      "published_at": "2026-12-23T00:19:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.613457,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-22:1",
+      "text": "A $93 Billion Hedge Fund Bought These 3 Stocks Last Quarter",
+      "article_ids": [
+        "144819139"
+      ],
+      "published_at": "2026-12-23T01:05:39+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-22:2",
+      "text": "IREN Sinks 10% as Chip Bill Targets GPU Rentals: China Warns U.S. Is “Hurting Itself”",
+      "article_ids": [
+        "144817845"
+      ],
+      "published_at": "2026-12-23T00:48:35+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:MSFT:2026-12-22:3",
+      "text": "Acora One Launches Four New AI Services to Help UK SMEs Adopt Microsoft Copilot Safely",
+      "article_ids": [
+        "144817849"
+      ],
+      "published_at": "2026-12-23T00:19:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-22-b93b8f00d3ae",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +8.67%.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-15:close",
+          "px:MSFT:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "A firm managing $92.71 billion more than doubled its Microsoft stake and added to Meta Platforms and Intel in the third quarter, its latest 13F shows.",
+        "evidence_ids": [
+          "144819139"
+        ]
+      },
+      {
+        "text": "Acora One, the SME-focused managed IT services provider within the Acora Group and an accredited Microsoft Solutions Partner, has launched four AI Enablement services for UK small and medium-sized businesses.",
+        "evidence_ids": [
+          "144817849"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -6.82%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-23:close",
+          "px:MSFT:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "IREN fell 10% today after the House sent President Trump a chip bill that would license remote GPU rentals to users in China and other restricted markets. IREN’s biggest renters are Microsoft and Nvidia, so this looks like a selloff by association.",
+        "evidence_ids": [
+          "144817845"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return of +8.67% may reflect short-term momentum rather than sustainable fundamental improvement.",
+      "The 20-session return of -6.82% indicates recent volatility and potential downside risk.",
+      "The chip bill targeting GPU rentals could impact Microsoft's cloud infrastructure costs or revenue if it restricts access to key hardware partners.",
+      "The hedge fund's increased stake is based on Q3 13F data, which may not reflect current market conditions or future actions."
+    ],
+    "reconsideration": "Reconsider if the chip bill passes in a form that significantly restricts GPU rental access or if the 20-session negative trend resumes, indicating broader market weakness affecting MSFT."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

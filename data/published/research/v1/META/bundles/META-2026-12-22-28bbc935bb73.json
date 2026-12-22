@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "bundle_id": "META-2026-12-22-28bbc935bb73",
+  "ticker": "META",
+  "session_date": "2026-12-22",
+  "issued_at": "2026-12-23T06:35:33.526053+07:00",
+  "cutoff": "2026-12-23T06:35:33.526053+07:00",
+  "collection_at": "2026-12-23T06:35:33.526053+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-22",
+    "snapshot_revision": "bae958afefc5",
+    "input_revision_hash": "28bbc935bb73"
+  },
+  "market": {
+    "ticker": "META",
+    "session_date": "2026-12-22",
+    "as_of": "2026-12-22T18:35:33.526053-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:META:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-03",
+        "close": 621.030029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-04",
+        "close": 630.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-05",
+        "close": 605.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-06",
+        "close": 610.150024,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-09",
+        "close": 641.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-10",
+        "close": 641.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-11",
+        "close": 628.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-12",
+        "close": 623.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-13",
+        "close": 641.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-16",
+        "close": 626.409973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-17",
+        "close": 618.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-18",
+        "close": 616.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-19",
+        "close": 596.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-20",
+        "close": 560.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-23",
+        "close": 597.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-24",
+        "close": 589.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-25",
+        "close": 609.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-27",
+        "close": 628.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-30",
+        "close": 633.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-01",
+        "close": 647.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-02",
+        "close": 646.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-03",
+        "close": 627.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-04",
+        "close": 625.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-07",
+        "close": 650.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-08",
+        "close": 660.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-09",
+        "close": 651.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-10",
+        "close": 649.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-11",
+        "close": 687.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-14",
+        "close": 659.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-15",
+        "close": 657.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-16",
+        "close": 677.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-17",
+        "close": 703.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-18",
+        "close": 712.460022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-21",
+        "close": 722.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-22",
+        "close": 732.039978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 11.299643,
+        "start_id": "px:META:2026-12-15:close",
+        "end_id": "px:META:2026-12-22:close"
+      },
+      "20": {
+        "pct": 22.496655,
+        "start_id": "px:META:2026-11-23:close",
+        "end_id": "px:META:2026-12-22:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-22"
+  },
+  "articles": [
+    {
+      "id": "144820210",
+      "title": "Meta Platforms Bonds: Why Morgan Stanley Sees a Buying Opportunity",
+      "summary": "Morgan Stanley analysts led by David Hamburger recommend that investors start buying Meta Platforms’ (META) 10-year and longer-term bonds before the company slows its debt issuance. The team favors Meta’s 2036 bonds, which pay 6.55% annual interest, along with bonds maturing between 2045 and 2066. Why Meta’s High-Yield Bonds Could Be a Buy Hamburger believes Meta’s bonds are priced lower and offer higher yields than bonds from other Big Tech companies. They also offer better yields than bonds fr",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=07b53f0b43ec57476357950369581fb2cbfcb8588b9e688252f6bd63a1b12d04",
+      "published_at": "2026-12-23T04:03:42+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.532309,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144820201",
+      "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
+      "summary": "Meta Platforms (META) is spending heavily on artificial intelligence (AI), but I believe the payoff will be worth the wait. The social media giant behind Facebook and Instagram is on track to spend between $135 billion and $145 billion on data centers and chips this year, according to its third-quarter 2026 earnings release. That’s not exactly pocket change, and it briefly turned free cash flow negative at roughly -$2.12 billion in Q3, as $34.9 billion in quarterly capex outpaced $32.8 billion i",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=66012cac26b868ddac7324fe9da884d0d7e50d469067a4b89d02dd8c43993ac5",
+      "published_at": "2026-12-23T03:47:00+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "AMZN",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.755466,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, AMZN, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144820231",
+      "title": "KeyBanc Trims Meta Stock Target to $880 and Keeps Overweight Rating",
+      "summary": "Shares moved 0.60% higher; a $9.89 billion legal charge explains most of Meta's 37% drop in quarterly operating profit.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b40473e4ada04db4d1cc80e8d87d9b9b3a6b62bc3de8c98d37f6a25c75fa30fb",
+      "published_at": "2026-12-23T03:12:21+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.732239,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:META:2026-12-22:1",
+      "text": "Meta Platforms Bonds: Why Morgan Stanley Sees a Buying Opportunity",
+      "article_ids": [
+        "144820210"
+      ],
+      "published_at": "2026-12-23T04:03:42+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-22:2",
+      "text": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
+      "article_ids": [
+        "144820201"
+      ],
+      "published_at": "2026-12-23T03:47:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-22:3",
+      "text": "KeyBanc Trims Meta Stock Target to $880 and Keeps Overweight Rating",
+      "article_ids": [
+        "144820231"
+      ],
+      "published_at": "2026-12-23T03:12:21+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "META",
+    "bundle_id": "META-2026-12-22-28bbc935bb73",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +11.30%.",
+        "evidence_ids": [
+          "px:META:2026-12-15:close",
+          "px:META:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +22.50%.",
+        "evidence_ids": [
+          "px:META:2026-11-23:close",
+          "px:META:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "Morgan Stanley analysts led by David Hamburger recommend that investors start buying Meta Platforms’ (META) 10-year and longer-term bonds before the company slows its debt issuance. The team favors Meta’s 2036 bonds, which pay 6.55% annual interest, along with bonds maturing between 2045 and 2066. Why Meta’s High-Yield Bonds Could Be a Buy Hamburger believes Meta’s bonds are priced lower and offer higher yields than bonds from other Big Tech companies. They also offer better yields than bonds fr",
+        "evidence_ids": [
+          "144820210"
+        ]
+      },
+      {
+        "text": "Meta Platforms (META) is spending heavily on artificial intelligence (AI), but I believe the payoff will be worth the wait. The social media giant behind Facebook and Instagram is on track to spend between $135 billion and $145 billion on data centers and chips this year, according to its third-quarter 2026 earnings release. That’s not exactly pocket change, and it briefly turned free cash flow negative at roughly -$2.12 billion in Q3, as $34.9 billion in quarterly capex outpaced $32.8 billion i",
+        "evidence_ids": [
+          "144820201"
+        ]
+      },
+      {
+        "text": "Shares moved 0.60% higher; a $9.89 billion legal charge explains most of Meta's 37% drop in quarterly operating profit.",
+        "evidence_ids": [
+          "144820231"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was +11.30%.",
+        "evidence_ids": [
+          "px:META:2026-12-15:close",
+          "px:META:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +22.50%.",
+        "evidence_ids": [
+          "px:META:2026-11-23:close",
+          "px:META:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "Morgan Stanley analysts led by David Hamburger recommend that investors start buying Meta Platforms’ (META) 10-year and longer-term bonds before the company slows its debt issuance. The team favors Meta’s 2036 bonds, which pay 6.55% annual interest, along with bonds maturing between 2045 and 2066. Why Meta’s High-Yield Bonds Could Be a Buy Hamburger believes Meta’s bonds are priced lower and offer higher yields than bonds from other Big Tech companies. They also offer better yields than bonds fr",
+        "evidence_ids": [
+          "144820210"
+        ]
+      },
+      {
+        "text": "Meta Platforms (META) is spending heavily on artificial intelligence (AI), but I believe the payoff will be worth the wait. The social media giant behind Facebook and Instagram is on track to spend between $135 billion and $145 billion on data centers and chips this year, according to its third-quarter 2026 earnings release. That’s not exactly pocket change, and it briefly turned free cash flow negative at roughly -$2.12 billion in Q3, as $34.9 billion in quarterly capex outpaced $32.8 billion i",
+        "evidence_ids": [
+          "144820201"
+        ]
+      },
+      {
+        "text": "Shares moved 0.60% higher; a $9.89 billion legal charge explains most of Meta's 37% drop in quarterly operating profit.",
+        "evidence_ids": [
+          "144820231"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided evidence includes bond recommendations and AI spending commentary, but lacks specific forward-looking revenue or earnings growth projections for the equity itself.",
+      "The 5-session and 20-session returns indicate strong recent momentum, which may limit the upside potential for new equity purchases over the next 5 sessions.",
+      "The $9.89 billion legal charge and 37% drop in quarterly operating profit suggest significant near-term earnings volatility that is not fully quantified in the provided data."
+    ],
+    "reconsideration": "Reconsider the stance if the stock corrects significantly from its recent highs, if the AI spending yields tangible revenue growth in the next earnings report, or if the legal charge is confirmed to be a one-time event with no ongoing operational impact."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JNJ-2026-12-22-4324fa160542",
+  "ticker": "JNJ",
+  "session_date": "2026-12-22",
+  "issued_at": "2026-12-23T06:35:33.526053+07:00",
+  "cutoff": "2026-12-23T06:35:33.526053+07:00",
+  "collection_at": "2026-12-23T06:35:33.526053+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-22",
+    "snapshot_revision": "256583ee4db5",
+    "input_revision_hash": "4324fa160542"
+  },
+  "market": {
+    "ticker": "JNJ",
+    "session_date": "2026-12-22",
+    "as_of": "2026-12-22T18:35:33.526053-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JNJ:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-03",
+        "close": 266.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-04",
+        "close": 276.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-05",
+        "close": 272.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-06",
+        "close": 276.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-09",
+        "close": 282.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-10",
+        "close": 280.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-11",
+        "close": 280.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-12",
+        "close": 283.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-13",
+        "close": 285.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-16",
+        "close": 282.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-17",
+        "close": 278.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-18",
+        "close": 272.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-19",
+        "close": 267.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-20",
+        "close": 270.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-23",
+        "close": 270.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-24",
+        "close": 276.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-27",
+        "close": 275.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-30",
+        "close": 270.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-01",
+        "close": 265.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-02",
+        "close": 267.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-03",
+        "close": 264.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-04",
+        "close": 268.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-07",
+        "close": 267.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-08",
+        "close": 267.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-09",
+        "close": 266.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-10",
+        "close": 257.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-11",
+        "close": 258.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-14",
+        "close": 259.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-15",
+        "close": 255.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-16",
+        "close": 253.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-17",
+        "close": 252.919998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-18",
+        "close": 254.110001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-21",
+        "close": 254.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-22",
+        "close": 254.419998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.488911,
+        "start_id": "px:JNJ:2026-12-15:close",
+        "end_id": "px:JNJ:2026-12-22:close"
+      },
+      "20": {
+        "pct": -5.787814,
+        "start_id": "px:JNJ:2026-11-23:close",
+        "end_id": "px:JNJ:2026-12-22:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-22"
+  },
+  "articles": [
+    {
+      "id": "144820273",
+      "title": "What Is Johnson & Johnson (JNJ) Betting On With Its $1.1 Billion AI Cancer Deal?",
+      "summary": "Johnson & Johnson (NYSE: JNJ) agreed a T cell engager cancer therapy collaboration with VERAXA Biotech valued at up to US$1.1b. The partnership focuses on AI driven discovery of first in class T cell engagers targeting solid and hematologic tumors. VERAXA Biotech contributes its AI enabled antibody discovery platforms while Johnson & Johnson provides oncology development and commercialization capabilities. The AI driven T cell engager deal with VERAXA Biotech is important, but investors...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=204d1879a3ef608b8d02efc95014770f61a369dc1b0aa27219fe3d576dc72512",
+      "published_at": "2026-12-23T04:13:06+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.794558,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144816616",
+      "title": "Texas Appeals Court Sides With Johnson & Johnson, Kenvue Inc. in Tylenol-Autism Case",
+      "summary": "An appeals court in Texas upheld a lower-court ruling on Tuesday that dismissed Johnson & Johnson (J",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=943f932c5aa16f02bfe94f7c0de43ad7555e8db05084b8666323f9a3f648f397",
+      "published_at": "2026-12-22T22:47:54+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.378818,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144814554",
+      "title": "Tuesday’s Biggest Dividend Stock Calls from Wall Street: Accenture, Johnson & Johnson, Verizon and More",
+      "summary": "Tuesday's analyst calls on income stocks were mixed. Verizon (NYSE:VZ), Accenture (NYSE:ACN), Cognizant (NASDAQ:CTSH) and Chubb (NYSE:CB) were downgraded. Hartford Insurance Group (NYSE:HIG) and Innovative Industrial Properties (NYSE:IIPR) were upgraded. Johnson & Johnson (NYSE:JNJ) and Cummins (NYSE:CMI) had their price targets cut. For income investors, the key question is whether each call reflects valuation or […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c5d668f68ecdca18fc0745aa30f46d896ea2d8fbfc4d3ae26d7b5acd5d8c49d1",
+      "published_at": "2026-12-22T20:54:15+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.68761,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JNJ:2026-12-22:1",
+      "text": "What Is Johnson & Johnson (JNJ) Betting On With Its $1.1 Billion AI Cancer Deal?",
+      "article_ids": [
+        "144820273"
+      ],
+      "published_at": "2026-12-23T04:13:06+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JNJ:2026-12-22:2",
+      "text": "Texas Appeals Court Sides With Johnson & Johnson, Kenvue Inc. in Tylenol-Autism Case",
+      "article_ids": [
+        "144816616"
+      ],
+      "published_at": "2026-12-22T22:47:54+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JNJ:2026-12-22:3",
+      "text": "Tuesday’s Biggest Dividend Stock Calls from Wall Street: Accenture, Johnson & Johnson, Verizon and More",
+      "article_ids": [
+        "144814554"
+      ],
+      "published_at": "2026-12-22T20:54:15+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "provider_rate_limited",
+      "reason": "Assessment provider rate limit reached; showing market data and cited news brief while quota resets."
+    }
+  ]
+}

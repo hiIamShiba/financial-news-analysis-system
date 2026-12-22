@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "bundle_id": "WMT-2026-12-22-8a8eda2f7ce5",
+  "ticker": "WMT",
+  "session_date": "2026-12-22",
+  "issued_at": "2026-12-23T06:35:33.526053+07:00",
+  "cutoff": "2026-12-23T06:35:33.526053+07:00",
+  "collection_at": "2026-12-23T06:35:33.526053+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-22",
+    "snapshot_revision": "8c67169cfce8",
+    "input_revision_hash": "8a8eda2f7ce5"
+  },
+  "market": {
+    "ticker": "WMT",
+    "session_date": "2026-12-22",
+    "as_of": "2026-12-22T18:35:33.526053-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:WMT:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-03",
+        "close": 124.860001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-04",
+        "close": 129.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-05",
+        "close": 127.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-06",
+        "close": 125.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-09",
+        "close": 125.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-10",
+        "close": 125.550003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-11",
+        "close": 125.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-12",
+        "close": 126.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-13",
+        "close": 128.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-16",
+        "close": 128.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-17",
+        "close": 127.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-18",
+        "close": 127.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-19",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-20",
+        "close": 127.949997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-23",
+        "close": 129.580002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-24",
+        "close": 132.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-25",
+        "close": 131.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-27",
+        "close": 133.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-30",
+        "close": 130.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-01",
+        "close": 127.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-02",
+        "close": 126.639999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-03",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-04",
+        "close": 126.760002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-07",
+        "close": 125.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-08",
+        "close": 126.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-09",
+        "close": 126.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-10",
+        "close": 124.620003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-11",
+        "close": 124.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-14",
+        "close": 122.599998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-15",
+        "close": 120.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-16",
+        "close": 119.43,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-17",
+        "close": 120.120003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-18",
+        "close": 121.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-21",
+        "close": 121.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-22",
+        "close": 122.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.14357,
+        "start_id": "px:WMT:2026-12-15:close",
+        "end_id": "px:WMT:2026-12-22:close"
+      },
+      "20": {
+        "pct": -5.124247,
+        "start_id": "px:WMT:2026-11-23:close",
+        "end_id": "px:WMT:2026-12-22:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-22"
+  },
+  "articles": [
+    {
+      "id": "144817869",
+      "title": "AMZN, COST, WMT, TGT In Focus: US Holiday Sales Clock Strongest Year Since 2022, Mastercard Data Shows",
+      "summary": "U.S. holiday retail spending expanded by roughly 5% to 5.7% in 2026 as digital shopping surged and tech demand offset stubborn price pressures.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=597cc7fcdcfc86145585e55aa5f540ec64cadafc97368df3947f4776fd7d054e",
+      "published_at": "2026-12-23T00:36:16+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "AMZN",
+        "V",
+        "WMT",
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.965678,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, V, WMT, MA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144816619",
+      "title": "Retirees Who Put $1,000 in Walmart 20 Years Ago Have Watched It Multiply. Here’s How Much",
+      "summary": "Walmart rewarded patient shareholders for two decades, but its recent run owes less to groceries than to a bet on digital profits. At today's price, can the next 20 years deliver anything close?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=976c02f45bda4c8a67a0ee3a098685ff9552248f5a04fb5b7172ff216d586037",
+      "published_at": "2026-12-22T22:17:49+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.531731,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144816622",
+      "title": "What Procter & Gamble Stock's AI Marketing Push Means For Shareholders",
+      "summary": "Procter & Gamble recently reported steady organic sales growth, ongoing use of AI driven marketing tools like Brand OS, and continued dividend increases, reinforcing its focus on brand strength, productivity and long term shareholder returns. The combination of AI enabled advertising experiments with retailers such as Walmart and a multi decade record of dividend growth highlights how Procter & Gamble is trying to balance digital reinvention with the stability of a mature consumer products...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=65afb9e7f3bc0f590b37d698fc65210d701eec9802a49598b786e70558a0005f",
+      "published_at": "2026-12-22T21:11:16+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "WMT",
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.881967,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (WMT, PG); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:WMT:2026-12-22:1",
+      "text": "AMZN, COST, WMT, TGT In Focus: US Holiday Sales Clock Strongest Year Since 2022, Mastercard Data Shows",
+      "article_ids": [
+        "144817869"
+      ],
+      "published_at": "2026-12-23T00:36:16+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:WMT:2026-12-22:2",
+      "text": "Retirees Who Put $1,000 in Walmart 20 Years Ago Have Watched It Multiply. Here’s How Much",
+      "article_ids": [
+        "144816619"
+      ],
+      "published_at": "2026-12-22T22:17:49+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-22:3",
+      "text": "What Procter & Gamble Stock's AI Marketing Push Means For Shareholders",
+      "article_ids": [
+        "144816622"
+      ],
+      "published_at": "2026-12-22T21:11:16+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": null,
+  "assessment_status": "unavailable",
+  "gaps": [
+    {
+      "code": "provider_rate_limited",
+      "reason": "Assessment provider rate limit reached; showing market data and cited news brief while quota resets."
+    }
+  ]
+}

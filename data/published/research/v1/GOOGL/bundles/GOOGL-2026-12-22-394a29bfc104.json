@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-22-394a29bfc104",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-22",
+  "issued_at": "2026-12-23T06:35:33.526053+07:00",
+  "cutoff": "2026-12-23T06:35:33.526053+07:00",
+  "collection_at": "2026-12-23T06:35:33.526053+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-22",
+    "snapshot_revision": "941444a6e12a",
+    "input_revision_hash": "394a29bfc104"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-22",
+    "as_of": "2026-12-22T18:35:33.526053-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-11-03:close",
+        "observed_at": "2026-11-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-03",
+        "close": 280.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-04",
+        "close": 288.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-05",
+        "close": 282.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-06",
+        "close": 284.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-09",
+        "close": 288.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-10",
+        "close": 287.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-11",
+        "close": 293.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-12",
+        "close": 298.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-13",
+        "close": 295.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-16",
+        "close": 283.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-17",
+        "close": 280.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-18",
+        "close": 282.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-19",
+        "close": 272.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-20",
+        "close": 265.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-23",
+        "close": 282.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-24",
+        "close": 279.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-27",
+        "close": 274.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-11-30",
+        "close": 295.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-01",
+        "close": 299.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-02",
+        "close": 291.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-03",
+        "close": 291.709991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-04",
+        "close": 285.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-07",
+        "close": 287.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-08",
+        "close": 284.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-09",
+        "close": 282.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-10",
+        "close": 271.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-11",
+        "close": 268.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-14",
+        "close": 266.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-15",
+        "close": 262.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-16",
+        "close": 266.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-17",
+        "close": 279.920013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-18",
+        "close": 282.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-21",
+        "close": 290.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-22T18:35:33.526053-05:00",
+        "session_date": "2026-12-22",
+        "close": 289.920013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 10.416272,
+        "start_id": "px:GOOGL:2026-12-15:close",
+        "end_id": "px:GOOGL:2026-12-22:close"
+      },
+      "20": {
+        "pct": 2.772069,
+        "start_id": "px:GOOGL:2026-11-23:close",
+        "end_id": "px:GOOGL:2026-12-22:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-22"
+  },
+  "articles": [
+    {
+      "id": "144820189",
+      "title": "My 3 Top Magnificent Seven Stocks to Buy Ahead of 2027",
+      "summary": "Most Magnificent Seven stocks have lagged this year, but Amazon, Alphabet, and Meta look like buys heading into 2027.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=37bb1a75b14a8eb7533f7821ddedbf94ede927398184ceb243dcfd665d292ba0",
+      "published_at": "2026-12-23T04:20:02+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "NVDA",
+        "GOOGL",
+        "AMZN",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.445256,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, GOOGL, AMZN, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144820223",
+      "title": "Gemini Passes OpenAI and Anthropic in Daily Developer Spending on OpenRouter. Alphabet’s Price Cuts Are Working",
+      "summary": "Key TakeawaysAlphabet (GOOG) surpassed OpenAI and Anthropic (ANT) in daily developer spending on OpenRouter on Nov. 29.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=3a6f1a6137b77d563ccec3e7931a224507424068b3a8b3508686443ddf8b8019",
+      "published_at": "2026-12-23T04:10:14+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.877376,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144819142",
+      "title": "Should Google's $200 Billion AI Bill Make You Sell?",
+      "summary": "If you own Alphabet or are thinking of buying it, the worry is probably the size of its AI spending. The stock closed at about $290 on Monday, Dec 21, roughly 28% below its May high, and the company plans to spend about $200 billion on servers and data centers in 2026. Alphabet's own history gives a steadier answer than that number suggests. It has spent ahead of its sales before, and owners were not punished for the spending itself. Whether sales keep growing is what to watch now.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b067fe64dcf6796e0ee2fa603eeee62970386f48d0de16cf50d1f7b67ed9ba73",
+      "published_at": "2026-12-23T02:00:03+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.67975,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-22:1",
+      "text": "My 3 Top Magnificent Seven Stocks to Buy Ahead of 2027",
+      "article_ids": [
+        "144820189"
+      ],
+      "published_at": "2026-12-23T04:20:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-22:2",
+      "text": "Gemini Passes OpenAI and Anthropic in Daily Developer Spending on OpenRouter. Alphabet’s Price Cuts Are Working",
+      "article_ids": [
+        "144820223"
+      ],
+      "published_at": "2026-12-23T04:10:14+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-22:3",
+      "text": "Should Google's $200 Billion AI Bill Make You Sell?",
+      "article_ids": [
+        "144819142"
+      ],
+      "published_at": "2026-12-23T02:00:03+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "GOOGL",
+    "bundle_id": "GOOGL-2026-12-22-394a29bfc104",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +10.42%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-15:close",
+          "px:GOOGL:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +2.77%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-23:close",
+          "px:GOOGL:2026-12-22:close"
+        ]
+      },
+      {
+        "text": "Alphabet (GOOG) surpassed OpenAI and Anthropic (ANT) in daily developer spending on OpenRouter on Nov. 29.",
+        "evidence_ids": [
+          "144820223"
+        ]
+      },
+      {
+        "text": "Most Magnificent Seven stocks have lagged this year, but Amazon, Alphabet, and Meta look like buys heading into 2027.",
+        "evidence_ids": [
+          "144820189"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The stock closed at about $290 on Monday, Dec 21, roughly 28% below its May high, and the company plans to spend about $200 billion on servers and data centers in 2026.",
+        "evidence_ids": [
+          "144819142"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return of +10.42% indicates significant recent momentum, which may limit near-term upside potential.",
+      "The $200 billion AI spending plan represents a substantial capital commitment that could pressure free cash flow if sales growth does not materialize as expected.",
+      "The stock is currently trading roughly 28% below its May high, suggesting potential for further downside if market sentiment deteriorates."
+    ],
+    "reconsideration": "Reconsider the buy stance if Alphabet's sales growth fails to offset the $200 billion AI spending, or if the stock continues to decline significantly below the current $290 level, indicating broader market concerns about the company's valuation or execution."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
