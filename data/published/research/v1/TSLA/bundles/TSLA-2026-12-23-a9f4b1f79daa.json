@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "bundle_id": "TSLA-2026-12-23-a9f4b1f79daa",
+  "ticker": "TSLA",
+  "session_date": "2026-12-23",
+  "issued_at": "2026-12-24T06:34:33.240139+07:00",
+  "cutoff": "2026-12-24T06:34:33.240139+07:00",
+  "collection_at": "2026-12-24T06:34:33.240139+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-23",
+    "snapshot_revision": "c4731055f603",
+    "input_revision_hash": "a9f4b1f79daa"
+  },
+  "market": {
+    "ticker": "TSLA",
+    "session_date": "2026-12-23",
+    "as_of": "2026-12-23T18:34:33.240139-05:00",
+    "status": "partial",
+    "observations": [
+      {
+        "id": "px:TSLA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-04",
+        "close": 385.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-05",
+        "close": 343.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-06",
+        "close": 358.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-09",
+        "close": 378.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-10",
+        "close": 379.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-11",
+        "close": 390.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-12",
+        "close": 397.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-13",
+        "close": 390.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-16",
+        "close": 379.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-17",
+        "close": 380.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-18",
+        "close": 383.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-19",
+        "close": 374.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-20",
+        "close": 345.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-23",
+        "close": 385.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-24",
+        "close": 384.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-25",
+        "close": 380.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-27",
+        "close": 400.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-30",
+        "close": 413.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-01",
+        "close": 424.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-02",
+        "close": 424.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-03",
+        "close": 424.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-04",
+        "close": 410.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-07",
+        "close": 368.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-08",
+        "close": 364.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-09",
+        "close": 349.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-10",
+        "close": 347.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-11",
+        "close": 349.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-14",
+        "close": 362.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-15",
+        "close": 366.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-16",
+        "close": 363.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-17",
+        "close": 376.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-18",
+        "close": 393.329987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-21",
+        "close": 391.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-23",
+        "close": 394.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": null,
+        "start_id": "px:TSLA:2026-12-15:close",
+        "end_id": "px:TSLA:2026-12-23:close"
+      },
+      "20": {
+        "pct": null,
+        "start_id": "px:TSLA:2026-11-23:close",
+        "end_id": "px:TSLA:2026-12-23:close"
+      }
+    },
+    "gaps": [
+      {
+        "code": "missing_bar",
+        "field": "returns.5",
+        "reason": "Missing trading bar(s) 2026-12-22 in 5-session window."
+      },
+      {
+        "code": "missing_bar",
+        "field": "returns.20",
+        "reason": "Missing trading bar(s) 2026-12-22 in 20-session window."
+      }
+    ],
+    "revision": "yfinance:2026-12-23"
+  },
+  "articles": [
+    {
+      "id": "144852516",
+      "title": "Tesla delivers its first Cybercab to a private owner",
+      "summary": "Tesla (TSLA) delivered its first Cybercab to a customer in Austin, Texas. Yahoo Finance Senior Autos Reporter and Senior Business Reporter Brooke DiPalma break down the story.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=3cc0da295eb3f78798809ebe4971e730bdc02521c196367e1f632b5515fe282c",
+      "published_at": "2026-12-24T04:47:17+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.949816,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144852517",
+      "title": "Tesla (TSLA), Why Is It Back In The Spotlight?",
+      "summary": "Tesla (TSLA) has just closed a long running intellectual property dispute with Matthews International over dry battery electrode technology, signing a settlement and licensing deal that fully resolves the litigation. Tesla’s share price has started to regain some momentum, with a 7-day share price return of 7.09% and a 30-day move of 13.40%, even though the year-to-date share price return is still down 10.48%. Scan how other EV and AI heavyweights are reacting to similar legal and technology...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=bc9adafc536128035c8d362d603c2caf21f53a4a9f1a4b1e507cabffcc19e971",
+      "published_at": "2026-12-24T04:13:18+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.424475,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144852518",
+      "title": "Tesla delivers first Cybercab to private buyer",
+      "summary": "Investing.com -- Tesla has delivered its first Cybercab to a private customer, CEO Elon Musk announced Wednesday, marking the first sale of the company’s purpose-built robotaxi to someone outside its own ride-hailing fleet.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4c2eb61ac225ca25fc917ddee4a3209440e712c7215be59263f2a98c91bdbad7",
+      "published_at": "2026-12-24T03:47:14+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.827368,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:TSLA:2026-12-23:1",
+      "text": "Tesla delivers its first Cybercab to a private owner",
+      "article_ids": [
+        "144852516"
+      ],
+      "published_at": "2026-12-24T04:47:17+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-23:2",
+      "text": "Tesla (TSLA), Why Is It Back In The Spotlight?",
+      "article_ids": [
+        "144852517"
+      ],
+      "published_at": "2026-12-24T04:13:18+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-23:3",
+      "text": "Tesla delivers first Cybercab to private buyer",
+      "article_ids": [
+        "144852518"
+      ],
+      "published_at": "2026-12-24T03:47:14+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "TSLA",
+    "bundle_id": "TSLA-2026-12-23-a9f4b1f79daa",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return is null due to missing trading data for 2026-12-22, preventing a definitive short-term performance assessment.",
+        "evidence_ids": [
+          "px:TSLA:2026-12-15:close",
+          "px:TSLA:2026-12-23:close"
+        ]
+      },
+      {
+        "text": "The 20-session return is null due to missing trading data for 2026-12-22, preventing a definitive medium-term performance assessment.",
+        "evidence_ids": [
+          "px:TSLA:2026-11-23:close",
+          "px:TSLA:2026-12-23:close"
+        ]
+      },
+      {
+        "text": "Tesla delivered its first Cybercab to a private owner in Austin, Texas, marking a milestone for the robotaxi program.",
+        "evidence_ids": [
+          "144852516"
+        ]
+      },
+      {
+        "text": "Tesla resolved a long-running intellectual property dispute with Matthews International over dry battery electrode technology, which may reduce legal overhang.",
+        "evidence_ids": [
+          "144852517"
+        ]
+      },
+      {
+        "text": "CEO Elon Musk announced the first sale of the Cybercab to a customer outside the company's own ride-hailing fleet.",
+        "evidence_ids": [
+          "144852518"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The year-to-date share price return is still down 10.48%, indicating persistent underperformance despite recent positive news.",
+        "evidence_ids": [
+          "144852517"
+        ]
+      }
+    ],
+    "limitations": [
+      "Missing trading bar for 2026-12-22 prevents calculation of 5-session and 20-session returns.",
+      "Market status is partial, limiting the completeness of the data set.",
+      "No return_claims are provided in the bundle to validate specific performance figures."
+    ],
+    "reconsideration": "Reassess the stance once the missing trading data for 2026-12-22 is available and 5-session and 20-session returns can be calculated. Additionally, monitor the impact of the Cybercab delivery and IP settlement on future earnings and market sentiment."
+  },
+  "assessment_status": "published",
+  "gaps": [
+    {
+      "code": "missing_bar",
+      "reason": "Missing trading bar(s) 2026-12-22 in 5-session window."
+    },
+    {
+      "code": "missing_bar",
+      "reason": "Missing trading bar(s) 2026-12-22 in 20-session window."
+    }
+  ]
+}

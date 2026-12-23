@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JPM-2026-12-23-4071a4cbb2d3",
+  "ticker": "JPM",
+  "session_date": "2026-12-23",
+  "issued_at": "2026-12-24T06:34:33.240139+07:00",
+  "cutoff": "2026-12-24T06:34:33.240139+07:00",
+  "collection_at": "2026-12-24T06:34:33.240139+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-23",
+    "snapshot_revision": "379dd1a8192d",
+    "input_revision_hash": "4071a4cbb2d3"
+  },
+  "market": {
+    "ticker": "JPM",
+    "session_date": "2026-12-23",
+    "as_of": "2026-12-23T18:34:33.240139-05:00",
+    "status": "partial",
+    "observations": [
+      {
+        "id": "px:JPM:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-04",
+        "close": 352.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-05",
+        "close": 337.339996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-06",
+        "close": 334.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-09",
+        "close": 342.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-10",
+        "close": 342.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-11",
+        "close": 343.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-12",
+        "close": 342.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-13",
+        "close": 346.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-16",
+        "close": 338.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-17",
+        "close": 329.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-18",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-19",
+        "close": 320.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-20",
+        "close": 310.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-23",
+        "close": 316.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-24",
+        "close": 317.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-25",
+        "close": 316.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-27",
+        "close": 322.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-30",
+        "close": 322.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-01",
+        "close": 324.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-02",
+        "close": 325.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-03",
+        "close": 320.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-04",
+        "close": 317.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-07",
+        "close": 314.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-08",
+        "close": 311.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-09",
+        "close": 312.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-10",
+        "close": 303.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-11",
+        "close": 302.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-14",
+        "close": 294.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-15",
+        "close": 290.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-16",
+        "close": 292.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-17",
+        "close": 300.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-18",
+        "close": 304.230011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-21",
+        "close": 305.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JPM:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-23",
+        "close": 308.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": null,
+        "start_id": "px:JPM:2026-12-15:close",
+        "end_id": "px:JPM:2026-12-23:close"
+      },
+      "20": {
+        "pct": null,
+        "start_id": "px:JPM:2026-11-23:close",
+        "end_id": "px:JPM:2026-12-23:close"
+      }
+    },
+    "gaps": [
+      {
+        "code": "missing_bar",
+        "field": "returns.5",
+        "reason": "Missing trading bar(s) 2026-12-22 in 5-session window."
+      },
+      {
+        "code": "missing_bar",
+        "field": "returns.20",
+        "reason": "Missing trading bar(s) 2026-12-22 in 20-session window."
+      }
+    ],
+    "revision": "yfinance:2026-12-23"
+  },
+  "articles": [
+    {
+      "id": "144852543",
+      "title": "At 93, She Took On JPMorgan Over Trades in Her $80 Million Account. Her Brokers Were Her Own Grandsons. Arbitrators Awarded Her About $19 Million",
+      "summary": "Beverley Schottenstein trusted the two advisers running her fortune because they were her grandsons. Then an independent review showed what they had been doing, and her family begged her to stay quiet. She refused, and the safeguards she lacked are ones you can set up today.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b73f7ff45ac4df03195d0b32e2b9e7d55b5b89ab7570a6105ad126c8acc46dbd",
+      "published_at": "2026-12-24T03:55:08+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.949705,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144851430",
+      "title": "Citi, HSBC and JPMorgan Back $1 Billion India Energy Deal",
+      "summary": "Global banks expand their exposure to India's renewable energy sector.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=ed352e58aea09c476e2e9ddcf6489133ae2fb9f915cf97722158f2e67e2fb93f",
+      "published_at": "2026-12-24T01:33:42+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.964164,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144850378",
+      "title": "Bank of America’s CEO Targets “$250 Billion” of Data Center and Power Financing. Its Growth Now Rides on AI",
+      "summary": "Key TakeawaysBank of America CEO Brian Moynihan says the bank will reach its goal of $250 billion of power, data center and grid financing by July 2027. That push makes AI’s buildout a bigger part of Bank of America’s growth, and it’s in a race with JPMorgan Chase for the same projects.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4a48a75271a16c03cce7c1408b3b3a4eddd4d6e1fc08963b9ada74d5b2524bab",
+      "published_at": "2026-12-23T22:37:46+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "JPM"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.630929,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JPM:2026-12-23:1",
+      "text": "At 93, She Took On JPMorgan Over Trades in Her $80 Million Account. Her Brokers Were Her Own Grandsons. Arbitrators Awarded Her About $19 Million",
+      "article_ids": [
+        "144852543"
+      ],
+      "published_at": "2026-12-24T03:55:08+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-23:2",
+      "text": "Citi, HSBC and JPMorgan Back $1 Billion India Energy Deal",
+      "article_ids": [
+        "144851430"
+      ],
+      "published_at": "2026-12-24T01:33:42+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JPM:2026-12-23:3",
+      "text": "Bank of America’s CEO Targets “$250 Billion” of Data Center and Power Financing. Its Growth Now Rides on AI",
+      "article_ids": [
+        "144850378"
+      ],
+      "published_at": "2026-12-23T22:37:46+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JPM",
+    "bundle_id": "JPM-2026-12-23-4071a4cbb2d3",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Assessment abstained with Insufficient evidence because: missing_return_5, missing_return_20, forced_insufficient.",
+        "evidence_ids": [
+          "px:JPM:2026-12-23:close",
+          "144852543"
+        ]
+      }
+    ],
+    "counterevidence": [],
+    "limitations": [
+      "Quality or validation gate prevented a directional stance (missing_return_5, missing_return_20, forced_insufficient)."
+    ],
+    "reconsideration": "Re-evaluate after complete 5- and 20-session market data, fresh news collection, and qualifying company events pass validation."
+  },
+  "assessment_status": "published",
+  "gaps": [
+    {
+      "code": "missing_bar",
+      "reason": "Missing trading bar(s) 2026-12-22 in 5-session window."
+    },
+    {
+      "code": "missing_bar",
+      "reason": "Missing trading bar(s) 2026-12-22 in 20-session window."
+    }
+  ]
+}
