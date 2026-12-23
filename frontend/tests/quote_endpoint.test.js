@@ -304,4 +304,64 @@ test('market session detection and Cloudflare Pages Function wrapper work cleanl
   const body = await cfRes.json();
   assert.equal(body.ticker, 'AAPL');
   assert.equal(body.status, 'unavailable');
+
+  // Empty string input must not coerce to 0
+  const { computeDailyMove } = await import('../lib/quote-handler.js');
+  assert.equal(computeDailyMove('', 100).status, 'unavailable');
+  assert.equal(computeDailyMove(' ', 100).status, 'unavailable');
+});
+
+test('quote endpoint rotates backup keys on 401/500 and edge cache hit enforces Origin check', async () => {
+  const seenKeys = [];
+  const handler = createQuoteHandler({
+    securities,
+    nowFn: () => REGULAR_MS,
+    fetchImpl: async (_url, init) => {
+      const key = init.headers['X-Finnhub-Token'];
+      seenKeys.push(key);
+      if (key === 'revoked') return new Response('unauthorized', { status: 401 });
+      if (key === 'flaky') return new Response('err', { status: 502 });
+      return new Response(JSON.stringify({ c: 120, pc: 100, t: Math.floor(REGULAR_MS / 1000) }), { status: 200 });
+    },
+  });
+  const ok = await handler(
+    new Request('http://localhost/api/quote?ticker=AAPL'),
+    { FINNHUB_API_KEYS: 'revoked,flaky,good' },
+  );
+  assert.equal(ok.status, 200);
+  assert.deepEqual(seenKeys, ['revoked', 'flaky', 'good']);
+
+  // Simulate Cloudflare caches.default HIT: cross-origin MUST still receive 403
+  const prevCaches = globalThis.caches;
+  const store = new Map();
+  globalThis.caches = {
+    default: {
+      match: async req => store.get(req.url)?.clone(),
+      put: async (req, res) => { store.set(req.url, res.clone()); },
+    },
+  };
+  try {
+    store.set(
+      'https://quote-cache.internal/api/quote?ticker=AAPL',
+      new Response(JSON.stringify({ ticker: 'AAPL', price: 120, status: 'ok' }), { status: 200 }),
+    );
+    const blocked = await onRequestGet({
+      request: new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+        headers: { Origin: 'https://evil.attacker' },
+      }),
+      env: {},
+    });
+    assert.equal(blocked.status, 403);
+
+    const allowed = await onRequestGet({
+      request: new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+        headers: { Origin: 'https://example.pages.dev' },
+      }),
+      env: {},
+    });
+    assert.equal(allowed.status, 200);
+    assert.equal(allowed.headers.get('x-quote-cache'), 'EDGE-HIT');
+  } finally {
+    globalThis.caches = prevCaches;
+  }
 });

@@ -1,9 +1,10 @@
 """Independent observer. Only this entry point can write monitoring objects."""
 import argparse
 from datetime import datetime, timezone
-from http.client import HTTPSConnection
+from http.client import HTTPException, HTTPSConnection
 import json
 import os
+import time
 
 from src.ingestion.monitor_export import build_snapshot, encode_snapshot
 from src.ingestion.monitor_health import _clock
@@ -25,24 +26,43 @@ class StatusObject:
 
     def _request(self, method, body=None, **conditions):
         # Never follow redirects or pass the observer credential to another host.
-        connection = HTTPSConnection(STATUS_HOST, timeout=30)
-        try:
-            connection.request(method, self.path, body=body, headers={
-                "Authorization": "Bearer " + self.token, "Content-Type": "application/json",
-                "User-Agent": "NewsStatusObserver/1", **conditions,
-            })
-            response = connection.getresponse()
-            return response.status, response.getheader("ETag"), response.read()
-        finally:
-            connection.close()
+        for attempt in range(3):
+            connection = HTTPSConnection(STATUS_HOST, timeout=30)
+            try:
+                connection.request(method, self.path, body=body, headers={
+                    "Authorization": "Bearer " + self.token, "Content-Type": "application/json",
+                    "User-Agent": "NewsStatusObserver/1", **conditions,
+                })
+                response = connection.getresponse()
+                status = response.status
+                etag = response.getheader("ETag")
+                data = response.read()
+                if status >= 500 and attempt < 2:
+                    time.sleep(2 ** attempt)
+                    continue
+                return status, etag, data
+            except (OSError, HTTPException):
+                if attempt == 2:
+                    raise
+                time.sleep(2 ** attempt)
+            finally:
+                connection.close()
 
-    def read(self):
+    def read(self, *, tolerate_corrupt=False):
         status, etag, data = self._request("GET")
         if status == 404:
             return None, None
         if status != 200 or not etag:
             raise RuntimeError(f"R2 read failed for {self.path} (HTTP {status})")
-        return json.loads(data), etag
+        try:
+            parsed = json.loads(data)
+        except ValueError:
+            if tolerate_corrupt:
+                return None, etag
+            raise
+        if tolerate_corrupt and (not isinstance(parsed, dict) or not parsed.get("observed_at")):
+            return None, etag
+        return parsed, etag
 
     def replace(self, payload, etag):
         condition = {"If-None-Match": "*"} if etag is None else {"If-Match": etag}
@@ -79,9 +99,18 @@ def run_check(private, public, observe, clock, *, publish=False, core_only=False
         private.replace(json.dumps(history, allow_nan=False, separators=(",", ":")).encode(), etag)
         # A public outage must not lose the private observation. Never stamp an
         # earlier observation with the ETag of a newer public object.
-        existing, public_etag = public.read()
-        if existing is not None and _clock(existing["observed_at"]) >= now:
-            raise ValueError("Public observation is already newer")
+        try:
+            existing, public_etag = public.read(tolerate_corrupt=True)
+        except TypeError:
+            # Support test doubles whose read() takes no keyword arguments.
+            existing, public_etag = public.read()
+        if isinstance(existing, dict) and existing.get("observed_at"):
+            try:
+                existing_at = _clock(existing["observed_at"])
+            except ValueError:
+                existing_at = None
+            if existing_at is not None and existing_at >= now:
+                raise ValueError("Public observation is already newer")
         public.replace(payload, public_etag)
     return snapshot
 

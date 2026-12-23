@@ -246,12 +246,13 @@ def _check_entry_numeric_consistency(
     cited_obs = [obs_by_id[eid] for eid in evidence_ids if eid in obs_by_id]
     cited_articles = [articles_by_id[eid] for eid in evidence_ids if eid in articles_by_id]
 
-    if not cited_obs:
+    if not cited_obs and not cited_articles:
         return []
 
     article_numbers: set[float] = set()
     for art in cited_articles:
         article_numbers.update(_extract_article_numbers(art))
+    article_number_list = list(article_numbers)
 
     cited_closes = [float(o["close"]) for o in cited_obs if o.get("close") is not None]
     cited_price_values = list(cited_closes)
@@ -283,9 +284,12 @@ def _check_entry_numeric_consistency(
 
     for match in _PRICE_PATTERN.finditer(text):
         price_val = float(match.group(1).replace(",", ""))
-        if cited_articles and _matches_any_value(price_val, list(article_numbers), 0.05, 0.001):
+        if cited_articles and _matches_any_value(price_val, article_number_list, 0.05, 0.01):
             continue
-        if cited_price_values and not _matches_any_value(price_val, cited_price_values, 0.05, 0.005):
+        if cited_obs:
+            if cited_price_values and not _matches_any_value(price_val, cited_price_values, 0.05, 0.005):
+                errors.append(f"numeric_mismatch_price:${price_val:.2f}")
+        elif cited_articles:
             errors.append(f"numeric_mismatch_price:${price_val:.2f}")
 
     for match in _PCT_PATTERN.finditer(text):
@@ -293,28 +297,31 @@ def _check_entry_numeric_consistency(
         signed_candidates = _infer_signed_pct(text, raw_tok, match.start())
         ctx = text[max(0, match.start() - 45):min(len(text), match.end() + 30)]
 
-        if _HORIZON_5_PATTERN.search(ctx):
+        if cited_obs and _HORIZON_5_PATTERN.search(ctx):
             if ret_5 and ret_5.get("pct") is not None:
                 target = float(ret_5["pct"])
                 if not any(abs(c - target) <= 0.15 for c in signed_candidates):
                     errors.append(f"numeric_mismatch_5d_pct:{raw_tok}%")
             continue
 
-        if _HORIZON_20_PATTERN.search(ctx):
+        if cited_obs and _HORIZON_20_PATTERN.search(ctx):
             if ret_20 and ret_20.get("pct") is not None:
                 target = float(ret_20["pct"])
                 if not any(abs(c - target) <= 0.15 for c in signed_candidates):
                     errors.append(f"numeric_mismatch_20d_pct:{raw_tok}%")
             continue
 
-        if cited_articles and abs(float(raw_tok)) in article_numbers:
+        if cited_articles and _matches_any_value(abs(float(raw_tok)), article_number_list, 0.15, 0.01):
             continue
 
-        if known_pcts and not any(
-            abs(c - target) <= 0.15
-            for c in signed_candidates
-            for target in known_pcts
-        ):
+        if cited_obs:
+            if known_pcts and not any(
+                abs(c - target) <= 0.15
+                for c in signed_candidates
+                for target in known_pcts
+            ):
+                errors.append(f"numeric_mismatch_pct:{raw_tok}%")
+        elif cited_articles:
             errors.append(f"numeric_mismatch_pct:{raw_tok}%")
 
     return errors
@@ -656,7 +663,10 @@ def _call_groq_http(prompt: str, *, model_id: str, api_key: str, timeout: float)
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw_payload = json.loads(resp.read().decode("utf-8"))
-    content = raw_payload["choices"][0]["message"]["content"]
+    choices = raw_payload.get("choices") or []
+    if not choices or not isinstance(choices, list):
+        raise ValueError("Groq response contained no choices.")
+    content = choices[0]["message"]["content"]
     parsed = json.loads(_strip_code_fences(content))
     usage = raw_payload.get("usage") or {}
     return parsed, {
@@ -679,25 +689,39 @@ def _call_groq_with_resilience(
     caller = http_fn or _call_groq_http
     last_retry_after = 60
     last_err: Exception | None = None
+    saw_rate_limit = False
 
-    for key in api_keys:
-        for attempt in range(max_retries + 1):
+    for attempt in range(max_retries + 1):
+        round_retry_after = None
+        for key in api_keys:
             try:
                 return caller(prompt, model_id=model_id, api_key=key, timeout=timeout)
             except urllib.error.HTTPError as exc:
                 last_err = exc
                 if exc.code == 429:
-                    last_retry_after = _parse_retry_after_seconds(exc.headers, default_sec=15)
-                    if attempt < max_retries:
-                        sleep_fn(min(60, last_retry_after))
-                        continue
-                    break  # Rotate to next backup key if available.
+                    saw_rate_limit = True
+                    wait = _parse_retry_after_seconds(exc.headers, default_sec=15)
+                    last_retry_after = wait
+                    round_retry_after = wait if round_retry_after is None else min(round_retry_after, wait)
+                    continue  # Try next backup key immediately before sleeping.
+                if exc.code in (401, 403) or exc.code >= 500:
+                    continue  # Fail over to next backup key.
                 raise
+        if round_retry_after is not None and attempt < max_retries:
+            sleep_fn(min(60, round_retry_after))
+            continue
+        if last_err is not None and not saw_rate_limit:
+            raise last_err
+        break
 
-    raise GroqRateLimitError(
-        f"Assessment provider rate limit reached ({last_err}).",
-        retry_after_seconds=last_retry_after,
-    )
+    if saw_rate_limit:
+        raise GroqRateLimitError(
+            f"Assessment provider rate limit reached ({last_err}).",
+            retry_after_seconds=last_retry_after,
+        )
+    if last_err is not None:
+        raise last_err
+    raise RuntimeError("No assessment provider API keys available.")
 
 
 def _invoke_client(llm_client, prompt: str, *, model_id: str, timeout: float) -> tuple[dict, dict]:
@@ -790,6 +814,7 @@ def generate_shadow_assessment(
         ValueError,
         TypeError,
         KeyError,
+        IndexError,
         json.JSONDecodeError,
     ) as exc:
         provenance["latency_ms"] = round((time.perf_counter() - started) * 1000.0, 2)

@@ -100,6 +100,7 @@ const HEALTH_REASONS = new Map(Object.entries({
   snapshot_base_unverified: 'The previous snapshot has no verified baseline.',
   snapshot_pushed: 'The snapshot update was saved.',
   ci_dispatch_failed: 'The automated checks could not be started.',
+  observer_observation_gap: 'The previous status check expired before the next observation.',
 }));
 const STAGE_REASON_ENDINGS = {
   pending: 'is pending', running: 'is in progress', passed: 'passed',
@@ -492,6 +493,7 @@ export function createStatusReader(onChange) {
       return pending.done;
     }
     clearTimeout(pollTimer);
+    lastAttemptAt = Date.now();
     const request = { controller: new AbortController() };
     pending = request;
     request.done = Promise.resolve().then(() => load(request));
@@ -504,9 +506,15 @@ export function createStatusReader(onChange) {
     return request.done;
   }
 
-  function refreshVisible() {
-    if (document.visibilityState !== 'hidden') refresh();
-    else clearTimeout(pollTimer);
+  let lastAttemptAt = 0;
+
+  function refreshVisible(event) {
+    if (document.visibilityState === 'hidden') {
+      clearTimeout(pollTimer);
+      return;
+    }
+    if (event?.type === 'focus' && !failed && Date.now() - lastAttemptAt < 30_000) return;
+    refresh();
   }
 
   function start() {

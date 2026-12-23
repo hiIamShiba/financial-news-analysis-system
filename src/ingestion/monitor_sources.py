@@ -370,8 +370,18 @@ def _available(read, *args):
 def _valid_reports(raw):
     if raw is None:
         return False
-    return all(parse_history_jsonl(line, include_unidentified=True) or parse_history_jsonl(line)
-               for line in raw.splitlines() if line.strip())
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        if parse_history_jsonl(line, include_unidentified=True) or parse_history_jsonl(line):
+            continue
+        try:
+            record = json.loads(line)
+        except ValueError:
+            return False
+        if not isinstance(record, dict) or record.get("source") != "local":
+            return False
+    return True
 
 
 def _prior_attempts(previous, source):

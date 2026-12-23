@@ -1,6 +1,6 @@
 # How the collector reports production health
 
-**Proposed feature specifications.** Use these rules with the [delivery plan](MONITORING_PLAN.md). The numerical thresholds below are starting values for validation. They describe intended behavior, not observed reliability.
+**Feature specifications.** Use these rules with the [delivery plan](MONITORING_PLAN.md). Phases 1–4 are deployed (Phase 4 is in its 14-day observation period from December 22, 2026 through January 5, 2027). The numerical thresholds below are active defaults subject to review after the observation period.
 
 ## M1. Scheduled refreshes
 

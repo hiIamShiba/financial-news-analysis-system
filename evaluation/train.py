@@ -61,6 +61,7 @@ def _write_jsonl(path: Path, rows: list[dict]) -> None:
 
 def _dataset_card(repo_id: str, manifest: dict) -> str:
     counts = manifest["split_counts"]
+    total_pairs = sum(sum(split_counts.values()) for split_counts in counts.values())
     return f"""---
 license: mit
 task_categories:
@@ -86,7 +87,7 @@ Leak-free paired English–Vietnamese financial sentiment splits derived from th
 
 ## Split construction
 
-- **Deduplication & conflict removal:** Connected components over Unicode NFKC-normalized, casefolded, whitespace-collapsed text in either language. Removes {manifest["discarded_pair_counts"]["conflicting_pairs"]} label-conflicting pairs and {manifest["discarded_pair_counts"]["duplicate_pairs"]} duplicate pairs, retaining **4,800 conflict-free pairs**.
+- **Deduplication & conflict removal:** Connected components over Unicode NFKC-normalized, casefolded, whitespace-collapsed text in either language. Removes {manifest["discarded_pair_counts"]["conflicting_pairs"]} label-conflicting pairs and {manifest["discarded_pair_counts"]["duplicate_pairs"]} duplicate pairs, retaining **{total_pairs:,} conflict-free pairs**.
 - **Pair-level stratification (`seed={manifest["seed"]}`):** Every English sentence and its Vietnamese translation stay in the same partition.
 - **Language origin:** English rows are published financial sentences; Vietnamese rows are LLM translations used to evaluate translation-augmented Vietnamese sentiment modeling.
 
@@ -410,6 +411,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--namespace", help="Hugging Face username or org (defaults to logged-in user)")
     parser.add_argument("--skip-dataset-push", action="store_true")
     args = parser.parse_args(argv)
+    if len(set(args.models)) != len(args.models):
+        parser.error("Duplicate model names in --models are not allowed.")
+    if args.epochs < 1:
+        parser.error("--epochs must be positive.")
+    if args.batch_size < 1:
+        parser.error("--batch-size must be positive.")
 
     split_path, manifest_path = prepare_dataset(
         args.output_dir / "data", seed=args.seed, source_dir=args.source_dir

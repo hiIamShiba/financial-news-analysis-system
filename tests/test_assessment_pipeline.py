@@ -275,8 +275,8 @@ class AssessmentPipelineTests(unittest.TestCase):
             )
         self.assertEqual(res["status"], "ok")
         self.assertTrue(res["valid"])
-        self.assertEqual(seen_keys, ["primary-key", "primary-key", "backup-key"])
-        self.assertEqual(sleeps, [2])
+        self.assertEqual(seen_keys, ["primary-key", "backup-key"])
+        self.assertEqual(sleeps, [])
 
         # If all keys return 429, report rate_limited and sanitize public output
         def always_429(*args, **kwargs):

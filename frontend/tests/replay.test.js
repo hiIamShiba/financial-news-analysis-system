@@ -11,9 +11,13 @@ test('built Pages replay filters headlines, citations, and publisher links toget
   const { document, Event } = dom.window;
   try {
     const script = document.querySelector('script[type="module"]').getAttribute('src');
-    dom.window.fetch = async path => ({
-      ok: true, json: async () => JSON.parse(await readFile(new URL(path, dist), 'utf8')),
-    });
+    const fetchedPaths = [];
+    dom.window.fetch = async path => {
+      fetchedPaths.push(String(path));
+      return {
+        ok: true, json: async () => JSON.parse(await readFile(new URL(path, dist), 'utf8')),
+      };
+    };
     async function loaded() {
       for (let i = 0; i < 100 && document.querySelector('main').textContent.includes('Loading '); i++)
         await new Promise(resolve => setTimeout(resolve, 10));
@@ -27,6 +31,8 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     const symbols = [...new Set(rows.flatMap(([, row]) => row.affected_tickers))].sort();
     assert.deepEqual([...document.querySelectorAll('[name=ticker] option')].map(o => o.value), symbols);
     assert.equal(document.querySelector('input').value, dates.at(-1));
+    // Lazy loading should fetch only the boundary month (not all historical months) for the initial ticker.
+    assert.ok(fetchedPaths.length >= 1 && fetchedPaths.length < (await readdir(new URL('news/', dist))).filter(n => n.startsWith(symbols[0] + '-')).length);
     function checkCitations(expectedIds) {
       const citations = [...document.querySelectorAll('.brief a')];
       assert.deepEqual(citations.map(a => a.hash).sort(), expectedIds.map(id => '#article-' + id).sort());
@@ -83,13 +89,13 @@ test('built Pages replay filters headlines, citations, and publisher links toget
     await change('[name=ticker]', 'AAPL', 'change');
     await change('input', '2026-05-12', 'input');
     checkCompany('AAPL', '2026-05-12');
-    document.querySelector('nav button:last-child').click();
+    document.querySelector('.replay-pagination button:last-child').click();
     await new Promise(resolve => setTimeout(resolve, 0));
     checkCompany('AAPL', '2026-05-12', 1);
     for (const label of ['Positive', 'Neutral', 'Negative']) {
       await change('[name=sentiment]', label, 'change');
       checkCompany('AAPL', '2026-05-12', 0, label);
-      document.querySelector('nav button:last-child').click();
+      document.querySelector('.replay-pagination button:last-child').click();
       await new Promise(resolve => setTimeout(resolve, 0));
       checkCompany('AAPL', '2026-05-12', 1, label);
     }

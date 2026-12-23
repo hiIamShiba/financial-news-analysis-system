@@ -57,12 +57,13 @@
   );
   let filteredCompanies = $derived(filterSecurities(securities, searchQuery));
 
-  function syncUrl(ticker, dateStr) {
+  function syncUrl(ticker, dateStr, { keepHash = true } = {}) {
     if (window.location.protocol === 'file:') return;
     const params = new URLSearchParams();
     params.set('ticker', ticker);
     if (dateStr) params.set('date', dateStr);
-    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    const hash = keepHash ? window.location.hash : '';
+    const nextUrl = `${window.location.pathname}?${params.toString()}${hash}`;
     window.history.replaceState(null, '', nextUrl);
   }
 
@@ -185,11 +186,15 @@
     }
   }
 
+  let initialMount = true;
+
   $effect(() => {
     const ticker = selectedTicker;
     const preferred = untrack(() => requestedDate);
+    const keepHash = initialMount;
+    initialMount = false;
     requestedDate = '';
-    syncUrl(ticker, preferred);
+    syncUrl(ticker, preferred, { keepHash });
     fetchLiveQuote(ticker);
     loadTickerSessions(ticker, preferred);
     return () => {
@@ -199,6 +204,7 @@
         clearInterval(quoteCooldownTimer);
         quoteCooldownTimer = null;
       }
+      quoteCooldownSec = 0;
     };
   });
 
@@ -321,7 +327,7 @@
         {/each}
       {:else}
         <div class="unsupported-search" role="status">
-          <p>No covered security matches “{searchQuery.trim()}”. Choose from the 15 covered securities:</p>
+          <p>No covered security matches “{searchQuery.trim()}”. Choose from the {securities.length} covered securities:</p>
           {#each securities as sec (sec.ticker)}
             <button
               type="button"
@@ -464,7 +470,7 @@
               >
                 <path d="M0 15H500 M0 62H500 M0 112H500" stroke="#dbe4d9" stroke-dasharray="4 5" />
                 <polygon points={chartGeo.polygon} fill="#d8e8d7" opacity=".7" />
-                <polyline points={chartGeo.polyline} fill="none" stroke="#3e7155" stroke-width="3" />
+                <polyline points={chartGeo.polyline} fill="none" stroke="#3e7155" stroke-width="3" vector-effect="non-scaling-stroke" />
                 {#each chartGeo.points as pt (pt.obs.id)}
                   <circle cx={pt.x} cy={pt.y} r="3.5" fill="#315d48">
                     <title>{pt.obs.session_date} · {formatMoney(pt.obs.close, pt.obs.currency)}</title>
@@ -585,10 +591,21 @@
               </div>
             {/if}
 
-            {#if bundleData.assessment.limitations}
+            {@const limitationItems = Array.isArray(bundleData.assessment.limitations)
+              ? bundleData.assessment.limitations.filter(Boolean)
+              : (bundleData.assessment.limitations ? [bundleData.assessment.limitations] : [])}
+            {#if limitationItems.length}
               <div class="rule"></div>
               <strong>Limitations</strong>
-              <p>{bundleData.assessment.limitations}</p>
+              {#if limitationItems.length === 1}
+                <p>{limitationItems[0]}</p>
+              {:else}
+                <ul class="limitations-list">
+                  {#each limitationItems as limitation}
+                    <li>{limitation}</li>
+                  {/each}
+                </ul>
+              {/if}
             {/if}
 
             {#if bundleData.assessment.reconsideration}
@@ -598,11 +615,24 @@
             {/if}
           {/if}
 
-          {#if bundleData.subsequent_outcome}
+          {#if bundleData.subsequent_outcome && typeof bundleData.subsequent_outcome === 'object'}
             <div class="subsequent-outcome" aria-label="Subsequent 5-session outcome">
               <div class="rule"></div>
               <div class="eyebrow">Subsequent 5-session outcome</div>
-              <p>{JSON.stringify(bundleData.subsequent_outcome)}</p>
+              <dl class="outcome-list">
+                {#each Object.entries(bundleData.subsequent_outcome) as [key, value]}
+                  <div>
+                    <dt>{key.replaceAll('_', ' ')}</dt>
+                    <dd>{value == null ? 'Unavailable' : String(value)}</dd>
+                  </div>
+                {/each}
+              </dl>
+            </div>
+          {:else if bundleData.subsequent_outcome}
+            <div class="subsequent-outcome" aria-label="Subsequent 5-session outcome">
+              <div class="rule"></div>
+              <div class="eyebrow">Subsequent 5-session outcome</div>
+              <p>{String(bundleData.subsequent_outcome)}</p>
             </div>
           {/if}
         </section>
@@ -632,6 +662,7 @@
                   <a
                     class="citation"
                     href={`#article-${artId}`}
+                    aria-label={`Source article ${artId} for ${ev.text}`}
                     onclick={e => openCitationTarget(e, artId)}
                   >
                     Source

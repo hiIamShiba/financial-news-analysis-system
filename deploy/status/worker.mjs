@@ -1,12 +1,19 @@
 // Both R2 buckets stay private. The public route serves exactly one object.
-const reply = status => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
+const reply = (status, extraHeaders = {}) =>
+  new Response(null, { status, headers: { "Cache-Control": "no-store", ...extraHeaders } });
 
-function authorized(request, env) {
+const ETAG_PATTERN = /^(?:W\/)?"[0-9a-fA-F]{16,64}(?:-\d+)?"$/;
+
+async function authorized(request, env) {
   if (!env.OBSERVER_TOKEN) return false;
   const encoder = new TextEncoder();
-  const supplied = encoder.encode(request.headers.get("Authorization") || "");
-  const expected = encoder.encode("Bearer " + env.OBSERVER_TOKEN);
-  return supplied.length === expected.length && crypto.subtle.timingSafeEqual(supplied, expected);
+  const suppliedHash = new Uint8Array(
+    await crypto.subtle.digest("SHA-256", encoder.encode(request.headers.get("Authorization") || ""))
+  );
+  const expectedHash = new Uint8Array(
+    await crypto.subtle.digest("SHA-256", encoder.encode("Bearer " + env.OBSERVER_TOKEN))
+  );
+  return crypto.subtle.timingSafeEqual(suppliedHash, expectedHash);
 }
 
 export default {
@@ -14,13 +21,21 @@ export default {
     const { pathname } = new URL(request.url);
     const history = pathname === "/history-v1.json";
     if (!history && pathname !== "/status.json") return reply(404);
-    if ((history || request.method !== "GET") && !authorized(request, env)) return reply(403);
+    const isPublicRead = !history && (request.method === "GET" || request.method === "HEAD");
+    if (!history && request.method === "OPTIONS") {
+      return reply(204, {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+        "Access-Control-Allow-Headers": "If-None-Match",
+      });
+    }
+    if (!isPublicRead && !(await authorized(request, env))) return reply(403);
     const bucket = history ? env.HISTORY : env.STATUS;
     const key = pathname.slice(1);
-    if (request.method === "GET") {
+    if (request.method === "GET" || request.method === "HEAD") {
       const object = await bucket.get(key);
       if (!object) return reply(404);
-      return new Response(object.body, { headers: {
+      return new Response(request.method === "HEAD" ? null : object.body, { headers: {
         "ETag": object.httpEtag,
         "Content-Type": "application/json",
         "Cache-Control": "no-store",
@@ -33,12 +48,17 @@ export default {
     const create = request.headers.get("If-None-Match");
     const onlyIf = new Headers();
     if (create === "*" && match === null) onlyIf.set("If-None-Match", "*");
-    else if (create === null && /^"[0-9a-f]{32}"$/.test(match)) onlyIf.set("If-Match", match);
+    else if (create === null && match !== null && ETAG_PATTERN.test(match)) onlyIf.set("If-Match", match);
     else return reply(428);
 
-    const length = Number(request.headers.get("Content-Length"));
-    if (!Number.isInteger(length) || length <= 0 || length > (history ? 8 : 2) * 1024 * 1024) return reply(413);
-    const written = await bucket.put(key, request.body, { onlyIf });
+    const maxBytes = (history ? 8 : 2) * 1024 * 1024;
+    const contentLengthHeader = request.headers.get("Content-Length");
+    if (contentLengthHeader === null) return reply(411);
+    const length = Number(contentLengthHeader);
+    if (!Number.isInteger(length) || length <= 0 || length > maxBytes) return reply(413);
+    const bodyBytes = await request.arrayBuffer();
+    if (bodyBytes.byteLength <= 0 || bodyBytes.byteLength > maxBytes) return reply(413);
+    const written = await bucket.put(key, bodyBytes, { onlyIf });
     return reply(written ? 204 : 412);
   },
 };

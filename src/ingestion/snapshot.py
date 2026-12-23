@@ -53,4 +53,12 @@ def write_snapshot(path, rows):
         file = path.with_name(f"{path.stem}.{month}.json") if month >= "2026-06" else path
         parts.setdefault(file, {})[key] = row
     for file, records in parts.items():
-        write_json(file, records, indent=4)
+        encoded = json.dumps(records, ensure_ascii=False, indent=4)
+        if file.exists():
+            try:
+                if file.read_text(encoding="utf-8") == encoded:
+                    continue
+            except OSError:
+                pass
+        with atomic_text_writer(file) as handle:
+            handle.write(encoded)

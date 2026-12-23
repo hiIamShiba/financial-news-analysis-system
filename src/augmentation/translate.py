@@ -1,22 +1,20 @@
-import os
+"""Translate English financial sentences into Vietnamese using Gemini with validation and checkpoint resume."""
+
+from __future__ import annotations
+
+import argparse
 import json
-import time
 import sys
+import time
 from pathlib import Path
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
 
-# ================= INIT =================
-load_dotenv()
-client = genai.Client()
-
-INPUT_FILE = "source.json"
-OUTPUT_FILE = "translated_source.json"
-BATCH_SIZE = 30
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_INPUT = BASE_DIR / "source.json"
+DEFAULT_OUTPUT = BASE_DIR / "translated_source.json"
+DEFAULT_MODEL = "gemini-3.1-flash-lite-preview"
+DEFAULT_BATCH_SIZE = 30
 SLEEP_TIME = 1
 
-# ================= PROMPT =================
 PROMPT = """
 You are a professional financial translator with strong expertise in finance, economics, and business terminology.
 
@@ -39,30 +37,60 @@ Requirements:
 """
 
 
-# ================= UTILS =================
-def load_json(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+def load_json(path: Path | str):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def save_json(data, path):
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+def save_json(data, path: Path | str) -> None:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_name(f".{target.name}.tmp")
+    try:
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(target)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
-def chunk_data(data, batch_size):
+def chunk_data(data, batch_size: int):
     for i in range(0, len(data), batch_size):
         yield data[i : i + batch_size]
 
 
-# ================= GEMINI CALL =================
-def translate_batch(batch):
-    max_retries = 3
+def validate_translated_batch(batch: list[dict], translated) -> tuple[bool, str | None]:
+    """Ensure translated output preserves row count, order, non-empty text, and exact sentiment labels."""
+    if not isinstance(translated, list):
+        return False, "output_not_list"
+    if len(translated) != len(batch):
+        return False, f"count_mismatch:{len(translated)}!={len(batch)}"
+    for idx, (src, dst) in enumerate(zip(batch, translated)):
+        if not isinstance(dst, dict):
+            return False, f"row_{idx}_not_dict"
+        sentence = dst.get("Sentence")
+        if not isinstance(sentence, str) or not sentence.strip():
+            return False, f"row_{idx}_empty_sentence"
+        if dst.get("Sentiment") != src.get("Sentiment"):
+            return False, f"row_{idx}_sentiment_mismatch"
+    return True, None
 
+
+def get_client():
+    from dotenv import load_dotenv
+    from google import genai
+
+    load_dotenv()
+    return genai.Client()
+
+
+def translate_batch(batch: list[dict], *, client, model: str = DEFAULT_MODEL, max_retries: int = 3, sleep_fn=time.sleep):
+    from google.genai import types
+
+    last_error = "unknown"
     for attempt in range(max_retries):
         try:
             response = client.models.generate_content(
-                model="gemini-3.1-flash-lite-preview",
+                model=model,
                 contents=[
                     f"Translate the following JSON:\n{json.dumps(batch, ensure_ascii=False, indent=2)}"
                 ],
@@ -74,97 +102,126 @@ def translate_batch(batch):
                     response_mime_type="application/json",
                 ),
             )
-
-            return json.loads(response.text)
-
+            translated = json.loads(response.text)
+            ok, reason = validate_translated_batch(batch, translated)
+            if ok:
+                return translated
+            last_error = reason or "validation_failed"
+            print(f"-> Validation failed (attempt {attempt + 1}/{max_retries}): {last_error}")
         except json.JSONDecodeError:
-            print(f"-> JSON lỗi (lần {attempt+1}/{max_retries})")
-            if attempt == max_retries - 1:
-                return []
-
-        except Exception as e:
-            error_msg = str(e).lower()
-
+            last_error = "json_decode_error"
+            print(f"-> Invalid JSON response (attempt {attempt + 1}/{max_retries})")
+        except Exception as exc:
+            error_msg = str(exc).lower()
             if "429" in error_msg or "quota" in error_msg:
-                print("-> Quota exceeded")
-                raise RuntimeError("QUOTA_EXHAUSTED") from e
+                raise RuntimeError("QUOTA_EXHAUSTED") from exc
+            last_error = f"api_error:{type(exc).__name__}"
+            print(f"-> API error (attempt {attempt + 1}/{max_retries}): {exc}")
 
-            print(f"-> Lỗi API (lần {attempt+1}/{max_retries}): {e}")
-            if attempt == max_retries - 1:
-                return []
+        if attempt < max_retries - 1:
+            sleep_fn(2)
 
-        time.sleep(2)
+    raise RuntimeError(f"BATCH_FAILED:{last_error}")
 
 
-# ================= MAIN =================
-def main():
-    if not os.path.exists(INPUT_FILE):
-        print("Không tìm thấy input.json")
-        return
+def run_translation(
+    input_path: Path,
+    output_path: Path,
+    *,
+    batch_size: int = DEFAULT_BATCH_SIZE,
+    model: str = DEFAULT_MODEL,
+    client=None,
+    translate_fn=None,
+    sleep_fn=time.sleep,
+) -> int:
+    if not input_path.is_file():
+        print(f"Input file not found: {input_path}")
+        return 1
+    if batch_size < 1:
+        print("--batch-size must be positive")
+        return 1
 
-    data = load_json(INPUT_FILE)
-    results = []
-    quota_exhausted = False
-    processed_count = 0
+    data = load_json(input_path)
+    checkpoint_path = output_path.with_name(f"{output_path.stem}_checkpoint.json")
+    partial_path = output_path.with_name(f"{output_path.stem}_partial.json")
+
+    results: list[dict] = []
+    if checkpoint_path.is_file():
+        cached = load_json(checkpoint_path)
+        if isinstance(cached, list) and len(cached) <= len(data):
+            ok, reason = validate_translated_batch(data[: len(cached)], cached)
+            if ok:
+                results = cached
+                print(f"Resuming from checkpoint with {len(results)}/{len(data)} rows.")
+            else:
+                print(f"Ignoring invalid checkpoint ({reason}); starting fresh.")
+
+    if len(results) >= len(data):
+        save_json(results, output_path)
+        print(f"All {len(results)} rows already translated; saved {output_path}")
+        return 0
+
+    if translate_fn is None:
+        active_client = client if client is not None else get_client()
+        translate_fn = lambda batch: translate_batch(batch, client=active_client, model=model, sleep_fn=sleep_fn)
 
     total_samples = len(data)
+    start_idx = len(results)
+    batch_num = 0
 
-    for i, batch in enumerate(chunk_data(data, BATCH_SIZE)):
-        if quota_exhausted:
-            break
-
-        print(f"\nĐang xử lý batch {i+1} ({len(batch)} samples)")
-
+    for batch in chunk_data(data[start_idx:], batch_size):
+        batch_num += 1
+        print(f"\nProcessing batch {batch_num} ({len(batch)} samples; offset {len(results)}/{total_samples})")
         try:
-            translated = translate_batch(batch)
+            translated = translate_fn(batch)
+        except RuntimeError as exc:
+            if results:
+                save_json(results, partial_path)
+                save_json(results, checkpoint_path)
+                print(f"Saved partial checkpoint ({len(results)}/{total_samples}) to {partial_path}")
+            print(f"Stopping early ({exc}); refusing to write incomplete final file.")
+            return 1
 
-            if isinstance(translated, list):
-                results.extend(translated)
+        ok, reason = validate_translated_batch(batch, translated)
+        if not ok:
+            if results:
+                save_json(results, partial_path)
+                save_json(results, checkpoint_path)
+                print(f"Saved partial checkpoint ({len(results)}/{total_samples}) to {partial_path}")
+            print(f"Batch validation failed ({reason}); refusing to drop rows.")
+            return 1
 
-                processed_count += len(translated)
+        results.extend(translated)
+        print(f"-> Progress: {len(results)}/{total_samples} samples")
 
-                print(f"-> Tiến độ: {processed_count}/{total_samples} samples")
-
-                # Check mismatch
-                if len(translated) != len(batch):
-                    print("-> WARNING: mismatch số lượng output")
-
-            else:
-                print("-> Output không phải list")
-
-        except RuntimeError as e:
-            if str(e) == "QUOTA_EXHAUSTED":
-                quota_exhausted = True
-
-                print(f"\n-> HẾT QUOTA tại batch {i+1}")
-                print(f"-> Đã xử lý: {processed_count}/{total_samples} samples")
-
-                # Save partial
-                if results:
-                    partial_path = OUTPUT_FILE.replace(".json", "_partial.json")
-                    save_json(results, partial_path)
-                    print(f"-> Đã lưu tạm: {partial_path}")
-
-        # Save checkpoint mỗi 5 batch
-        if (i + 1) % 5 == 0:
-            checkpoint_path = OUTPUT_FILE.replace(".json", "_checkpoint.json")
+        if batch_num % 5 == 0 and len(results) < total_samples:
             save_json(results, checkpoint_path)
-            print("-> Đã lưu checkpoint")
+            print(f"-> Saved checkpoint: {checkpoint_path}")
 
-        time.sleep(SLEEP_TIME)
+        if len(results) < total_samples:
+            sleep_fn(SLEEP_TIME)
 
-    # Save final nếu không bị quota
-    if not quota_exhausted:
-        if results:
-            save_json(results, OUTPUT_FILE)
-            print(f"\n-> Đã lưu hoàn chỉnh: {OUTPUT_FILE}")
-        else:
-            print("-> Không có dữ liệu")
+    save_json(results, output_path)
+    checkpoint_path.unlink(missing_ok=True)
+    partial_path.unlink(missing_ok=True)
+    print(f"\nSaved complete translation ({len(results)}/{total_samples}): {output_path}")
+    return 0
 
-    if quota_exhausted:
-        print("-> Kết thúc sớm do hết quota")
-        sys.exit(1)
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    args = parser.parse_args(argv)
+    return run_translation(
+        args.input,
+        args.output,
+        batch_size=args.batch_size,
+        model=args.model,
+    )
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

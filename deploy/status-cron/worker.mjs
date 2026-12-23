@@ -20,6 +20,7 @@ export async function dispatchObserver(env, fetchImpl = fetch) {
   if (!env?.GITHUB_DISPATCH_TOKEN) {
     throw new Error("Missing GITHUB_DISPATCH_TOKEN secret");
   }
+  const signal = typeof AbortSignal?.timeout === "function" ? AbortSignal.timeout(15_000) : undefined;
   const response = await fetchImpl(DISPATCH_URL, {
     method: "POST",
     headers: {
@@ -33,6 +34,7 @@ export async function dispatchObserver(env, fetchImpl = fetch) {
       ref: "main",
       inputs: { publish: "true", scheduled: "true" },
     }),
+    ...(signal ? { signal } : {}),
   });
   if (response.status !== 204) {
     throw new Error(`GitHub workflow dispatch failed (HTTP ${response.status})`);

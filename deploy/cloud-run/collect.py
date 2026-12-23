@@ -7,6 +7,7 @@ from math import isfinite
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -48,11 +49,14 @@ def emit(stage, state, reason, *, started_at=None, finished_at=None, **details):
     try:
         if source == "cloud_run":
             execution = execution or cloud_id
-            attempt = int(attempt) if attempt else int(os.environ.get("CLOUD_RUN_TASK_ATTEMPT") or 0) + 1
+            attempt = (
+                int(attempt) if attempt is not None and attempt != ""
+                else int(os.environ.get("CLOUD_RUN_TASK_ATTEMPT") or 0) + 1
+            )
         elif source == "github":
             execution = execution or github_id
-            attempt = int(attempt or os.environ.get("GITHUB_RUN_ATTEMPT") or 1)
-        elif attempt:
+            attempt = int(attempt if attempt is not None and attempt != "" else os.environ.get("GITHUB_RUN_ATTEMPT") or 1)
+        elif attempt is not None and attempt != "":
             attempt = int(attempt)
     except ValueError:
         attempt = None
@@ -181,7 +185,18 @@ def save_snapshot(checkout, run, publish, github):
         run("git", "-c", f"user.name={name}", "-c", f"user.email={email}",
             "commit", "-m", "Refresh Finnhub company news")
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
-        run("git", "push", "origin", "HEAD:main")
+        for push_attempt in range(3):
+            push = subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=checkout)
+            if push.returncode == 0:
+                break
+            if push_attempt == 2:
+                raise subprocess.CalledProcessError(push.returncode, push.args)
+            subprocess.run(["git", "fetch", "origin", "main"], cwd=checkout, check=True)
+            rebase = subprocess.run(["git", "rebase", "origin/main"], cwd=checkout)
+            if rebase.returncode != 0:
+                subprocess.run(["git", "rebase", "--abort"], cwd=checkout)
+                raise subprocess.CalledProcessError(rebase.returncode, rebase.args)
+            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
     if not public_changed and (github or revision is None):
         details = {"base_revision": base_revision}
         if revision is not None:
@@ -248,9 +263,9 @@ def collect(checkout, publish, *, github=False):
              started_at=started, counts=counts, **details)
         raise
     state, reason, counts, details = classification_evidence(checkout)
-    if state == "failed":
+    if state == "failed" or reason == "missing_snapshot_evidence":
         fail("classification", reason, started_at=started, counts=counts, **details)
-        raise RuntimeError("Classification validation failed")
+        raise RuntimeError(f"Classification validation did not pass: {reason}")
     emit("classification", state, reason, started_at=started, counts=counts, **details)
 
     started = now()
@@ -258,10 +273,26 @@ def collect(checkout, publish, *, github=False):
     shadow = ".finnhub-cache/shadow"
     try:
         env = dict(os.environ, MONITOR_RESEARCH_SUMMARY=RESEARCH_SUMMARY)
-        private_output = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL} if github else {}
-        run(sys.executable, "src/app/publish_research.py", "--collection-report", REPORT, *refresh,
-            "--market-provider", "yfinance", "--allow-public-stance", "--llm-delay-seconds", "65",
-            "--publish-dir", "data/published", "--shadow-dir", shadow, env=env, **private_output)
+        private_output = {"stdout": subprocess.DEVNULL, "stderr": subprocess.PIPE, "text": True} if github else {}
+        proc = subprocess.run(
+            [
+                sys.executable, "src/app/publish_research.py", "--collection-report", REPORT, *refresh,
+                "--market-provider", "yfinance", "--allow-public-stance", "--llm-delay-seconds", "65",
+                "--publish-dir", "data/published", "--shadow-dir", shadow,
+            ],
+            cwd=checkout,
+            check=False,
+            env=env,
+            **private_output,
+        )
+        if proc.returncode != 0:
+            if github and proc.stderr:
+                last_line = next(
+                    (ln.strip() for ln in reversed(proc.stderr.splitlines()) if ln.strip()), ""
+                )
+                exc_type = last_line.split(":", 1)[0][:60] if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*:", last_line) else "Error"
+                print(f"publish_research.py exited {proc.returncode} ({exc_type})", flush=True)
+            raise subprocess.CalledProcessError(proc.returncode, proc.args)
     except (OSError, subprocess.CalledProcessError):
         fail("research", "research_failed", started_at=started)
         raise
@@ -305,7 +336,10 @@ def main():
                 key = Path(temp) / "deploy-key"
                 key.touch(mode=0o600)
                 key.write_bytes(Path("/secrets/github/key").read_bytes())
-                os.environ["GIT_SSH_COMMAND"] = f"ssh -i {key} -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
+                os.environ["GIT_SSH_COMMAND"] = (
+                    f"ssh -i {shlex.quote(str(key))} -o IdentitiesOnly=yes "
+                    "-o BatchMode=yes -o StrictHostKeyChecking=yes"
+                )
                 subprocess.run(["git", "remote", "set-url", "--push", "origin",
                                 "git@github.com:hiIamShiba/financial-news-analysis-system.git"],
                                cwd=checkout, check=True)

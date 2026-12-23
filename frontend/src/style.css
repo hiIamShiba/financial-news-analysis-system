@@ -212,7 +212,26 @@ h1, h2, h3, .price {
 }
 .assessment p, .desk-main .brief p { line-height: 1.55; }
 .assessment-block { margin-top: 14px; }
-.evidence-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 8px; }
+.evidence-list, .limitations-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 8px; }
+.quote-status { margin: 6px 0 0; font-size: .92rem; color: var(--muted); }
+.warn-box, .quote-notice {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid #9a6700;
+  background: #fdf6e4;
+  border-radius: 4px;
+  font-size: .86rem;
+  color: #6b4c00;
+}
+.subsequent-outcome { margin-top: 8px; }
+.outcome-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px 16px;
+  margin: 8px 0 0;
+}
+.outcome-list dt { font-size: .78rem; color: var(--muted); text-transform: capitalize; }
+.outcome-list dd { margin: 2px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 .rule { height: 1px; background: #bfcdb7; margin: 16px 0; }
 
 .desk-main .brief { margin-top: 18px; }

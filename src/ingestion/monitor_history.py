@@ -45,15 +45,32 @@ def _combine(old, item, ci_runs):
     return evidence.merge_run_records([run], {key: telemetry}, [ci] if ci else [], {key: extra})[0]
 
 
+CLOCK_SKEW_TOLERANCE = timedelta(seconds=60)
+
+
+def _clamp_skew(ts, now):
+    if now < ts <= now + CLOCK_SKEW_TOLERANCE:
+        return now
+    return ts
+
+
 def _record_attempt(history, source, item, ci_runs, now):
     run = item["run"]
     if evidence.is_preview(item):
         return
-    started = _clock(run["createdAt"])
+    started = _clamp_skew(_clock(run["createdAt"]), now)
     if started > now or not run["databaseId"] or type(run.get("attempt")) is not int or run["attempt"] < 1:
         raise ValueError("Invalid execution identity or start")
-    if _instant(run.get("updatedAt")) and not started <= _clock(run["updatedAt"]) <= now:
-        raise ValueError("Invalid execution end")
+    if _instant(run.get("updatedAt")):
+        ended = _clamp_skew(_clock(run["updatedAt"]), now)
+        if not started <= ended <= now:
+            raise ValueError("Invalid execution end")
+        if ended == now and _clock(run["updatedAt"]) > now:
+            run = {**run, "updatedAt": now.isoformat()}
+    if _clock(run["createdAt"]) > now:
+        run = {**run, "createdAt": started.isoformat()}
+    if run is not item["run"]:
+        item = {**item, "run": run}
     key = f"{source}:{run['databaseId']}:{run['attempt']}"
     old = history["attempts"].get(key, {})
     merged = _combine(old, item, ci_runs)

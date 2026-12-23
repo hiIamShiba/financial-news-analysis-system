@@ -28,6 +28,7 @@ from src.ingestion.monitor_evidence import VN, history_key, merge_run_records, p
 from src.ingestion.monitor_export import read_snapshot
 from src.ingestion.monitor_summary import summarize
 from src.ingestion.monitor_reader import fetch_status, status_text
+from src.ingestion.snapshot import atomic_text_writer
 
 from src.ingestion.monitor_sources import (
     CLOUD, CLOUD_URL, GITHUB, QUERY_ERRORS, REPO, WORKFLOW, cloud_runs, collect, collect_cloud, gh,
@@ -95,9 +96,8 @@ def save_cache(source, data):
     path = cache_path(source)
     try:
         path.parent.mkdir(exist_ok=True)
-        temp = path.with_suffix(".tmp")
-        temp.write_text(json.dumps(data), encoding="utf-8")
-        temp.replace(path)
+        with atomic_text_writer(path) as handle:
+            json.dump(data, handle)
     except OSError:
         pass
 
@@ -105,18 +105,21 @@ def save_cache(source, data):
 def send_windows_toast(title, message):
     if os.name != "nt":
         return
+    # Pass dynamic strings via environment variables to avoid PowerShell command injection.
     ps_script = (
         "$t=[Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime];"
         "$x=$t::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02);"
         "$n=$x.GetElementsByTagName('text');"
-        f"$n.Item(0).AppendChild($x.CreateTextNode({json.dumps(title)}))|Out-Null;"
-        f"$n.Item(1).AppendChild($x.CreateTextNode({json.dumps(message)}))|Out-Null;"
+        "$n.Item(0).AppendChild($x.CreateTextNode($env:FN_TOAST_TITLE))|Out-Null;"
+        "$n.Item(1).AppendChild($x.CreateTextNode($env:FN_TOAST_MESSAGE))|Out-Null;"
         "$toast=[Windows.UI.Notifications.ToastNotification]::new($x);"
         "$t::CreateToastNotifier('Finnhub Collection Monitor').Show($toast);"
     )
     try:
+        env = {**os.environ, "FN_TOAST_TITLE": str(title), "FN_TOAST_MESSAGE": str(message)}
         subprocess.Popen(
             ["powershell.exe", "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", ps_script],
+            env=env,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
@@ -172,9 +175,8 @@ def observe_incident_transitions(payload, now, *, path, enabled, notify=None):
 
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        temp = path.with_suffix(".tmp")
-        temp.write_text(json.dumps({"observed_at": observed, "transitions": transitions}), encoding="utf-8")
-        temp.replace(path)
+        with atomic_text_writer(path) as handle:
+            json.dump({"observed_at": observed, "transitions": transitions}, handle)
     except OSError:
         return []
     for _, _, title, message in sorted(notifications):
@@ -654,7 +656,13 @@ if tk is not None:
             warns = [a for a in item["anomalies"] if a.get("severity") == "warn"]
             if item["health"] == "failed":
                 failed_steps = extra.get("failed_steps") or []
-                msg = "Run failed" + (f" at step: {', '.join(failed_steps)}" if failed_steps else "")
+                failed_stages = [
+                    f"{name} ({stage.get('reason', 'failed').replace('_', ' ')})"
+                    for name, stage in item.get("stages", {}).items()
+                    if stage.get("state") == "failed"
+                ]
+                detail = ", ".join(failed_steps or failed_stages)
+                msg = "Run failed" + (f" at: {detail}" if detail else "")
                 if item["deploy_label"] == "Deploy failed":
                     msg = "Downstream Cloudflare Pages deploy (ci.yml) failed."
                 self.alert_banner.config(text=msg, bg="#fbeaea", fg=RED)
@@ -792,8 +800,6 @@ if tk is not None:
                     lines.append(extra["detail"])
                 if extra.get("log_tail"):
                     lines.append("\nFailed log tail:\n" + extra["log_tail"])
-                if not lines:
-                    lines.append("No detailed logs cached for this run.")
 
             self.logs_text.configure(state="normal")
             self.logs_text.delete("1.0", "end")
@@ -816,7 +822,7 @@ if tk is not None:
                 box.insert("end", "Preview only   ·   No changes to the published archive\n\n", "label")
             elif extra.get("legacy") or tel.get("schema_version") == 1:
                 box.insert("end", "Historical run   ·   Only recorded checks are shown as passed.\n\n", "note")
-            if item["run"].get("event") != "schedule":
+            if item["run"].get("event") not in ("schedule", "scheduled"):
                 box.insert("end", "–  Skipped\t", "note")
                 box.insert("end", "Scheduler   ", "label")
                 box.insert("end", "Manual execution\n\n")
@@ -1027,13 +1033,14 @@ if tk is not None:
 if __name__ == "__main__":
     if tk is None:
         raise SystemExit("Tkinter is required to run the Finnhub collection monitor GUI.")
-    mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "Local\\FinnhubNewsCollectionMonitor")
-    if ctypes.windll.kernel32.GetLastError() == 183:
-        hwnd = ctypes.windll.user32.FindWindowW(None, TITLE)
-        if hwnd:
-            ctypes.windll.user32.ShowWindow(hwnd, 9)
-            ctypes.windll.user32.SetForegroundWindow(hwnd)
-    else:
-        root = tk.Tk()
-        Monitor(root)
-        root.mainloop()
+    if os.name == "nt":
+        mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "Local\\FinnhubNewsCollectionMonitor")
+        if ctypes.windll.kernel32.GetLastError() == 183:
+            hwnd = ctypes.windll.user32.FindWindowW(None, TITLE)
+            if hwnd:
+                ctypes.windll.user32.ShowWindow(hwnd, 9)
+                ctypes.windll.user32.SetForegroundWindow(hwnd)
+            raise SystemExit(0)
+    root = tk.Tk()
+    Monitor(root)
+    root.mainloop()

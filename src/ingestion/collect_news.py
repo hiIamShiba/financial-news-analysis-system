@@ -1,10 +1,12 @@
 """Collect Finnhub company news and merge it into the research snapshot."""
 import argparse
+import http.client
 import json
 import os
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -23,6 +25,30 @@ CACHE = ROOT / ".finnhub-cache"
 DAY = timedelta(days=1)
 EMPTY_RETRY_DELAYS = (60, 180, 300)
 PROBES = ("AAPL", "MSFT", "NVDA")
+
+
+def _retry_after_seconds(headers, attempt, *, status_code=None):
+    raw = headers.get("Retry-After") if headers else None
+    if raw is not None:
+        text = str(raw).strip()
+        if text:
+            try:
+                value = float(text)
+                if value > 0:
+                    return min(120, max(2 ** attempt, value))
+            except ValueError:
+                try:
+                    target = parsedate_to_datetime(text)
+                    if target.tzinfo is None:
+                        target = target.replace(tzinfo=timezone.utc)
+                    delta = (target - datetime.now(timezone.utc)).total_seconds()
+                    if delta > 0:
+                        return min(120, max(2 ** attempt, delta))
+                except (TypeError, ValueError, OverflowError):
+                    pass
+    if status_code == 429:
+        return min(120, max(2 ** attempt, 60))
+    return min(120, 2 ** attempt)
 
 
 def company_news(symbol, start, end, key, api_stats=None):
@@ -44,37 +70,44 @@ def company_news(symbol, start, end, key, api_stats=None):
         except HTTPError as error:
             if attempt == 4 or (error.code != 429 and error.code < 500):
                 raise
-            time.sleep(max(2 ** attempt, int(error.headers.get("Retry-After", "60"))))
-        except (URLError, TimeoutError):
+            time.sleep(_retry_after_seconds(error.headers, attempt, status_code=error.code))
+        except (URLError, TimeoutError, json.JSONDecodeError, http.client.HTTPException, ConnectionError, OSError):
             if attempt == 4:
                 raise
             time.sleep(2 ** attempt)
 
 
-def article(row):
+def article(row, *, observed_at=None):
     if not row.get("id"):
         raise ValueError("Missing Finnhub article ID")
-    return str(row["id"]), {
+    record = {
         "title": row["headline"], "summary": row.get("summary") or "",
         "pubDate": datetime.fromtimestamp(row["datetime"], LOCAL_TIME).strftime("%Y-%m-%d %H:%M:%S"),
         "publisher": row["source"], "link": row["url"], "affected_tickers": [],
     }
+    if observed_at:
+        record["first_observed_at"] = observed_at
+    return str(row["id"]), record
 
 
-def merge(articles, symbol, rows, recovered=None):
+def merge(articles, symbol, rows, recovered=None, *, observed_at=None):
     for source in rows:
-        key, record = article(source)
+        key, record = article(source, observed_at=observed_at)
         if key not in articles and recovered is not None:
             key = recovered.match(record) or key
-        tickers = articles.setdefault(key, record)["affected_tickers"]
+        target = articles.setdefault(key, record)
+        if observed_at and not target.get("first_observed_at"):
+            target["first_observed_at"] = observed_at
+        tickers = target["affected_tickers"]
         if symbol not in tickers:
             tickers.append(symbol)
 
 
-def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
+def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None, *, observed_at=None):
     # Scope the request cache to this day. A peer shared by several companies
     # (or already queried as a primary feed) only costs one Finnhub request.
     day_cache = {}
+    stamp = observed_at or datetime.now(LOCAL_TIME).isoformat()
 
     def daily(symbol):
         if symbol in day_cache:
@@ -104,7 +137,7 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
             capped.append(symbol)
         # The API can include midnight of the next day at the upper endpoint.
         merge(articles, symbol, (r for r in rows if datetime.fromtimestamp(
-            r["datetime"], timezone.utc).date() == day), recovered)
+            r["datetime"], timezone.utc).date() == day), recovered, observed_at=stamp)
 
     recovered_stats = {}
     if capped:
@@ -119,7 +152,7 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
         known_urls = {row["link"] for row in articles.values() if row["link"]}
         for symbol in capped:
             sources = map(finnhub_symbol, PROFILES[symbol][1].split())
-            peers = ((peer, *article(row)) for peer in sources for row in peer_daily(peer)
+            peers = ((peer, *article(row, observed_at=stamp)) for peer in sources for row in peer_daily(peer)
                      if datetime.fromtimestamp(row["datetime"], timezone.utc).date() == day)
             added, linked = recover(articles, symbol, day, day_ids, known_urls, peers)
             recovered_stats[symbol] = {"new": added, "linked": linked}
@@ -132,12 +165,13 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None):
     }
 
 
-def collect_window(articles, start, end, fetch, api_stats, *, sleep=time.sleep):
+def collect_window(articles, start, end, fetch, api_stats, *, sleep=time.sleep, observed_at=None):
     """Confirm an empty response across all feeds before allowing any writes."""
     days = [start + i * DAY for i in range((end - start).days + 1)]
+    stamp = observed_at or datetime.now(LOCAL_TIME).isoformat()
 
     def sweep():
-        return [collect_day(articles, day, fetch, api_stats=api_stats) for day in days]
+        return [collect_day(articles, day, fetch, api_stats=api_stats, observed_at=stamp) for day in days]
 
     def populated(stats):
         return any(any(row["fetched"].values()) for row in stats)
@@ -172,9 +206,12 @@ def main():
         parser.error("Set FINNHUB_API_KEY in the environment")
     previous = date.fromisoformat(CURSOR.read_text().strip())
     start = previous - DAY  # Revisit late arrivals and the previous partial day.
-    backfill = os.environ.get("FINNHUB_BACKFILL_FROM")
+    backfill = (os.environ.get("FINNHUB_BACKFILL_FROM") or "").strip()
     if backfill:
-        requested = date.fromisoformat(backfill)
+        try:
+            requested = date.fromisoformat(backfill)
+        except ValueError:
+            parser.error(f"Invalid FINNHUB_BACKFILL_FROM date: {backfill!r}")
         if requested < previous - 7 * DAY or requested > start:
             parser.error("Backfill must extend the normal window by at most six days")
         start = requested
@@ -207,11 +244,12 @@ def main():
 
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
+    report_written = False
     try:
         articles = read_snapshot(RAW)
         if args.report:
             before_ids, before_links = snapshot_baseline(articles)
-        day_stats = collect_window(articles, start, args.through, fetch, api_stats)
+        day_stats = collect_window(articles, start, args.through, fetch, api_stats, observed_at=started_at)
         print(f"Collected through {args.through}; {len(articles)} total IDs", flush=True)
         write_snapshot(RAW, articles)
         if args.report:
@@ -233,12 +271,13 @@ def main():
             )
             report["durations_s"]["collect_cpu"] = time.process_time() - cpu_start
             write_json(args.report, report)
+            report_written = True
         # The cursor is the last write. A failed report or interrupted write
         # must leave the previous date available for the next catch-up.
         with atomic_text_writer(CURSOR) as handle:
             handle.write(args.through.isoformat() + "\n")
     except Exception:
-        if args.report:
+        if args.report and not report_written:
             try:
                 write_json(args.report, {
                     "api": api_stats,

@@ -37,10 +37,14 @@ def load_securities(path: str | Path | None = None) -> list[dict[str, Any]]:
     return [copy.deepcopy(entry) for entry in _load_raw_catalog(str(target))]
 
 
-def _build_lookup(securities: list[dict[str, Any]]) -> dict[str, str]:
+@lru_cache(maxsize=4)
+def _load_catalog_index(resolved_path: str) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    securities = _load_raw_catalog(resolved_path)
+    by_ticker: dict[str, dict[str, Any]] = {}
     lookup: dict[str, str] = {}
     for entry in securities:
         ticker = entry["ticker"]
+        by_ticker[ticker] = entry
         candidates = [
             ticker,
             _normalize_symbol_token(ticker),
@@ -55,7 +59,7 @@ def _build_lookup(securities: list[dict[str, Any]]) -> dict[str, str]:
             sym_key = _normalize_symbol_token(str(candidate)).casefold()
             if sym_key and sym_key not in lookup:
                 lookup[sym_key] = ticker
-    return lookup
+    return by_ticker, lookup
 
 
 def resolve_ticker(query: str | None, *, path: str | Path | None = None) -> str | None:
@@ -65,8 +69,8 @@ def resolve_ticker(query: str | None, *, path: str | Path | None = None) -> str 
     cleaned = query.strip()
     if not cleaned:
         return None
-    securities = load_securities(path)
-    lookup = _build_lookup(securities)
+    target = Path(path).resolve() if path is not None else SECURITIES_PATH.resolve()
+    _, lookup = _load_catalog_index(str(target))
     direct = lookup.get(cleaned.casefold())
     if direct is not None:
         return direct
@@ -75,13 +79,17 @@ def resolve_ticker(query: str | None, *, path: str | Path | None = None) -> str 
 
 def get_security(ticker: str | None, *, path: str | Path | None = None) -> dict[str, Any] | None:
     """Return the full catalog entry for a canonical ticker or alias, or None if unsupported."""
-    canonical = resolve_ticker(ticker, path=path)
+    if not isinstance(ticker, str):
+        return None
+    cleaned = ticker.strip()
+    if not cleaned:
+        return None
+    target = Path(path).resolve() if path is not None else SECURITIES_PATH.resolve()
+    by_ticker, lookup = _load_catalog_index(str(target))
+    canonical = lookup.get(cleaned.casefold()) or lookup.get(_normalize_symbol_token(cleaned).casefold())
     if canonical is None:
         return None
-    for entry in load_securities(path):
-        if entry["ticker"] == canonical:
-            return entry
-    return None
+    return copy.deepcopy(by_ticker[canonical])
 
 
 _DEFAULT_SECURITIES = load_securities()

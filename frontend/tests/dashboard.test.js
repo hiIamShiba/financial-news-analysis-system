@@ -635,3 +635,84 @@ test('non-demo published assessment renders dynamic Gate A/B pending and verifie
     dom.window.close();
   }
 });
+
+test('quote cooldown resets on ticker switch, array limitations render as list, and title restores across views', async () => {
+  const fixtures = buildResearchFixtures();
+  const aapl = fixtures['/research/v1/AAPL/sessions/2026-12-04.json'];
+  aapl.assessment.limitations = ['First limitation sentence.', 'Second limitation sentence.'];
+  aapl.subsequent_outcome = { horizon_sessions: 5, return_pct: 1.25 };
+
+  const customFetch = async rawUrl => {
+    const u = new URL(String(rawUrl), 'http://dashboard.test');
+    if (u.pathname === '/api/quote') {
+      return {
+        ok: true, status: 200,
+        json: async () => ({
+          ticker: u.searchParams.get('ticker'), price: 100, previous_close: 99, change: 1, change_pct: 1.01,
+          currency: 'USD', observed_at: '2026-12-04T15:59:00-05:00', fetched_at: '2026-12-04T16:00:00-05:00',
+          session: 'regular', delay_minutes: 0, status: 'ok',
+        }),
+      };
+    }
+    if (Object.hasOwn(fixtures, u.pathname)) {
+      return { ok: true, status: 200, json: async () => fixtures[u.pathname] };
+    }
+    return { ok: false, status: 404, json: async () => ({ error: 'Not found' }) };
+  };
+
+  const dom = await mountBuiltDashboard('http://dashboard.test/?ticker=AAPL&date=2026-12-04#article-144364843', customFetch);
+  try {
+    const { document } = dom.window;
+    assert.equal(document.title, 'Company Research · Market Desk');
+    const items = [...document.querySelectorAll('.limitations-list li')].map(el => el.textContent);
+    assert.deepEqual(items, ['First limitation sentence.', 'Second limitation sentence.']);
+    assert.doesNotMatch(document.querySelector('.subsequent-outcome').textContent, /"horizon_sessions"/);
+    assert.match(document.querySelector('.subsequent-outcome').textContent, /1\.25/);
+
+    const refreshBtn = document.querySelector('.refresh-quote');
+    refreshBtn.click();
+    await flushUi();
+    assert.equal(refreshBtn.disabled, true);
+    assert.match(refreshBtn.textContent, /Wait /);
+
+    // Switching ticker resets cooldown and clears stale hash
+    const nvdaBtn = [...document.querySelectorAll('#companies button')].find(b => b.textContent.includes('NVDA'));
+    nvdaBtn.click();
+    await flushUi();
+    assert.equal(refreshBtn.disabled, false);
+    assert.equal(refreshBtn.textContent.trim(), 'Refresh quote');
+    assert.equal(new URL(dom.window.location.href).hash, '');
+
+    // Switching to System Status and back restores title
+    const navBtns = [...document.querySelectorAll('nav.view-switcher button')];
+    navBtns.find(b => b.textContent.includes('System Status')).click();
+    await flushUi();
+    assert.equal(document.title, 'System Status · Market Desk');
+    navBtns.find(b => b.textContent.includes('Company research')).click();
+    await flushUi();
+    assert.equal(document.title, 'Company Research · Market Desk');
+  } finally {
+    dom.window.close();
+  }
+});
+
+test('loadResearchAssets rejects shadow and case-variant private keys', async () => {
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'research-sec-'));
+  try {
+    await mkdir(path.join(tmpDir, 'AAPL'), { recursive: true });
+    await writeFile(
+      path.join(tmpDir, 'AAPL', 'shadow.json'),
+      JSON.stringify({ bundle_id: 'x', shadow: { raw: 1 } }),
+    );
+    assert.throws(() => loadResearchAssets(tmpDir), /shadow/);
+
+    await rm(path.join(tmpDir, 'AAPL', 'shadow.json'));
+    await writeFile(
+      path.join(tmpDir, 'AAPL', 'cap.json'),
+      JSON.stringify({ bundle_id: 'x', API_KEY: 'hidden' }),
+    );
+    assert.throws(() => loadResearchAssets(tmpDir), /API_KEY/);
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+});

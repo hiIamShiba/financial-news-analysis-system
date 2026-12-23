@@ -3,6 +3,7 @@
   import { formatTime, stageNames } from './statusFormat.js';
 
   let { incidents, observedAt } = $props();
+  const headingId = $props.id();
   const names = { ...stageNames, execution: 'Execution', monitoring: 'Monitoring' };
   const open = $derived(incidents.filter(row => !row.recovered_at));
   const resolved = $derived(incidents.filter(row => row.recovered_at));
@@ -10,6 +11,7 @@
   const mean = $derived(resolved.length
     ? resolved.reduce((sum, row) => sum + elapsed(row.detected_at, row.recovered_at), 0) / resolved.length
     : null);
+  const rowKey = row => `${row.stage}|${row.reason}|${row.detected_at}`;
 
   function timeSpan(ms) {
     if (ms < 60000) return ms === 0 ? '0s' : '<1 min';
@@ -19,22 +21,22 @@
   }
 </script>
 
-<section aria-labelledby="incidents">
+<section aria-labelledby={headingId}>
   <header>
-    <h2 id="incidents">Incidents</h2>
+    <h2 id={headingId}>Incidents</h2>
     <span class:warning={open.length > 0}>{open.length} open at last check</span>
   </header>
   {#if !incidents.length}
     <p>No incidents recorded in the available history.</p>
   {:else}
-    {#each open as row}
+    {#each open as row (rowKey(row))}
       {@render entry(row)}
     {/each}
     <p>Mean time to recovery · {mean === null ? 'No resolved incidents' : timeSpan(mean) + ' across ' + resolved.length + (resolved.length === 1 ? ' resolved incident' : ' resolved incidents')}</p>
     {#if resolved.length}
       <details>
         <summary>View resolved incidents ({resolved.length})</summary>
-        {#each resolved as row}
+        {#each resolved as row (rowKey(row))}
           {@render entry(row)}
         {/each}
       </details>
@@ -48,8 +50,7 @@
 
 {#snippet entry(row)}
   <article>
-    <h3>{names[row.stage]} · {row.reason === 'observer_observation_gap'
-      ? 'The previous status check expired before the next observation.' : reasonText(row.reason)}</h3>
+    <h3>{names[row.stage]} · {reasonText(row.reason)}</h3>
     <strong class:warning={!row.recovered_at}>
       {row.recovered_at ? 'Recovered in' : 'Open for'} {timeSpan(elapsed(row.detected_at, row.recovered_at ?? observedAt))}
     </strong>

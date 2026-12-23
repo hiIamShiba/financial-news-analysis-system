@@ -8,7 +8,7 @@ Build a dashboard where a reviewer can pick a company and a historical date, rea
 
 ## Starting point
 
-The checked-in snapshot contains 33,178 articles. The indexer stores ticker membership in `affected_tickers`, while the application filters on `ticker` and falls back to an unrestricted search. Its results have no guaranteed publication order. The project also has four research notebooks and historical benchmark scores, but the training splits and saved evaluation outputs are absent from Git. The milestones below are proposed work.
+When milestones 1–4 began, the checked-in snapshot contained 33,178 articles, the indexer stored ticker membership in `affected_tickers` while the retired application filtered on `ticker`, and training splits were absent from Git. Milestones 1–4 are now complete and superseded by the Svelte website documented in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## 1. Make historical retrieval trustworthy
 
@@ -36,7 +36,7 @@ Document a clean-checkout launch, automate the offline retrieval checks in CI, a
 
 ## Assigning the work
 
-The [parallel work plan](PARALLEL_PLAN.md) divides milestones 1–4 into nine agent assignments with shared interfaces, file ownership, acceptance checks, and merge dependencies. The historical demo and the model evaluation can proceed independently and meet at release.
+The historical parallel work plan (now retired) divided milestones 1–4 across separate retrieval, dashboard, and evaluation workstreams. The current architecture is documented in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Prerequisite for milestones 5 and 6
 

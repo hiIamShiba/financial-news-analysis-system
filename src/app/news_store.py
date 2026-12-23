@@ -55,5 +55,10 @@ def read_collection_runs(path: Path | str | None = None) -> list[dict]:
         line = raw_line.strip()
         if not line:
             continue
-        runs.append(json.loads(line))
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(row, dict):
+            runs.append(row)
     return runs

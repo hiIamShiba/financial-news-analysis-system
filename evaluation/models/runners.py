@@ -158,7 +158,12 @@ def _load_training_manifest(
             local_files_only=local_files_only,
         )
         return json.loads(Path(downloaded).read_text(encoding="utf-8"))
-    except Exception:
+    except Exception as exc:
+        import sys
+        print(
+            f"Warning: could not load training_manifest.json for {repository}@{revision}: {type(exc).__name__}",
+            file=sys.stderr,
+        )
         return None
 
 

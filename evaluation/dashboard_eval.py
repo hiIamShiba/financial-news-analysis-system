@@ -27,23 +27,42 @@ UNIVERSE_15 = (
 BASELINES = ("always_buy", "stay_cash", "positive_trailing_5d")
 
 
-def load_bundles_from_dir(root_dir: Path | str) -> list[dict]:
-    """Load all published or fixture bundles under root_dir deterministically."""
+def load_bundles_from_dir(root_dir: Path | str, *, include_superseded: bool = False) -> list[dict]:
+    """Load published or fixture bundles under root_dir, following index.json by default."""
     root = Path(root_dir)
     if (root / "research" / "v1").is_dir():
         search_root = root / "research" / "v1"
     else:
         search_root = root
+    if not include_superseded:
+        index_paths = sorted(search_root.glob("*/index.json"))
+        if index_paths:
+            bundles: list[dict] = []
+            for idx_path in index_paths:
+                ticker_dir = idx_path.parent
+                index_data = json.loads(idx_path.read_text(encoding="utf-8"))
+                for entry in sorted(
+                    index_data.get("sessions", []),
+                    key=lambda s: (s.get("session_date", ""), s.get("bundle_id", "")),
+                ):
+                    rel_path = entry.get("path")
+                    if not rel_path:
+                        continue
+                    bundle_path = ticker_dir / rel_path
+                    if bundle_path.is_file():
+                        bundles.append(json.loads(bundle_path.read_text(encoding="utf-8")))
+            return bundles
     bundle_paths = sorted(search_root.glob("*/bundles/*.json"))
     return [json.loads(p.read_text(encoding="utf-8")) for p in bundle_paths]
 
 
 def evaluate_gate_a_automated(bundles: list[dict]) -> dict:
-    """Run 100% automated identity, numeric, cutoff, citation, and leakage checks."""
+    """Run 100% automated identity, numeric, cutoff, citation, schema, and leakage checks."""
     identity_failures = 0
     numeric_failures = 0
     cutoff_failures = 0
     citation_failures = 0
+    schema_failures = 0
     leakage_failures = 0
     passed_bundles = 0
 
@@ -92,6 +111,8 @@ def evaluate_gate_a_automated(bundles: list[dict]) -> dict:
                         cutoff_failures += 1
                     elif err.startswith(("unknown_evidence_id", "directional_missing", "missing_evidence_ids")):
                         citation_failures += 1
+                    else:
+                        schema_failures += 1
         elif status == "withheld":
             stance_coverage["withheld"] += 1
             if assessment is not None:
@@ -117,6 +138,7 @@ def evaluate_gate_a_automated(bundles: list[dict]) -> dict:
         "numeric_failures": numeric_failures,
         "cutoff_failures": cutoff_failures,
         "citation_failures": citation_failures,
+        "schema_failures": schema_failures,
         "leakage_failures": leakage_failures,
         "stance_coverage": stance_coverage,
         "abstention_reasons": abstention_reasons,
@@ -495,11 +517,17 @@ def render_scorecard_markdown(eval_result: dict, *, evaluated_at: str | None = N
     gate_b = eval_result["gate_b"]
 
     public_approved = bool(gate_a_auto["passed"] and gate_a_human["passed"] and gate_b["passed"])
-    public_decision = (
-        "APPROVED"
-        if public_approved
-        else "PENDING — awaiting 60 prospective sessions and full Gate A human adjudication; public stance stays withheld"
-    )
+    stance_cov = gate_a_auto.get("stance_coverage") or {}
+    published_pending_count = sum(stance_cov.get(s, 0) for s in ALLOWED_STANCES)
+    if public_approved:
+        public_decision = "APPROVED"
+    elif published_pending_count > 0:
+        public_decision = (
+            "PENDING — research preview published with pending badge (`gate_status: \"pending\"`); "
+            "verified badge withheld pending Gate A human review and Gate B forward paper run"
+        )
+    else:
+        public_decision = "PENDING — awaiting 60 prospective sessions and full Gate A human adjudication; public stance stays withheld"
 
     lines = [
         "# Ticker Research Dashboard — Release Scorecard",
@@ -520,6 +548,7 @@ def render_scorecard_markdown(eval_result: dict, *, evaluated_at: str | None = N
         f"| Numeric failures | {gate_a_auto['numeric_failures']} | 0 |",
         f"| Cutoff failures | {gate_a_auto['cutoff_failures']} | 0 |",
         f"| Citation failures | {gate_a_auto['citation_failures']} | 0 |",
+        f"| Schema/structure failures | {gate_a_auto.get('schema_failures', 0)} | 0 |",
         f"| Shadow/credential leakage | {gate_a_auto['leakage_failures']} | 0 |",
         "",
         f"- **Stance coverage:** `{json.dumps(gate_a_auto['stance_coverage'])}`",
@@ -571,12 +600,29 @@ def render_scorecard_markdown(eval_result: dict, *, evaluated_at: str | None = N
             f"{diff['block_sensitivity'].get('5')} | {diff['block_sensitivity'].get('20')} |"
         )
 
+    release_lines = (
+        [
+            "- **Public dashboard (market + cited company brief):** Live with `Verified · Gate A & B passed` badge.",
+            "- **Public purchase stances:** **APPROVED** (Gate A and Gate B passed).",
+        ]
+        if public_approved
+        else (
+            [
+                "- **Public dashboard (market + cited company brief):** Live with research-preview stances labeled `Research preview · Gate A/B pending (not investment advice)` (`gate_status: \"pending\"`).",
+                "- **Verified purchase stances:** **PENDING** until Gate A human review (>= 100 claims / >= 30 reports / >= 95% supported / 0 misleading) and Gate B forward paper run (>= 60 prospective sessions / >= 50 matured buy calls / CI lower bound > 0 vs all 3 baselines) both pass.",
+            ]
+            if published_pending_count > 0
+            else [
+                "- **Public dashboard (market + cited company brief):** Ready to ship with public stances `withheld` (`assessment: null`).",
+                "- **Public purchase stances:** **WITHHELD** until Gate A human review (>= 100 claims / >= 30 reports / >= 95% supported / 0 misleading) and Gate B forward paper run (>= 60 prospective sessions / >= 50 matured buy calls / CI lower bound > 0 vs all 3 baselines) both pass.",
+            ]
+        )
+    )
     lines.extend([
         "",
         "## Release Decision",
         "",
-        "- **Public dashboard (market + cited company brief):** Ready to ship with public stances `withheld` (`assessment: null`).",
-        "- **Public purchase stances:** **WITHHELD** until Gate A human review (>= 100 claims / >= 30 reports / >= 95% supported / 0 misleading) and Gate B forward paper run (>= 60 prospective sessions / >= 50 matured buy calls / CI lower bound > 0 vs all 3 baselines) both pass.",
+        *release_lines,
         "",
     ])
     return "\n".join(lines)
@@ -585,13 +631,15 @@ def render_scorecard_markdown(eval_result: dict, *, evaluated_at: str | None = N
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluate Gate A and Gate B dashboard release metrics.")
     parser.add_argument("--publish-dir", default=str(REPO_ROOT / "data" / "fixtures" / "reports"))
+    parser.add_argument("--include-superseded", action="store_true", help="Include unindexed superseded rollback bundles.")
     parser.add_argument("--human-reviews", help="Optional JSON/JSONL file with human claim adjudications.")
     parser.add_argument("--cohorts", help="Optional JSON file with prospective Gate B cohorts.")
+    parser.add_argument("--bars", help="Optional JSON file mapping ticker to daily OHLC bars to build Gate B cohorts.")
     parser.add_argument("--scorecard", default=str(REPO_ROOT / "docs" / "DASHBOARD_SCORECARD.md"))
     parser.add_argument("--out-json", help="Optional path to write machine-readable evaluation summary.")
     args = parser.parse_args(argv)
 
-    bundles = load_bundles_from_dir(args.publish_dir)
+    bundles = load_bundles_from_dir(args.publish_dir, include_superseded=args.include_superseded)
     gate_a_auto = evaluate_gate_a_automated(bundles)
     reviews = load_human_reviews(args.human_reviews) if args.human_reviews else []
     gate_a_human = evaluate_gate_a_human(reviews)
@@ -599,6 +647,9 @@ def main(argv: list[str] | None = None) -> int:
     cohorts = []
     if args.cohorts and Path(args.cohorts).is_file():
         cohorts = json.loads(Path(args.cohorts).read_text(encoding="utf-8"))
+    elif args.bars and Path(args.bars).is_file():
+        bars_by_ticker = json.loads(Path(args.bars).read_text(encoding="utf-8"))
+        cohorts, _meta = build_gate_b_cohorts(bundles, bars_by_ticker)
     gate_b = evaluate_gate_b(cohorts)
 
     result = {

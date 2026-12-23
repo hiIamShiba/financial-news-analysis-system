@@ -83,7 +83,6 @@ function goodFriday(year) {
 
 export function getUsMarketHolidays(year) {
   const holidays = new Set([
-    observedHoliday(year, 1, 1),
     nthWeekday(year, 1, 1, 3),
     nthWeekday(year, 2, 1, 3),
     goodFriday(year),
@@ -93,6 +92,11 @@ export function getUsMarketHolidays(year) {
     nthWeekday(year, 11, 4, 4),
     observedHoliday(year, 12, 25),
   ]);
+  // Under NYSE Rule 7.2, when Jan 1 falls on Saturday the exchange stays open on Dec 31.
+  const newYears = new Date(Date.UTC(year, 0, 1));
+  const nyWeekday = newYears.getUTCDay();
+  if (nyWeekday === 0) holidays.add(`${year}-01-02`);
+  else if (nyWeekday !== 6) holidays.add(`${year}-01-01`);
   if (year >= 2022) holidays.add(observedHoliday(year, 6, 19));
   for (const special of SPECIAL_MARKET_CLOSURES) {
     if (special.startsWith(`${year}-`)) holidays.add(special);

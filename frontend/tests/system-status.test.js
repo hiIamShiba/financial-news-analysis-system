@@ -94,7 +94,7 @@ test('System Status shows the verified evidence and reads only the anonymous pub
 
   const main = document.querySelector('main.status-dashboard');
   assert.equal(main.querySelector('h1').textContent.trim(), 'System Status');
-  assert.equal(button(document, 'System Status').getAttribute('aria-pressed'), 'true');
+  assert.equal(button(document, 'System Status').getAttribute('aria-current'), 'page');
   assertTime(document, 'Last verified publication', fixture.last_verified.published_at);
   assertTime(document, 'Last check', fixture.observed_at);
   assertTime(document, 'Next scheduled run', fixture.next_due_at);
@@ -123,7 +123,7 @@ test('System Status shows the verified evidence and reads only the anonymous pub
 test('the observer fixture shows verified recovery, a new baseline and unpriced usage', async t => {
   const { document } = await mountStatus(t, () => json(phase4), { start: Date.parse(phase4.observed_at) + 1000 });
   await health(document, 'Degraded');
-  const panel = document.querySelector('section[aria-labelledby="incidents"]');
+  const panel = [...document.querySelectorAll('section')].find(s => s.querySelector('h2')?.textContent.trim() === 'Incidents');
   assert.match(panel.textContent, /0 open at last check/);
   assert.match(panel.textContent, /6 min across 1 resolved/);
   panel.querySelector('summary').click();
@@ -142,7 +142,7 @@ test('open duration stops at observation time and excludes unresolved incidents 
   const feed = { ...phase4, incidents: [issue, ...phase4.incidents], health: 'unknown', reasons: [issue.reason] };
   const { document } = await mountStatus(t, () => json(feed), { start: Date.parse(phase4.observed_at) + 120_000 });
   await health(document, 'Unknown');
-  const panel = document.querySelector('section[aria-labelledby="incidents"]');
+  const panel = [...document.querySelectorAll('section')].find(s => s.querySelector('h2')?.textContent.trim() === 'Incidents');
   assert.match(panel.textContent, /1 open at last check/);
   assert.match(panel.textContent, /Open for 3 min/);
   assert.match(panel.textContent, /6 min across 1 resolved/);

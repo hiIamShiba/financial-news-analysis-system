@@ -1,6 +1,6 @@
 # Ticker research dashboard
 
-**Proposed product.** A reader searches for a company, sees how its stock moved, reads what happened recently, and opens the evidence behind a short-term purchase assessment. The public [Svelte dashboard](../frontend/src/App.svelte) is the delivery target. Keep the existing collector and stored BERT predictions. Use the [delivery and evaluation plan](TICKER_DASHBOARD_PLAN.md) to decide when each feature can ship.
+A reader searches for a company, sees how its stock moved, reads what happened recently, and opens the evidence behind a short-term purchase assessment. The public [Svelte dashboard](../frontend/src/App.svelte) is deployed on Cloudflare Pages. Keep the existing collector and stored BERT predictions. Use the [delivery and evaluation plan](TICKER_DASHBOARD_PLAN.md) to govern release gates.
 
 ## The company page
 

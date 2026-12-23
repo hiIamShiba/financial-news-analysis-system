@@ -11,11 +11,31 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 
+// Keep synchronized with SHADOW_KEYS in src/app/assessment_pipeline.py (checked case-insensitively).
 const FORBIDDEN_SHADOW_KEYS = new Set([
+  'shadow',
   'shadow_assessment',
+  'raw_llm_response',
   'raw_response',
+  'prompt',
+  'prompt_revision',
+  'schema_revision',
+  'policy_revision',
+  'model_provider',
+  'model_id',
+  'latency_ms',
   'token_usage',
   'estimated_cost_usd',
+  'api_key',
+  'groq_api_key',
+  'finnhub_api_key',
+  'authorization',
+  'secret',
+  'secrets',
+  'credentials',
+  'credential',
+  'access_token',
+  'refresh_token',
 ]);
 const CREDENTIAL_PATTERNS = [
   /FINNHUB_API_KEY(?:_BACKUP|S)?/,
@@ -36,17 +56,18 @@ function readSecuritiesCatalog() {
   return JSON.parse(readFileSync(catalogPath, 'utf8'));
 }
 
-function collectFilesRecursively(dirPath, prefix = '') {
+function collectFilesRecursively(dirPath, prefix = '', { includeHidden = false } = {}) {
   const found = [];
   if (!existsSync(dirPath)) return found;
   for (const entry of readdirSync(dirPath, { withFileTypes: true })) {
-    if (entry.name.startsWith('.')) continue;
+    const hidden = entry.name.startsWith('.');
+    if (hidden && !includeHidden) continue;
     const abs = path.join(dirPath, entry.name);
     const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      found.push(...collectFilesRecursively(abs, rel));
+      found.push(...collectFilesRecursively(abs, rel, { includeHidden }));
     } else if (entry.isFile()) {
-      found.push({ abs, rel });
+      found.push({ abs, rel, hidden });
     }
   }
   return found;
@@ -73,7 +94,7 @@ function assertNoPrivateData(value, sourceLabel) {
   }
   if (value && typeof value === 'object') {
     for (const [key, nested] of Object.entries(value)) {
-      if (FORBIDDEN_SHADOW_KEYS.has(key)) {
+      if (FORBIDDEN_SHADOW_KEYS.has(key.toLowerCase())) {
         throw new Error(`Forbidden shadow field "${key}" found in public research asset ${sourceLabel}`);
       }
       assertNoPrivateData(nested, sourceLabel);
@@ -85,9 +106,9 @@ export function loadResearchAssets(researchDir = resolveResearchDataDir()) {
   const allAssets = new Map();
   const researchAssets = new Map();
   if (!researchDir || !existsSync(researchDir)) return researchAssets;
-  // Validate every file on disk (including superseded bundles and dotfiles
-  // excluded by collectFilesRecursively) before selecting only indexed assets.
-  for (const { abs, rel } of collectFilesRecursively(researchDir)) {
+  // Validate every file on disk (including superseded bundles and dotfiles)
+  // before emitting only index.json and the bundles it references.
+  for (const { abs, rel, hidden } of collectFilesRecursively(researchDir, '', { includeHidden: true })) {
     const raw = readFileSync(abs, 'utf8');
     for (const pattern of CREDENTIAL_PATTERNS) {
       if (pattern.test(raw)) {
@@ -98,13 +119,10 @@ export function loadResearchAssets(researchDir = resolveResearchDataDir()) {
       const parsed = JSON.parse(raw);
       assertNoPrivateData(parsed, rel);
     }
+    if (hidden || rel.split('/').some(part => part.startsWith('.'))) continue;
     const assetPath = `research/v1/${rel.replaceAll('\\', '/')}`;
     allAssets.set(assetPath, raw);
   }
-  // Emit only index.json and the bundles it references so superseded bundles
-  // stay on disk for rollback without bloating the static site. Include
-  // collection times in each index so the dashboard can choose a post-close
-  // report without downloading every historical bundle.
   for (const [key, raw] of allAssets) {
     if (!key.endsWith('/index.json')) continue;
     const index = JSON.parse(raw);
@@ -124,48 +142,73 @@ export function loadResearchAssets(researchDir = resolveResearchDataDir()) {
   return researchAssets;
 }
 
-const securitiesCatalog = readSecuritiesCatalog();
+let cachedBundleData = null;
 
-const snapshot = readSnapshot();
-const rows = Object.entries(snapshot)
-  .map(([id, { title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }]) =>
-    ({ id, title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }))
-  .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.id.localeCompare(b.id));
+function getBundleData() {
+  if (cachedBundleData) return cachedBundleData;
+  const securitiesCatalog = readSecuritiesCatalog();
+  const snapshot = readSnapshot();
+  const rows = Object.entries(snapshot)
+    .map(([id, { title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }]) =>
+      ({ id, title, summary, pubDate, publisher, link, affected_tickers, sentiment, sentiment_score }))
+    .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.id.localeCompare(b.id));
 
-const companies = new Map();
-for (const { affected_tickers, ...article } of rows) {
-  for (const ticker of affected_tickers) {
-    if (!companies.has(ticker)) companies.set(ticker, []);
-    companies.get(ticker).push(article);
+  const companies = new Map();
+  for (const { affected_tickers, ...article } of rows) {
+    for (const ticker of affected_tickers) {
+      if (!companies.has(ticker)) companies.set(ticker, []);
+      companies.get(ticker).push(article);
+    }
   }
-}
-const assets = new Map();
-const coverage = {};
-for (const [ticker, articles] of companies) {
-  const months = new Map();
-  for (const article of articles) {
-    const month = article.pubDate.slice(0, 7);
-    if (!months.has(month)) months.set(month, []);
-    months.get(month).push(article);
+  const assets = new Map();
+  const coverage = {};
+  for (const [ticker, articles] of companies) {
+    const months = new Map();
+    for (const article of articles) {
+      const month = article.pubDate.slice(0, 7);
+      if (!months.has(month)) months.set(month, []);
+      months.get(month).push(article);
+    }
+    const paths = [];
+    const monthMeta = [];
+    for (const [month, records] of [...months.entries()].sort((a, b) => b[0].localeCompare(a[0]))) {
+      const source = JSON.stringify(records);
+      const hash = createHash('sha256').update(source).digest('hex').slice(0, 16);
+      const assetPath = `news/${ticker}-${month}-${hash}.json`;
+      assets.set(assetPath, source);
+      paths.push(assetPath);
+      const counts = { Positive: 0, Neutral: 0, Negative: 0 };
+      for (const rec of records) {
+        if (rec.sentiment in counts) counts[rec.sentiment]++;
+      }
+      monthMeta.push({ month, path: assetPath, count: records.length, counts });
+    }
+    coverage[ticker] = {
+      paths,
+      months: monthMeta,
+      count: articles.length,
+      first: articles.at(-1).pubDate,
+      last: articles[0].pubDate,
+    };
   }
-  const paths = [];
-  for (const [month, records] of months) {
-    const source = JSON.stringify(records);
-    const hash = createHash('sha256').update(source).digest('hex').slice(0, 16);
-    const assetPath = `news/${ticker}-${month}-${hash}.json`;
+
+  for (const [assetPath, source] of loadResearchAssets()) {
     assets.set(assetPath, source);
-    paths.push(assetPath);
   }
-  coverage[ticker] = { paths, count: articles.length, first: articles.at(-1).pubDate, last: articles[0].pubDate };
+
+  const replay = {
+    count: rows.length,
+    first: rows.length ? rows.at(-1).pubDate : '',
+    last: rows.length ? rows[0].pubDate : '',
+    coverage,
+  };
+  const quoteHandler = createQuoteHandler({ securities: securitiesCatalog });
+  cachedBundleData = { securitiesCatalog, assets, replay, quoteHandler };
+  return cachedBundleData;
 }
 
-for (const [assetPath, source] of loadResearchAssets()) {
-  assets.set(assetPath, source);
-}
-
-const quoteHandler = createQuoteHandler({ securities: securitiesCatalog });
-
-function registerDashboardMiddleware(middlewares) {
+function registerDashboardMiddleware(middlewares, { applySecurityHeaders = false } = {}) {
+  const { assets, quoteHandler } = getBundleData();
   middlewares.use(async (req, res, next) => {
     const pathname = (req.url || '/').split('?')[0];
     if (pathname === '/api/quote') {
@@ -179,7 +222,7 @@ function registerDashboardMiddleware(middlewares) {
         res.statusCode = webRes.status;
         webRes.headers.forEach((value, key) => res.setHeader(key, value));
         res.end(Buffer.from(await webRes.arrayBuffer()));
-      } catch (err) {
+      } catch {
         res.statusCode = 500;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ error: 'Quote handler failed.', status: 'unavailable' }));
@@ -187,8 +230,10 @@ function registerDashboardMiddleware(middlewares) {
       return;
     }
 
-    for (const [header, value] of Object.entries(STATIC_SECURITY_HEADERS)) {
-      res.setHeader(header, value);
+    if (applySecurityHeaders) {
+      for (const [header, value] of Object.entries(STATIC_SECURITY_HEADERS)) {
+        res.setHeader(header, value);
+      }
     }
 
     const assetKey = pathname.startsWith('/') ? pathname.slice(1) : pathname;
@@ -200,19 +245,26 @@ function registerDashboardMiddleware(middlewares) {
 }
 
 export default defineConfig({
-  define: {
-    __REPLAY__: JSON.stringify({ count: rows.length, first: rows.at(-1).pubDate, last: rows[0].pubDate, coverage }),
-    __SECURITIES__: JSON.stringify(securitiesCatalog),
-  },
   plugins: [svelte(), {
     name: 'dashboard-data',
+    config() {
+      const { replay, securitiesCatalog } = getBundleData();
+      return {
+        define: {
+          __REPLAY__: JSON.stringify(replay),
+          __SECURITIES__: JSON.stringify(securitiesCatalog),
+        },
+      };
+    },
     configureServer(server) {
-      registerDashboardMiddleware(server.middlewares);
+      // Skip strict production CSP headers in dev mode so Vite HMR works cleanly.
+      registerDashboardMiddleware(server.middlewares, { applySecurityHeaders: false });
     },
     configurePreviewServer(server) {
-      registerDashboardMiddleware(server.middlewares);
+      registerDashboardMiddleware(server.middlewares, { applySecurityHeaders: true });
     },
     generateBundle() {
+      const { assets } = getBundleData();
       for (const [fileName, source] of assets) {
         this.emitFile({ type: 'asset', fileName, source });
       }

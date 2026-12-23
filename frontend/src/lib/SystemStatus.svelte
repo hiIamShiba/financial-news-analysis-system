@@ -37,8 +37,6 @@
   };
 </script>
 
-<svelte:head><title>System Status · Market Desk</title></svelte:head>
-
 <main class="status-dashboard">
   <div class="heading">
     <h1>System Status</h1>

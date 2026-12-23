@@ -23,7 +23,8 @@ class InvalidPredictions(ValueError):
     pass
 
 
-def update(articles, previous, classify, model_id, *, pending_out=None, edited_out=None):
+def prepare_pending(articles, previous, *, pending_out=None, edited_out=None):
+    """Copy valid cached predictions and return keys whose text needs scoring."""
     pending = []
     for key, row in articles.items():
         old = previous.get(key, {})
@@ -38,25 +39,47 @@ def update(articles, previous, classify, model_id, *, pending_out=None, edited_o
                 edited_out.append(key)
     if pending_out is not None:
         pending_out.extend(pending)
-    if pending:
-        texts = [f"{articles[key]['title']}. {articles[key]['summary']}" for key in pending]
-        predictions = list(classify(texts))
-        if len(predictions) != len(pending):
-            raise InvalidPredictions("Classifier returned the wrong number of predictions")
-        normalized = []
-        for prediction in predictions:
-            label = prediction.get("label") if isinstance(prediction, dict) else None
-            fields = {
-                "sentiment": label.capitalize() if isinstance(label, str) else None,
-                "sentiment_score": prediction.get("score") if isinstance(prediction, dict) else None,
-                "sentiment_model": model_id,
-            }
-            if not valid_prediction(fields):
-                raise InvalidPredictions("Classifier returned an invalid sentiment label or score")
-            normalized.append(fields)
-        for key, fields in zip(pending, normalized, strict=True):
-            articles[key].update(fields)
+    return pending
+
+
+def _apply_predictions(articles, pending, classify, model_id):
+    if not pending:
+        return 0
+    texts = [f"{articles[key]['title']}. {articles[key]['summary']}" for key in pending]
+    predictions = list(classify(texts))
+    if len(predictions) != len(pending):
+        raise InvalidPredictions("Classifier returned the wrong number of predictions")
+    normalized = []
+    for prediction in predictions:
+        label = prediction.get("label") if isinstance(prediction, dict) else None
+        fields = {
+            "sentiment": label.capitalize() if isinstance(label, str) else None,
+            "sentiment_score": prediction.get("score") if isinstance(prediction, dict) else None,
+            "sentiment_model": model_id,
+        }
+        if not valid_prediction(fields):
+            raise InvalidPredictions("Classifier returned an invalid sentiment label or score")
+        normalized.append(fields)
+    for key, fields in zip(pending, normalized, strict=True):
+        articles[key].update(fields)
     return len(pending)
+
+
+def update(articles, previous, classify, model_id, *, pending_out=None, edited_out=None):
+    pending = prepare_pending(articles, previous, pending_out=pending_out, edited_out=edited_out)
+    return _apply_predictions(articles, pending, classify, model_id)
+
+
+def _read_snapshot_ids(path):
+    path = Path(path)
+    ids = set()
+    months = sorted(path.parent.glob(f"{path.stem}.????-??.json"))
+    for file in [path, *months]:
+        month = json.loads(file.read_text(encoding="utf-8"))
+        if ids & month.keys():
+            raise ValueError(f"Duplicate article IDs across snapshot files: {file}")
+        ids.update(month.keys())
+    return ids
 
 
 def main():
@@ -101,15 +124,16 @@ def main():
         t0 = time.monotonic()
         cpu_start = time.process_time()
         try:
-            count = update(articles, previous, classify, model_id, pending_out=pending_ids,
-                           edited_out=edited_ids)
+            # Release previous snapshot before importing PyTorch/loading FinBERT to reduce peak RAM.
+            pending = prepare_pending(articles, previous, pending_out=pending_ids, edited_out=edited_ids)
+            del previous
+            count = _apply_predictions(articles, pending, classify, model_id)
         finally:
             elapsed = time.monotonic() - t0
             cpu_elapsed = time.process_time() - cpu_start
-        del previous
         write_snapshot(OUTPUT, articles)
         try:
-            processed_ids = set(read_snapshot(OUTPUT))
+            processed_ids = _read_snapshot_ids(OUTPUT)
         except ValueError:
             failure_reason = "snapshot_id_mismatch"
             raise

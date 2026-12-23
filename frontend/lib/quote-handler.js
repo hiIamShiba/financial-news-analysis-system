@@ -54,6 +54,12 @@ export function computeDailyMove(price, previousClose) {
   if (typeof price === 'boolean' || typeof previousClose === 'boolean') {
     return { change: null, change_pct: null, status: 'unavailable' };
   }
+  if (typeof price === 'string' && !price.trim()) {
+    return { change: null, change_pct: null, status: 'unavailable' };
+  }
+  if (typeof previousClose === 'string' && !previousClose.trim()) {
+    return { change: null, change_pct: null, status: 'unavailable' };
+  }
   const p = Number(price);
   const pc = Number(previousClose);
   if (price == null || previousClose == null || !Number.isFinite(p) || !Number.isFinite(pc) || p < 0 || pc <= 0) {
@@ -112,15 +118,17 @@ function resolveFinnhubKeys(env) {
   return keys;
 }
 
-function getClientIp(request) {
+function getClientIp(request, env = {}) {
   const cfIp = request.headers?.get?.('cf-connecting-ip');
   if (cfIp && cfIp.trim()) return cfIp.trim();
-  const xff = request.headers?.get?.('x-forwarded-for');
-  if (xff && xff.trim()) return xff.split(',')[0].trim() || 'local';
+  if (env?.TRUST_PROXY === 'true') {
+    const xff = request.headers?.get?.('x-forwarded-for');
+    if (xff && xff.trim()) return xff.split(',')[0].trim() || 'local';
+  }
   return 'local';
 }
 
-function isOriginAllowed(request, url, env) {
+export function isOriginAllowed(request, url, env) {
   const origin = request.headers?.get?.('origin');
   if (!origin) return true;
   if (origin === url.origin) return true;
@@ -188,7 +196,80 @@ export function createQuoteHandler({
     );
   }
 
-  return async function handleQuoteRequest(request, env = {}) {
+  const MAX_IP_ENTRIES = 2_000;
+
+  function pruneIpHistory(nowMs) {
+    for (const [ip, timestamps] of ipHistory) {
+      const fresh = timestamps.filter(ts => nowMs - ts < perIpWindowMs);
+      if (fresh.length === 0) ipHistory.delete(ip);
+      else if (fresh.length !== timestamps.length) ipHistory.set(ip, fresh);
+    }
+    while (ipHistory.size >= MAX_IP_ENTRIES) {
+      const oldestKey = ipHistory.keys().next().value;
+      ipHistory.delete(oldestKey);
+    }
+  }
+
+  function consumeIpBudget(request, env, nowMs) {
+    if (ipHistory.size > 500) pruneIpHistory(nowMs);
+    const clientIp = getClientIp(request, env);
+    const prevIpHits = (ipHistory.get(clientIp) || []).filter(ts => nowMs - ts < perIpWindowMs);
+    if (prevIpHits.length >= perIpRateLimitMax) {
+      const retryAfterSec = Math.max(1, Math.ceil((perIpWindowMs - (nowMs - prevIpHits[0])) / 1000));
+      ipHistory.set(clientIp, prevIpHits);
+      return { allowed: false, retryAfterSec };
+    }
+    if (!ipHistory.has(clientIp) && ipHistory.size >= MAX_IP_ENTRIES) pruneIpHistory(nowMs);
+    prevIpHits.push(nowMs);
+    ipHistory.set(clientIp, prevIpHits);
+    return { allowed: true, retryAfterSec: 0 };
+  }
+
+  function checkAccess(request, env = {}) {
+    const method = (request.method || 'GET').toUpperCase();
+    if (method !== 'GET') {
+      return jsonResponse({ error: 'Method not allowed.', status: 'unavailable' }, 405, { Allow: 'GET' });
+    }
+    const url = new URL(request.url, 'http://localhost');
+    if (!isOriginAllowed(request, url, env)) {
+      return jsonResponse(
+        { error: 'Cross-origin requests are not allowed.', status: 'unavailable' },
+        403,
+      );
+    }
+    const rawTicker = url.searchParams.get('ticker');
+    const security = resolveSecurity(lookup, rawTicker);
+    if (!security) {
+      return jsonResponse(
+        {
+          error: rawTicker ? 'Unsupported ticker.' : 'Missing required "ticker" query parameter.',
+          covered_tickers: coveredTickers,
+          status: 'unavailable',
+        },
+        400,
+      );
+    }
+    const nowMs = nowFn();
+    const budget = consumeIpBudget(request, env, nowMs);
+    if (!budget.allowed) {
+      const canonical = security.ticker;
+      const currency = security.currency || 'USD';
+      const fetchedAt = formatNyTimestamp(nowMs);
+      const session = detectMarketSession(nowMs);
+      return rateLimitedResponse({
+        cached: cache.get(canonical),
+        canonical,
+        currency,
+        fetchedAt,
+        session,
+        retryAfterSec: budget.retryAfterSec,
+        notice: 'Too many live quote requests from this connection. Please wait before refreshing; the saved session close and news brief remain available.',
+      });
+    }
+    return null;
+  }
+
+  async function handleQuoteRequest(request, env = {}) {
     const method = (request.method || 'GET').toUpperCase();
     if (method !== 'GET') {
       return jsonResponse({ error: 'Method not allowed.', status: 'unavailable' }, 405, { Allow: 'GET' });
@@ -222,23 +303,18 @@ export function createQuoteHandler({
     const session = detectMarketSession(nowMs);
     const cached = cache.get(canonical);
 
-    const clientIp = getClientIp(request);
-    const prevIpHits = (ipHistory.get(clientIp) || []).filter(ts => nowMs - ts < perIpWindowMs);
-    if (prevIpHits.length >= perIpRateLimitMax) {
-      const retryAfterSec = Math.max(1, Math.ceil((perIpWindowMs - (nowMs - prevIpHits[0])) / 1000));
-      ipHistory.set(clientIp, prevIpHits);
+    const budget = consumeIpBudget(request, env, nowMs);
+    if (!budget.allowed) {
       return rateLimitedResponse({
         cached,
         canonical,
         currency,
         fetchedAt,
         session,
-        retryAfterSec,
+        retryAfterSec: budget.retryAfterSec,
         notice: 'Too many live quote requests from this connection. Please wait before refreshing; the saved session close and news brief remain available.',
       });
     }
-    prevIpHits.push(nowMs);
-    ipHistory.set(clientIp, prevIpHits);
 
     if (cached && cacheTtlMs > 0 && nowMs - cached.cachedAtMs < cacheTtlMs) {
       return jsonResponse(cached.payload, 200, {
@@ -311,6 +387,9 @@ export function createQuoteHandler({
             if (upstreamRes.status === 429) {
               sawUpstream429 = true;
               cooldownSec = parseRetryAfterSeconds(upstreamRes.headers?.get?.('retry-after'), lastCooldownSec);
+              continue;
+            }
+            if (upstreamRes.status === 401 || upstreamRes.status === 403 || upstreamRes.status >= 500) {
               continue;
             }
             if (!upstreamRes.ok) {
@@ -393,5 +472,9 @@ export function createQuoteHandler({
       );
     }
     return jsonResponse(unavailablePayload(canonical, currency, fetchedAt, session), 200, { 'X-Quote-Cache': 'ERROR' });
-  };
+  }
+
+  handleQuoteRequest.checkAccess = checkAccess;
+  handleQuoteRequest._ipHistorySize = () => ipHistory.size;
+  return handleQuoteRequest;
 }

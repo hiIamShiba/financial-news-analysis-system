@@ -11,6 +11,12 @@
 
   let view = $state(initialView());
 
+  const pageTitles = {
+    research: 'Company Research · Market Desk',
+    replay: 'Archive Replay · Market Desk',
+    status: 'System Status · Market Desk',
+  };
+
   function switchView(nextView) {
     if (view === nextView) return;
     view = nextView;
@@ -23,15 +29,17 @@
   }
 </script>
 
+<svelte:head><title>{pageTitles[view] || pageTitles.research}</title></svelte:head>
+
 <header class="site-header">
   <div class="masthead">
     <span class="brand"><i class="mark" aria-hidden="true">▥</i> Market Desk</span>
     <span class="context">{view === 'status' ? 'System Status' : view === 'replay' ? 'Archive replay' : 'Company research'}</span>
-    <div class="view-switcher" role="navigation" aria-label="Dashboard views">
+    <nav class="view-switcher" aria-label="Dashboard views">
       <button
         type="button"
         class:active={view === 'research'}
-        aria-pressed={view === 'research'}
+        aria-current={view === 'research' ? 'page' : undefined}
         onclick={() => switchView('research')}
       >
         Company research
@@ -39,14 +47,20 @@
       <button
         type="button"
         class:active={view === 'replay'}
-        aria-pressed={view === 'replay'}
+        aria-current={view === 'replay' ? 'page' : undefined}
         onclick={() => switchView('replay')}
       >
         Archive replay
       </button>
-      <button type="button" class:active={view === 'status'} aria-pressed={view === 'status'}
-        onclick={() => switchView('status')}>System Status</button>
-    </div>
+      <button
+        type="button"
+        class:active={view === 'status'}
+        aria-current={view === 'status' ? 'page' : undefined}
+        onclick={() => switchView('status')}
+      >
+        System Status
+      </button>
+    </nav>
   </div>
 </header>
 

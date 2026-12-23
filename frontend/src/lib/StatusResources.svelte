@@ -2,6 +2,7 @@
   import { capitalize, duration, formatTime } from './statusFormat.js';
 
   let { resources } = $props();
+  const headingId = $props.id();
 
   const services = { finnhub: 'Finnhub', cloud_run: 'Cloud Run', github_actions: 'GitHub Actions', github: 'GitHub Actions' };
   const exclusions = {
@@ -17,8 +18,8 @@
 
 {#if resources}
   {@const estimate = resources.estimate}
-  <section class="resources" aria-labelledby="resources-title">
-    <h2 id="resources-title">Resource usage</h2>
+  <section class="resources" aria-labelledby={headingId}>
+    <h2 id={headingId}>Resource usage</h2>
     <p class="period">
       <time datetime={resources.period_start_at}>{formatTime(resources.period_start_at)}</time>
       to <time datetime={resources.period_end_at}>{formatTime(resources.period_end_at)}</time>

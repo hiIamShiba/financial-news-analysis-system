@@ -5,6 +5,10 @@ const lookup = buildSecurityLookup(securities);
 const quoteHandler = createQuoteHandler({ securities });
 
 export async function onRequestGet(context) {
+  // Always enforce Origin validation, ticker allowlist, and per-IP rate limiting before reading edge cache.
+  const denied = quoteHandler.checkAccess(context.request, context.env);
+  if (denied) return denied;
+
   const url = new URL(context.request.url);
   const security = resolveSecurity(lookup, url.searchParams.get('ticker'));
   const edgeCache = typeof caches !== 'undefined' ? caches.default : null;
@@ -28,18 +32,26 @@ export async function onRequestGet(context) {
   const response = await quoteHandler(context.request, context.env);
   if (edgeCache && cacheKey && response.status === 200) {
     const cloned = response.clone();
-    cloned.json().then(body => {
+    const cacheWrite = cloned.json().then(body => {
       if (body?.status === 'ok') {
         const toCache = new Response(JSON.stringify(body), {
           status: 200,
           headers: response.headers,
         });
-        const putPromise = edgeCache.put(cacheKey, toCache);
-        if (typeof context.waitUntil === 'function') {
-          context.waitUntil(putPromise);
-        }
+        return edgeCache.put(cacheKey, toCache);
       }
+      return undefined;
     }).catch(() => {});
+    if (typeof context.waitUntil === 'function') {
+      context.waitUntil(cacheWrite);
+    }
   }
   return response;
+}
+
+export async function onRequest(context) {
+  if ((context.request.method || 'GET').toUpperCase() === 'GET') {
+    return onRequestGet(context);
+  }
+  return quoteHandler(context.request, context.env);
 }

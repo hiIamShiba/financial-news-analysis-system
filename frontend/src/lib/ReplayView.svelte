@@ -3,50 +3,163 @@
 
   const replay = __REPLAY__;
   const tickers = Object.keys(replay.coverage).sort();
+  const SENTIMENTS = ['Positive', 'Neutral', 'Negative'];
+  const monthCache = new Map();
+
   let ticker = $state(tickers[0]);
-  let cutoff = $state(replay.last.slice(0, 10));
+  let cutoff = $state(replay.last ? replay.last.slice(0, 10) : '');
   let sentiment = $state('');
   let page = $state(0);
   let retry = $state(0);
-  let coverage = $derived(replay.coverage[ticker]);
-  let articles = $state.raw([]);
+  let loadedVersion = $state(0);
   let loadState = $state('loading');
 
+  let coverage = $derived(replay.coverage[ticker]);
+  let monthList = $derived(
+    Array.isArray(coverage.months) && coverage.months.length
+      ? coverage.months
+      : coverage.paths.map(path => ({ month: '', path, count: null, counts: null }))
+  );
+  let cutoffMonth = $derived(cutoff ? cutoff.slice(0, 7) : '');
+  let eligibleMonths = $derived(
+    !cutoff
+      ? []
+      : monthList.filter(entry => !entry.month || entry.month <= cutoffMonth)
+  );
+  let hasPrecomputedMonths = $derived(
+    eligibleMonths.length > 0 && eligibleMonths.every(entry => entry.month && entry.counts)
+  );
+
+  // Lazy-load only the boundary month (for exact day-level cutoff counts) plus
+  // enough earlier months (newest first) to populate the active page.
   $effect(() => {
-    const paths = coverage.paths;
+    const activeEligible = eligibleMonths;
+    const activeSentiment = sentiment;
+    const activePage = page;
+    const activeCutoff = cutoff;
+    const activeCutoffMonth = cutoffMonth;
+    const precomputed = hasPrecomputedMonths;
     void retry;
+
+    if (!activeCutoff) {
+      loadState = 'ready';
+      return;
+    }
+
     const controller = new AbortController();
-    articles = [];
+    const needed = (activePage + 1) * 10;
+
+    async function ensureMonth(entry) {
+      if (monthCache.has(entry.path)) return monthCache.get(entry.path);
+      const response = await fetch(entry.path, { signal: controller.signal });
+      if (!response.ok) throw new Error('Article request failed');
+      const rows = await response.json();
+      monthCache.set(entry.path, rows);
+      return rows;
+    }
+
+    const matchCount = rows => {
+      let n = 0;
+      for (const row of rows) {
+        if ((row.pubDate || '').slice(0, 10) <= activeCutoff && (!activeSentiment || row.sentiment === activeSentiment)) {
+          n++;
+        }
+      }
+      return n;
+    };
+
+    const alreadySatisfied = () => {
+      if (!precomputed) return false;
+      let loadedMatches = 0;
+      for (const entry of activeEligible) {
+        if (entry.month === activeCutoffMonth) {
+          if (!monthCache.has(entry.path)) return false;
+          loadedMatches += matchCount(monthCache.get(entry.path));
+          continue;
+        }
+        if (loadedMatches >= needed) return true;
+        if (!monthCache.has(entry.path)) return false;
+        loadedMatches += matchCount(monthCache.get(entry.path));
+      }
+      return true;
+    };
+
+    if (alreadySatisfied()) {
+      loadState = 'ready';
+      return () => controller.abort();
+    }
+
     loadState = 'loading';
     (async () => {
       try {
-        const months = await Promise.all(paths.map(async path => {
-          const response = await fetch(path, { signal: controller.signal });
-          if (!response.ok) throw new Error('Article request failed');
-          return response.json();
-        }));
+        if (!precomputed) {
+          await Promise.all(activeEligible.map(ensureMonth));
+        } else {
+          let loadedMatches = 0;
+          for (const entry of activeEligible) {
+            if (entry.month === activeCutoffMonth) {
+              const rows = await ensureMonth(entry);
+              loadedMatches += matchCount(rows);
+              continue;
+            }
+            if (loadedMatches >= needed) break;
+            const rows = await ensureMonth(entry);
+            loadedMatches += matchCount(rows);
+          }
+        }
         if (controller.signal.aborted) return;
-        articles = months.flat();
+        loadedVersion += 1;
         loadState = 'ready';
       } catch {
         if (!controller.signal.aborted) loadState = 'error';
       }
     })();
+
     return () => controller.abort();
   });
 
-  let throughCutoff = $derived(articles.filter(row => row.pubDate.slice(0, 10) <= cutoff));
   let totals = $derived.by(() => {
+    void loadedVersion;
     const counts = { Positive: 0, Neutral: 0, Negative: 0 };
-    for (const row of throughCutoff) counts[row.sentiment]++;
+    if (!cutoff) return counts;
+    for (const entry of eligibleMonths) {
+      if (hasPrecomputedMonths && entry.month < cutoffMonth) {
+        for (const label of SENTIMENTS) counts[label] += entry.counts[label] || 0;
+      } else if (monthCache.has(entry.path)) {
+        for (const row of monthCache.get(entry.path)) {
+          if ((row.pubDate || '').slice(0, 10) <= cutoff && row.sentiment in counts) {
+            counts[row.sentiment]++;
+          }
+        }
+      }
+    }
     return counts;
   });
-  let matches = $derived(sentiment ? throughCutoff.filter(row => row.sentiment === sentiment) : throughCutoff);
-  let selected = $derived(matches.slice(page * 10, (page + 1) * 10));
+
+  let totalMatchingCount = $derived(
+    sentiment ? (totals[sentiment] || 0) : (totals.Positive + totals.Neutral + totals.Negative)
+  );
+
+  let loadedMatches = $derived.by(() => {
+    void loadedVersion;
+    if (!cutoff) return [];
+    const collected = [];
+    for (const entry of eligibleMonths) {
+      if (!monthCache.has(entry.path)) break;
+      for (const row of monthCache.get(entry.path)) {
+        if ((row.pubDate || '').slice(0, 10) <= cutoff && (!sentiment || row.sentiment === sentiment)) {
+          collected.push(row);
+        }
+      }
+    }
+    return collected;
+  });
+
+  let selected = $derived(loadedMatches.slice(page * 10, (page + 1) * 10));
   let claims = $derived.by(() => {
     const sources = new Map();
     for (const row of selected) {
-      const headline = row.title.trim() || row.summary.trim();
+      const headline = (row.title || '').trim() || (row.summary || '').trim();
       if (!headline) continue;
       if (!sources.has(headline)) sources.set(headline, []);
       sources.get(headline).push(row.id);
@@ -58,7 +171,9 @@
     year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
   });
   function displayDate(value) {
-    return formatter.format(new Date(value.slice(0, 10) + 'T00:00:00Z'));
+    if (!value || typeof value !== 'string') return 'Unknown date';
+    const d = new Date(value.slice(0, 10) + 'T00:00:00Z');
+    return Number.isNaN(d.getTime()) ? value.slice(0, 10) : formatter.format(d);
   }
 </script>
 
@@ -78,11 +193,11 @@
     <label>FinBERT sentiment
       <select name="sentiment" bind:value={sentiment} onchange={() => page = 0}>
         <option value="">All sentiments</option>
-        {#each ['Positive', 'Neutral', 'Negative'] as label}<option value={label}>{label}</option>{/each}
+        {#each SENTIMENTS as label}<option value={label}>{label}</option>{/each}
       </select>
     </label>
     <div class="count" role="status">
-      <strong>{matches.length} matching articles</strong>
+      <strong>{totalMatchingCount} matching articles</strong>
       <span>{ticker} coverage · {displayDate(coverage.first)} – {displayDate(coverage.last)}</span>
     </div>
   </section>
@@ -100,7 +215,7 @@
   {:else if loadState === 'loading'}
     <p role="status">Loading {ticker} articles…</p>
   {:else if loadState === 'error'}
-    <p role="alert">Could not load {ticker} articles. <button onclick={() => retry++}>Retry</button></p>
+    <p role="alert">Could not load {ticker} articles. <button type="button" onclick={() => retry++}>Retry</button></p>
   {:else if selected.length}
     <div class="columns">
       <section class="brief">
@@ -120,7 +235,7 @@
           <article id={'article-' + row.id} tabindex="-1">
             <p class="metadata"><time datetime={row.pubDate}>{displayDate(row.pubDate)}</time> · {row.publisher}</p>
             <h3>{row.title}</h3>
-            <p class="metadata sentiment">FinBERT sentiment &middot; <strong>{row.sentiment}</strong> ({Math.round(row.sentiment_score * 100)}% confidence)</p>
+            <p class="metadata sentiment">FinBERT sentiment &middot; <strong>{row.sentiment}</strong> ({Math.round((row.sentiment_score || 0) * 100)}% confidence)</p>
             <p>{row.summary}</p>
             {#if safeLink}
               <a href={safeLink} target="_blank" rel="noopener noreferrer">Open article<span class="sr"> from {row.publisher}</span></a>
@@ -129,11 +244,11 @@
         {/each}
       </section>
     </div>
-    {#if matches.length > 10}
+    {#if totalMatchingCount > 10}
       <nav aria-label="Article pages" class="replay-pagination">
-        <button disabled={page === 0} onclick={() => page--}>Previous</button>
-        <span>Page {page + 1} of {Math.ceil(matches.length / 10)}</span>
-        <button disabled={(page + 1) * 10 >= matches.length} onclick={() => page++}>Next</button>
+        <button type="button" disabled={page === 0} onclick={() => page--}>Previous</button>
+        <span>Page {page + 1} of {Math.ceil(totalMatchingCount / 10)}</span>
+        <button type="button" disabled={(page + 1) * 10 >= totalMatchingCount} onclick={() => page++}>Next</button>
       </nav>
     {/if}
   {:else}

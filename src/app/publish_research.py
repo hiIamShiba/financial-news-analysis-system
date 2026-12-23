@@ -7,6 +7,7 @@ import copy
 import inspect
 import json
 import os
+import re
 import sys
 import time
 import uuid
@@ -86,10 +87,11 @@ def _fetch_market_snapshot(
         return record, round((time.perf_counter() - started) * 1000.0, 2), None
     except Exception as exc:
         latency = round((time.perf_counter() - started) * 1000.0, 2)
+        reason = "Market provider request timed out." if isinstance(exc, TimeoutError) else "Market provider request failed."
         record = unavailable_market(
-            ticker, session_date_str, as_of_str, code="market_provider_error", reason=str(exc),
+            ticker, session_date_str, as_of_str, code="market_provider_error", reason=reason,
         )
-        return record, latency, str(exc)
+        return record, latency, reason
 
 
 def verify_public_bundle(public_bundle: dict) -> None:
@@ -115,18 +117,33 @@ def verify_public_bundle(public_bundle: dict) -> None:
 
 def _acquire_lock(lock_path: Path, stale_seconds: int = 3600) -> None:
     lock_path.parent.mkdir(parents=True, exist_ok=True)
-    if lock_path.exists():
-        age = time.time() - lock_path.stat().st_mtime
-        if age > stale_seconds:
-            lock_path.unlink(missing_ok=True)
-    try:
-        fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError as exc:
-        raise RuntimeError(f"Concurrent publication lock already held: {lock_path}") from exc
-    try:
-        os.write(fd, f"pid={os.getpid()} started={datetime.now(VN_TZ).isoformat()}\n".encode("utf-8"))
-    finally:
-        os.close(fd)
+    for _ in range(3):
+        try:
+            fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                age = time.time() - lock_path.stat().st_mtime
+            except FileNotFoundError:
+                continue
+            if age <= stale_seconds:
+                raise RuntimeError(f"Concurrent publication lock already held: {lock_path}")
+            # Atomically move the stale lock aside before unlinking so we cannot delete a fresh lock.
+            reaped = lock_path.with_name(f"{lock_path.name}.stale.{os.getpid()}.{uuid.uuid4().hex[:8]}")
+            try:
+                os.replace(lock_path, reaped)
+            except FileNotFoundError:
+                continue
+            except OSError as exc:
+                raise RuntimeError(f"Concurrent publication lock already held: {lock_path}") from exc
+            else:
+                reaped.unlink(missing_ok=True)
+                continue
+        try:
+            os.write(fd, f"pid={os.getpid()} started={datetime.now(VN_TZ).isoformat()}\n".encode("utf-8"))
+        finally:
+            os.close(fd)
+        return
+    raise RuntimeError(f"Concurrent publication lock already held: {lock_path}")
 
 
 def _read_index(index_path: Path, ticker: str) -> dict:
@@ -256,6 +273,7 @@ def publish_ticker_session(
                     "assessment_status": existing_status,
                     "gate_status": existing_gate,
                     "stance": (existing_public.get("assessment") or {}).get("stance"),
+                    "shadow_stance": (existing_public.get("assessment") or {}).get("stance"),
                     "market_latency_ms": market_latency_ms,
                     "market_error": market_error,
                     "llm_calls": 0,
@@ -263,6 +281,8 @@ def publish_ticker_session(
                     "token_usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
                     "estimated_cost_usd": 0.0,
                     "valid_report": existing_status != "unavailable",
+                    "llm_outage": False,
+                    "llm_rate_limited": False,
                     "abstention_reasons": [g["code"] for g in existing_public.get("gaps", [])],
                 }
 
@@ -347,6 +367,7 @@ def publish_ticker_session(
             "index_path": str(index_path),
             "assessment_status": public_bundle["assessment_status"],
             "gate_status": public_bundle["gate_status"],
+            "stance": (public_bundle.get("assessment") or {}).get("stance"),
             "shadow_stance": validated.get("stance"),
             "market_latency_ms": market_latency_ms,
             "market_error": market_error,
@@ -363,6 +384,9 @@ def publish_ticker_session(
         lock_path.unlink(missing_ok=True)
 
 
+_BUNDLE_ID_PATTERN = re.compile(r"^[A-Z0-9-]+-\d{4}-\d{2}-\d{2}-[0-9a-f]{12}$")
+
+
 def rollback_ticker(
     publish_dir: Path | str,
     ticker: str,
@@ -372,56 +396,130 @@ def rollback_ticker(
 ) -> dict:
     """Atomically restore a previous index.json version while keeping immutable bundles intact."""
     canonical_ticker = ticker.strip().upper()
+    if target_bundle_id is not None and not _BUNDLE_ID_PATTERN.fullmatch(target_bundle_id):
+        raise ValueError(f"Invalid target_bundle_id format: {target_bundle_id!r}")
+
     pub_root = Path(publish_dir)
     ticker_pub_dir = pub_root / "research" / "v1" / canonical_ticker
     index_path = ticker_pub_dir / "index.json"
     history_path = ticker_pub_dir / ".history.json"
-    current_index = _read_index(index_path, canonical_ticker)
+    lock_path = (
+        Path(shadow_dir) / "locks" / f"{canonical_ticker}_rollback.lock"
+        if shadow_dir is not None
+        else ticker_pub_dir / ".rollback.lock"
+    )
+    _acquire_lock(lock_path)
+    try:
+        current_index = _read_index(index_path, canonical_ticker)
 
+        history = _read_history(history_path, canonical_ticker)
+        if not history["revisions"] and shadow_dir is not None:
+            shadow_release = Path(shadow_dir) / "releases" / f"{canonical_ticker}.json"
+            if shadow_release.is_file():
+                history = json.loads(shadow_release.read_text(encoding="utf-8"))
+
+        restored_sessions: list[dict] | None = None
+        if target_bundle_id is None:
+            if not history["revisions"]:
+                raise ValueError(f"No prior release history available to roll back for {canonical_ticker}.")
+            prior_revision = history["revisions"].pop()
+            restored_sessions = prior_revision["sessions"]
+        else:
+            bundle_file = ticker_pub_dir / "bundles" / f"{target_bundle_id}.json"
+            if not bundle_file.is_file():
+                raise FileNotFoundError(f"Target bundle {target_bundle_id} not found in {bundle_file.parent}.")
+            target_bundle = json.loads(bundle_file.read_text(encoding="utf-8"))
+            verify_public_bundle(target_bundle)
+            restored_sessions = _build_next_sessions(
+                current_index.get("sessions", []),
+                target_bundle["session_date"],
+                target_bundle_id,
+                f"bundles/{target_bundle_id}.json",
+            )
+
+        next_index = {
+            "schema_version": SCHEMA_VERSION,
+            "ticker": canonical_ticker,
+            "sessions": restored_sessions,
+        }
+        if find_shadow_leakage(next_index):
+            raise ValueError("Shadow leakage detected during rollback.")
+
+        if history_path.is_file() or history["revisions"]:
+            _atomic_write_json(history_path, history)
+        if shadow_dir is not None:
+            shadow_release = Path(shadow_dir) / "releases" / f"{canonical_ticker}.json"
+            if shadow_release.is_file():
+                _atomic_write_json(shadow_release, history)
+        _atomic_write_json(index_path, next_index)
+
+        return {
+            "status": "rolled_back",
+            "ticker": canonical_ticker,
+            "target_bundle_id": target_bundle_id,
+            "sessions": restored_sessions,
+            "index_path": str(index_path),
+        }
+    finally:
+        lock_path.unlink(missing_ok=True)
+
+
+def prune_superseded_bundles(
+    publish_dir: Path | str,
+    ticker: str,
+    *,
+    keep_per_session: int = 1,
+) -> dict:
+    """Keep all indexed bundles plus up to keep_per_session newest superseded bundles per session."""
+    canonical_ticker = ticker.strip().upper()
+    ticker_pub_dir = Path(publish_dir) / "research" / "v1" / canonical_ticker
+    bundles_dir = ticker_pub_dir / "bundles"
+    index_path = ticker_pub_dir / "index.json"
+    history_path = ticker_pub_dir / ".history.json"
+    if not index_path.is_file() or not bundles_dir.is_dir():
+        return {"ticker": canonical_ticker, "removed": [], "kept": 0}
+
+    index = _read_index(index_path, canonical_ticker)
+    indexed_ids = {s["bundle_id"] for s in index.get("sessions", []) if s.get("bundle_id")}
     history = _read_history(history_path, canonical_ticker)
-    if not history["revisions"] and shadow_dir is not None:
-        shadow_release = Path(shadow_dir) / "releases" / f"{canonical_ticker}.json"
-        if shadow_release.is_file():
-            history = json.loads(shadow_release.read_text(encoding="utf-8"))
 
-    restored_sessions: list[dict] | None = None
-    if target_bundle_id is None:
-        if not history["revisions"]:
-            raise ValueError(f"No prior release history available to roll back for {canonical_ticker}.")
-        prior_revision = history["revisions"].pop()
-        restored_sessions = prior_revision["sessions"]
-    else:
-        bundle_file = ticker_pub_dir / "bundles" / f"{target_bundle_id}.json"
-        if not bundle_file.is_file():
-            raise FileNotFoundError(f"Target bundle {target_bundle_id} not found in {bundle_file.parent}.")
-        target_bundle = json.loads(bundle_file.read_text(encoding="utf-8"))
-        verify_public_bundle(target_bundle)
-        restored_sessions = _build_next_sessions(
-            current_index.get("sessions", []),
-            target_bundle["session_date"],
-            target_bundle_id,
-            f"bundles/{target_bundle_id}.json",
-        )
+    # Order superseded bundles by most recent appearance in .history.json (newest first).
+    superseded_by_session: dict[str, list[str]] = {}
+    for rev in reversed(history.get("revisions", [])):
+        for candidate in [rev, *(rev.get("sessions") or [])]:
+            bid = candidate.get("bundle_id")
+            sdate = candidate.get("session_date")
+            if not bid or not sdate or bid in indexed_ids:
+                continue
+            bucket = superseded_by_session.setdefault(sdate, [])
+            if bid not in bucket:
+                bucket.append(bid)
 
-    next_index = {
-        "schema_version": SCHEMA_VERSION,
-        "ticker": canonical_ticker,
-        "sessions": restored_sessions,
-    }
-    if find_shadow_leakage(next_index):
-        raise ValueError("Shadow leakage detected during rollback.")
+    keep_ids = set(indexed_ids)
+    for bids in superseded_by_session.values():
+        keep_ids.update(bids[: max(0, keep_per_session)])
 
-    if history_path.is_file() or history["revisions"]:
-        _atomic_write_json(history_path, history)
-    _atomic_write_json(index_path, next_index)
+    removed: list[str] = []
+    for bundle_file in sorted(bundles_dir.glob("*.json")):
+        bid = bundle_file.stem
+        if bid not in keep_ids:
+            bundle_file.unlink(missing_ok=True)
+            removed.append(bid)
 
-    return {
-        "status": "rolled_back",
-        "ticker": canonical_ticker,
-        "target_bundle_id": target_bundle_id,
-        "sessions": restored_sessions,
-        "index_path": str(index_path),
-    }
+    if history_path.is_file():
+        cleaned_revisions = []
+        for rev in history.get("revisions", []):
+            if rev.get("bundle_id") and rev["bundle_id"] not in keep_ids:
+                continue
+            kept_sessions = [s for s in (rev.get("sessions") or []) if s.get("bundle_id") in keep_ids]
+            cleaned_revisions.append({**rev, "sessions": kept_sessions})
+        _atomic_write_json(history_path, {
+            "schema_version": history.get("schema_version", SCHEMA_VERSION),
+            "ticker": canonical_ticker,
+            "revisions": cleaned_revisions,
+        })
+
+    return {"ticker": canonical_ticker, "removed": removed, "kept": len(keep_ids)}
 
 
 def _read_existing_daily_cost(telemetry_path: Path, run_date_str: str) -> float:
@@ -431,7 +529,12 @@ def _read_existing_daily_cost(telemetry_path: Path, run_date_str: str) -> float:
     for line in telemetry_path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        row = json.loads(line)
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(row, dict):
+            continue
         finished = str(row.get("finished_at") or "")
         if finished[:10] == run_date_str:
             total += float(row.get("daily_cost_usd") or 0.0)
@@ -445,7 +548,12 @@ def _has_missed_scheduled_run(telemetry_path: Path, current_dt: datetime, max_ga
     for line in telemetry_path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        row = json.loads(line)
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(row, dict):
+            continue
         ts = row.get("finished_at") or row.get("started_at")
         if ts:
             timestamps.append(parse_snapshot_timestamp(ts, default_tz=VN_TZ))
@@ -514,7 +622,13 @@ def publish_batch(
         if target_snap.is_file():
             min_window_date = (date.fromisoformat(min(target_dates)) - timedelta(days=8)).isoformat()
             max_date = max(target_dates)
-            raw_snap = load_articles(target_snap, through_month=max_date[:7])
+            max_cutoff_dt = (
+                parse_snapshot_timestamp(cutoff, default_tz=VN_TZ)
+                if cutoff is not None
+                else parse_snapshot_timestamp(_default_cutoff(max_date), default_tz=VN_TZ)
+            )
+            through_month = max(max_date[:7], max_cutoff_dt.astimezone(VN_TZ).strftime("%Y-%m"))
+            raw_snap = load_articles(target_snap, through_month=through_month)
             preloaded_snapshot = {
                 k: v
                 for k, v in raw_snap.items()
@@ -522,19 +636,20 @@ def publish_batch(
             }
 
     llm_circuit_open_reason: str | None = None
-    first_live_llm_done = False
+    prev_made_live_llm = False
+    prev_hit_live_market = False
 
     for session_date_str in target_dates:
         for ticker in target_tickers:
             try:
                 if (
-                    first_live_llm_done
+                    prev_made_live_llm
                     and llm_circuit_open_reason is None
                     and llm_client is None
                     and llm_delay_seconds > 0
                 ):
                     sleep_fn(llm_delay_seconds)
-                if market_provider == "yfinance" and market_fn is None and market_delay_seconds > 0 and results:
+                if market_provider == "yfinance" and market_fn is None and market_delay_seconds > 0 and prev_hit_live_market:
                     sleep_fn(market_delay_seconds)
 
                 res = publish_ticker_session(
@@ -559,8 +674,8 @@ def publish_batch(
                 )
                 results.append(res)
                 covered_tickers.add(ticker)
-                if res.get("llm_calls") and not res.get("cache_hit"):
-                    first_live_llm_done = True
+                prev_made_live_llm = bool(res.get("llm_calls") and not res.get("cache_hit"))
+                prev_hit_live_market = bool(not res.get("cache_hit"))
                 if res.get("llm_rate_limited") and llm_circuit_open_reason is None:
                     llm_circuit_open_reason = (
                         "Skipped after upstream assessment provider rate limit tripped batch circuit breaker."
@@ -644,11 +759,21 @@ def publish_batch(
     }
 
 
+def _parse_aware_timestamp(value: str) -> datetime:
+    text = str(value).strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    parsed = datetime.fromisoformat(text)
+    if parsed.utcoffset() is None:
+        raise ValueError("Collection timestamps must be ordered and timezone-aware.")
+    return parsed
+
+
 def session_for_collection(report: dict) -> date | None:
     """Select the latest close reached by this finalized, post-close news query."""
-    started = datetime.fromisoformat(report["started_at"])
-    finished = datetime.fromisoformat(report["finished_at"])
-    if started.utcoffset() is None or finished.utcoffset() is None or finished < started:
+    started = _parse_aware_timestamp(report["started_at"])
+    finished = _parse_aware_timestamp(report["finished_at"])
+    if finished < started:
         raise ValueError("Collection timestamps must be ordered and timezone-aware.")
     day = finished.astimezone(NY_TZ).date()
     while not is_us_trading_day(day) or us_session_close(day) > finished:
@@ -671,7 +796,7 @@ def needs_post_close_report(directory: Path, day: date) -> bool:
             return not (
                 bundle.get("assessment_status") == "published"
                 and collected
-                and datetime.fromisoformat(collected) >= us_session_close(day)
+                and parse_snapshot_timestamp(collected, default_tz=VN_TZ) >= us_session_close(day)
                 and not any(g["code"] == "stale_collection" for g in bundle["gaps"])
             )
     return True
@@ -729,7 +854,7 @@ def main(argv: list[str] | None = None) -> int:
         args.dates = [day.isoformat()]
         args.cutoff = report["finished_at"]
         root = Path(args.publish_dir) / "research" / "v1"
-        requested_tickers = args.tickers or DEFAULT_TICKERS
+        requested_tickers = [t.strip().upper() for t in (args.tickers or DEFAULT_TICKERS)]
         args.tickers = [t for t in requested_tickers
                         if args.refresh_session or needs_post_close_report(root / t, day)]
         reused_reports = len(requested_tickers) - len(args.tickers)

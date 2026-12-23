@@ -7,6 +7,7 @@ from .monitor_evidence import parse_iso
 from .monitor_export import read_snapshot
 from .monitor_health import expected_slots
 from .monitor_reader import fetch_status
+from .monitor_sources import REPO
 
 
 DELAYS = (30, 120, 360)
@@ -60,22 +61,31 @@ def due_tier(failed, now, runs):
 
 
 def main():
-    payload = fetch_status()
+    try:
+        payload = fetch_status()
+    except Exception as exc:
+        print(f"Status feed unavailable; recovery suppressed ({type(exc).__name__}).")
+        return
     now = datetime.now(timezone.utc)
     snapshot = read_snapshot(payload, now)
     if not snapshot.get("observed_at"):
-        raise RuntimeError("No valid status snapshot. Recovery suppressed.")
+        print("No valid status snapshot. Recovery suppressed.")
+        return
     failed = failure_time(snapshot, now)
     if not failed or now - failed < timedelta(minutes=DELAYS[0]):
         return
     runs = json.loads(subprocess.check_output([
-        "gh", "run", "list", "--workflow", "collect-news.yml", "--branch", "main",
+        "gh", "run", "list", "--repo", REPO, "--workflow", "collect-news.yml", "--branch", "main",
         "--limit", "30", "--json", "createdAt,status,conclusion",
-    ], text=True))
+    ], text=True, timeout=30))
     tier = due_tier(failed, now, runs)
     if tier:
         print(f"Dispatching recovery at the {tier}-minute threshold for {failed.isoformat()}")
-        subprocess.run(["gh", "workflow", "run", "collect-news.yml", "--ref", "main"], check=True)
+        subprocess.run(
+            ["gh", "workflow", "run", "collect-news.yml", "--repo", REPO, "--ref", "main"],
+            check=True,
+            timeout=30,
+        )
 
 
 if __name__ == "__main__":

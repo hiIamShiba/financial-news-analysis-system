@@ -53,8 +53,8 @@ def _resolve_article_at_cutoff(row: dict, cutoff: datetime) -> dict:
     """Apply only revisions/corrections observed on or before cutoff."""
     resolved = dict(row)
     revisions = row.get("revisions")
+    eligible_revs = []
     if isinstance(revisions, list) and revisions:
-        eligible_revs = []
         for idx, rev in enumerate(revisions):
             if not isinstance(rev, dict):
                 continue
@@ -69,32 +69,32 @@ def _resolve_article_at_cutoff(row: dict, cutoff: datetime) -> dict:
             ts = parse_snapshot_timestamp(ts_raw, default_tz=VN_TZ)
             if ts <= cutoff:
                 eligible_revs.append((ts, idx, rev))
-        if eligible_revs:
-            eligible_revs.sort(key=lambda item: (item[0], item[1]))
-            latest_rev = eligible_revs[-1][2]
-            for field in (
-                "title",
-                "summary",
-                "publisher",
-                "link",
-                "pubDate",
-                "affected_tickers",
-                "sentiment",
-                "sentiment_score",
-                "sentiment_model",
-                "is_update",
-                "update_of",
-            ):
-                if field in latest_rev:
-                    resolved[field] = latest_rev[field]
-        else:
-            # Base row might carry an updated_at/revised_at after cutoff with an original snapshot.
-            original = row.get("original")
-            rev_ts_raw = row.get("revised_at") or row.get("updated_at") or row.get("corrected_at")
-            if isinstance(original, dict) and rev_ts_raw:
-                if parse_snapshot_timestamp(rev_ts_raw, default_tz=VN_TZ) > cutoff:
-                    for field, val in original.items():
-                        resolved[field] = val
+    if eligible_revs:
+        eligible_revs.sort(key=lambda item: (item[0], item[1]))
+        latest_rev = eligible_revs[-1][2]
+        for field in (
+            "title",
+            "summary",
+            "publisher",
+            "link",
+            "pubDate",
+            "affected_tickers",
+            "sentiment",
+            "sentiment_score",
+            "sentiment_model",
+            "is_update",
+            "update_of",
+        ):
+            if field in latest_rev:
+                resolved[field] = latest_rev[field]
+    else:
+        # Base row might carry an updated_at/revised_at after cutoff with an original snapshot.
+        original = row.get("original")
+        rev_ts_raw = row.get("revised_at") or row.get("updated_at") or row.get("corrected_at")
+        if isinstance(original, dict) and rev_ts_raw:
+            if parse_snapshot_timestamp(rev_ts_raw, default_tz=VN_TZ) > cutoff:
+                for field, val in original.items():
+                    resolved[field] = val
 
     correction = row.get("correction")
     if isinstance(correction, dict):
@@ -215,16 +215,26 @@ def _is_duplicate_story(candidate: dict, event_articles: list[dict]) -> bool:
     cand_url = (candidate.get("url") or "").strip()
     cand_head = candidate["_norm_title"]
     cand_sum = candidate["_norm_summary"]
+    cand_head_tokens = candidate.get("_head_tokens") or set()
+    cand_sum_tokens = candidate.get("_sum_tokens") or set()
     for existing in event_articles:
         if cand_url and cand_url == (existing.get("url") or "").strip():
             return True
         if cand_head and cand_head == existing["_norm_title"]:
             return True
-        if similar(cand_head, cand_sum, existing["_norm_title"], existing["_norm_summary"]):
+        ex_head_tokens = existing.get("_head_tokens") or set()
+        if (not cand_head_tokens or not ex_head_tokens or (cand_head_tokens & ex_head_tokens)) and similar(
+            cand_head, cand_sum, existing["_norm_title"], existing["_norm_summary"]
+        ):
             return True
         if len(cand_sum) >= 80 and len(existing["_norm_summary"]) >= 80:
-            if SequenceMatcher(None, cand_sum, existing["_norm_summary"]).ratio() >= 0.90:
-                return True
+            ex_sum = existing["_norm_summary"]
+            shorter, longer = sorted((len(cand_sum), len(ex_sum)))
+            if shorter / longer >= 0.80:
+                ex_sum_tokens = existing.get("_sum_tokens") or set()
+                if not cand_sum_tokens or not ex_sum_tokens or (cand_sum_tokens & ex_sum_tokens):
+                    if SequenceMatcher(None, cand_sum, ex_sum).ratio() >= 0.90:
+                        return True
     return False
 
 
@@ -281,8 +291,8 @@ def build_company_brief(
     else:
         articles_map = snapshot
 
-    window_start = datetime.combine(target_session - timedelta(days=6), time.min, tzinfo=VN_TZ)
-    session_window_end = datetime.combine(target_session, time(23, 59, 59), tzinfo=NY_TZ)
+    window_start = datetime.combine(target_session - timedelta(days=6), time.min, tzinfo=NY_TZ)
+    session_window_end = datetime.combine(target_session, time(23, 59, 59, 999999), tzinfo=NY_TZ)
     effective_upper = min(cutoff_dt, session_window_end)
 
     eligible_articles: list[dict] = []
@@ -339,6 +349,8 @@ def build_company_brief(
                 "stored sentiment reflects whole-article text rather than isolated company impact."
             )
 
+        norm_title = normalized(title)
+        norm_summary = normalized(summary)
         eligible_articles.append({
             "id": str(raw_id),
             "title": title,
@@ -357,8 +369,10 @@ def build_company_brief(
             },
             "sentiment": sentiment_obj,
             "_published_dt": published_dt,
-            "_norm_title": normalized(title),
-            "_norm_summary": normalized(summary),
+            "_norm_title": norm_title,
+            "_norm_summary": norm_summary,
+            "_head_tokens": _content_tokens(norm_title),
+            "_sum_tokens": _content_tokens(norm_summary),
             "_explicit_update": bool(row.get("is_update") or row.get("update_of")),
         })
 
@@ -424,7 +438,10 @@ def build_company_brief(
 
     selected_articles = list(selected_articles_map.values())
     selected_articles.sort(key=lambda item: item["id"])
-    selected_articles.sort(key=lambda item: item["published_at"], reverse=True)
+    selected_articles.sort(
+        key=lambda item: parse_snapshot_timestamp(item["published_at"], default_tz=VN_TZ),
+        reverse=True,
+    )
 
     if not events:
         gaps.append({

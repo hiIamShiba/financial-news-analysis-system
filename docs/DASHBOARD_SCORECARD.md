@@ -1,8 +1,8 @@
 # Ticker Research Dashboard — Release Scorecard
 
-**Evaluated at:** 2026-12-05 20:56:25Z  
+**Evaluated at:** 2026-12-23 08:36:11Z  
 **Engineering Complete:** YES (offline brief selection, bundle assembly, validator, atomic publication, rollback, telemetry, and evaluation harness implemented and tested)  
-**Public Stance Approved:** PENDING — awaiting 60 prospective sessions and full Gate A human adjudication; public stance stays withheld
+**Public Stance Approved:** PENDING — research preview published with pending badge (`gate_status: "pending"`); verified badge withheld pending Gate A human review and Gate B forward paper run
 
 ## Gate A — Factual Fidelity & Evidence Representation
 
@@ -10,16 +10,17 @@
 
 | Metric | Observed | Target |
 | --- | --- | --- |
-| Bundles checked | 30 | >= 1 |
-| Automated pass rate | 100.00% (30/30) | 100.00% |
+| Bundles checked | 210 | >= 1 |
+| Automated pass rate | 100.00% (210/210) | 100.00% |
 | Identity failures | 0 | 0 |
 | Numeric failures | 0 | 0 |
 | Cutoff failures | 0 | 0 |
 | Citation failures | 0 | 0 |
+| Schema/structure failures | 0 | 0 |
 | Shadow/credential leakage | 0 | 0 |
 
-- **Stance coverage:** `{"Consider buying": 4, "Wait": 9, "Avoid buying": 1, "Insufficient evidence": 16, "withheld": 0, "unavailable": 0}`
-- **Abstention reasons:** `{"stale_collection": 15}`
+- **Stance coverage:** `{"Consider buying": 63, "Wait": 102, "Avoid buying": 6, "Insufficient evidence": 35, "withheld": 0, "unavailable": 4}`
+- **Abstention reasons:** `{"stale_collection": 30, "provider_rate_limited": 4}`
 
 ### Human Adjudication
 
@@ -62,5 +63,5 @@
 
 ## Release Decision
 
-- **Public dashboard (market + cited company brief):** Ready to ship with public stances `withheld` (`assessment: null`).
-- **Public purchase stances:** **WITHHELD** until Gate A human review (>= 100 claims / >= 30 reports / >= 95% supported / 0 misleading) and Gate B forward paper run (>= 60 prospective sessions / >= 50 matured buy calls / CI lower bound > 0 vs all 3 baselines) both pass.
+- **Public dashboard (market + cited company brief):** Live with research-preview stances labeled `Research preview · Gate A/B pending (not investment advice)` (`gate_status: "pending"`).
+- **Verified purchase stances:** **PENDING** until Gate A human review (>= 100 claims / >= 30 reports / >= 95% supported / 0 misleading) and Gate B forward paper run (>= 60 prospective sessions / >= 50 matured buy calls / CI lower bound > 0 vs all 3 baselines) both pass.

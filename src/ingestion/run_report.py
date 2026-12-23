@@ -46,6 +46,8 @@ def execution_identity(env):
         execution_id = execution_id or env.get("CLOUD_RUN_EXECUTION")
         if attempt is None:
             attempt = env.get("CLOUD_RUN_TASK_ATTEMPT")
+            if attempt is None or attempt == "":
+                attempt = "0"
             first_attempt = 0
     elif source == "github":
         execution_id = execution_id or env.get("GITHUB_RUN_ID")
@@ -107,6 +109,24 @@ def _is_weekend(day_str):
         return date.fromisoformat(str(day_str)[:10]).weekday() >= 5
     except ValueError:
         return False
+
+
+def _session_calendar_date(report):
+    """Use the America/New_York date of execution so 18:30 ET runs are not shifted +1 day."""
+    stamp = report.get("started_at") or report.get("collection_finished_at") or report.get("finished_at")
+    if isinstance(stamp, str) and stamp.strip():
+        text = stamp.strip()
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+        try:
+            dt = datetime.fromisoformat(text)
+            if dt.utcoffset() is not None:
+                from src.app.dashboard_market import get_ny_timezone
+
+                return dt.astimezone(get_ny_timezone()).date().isoformat()
+        except ValueError:
+            pass
+    return report.get("window", {}).get("to", "")
 
 
 def snapshot_baseline(articles):
@@ -295,8 +315,7 @@ def _select_notable_headlines(articles, batch_ids):
 def detect_anomalies(report, history=()):
     """Identify capped feeds, zero-volume tickers, rolling volume drops, and API retries."""
     anomalies = []
-    window_to = report.get("window", {}).get("to", "")
-    is_weekend = _is_weekend(window_to)
+    is_weekend = _is_weekend(_session_calendar_date(report))
     by_ticker = report.get("by_ticker", {})
 
     current_key = _history_key(report)
@@ -304,8 +323,8 @@ def detect_anomalies(report, history=()):
     for prior in history:
         if current_key is not None and _history_key(prior) == current_key:
             continue
-        prior_to = prior.get("window", {}).get("to", "")
-        if prior_to and _is_weekend(prior_to) == is_weekend:
+        prior_day = _session_calendar_date(prior)
+        if prior_day and _is_weekend(prior_day) == is_weekend:
             matching_history.append(prior)
     recent_history = matching_history[-14:]
 

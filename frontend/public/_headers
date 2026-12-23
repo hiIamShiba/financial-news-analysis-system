@@ -5,3 +5,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/news/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/research/v1/*/bundles/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/research/v1/*/index.json
+  Cache-Control: public, max-age=60, must-revalidate

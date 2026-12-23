@@ -11,13 +11,13 @@ The Vietnamese rows are LLM translations of the English source. In this project,
 From the repository root, run with Python 3.10 or later.
 
 ```sh
-python -m evaluation.data.prepare --output-dir evaluation-output/data
+python -m evaluation.data.prepare --output-dir build/eval-data
 ```
 
 The first run downloads the two pinned files into the ignored `evaluation/data/.source-cache/` directory. Subsequent runs with the cache populated use local files. For an explicitly offline run, pass `--source-dir` with a folder containing both `en_dataset.json` and `vi_dataset.json`. Input byte hashes are checked every run. You can also download the inputs directly and keep their original basenames. [English input](https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment/resolve/7e1c64281eb867f817116a7db7b9363bce9e9425/raw/ttphong/en_dataset.json) · [Vietnamese input](https://huggingface.co/datasets/finance-sentiment/financial-phrase-sentiment/resolve/7e1c64281eb867f817116a7db7b9363bce9e9425/raw/ttphong/vi_dataset.json)
 
 ```sh
-python -m evaluation.data.prepare --source-dir evaluation/data/.source-cache --output-dir evaluation-output/data
+python -m evaluation.data.prepare --source-dir evaluation/data/.source-cache --output-dir build/eval-data
 python -m unittest discover -s tests -p test_eval_splits.py
 ```
 

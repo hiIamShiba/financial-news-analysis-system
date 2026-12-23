@@ -57,4 +57,7 @@ class DelayedRecoveryTests(unittest.TestCase):
             clock.now.return_value = self.now
             recovery.main()
             dispatch.assert_called_once_with(
-                ["gh", "workflow", "run", "collect-news.yml", "--ref", "main"], check=True)
+                ["gh", "workflow", "run", "collect-news.yml", "--repo", recovery.REPO, "--ref", "main"],
+                check=True,
+                timeout=30,
+            )

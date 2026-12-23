@@ -74,7 +74,7 @@ class StoryIndex:
                      if similar(head, summary, h, s)), None)
 
 
-def recover(articles, symbol, day, day_ids, known_urls, peer_rows):
+def recover(articles, symbol, day, day_ids, known_urls, peer_rows, *, observed_at=None):
     """Reuse archived rows first, then add distinct peer stories and their evidence."""
     feeds = defaultdict(set)
     candidates = {}
@@ -111,6 +111,8 @@ def recover(articles, symbol, day, day_ids, known_urls, peer_rows):
             if candidate["link"] and candidate["link"] in known_urls:
                 continue
             target = key
+            if observed_at and not candidate.get("first_observed_at"):
+                candidate = {**candidate, "first_observed_at": observed_at}
             articles[target] = candidate
             day_ids.add(target)
             archived.add(target, candidate)

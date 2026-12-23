@@ -24,21 +24,43 @@ SPECIAL_MARKET_CLOSURES: frozenset[str] = frozenset({
 class _EasternFallbackTz(tzinfo):
     """US Eastern timezone fallback with DST rules when tzdata is absent."""
 
-    def _dst_bounds(self, year: int) -> tuple[datetime, datetime]:
-        # Second Sunday in March at 02:00 EST -> EDT
+    @staticmethod
+    def _dst_bounds_utc(year: int) -> tuple[datetime, datetime]:
+        # Second Sunday in March at 02:00 EST (07:00 UTC) -> EDT
         march_first = datetime(year, 3, 1)
         days_to_sunday = (6 - march_first.weekday()) % 7
-        second_sunday = march_first + timedelta(days=days_to_sunday + 7, hours=2)
-        # First Sunday in November at 02:00 EDT (01:00 standard time) -> EST
+        spring_utc = march_first + timedelta(days=days_to_sunday + 7, hours=7)
+        # First Sunday in November at 02:00 EDT (06:00 UTC) -> EST
         nov_first = datetime(year, 11, 1)
         days_to_nov_sunday = (6 - nov_first.weekday()) % 7
-        first_sunday = nov_first + timedelta(days=days_to_nov_sunday, hours=1)
-        return second_sunday, first_sunday
+        fall_utc = nov_first + timedelta(days=days_to_nov_sunday, hours=6)
+        return spring_utc, fall_utc
+
+    @staticmethod
+    def _dst_bounds_wall(year: int) -> tuple[datetime, datetime, datetime]:
+        march_first = datetime(year, 3, 1)
+        days_to_sunday = (6 - march_first.weekday()) % 7
+        spring_start = march_first + timedelta(days=days_to_sunday + 7, hours=2)
+        nov_first = datetime(year, 11, 1)
+        days_to_nov_sunday = (6 - nov_first.weekday()) % 7
+        fall_ambig_start = nov_first + timedelta(days=days_to_nov_sunday, hours=1)
+        fall_ambig_end = fall_ambig_start + timedelta(hours=1)
+        return spring_start, fall_ambig_start, fall_ambig_end
 
     def _is_dst(self, dt: datetime) -> bool:
         naive = dt.replace(tzinfo=None)
-        start, end = self._dst_bounds(naive.year)
-        return start <= naive < end
+        spring_start, fall_ambig_start, fall_ambig_end = self._dst_bounds_wall(naive.year)
+        if fall_ambig_start <= naive < fall_ambig_end:
+            return getattr(dt, "fold", 0) == 0
+        return spring_start <= naive < fall_ambig_start
+
+    def fromutc(self, dt: datetime) -> datetime:
+        naive_utc = dt.replace(tzinfo=None)
+        spring_utc, fall_utc = self._dst_bounds_utc(naive_utc.year)
+        if spring_utc <= naive_utc < fall_utc:
+            return (naive_utc - timedelta(hours=4)).replace(tzinfo=self, fold=0)
+        fold = 1 if fall_utc <= naive_utc < fall_utc + timedelta(hours=1) else 0
+        return (naive_utc - timedelta(hours=5)).replace(tzinfo=self, fold=fold)
 
     def utcoffset(self, dt: datetime | None) -> timedelta:
         if dt is None:
@@ -132,7 +154,6 @@ def _easter_sunday(year: int) -> date:
 def get_us_market_holidays(year: int) -> set[date]:
     """Return NYSE/NASDAQ full-day market holidays for a given calendar year."""
     holidays = {
-        _observed_holiday(year, 1, 1),          # New Year's Day
         _nth_weekday(year, 1, 0, 3),            # MLK Day
         _nth_weekday(year, 2, 0, 3),            # Presidents' Day
         _easter_sunday(year) - timedelta(days=2),  # Good Friday
@@ -142,6 +163,12 @@ def get_us_market_holidays(year: int) -> set[date]:
         _nth_weekday(year, 11, 3, 4),           # Thanksgiving
         _observed_holiday(year, 12, 25),        # Christmas Day
     }
+    # Under NYSE Rule 7.2, when Jan 1 falls on Saturday the exchange stays open on Dec 31.
+    new_years = date(year, 1, 1)
+    if new_years.weekday() == 6:
+        holidays.add(date(year, 1, 2))
+    elif new_years.weekday() < 5:
+        holidays.add(new_years)
     if year >= 2022:
         holidays.add(_observed_holiday(year, 6, 19))  # Juneteenth
     for iso_date in SPECIAL_MARKET_CLOSURES:
@@ -312,7 +339,7 @@ def _fetch_yfinance_series(
     for idx, row in df.iterrows():
         obs_date = idx.strftime("%Y-%m-%d")
         close_val = row.get("Close")
-        if close_val is None or not _is_finite_number(float(close_val)):
+        if not _is_finite_number(close_val):
             continue
         rows.append(
             {
@@ -465,10 +492,10 @@ def get_session_market(
                 canonical,
                 Path(fixture_dir) if fixture_dir is not None else None,
             )
-        except Exception as exc:
+        except Exception:
             return unavailable_market(
                 canonical, session_date_str, as_of_iso, code="fixture_error",
-                field="observations", reason=str(exc), revision="fixture:unavailable",
+                field="observations", reason="Market fixture unavailable.", revision="fixture:unavailable",
             )
     elif provider == "yfinance":
         yf_symbol = security["provider_symbols"]["yfinance"]
@@ -476,9 +503,10 @@ def get_session_market(
             raw_series, revision = _fetch_yfinance_series(yf_symbol, session_date_str, timeout=timeout)
         except Exception as exc:
             failure = "timeout" if isinstance(exc, TimeoutError) else "error"
+            reason = "Market provider request timed out." if failure == "timeout" else "Market provider request failed."
             return unavailable_market(
                 canonical, session_date_str, as_of_iso, code=f"provider_{failure}",
-                field="observations", reason=str(exc), revision=f"yfinance:{session_date_str}:{failure}",
+                field="observations", reason=reason, revision=f"yfinance:{session_date_str}:{failure}",
             )
     else:
         return unavailable_market(
@@ -487,6 +515,7 @@ def get_session_market(
             revision=f"{provider}:unsupported",
         )
 
+    as_of_dt = _to_ny_datetime(as_of_iso)
     normalized_by_date: dict[str, dict[str, Any]] = {}
     for item in raw_series:
         obs = _normalize_observation(
@@ -497,7 +526,8 @@ def get_session_market(
             default_fetched_at=as_of_iso,
         )
         if obs["session_date"] <= session_date_str and obs["close"] is not None:
-            normalized_by_date[obs["session_date"]] = obs
+            if _to_ny_datetime(obs["observed_at"]) <= as_of_dt:
+                normalized_by_date[obs["session_date"]] = obs
 
     observations = [normalized_by_date[d] for d in sorted(normalized_by_date)]
 
