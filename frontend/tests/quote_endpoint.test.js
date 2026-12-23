@@ -365,3 +365,69 @@ test('quote endpoint rotates backup keys on 401/500 and edge cache hit enforces 
     globalThis.caches = prevCaches;
   }
 });
+
+test('edge cache miss charges per-IP rate limit only once', async () => {
+  const limited = createQuoteHandler({
+    securities,
+    nowFn: () => REGULAR_MS,
+    perIpRateLimitMax: 1,
+    perIpWindowMs: 60_000,
+    fetchImpl: async () => new Response(JSON.stringify({ c: 120, pc: 100, t: Math.floor(REGULAR_MS / 1000) }), { status: 200 }),
+  });
+  const req1 = new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+    headers: { 'CF-Connecting-IP': '198.51.100.42' },
+  });
+  assert.equal(limited.checkAccess(req1, {}), null);
+  const res1 = await limited(req1, { FINNHUB_API_KEY: 'ok' }, { skipAccessCheck: true });
+  assert.equal(res1.status, 200);
+
+  const req2 = new Request('https://example.pages.dev/api/quote?ticker=MSFT', {
+    headers: { 'CF-Connecting-IP': '198.51.100.42' },
+  });
+  const denied = limited.checkAccess(req2, {});
+  assert.equal(denied?.status, 429);
+
+  // Also test with perIpRateLimitMax: 2: two requests allowed, third denied.
+  const limited2 = createQuoteHandler({
+    securities,
+    nowFn: () => REGULAR_MS,
+    perIpRateLimitMax: 2,
+    perIpWindowMs: 60_000,
+    fetchImpl: async () => new Response(JSON.stringify({ c: 120, pc: 100, t: Math.floor(REGULAR_MS / 1000) }), { status: 200 }),
+  });
+  for (let i = 0; i < 2; i++) {
+    const req = new Request('https://example.pages.dev/api/quote?ticker=MSFT', {
+      headers: { 'CF-Connecting-IP': '198.51.100.43' },
+    });
+    assert.equal(limited2.checkAccess(req, {}), null);
+    const res = await limited2(req, { FINNHUB_API_KEY: 'ok' }, { skipAccessCheck: true });
+    assert.equal(res.status, 200);
+  }
+  const denied3 = limited2.checkAccess(
+    new Request('https://example.pages.dev/api/quote?ticker=NVDA', {
+      headers: { 'CF-Connecting-IP': '198.51.100.43' },
+    }),
+    {},
+  );
+  assert.equal(denied3?.status, 429);
+
+  // Also exercise onRequestGet end-to-end on an edge cache miss.
+  const prevCaches = globalThis.caches;
+  globalThis.caches = {
+    default: {
+      match: async () => undefined,
+      put: async () => {},
+    },
+  };
+  try {
+    const missRes = await onRequestGet({
+      request: new Request('https://example.pages.dev/api/quote?ticker=AAPL', {
+        headers: { 'CF-Connecting-IP': '198.51.100.99' },
+      }),
+      env: {},
+    });
+    assert.equal(missRes.status, 200);
+  } finally {
+    globalThis.caches = prevCaches;
+  }
+});

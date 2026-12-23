@@ -29,7 +29,7 @@ export async function onRequestGet(context) {
     }
   }
 
-  const response = await quoteHandler(context.request, context.env);
+  const response = await quoteHandler(context.request, context.env, { skipAccessCheck: true });
   if (edgeCache && cacheKey && response.status === 200) {
     const cloned = response.clone();
     const cacheWrite = cloned.json().then(body => {

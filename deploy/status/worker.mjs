@@ -33,7 +33,7 @@ export default {
     const bucket = history ? env.HISTORY : env.STATUS;
     const key = pathname.slice(1);
     if (request.method === "GET" || request.method === "HEAD") {
-      const object = await bucket.get(key);
+      const object = request.method === "HEAD" ? await bucket.head(key) : await bucket.get(key);
       if (!object) return reply(404);
       return new Response(request.method === "HEAD" ? null : object.body, { headers: {
         "ETag": object.httpEtag,

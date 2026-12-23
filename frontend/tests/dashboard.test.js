@@ -531,6 +531,14 @@ test('dashboard sanitizes unsafe external URLs, enforces quote cooldown on 429, 
   assert.match(headersRaw, /Content-Security-Policy:/);
   assert.match(headersRaw, /X-Content-Type-Options:\s*nosniff/);
   assert.match(headersRaw, /X-Frame-Options:\s*DENY/);
+  assert.match(headersRaw, /^\/research\/v1\/:ticker\/bundles\/\*$/m);
+  assert.match(headersRaw, /^\/research\/v1\/:ticker\/index\.json$/m);
+  for (const line of headersRaw.split(/\r?\n/)) {
+    if (line.startsWith('/')) {
+      const splats = (line.match(/\*/g) || []).length;
+      assert.ok(splats <= 1, `Expected at most one splat in _headers rule: ${line}`);
+    }
+  }
 
   const fixtures = buildResearchFixtures();
   // Inject an unsafe javascript: URL into one article to verify safeExternalUrl blocks it.

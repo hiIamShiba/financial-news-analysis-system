@@ -96,8 +96,6 @@ def merge(articles, symbol, rows, recovered=None, *, observed_at=None):
         if key not in articles and recovered is not None:
             key = recovered.match(record) or key
         target = articles.setdefault(key, record)
-        if observed_at and not target.get("first_observed_at"):
-            target["first_observed_at"] = observed_at
         tickers = target["affected_tickers"]
         if symbol not in tickers:
             tickers.append(symbol)

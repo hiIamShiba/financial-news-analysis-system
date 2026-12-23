@@ -158,6 +158,8 @@ def run_translation(
 
     if len(results) >= len(data):
         save_json(results, output_path)
+        checkpoint_path.unlink(missing_ok=True)
+        partial_path.unlink(missing_ok=True)
         print(f"All {len(results)} rows already translated; saved {output_path}")
         return 0
 

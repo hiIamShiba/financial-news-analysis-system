@@ -18,7 +18,11 @@ test("only status is publicly readable and unauthorized requests never touch R2"
   assert.equal((await request(env, "status.json", "PUT", { Authorization: "Bearer invalid" })).status, 403);
   assert.equal((await request(env, "status.json", "PUT", { Authorization: "Bearer short" })).status, 403);
   assert.equal((await request({}, "history-v1.json", "GET", auth)).status, 403);
-  env.STATUS = { get: async key => ({ httpEtag: '"test"', body: key }) };
+  const calls = [];
+  env.STATUS = {
+    get: async key => { calls.push(["get", key]); return { httpEtag: '"test"', body: key }; },
+    head: async key => { calls.push(["head", key]); return { httpEtag: '"test"' }; },
+  };
   const result = await request(env, "status.json");
   assert.equal(await result.text(), "status.json");
   assert.equal(result.headers.get("Cache-Control"), "no-store");
@@ -28,6 +32,7 @@ test("only status is publicly readable and unauthorized requests never touch R2"
   assert.equal(head.status, 200);
   assert.equal(await head.text(), "");
   assert.equal(head.headers.get("ETag"), '"test"');
+  assert.deepEqual(calls, [["get", "status.json"], ["head", "status.json"]]);
 
   const options = await request(env, "status.json", "OPTIONS");
   assert.equal(options.status, 204);

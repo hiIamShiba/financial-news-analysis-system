@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import inspect
 import json
 import os
 import re
 import sys
+import tempfile
 import time
 import uuid
 from datetime import date, datetime, time as dt_time, timedelta
@@ -144,6 +146,13 @@ def _acquire_lock(lock_path: Path, stale_seconds: int = 3600) -> None:
             os.close(fd)
         return
     raise RuntimeError(f"Concurrent publication lock already held: {lock_path}")
+
+
+def _ticker_lock_path(ticker_pub_dir: Path, canonical_ticker: str, shadow_dir: Path | str | None) -> Path:
+    if shadow_dir is not None:
+        return Path(shadow_dir) / "locks" / f"{canonical_ticker}.lock"
+    scope = hashlib.sha256(str(ticker_pub_dir.resolve()).encode("utf-8")).hexdigest()[:12]
+    return Path(tempfile.gettempdir()) / f"fnas_publish_{scope}_{canonical_ticker}.lock"
 
 
 def _read_index(index_path: Path, ticker: str) -> dict:
@@ -314,37 +323,43 @@ def publish_ticker_session(
         )
         verify_public_bundle(public_bundle)
 
-        next_sessions = _build_next_sessions(
-            current_index.get("sessions", []),
-            session_date_str,
-            bundle_id,
-            rel_bundle_path,
-        )
-        next_index = {
-            "schema_version": SCHEMA_VERSION,
-            "ticker": canonical_ticker,
-            "sessions": next_sessions,
-        }
-        if find_shadow_leakage(next_index):
-            raise ValueError("Shadow leakage detected in public index payload.")
-
         # Persist shadow record and immutable public bundle before advancing index.json.
         _atomic_write_json(shadow_bundle_path, bundle)
         _atomic_write_json(public_bundle_path, public_bundle)
 
-        history = _read_history(history_path, canonical_ticker)
-        history["revisions"].append({
-            "recorded_at": datetime.now(VN_TZ).isoformat(),
-            "bundle_id": bundle_id,
-            "session_date": session_date_str,
-            "sessions": copy.deepcopy(current_index.get("sessions", [])),
-        })
-        if find_shadow_leakage(history):
-            raise ValueError("Shadow leakage detected in release history payload.")
-        _atomic_write_json(history_path, history)
-        _atomic_write_json(shadow_release_path, history)
+        ticker_lock = _ticker_lock_path(ticker_pub_dir, canonical_ticker, shad_root)
+        _acquire_lock(ticker_lock)
+        try:
+            current_index = _read_index(index_path, canonical_ticker)
+            next_sessions = _build_next_sessions(
+                current_index.get("sessions", []),
+                session_date_str,
+                bundle_id,
+                rel_bundle_path,
+            )
+            next_index = {
+                "schema_version": SCHEMA_VERSION,
+                "ticker": canonical_ticker,
+                "sessions": next_sessions,
+            }
+            if find_shadow_leakage(next_index):
+                raise ValueError("Shadow leakage detected in public index payload.")
 
-        _atomic_write_json(index_path, next_index)
+            history = _read_history(history_path, canonical_ticker)
+            history["revisions"].append({
+                "recorded_at": datetime.now(VN_TZ).isoformat(),
+                "bundle_id": bundle_id,
+                "session_date": session_date_str,
+                "sessions": copy.deepcopy(current_index.get("sessions", [])),
+            })
+            if find_shadow_leakage(history):
+                raise ValueError("Shadow leakage detected in release history payload.")
+            _atomic_write_json(history_path, history)
+            _atomic_write_json(shadow_release_path, history)
+
+            _atomic_write_json(index_path, next_index)
+        finally:
+            ticker_lock.unlink(missing_ok=True)
 
         validated = shadow_result.get("validated") or {}
         abstention_reasons: list[str] = []
@@ -403,11 +418,7 @@ def rollback_ticker(
     ticker_pub_dir = pub_root / "research" / "v1" / canonical_ticker
     index_path = ticker_pub_dir / "index.json"
     history_path = ticker_pub_dir / ".history.json"
-    lock_path = (
-        Path(shadow_dir) / "locks" / f"{canonical_ticker}_rollback.lock"
-        if shadow_dir is not None
-        else ticker_pub_dir / ".rollback.lock"
-    )
+    lock_path = _ticker_lock_path(ticker_pub_dir, canonical_ticker, shadow_dir)
     _acquire_lock(lock_path)
     try:
         current_index = _read_index(index_path, canonical_ticker)
@@ -436,6 +447,13 @@ def rollback_ticker(
                 target_bundle_id,
                 f"bundles/{target_bundle_id}.json",
             )
+
+        for session_entry in restored_sessions:
+            rel = session_entry.get("path")
+            if not rel or not (ticker_pub_dir / rel).is_file():
+                raise FileNotFoundError(
+                    f"Rollback target bundle missing on disk for {canonical_ticker}: {rel!r}"
+                )
 
         next_index = {
             "schema_version": SCHEMA_VERSION,
@@ -480,6 +498,7 @@ def prune_superseded_bundles(
         return {"ticker": canonical_ticker, "removed": [], "kept": 0}
 
     index = _read_index(index_path, canonical_ticker)
+    existing_ids = {f.stem for f in bundles_dir.glob("*.json")}
     indexed_ids = {s["bundle_id"] for s in index.get("sessions", []) if s.get("bundle_id")}
     history = _read_history(history_path, canonical_ticker)
 
@@ -489,13 +508,13 @@ def prune_superseded_bundles(
         for candidate in [rev, *(rev.get("sessions") or [])]:
             bid = candidate.get("bundle_id")
             sdate = candidate.get("session_date")
-            if not bid or not sdate or bid in indexed_ids:
+            if not bid or not sdate or bid in indexed_ids or bid not in existing_ids:
                 continue
             bucket = superseded_by_session.setdefault(sdate, [])
             if bid not in bucket:
                 bucket.append(bid)
 
-    keep_ids = set(indexed_ids)
+    keep_ids = set(indexed_ids) & existing_ids
     for bids in superseded_by_session.values():
         keep_ids.update(bids[: max(0, keep_per_session)])
 

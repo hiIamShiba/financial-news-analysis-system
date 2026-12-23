@@ -286,8 +286,8 @@ def _check_entry_numeric_consistency(
         price_val = float(match.group(1).replace(",", ""))
         if cited_articles and _matches_any_value(price_val, article_number_list, 0.05, 0.01):
             continue
-        if cited_obs:
-            if cited_price_values and not _matches_any_value(price_val, cited_price_values, 0.05, 0.005):
+        if cited_price_values:
+            if not _matches_any_value(price_val, cited_price_values, 0.05, 0.005):
                 errors.append(f"numeric_mismatch_price:${price_val:.2f}")
         elif cited_articles:
             errors.append(f"numeric_mismatch_price:${price_val:.2f}")
@@ -314,8 +314,8 @@ def _check_entry_numeric_consistency(
         if cited_articles and _matches_any_value(abs(float(raw_tok)), article_number_list, 0.15, 0.01):
             continue
 
-        if cited_obs:
-            if known_pcts and not any(
+        if known_pcts:
+            if not any(
                 abs(c - target) <= 0.15
                 for c in signed_candidates
                 for target in known_pcts
@@ -689,17 +689,18 @@ def _call_groq_with_resilience(
     caller = http_fn or _call_groq_http
     last_retry_after = 60
     last_err: Exception | None = None
-    saw_rate_limit = False
+    last_round_rate_limited = False
 
     for attempt in range(max_retries + 1):
         round_retry_after = None
+        round_saw_rate_limit = False
         for key in api_keys:
             try:
                 return caller(prompt, model_id=model_id, api_key=key, timeout=timeout)
             except urllib.error.HTTPError as exc:
                 last_err = exc
                 if exc.code == 429:
-                    saw_rate_limit = True
+                    round_saw_rate_limit = True
                     wait = _parse_retry_after_seconds(exc.headers, default_sec=15)
                     last_retry_after = wait
                     round_retry_after = wait if round_retry_after is None else min(round_retry_after, wait)
@@ -707,14 +708,15 @@ def _call_groq_with_resilience(
                 if exc.code in (401, 403) or exc.code >= 500:
                     continue  # Fail over to next backup key.
                 raise
+        last_round_rate_limited = round_saw_rate_limit
         if round_retry_after is not None and attempt < max_retries:
             sleep_fn(min(60, round_retry_after))
             continue
-        if last_err is not None and not saw_rate_limit:
+        if last_err is not None and not last_round_rate_limited:
             raise last_err
         break
 
-    if saw_rate_limit:
+    if last_round_rate_limited:
         raise GroqRateLimitError(
             f"Assessment provider rate limit reached ({last_err}).",
             retry_after_seconds=last_retry_after,

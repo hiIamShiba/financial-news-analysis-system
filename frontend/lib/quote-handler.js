@@ -269,7 +269,7 @@ export function createQuoteHandler({
     return null;
   }
 
-  async function handleQuoteRequest(request, env = {}) {
+  async function handleQuoteRequest(request, env = {}, { skipAccessCheck = false } = {}) {
     const method = (request.method || 'GET').toUpperCase();
     if (method !== 'GET') {
       return jsonResponse({ error: 'Method not allowed.', status: 'unavailable' }, 405, { Allow: 'GET' });
@@ -303,17 +303,19 @@ export function createQuoteHandler({
     const session = detectMarketSession(nowMs);
     const cached = cache.get(canonical);
 
-    const budget = consumeIpBudget(request, env, nowMs);
-    if (!budget.allowed) {
-      return rateLimitedResponse({
-        cached,
-        canonical,
-        currency,
-        fetchedAt,
-        session,
-        retryAfterSec: budget.retryAfterSec,
-        notice: 'Too many live quote requests from this connection. Please wait before refreshing; the saved session close and news brief remain available.',
-      });
+    if (!skipAccessCheck) {
+      const budget = consumeIpBudget(request, env, nowMs);
+      if (!budget.allowed) {
+        return rateLimitedResponse({
+          cached,
+          canonical,
+          currency,
+          fetchedAt,
+          session,
+          retryAfterSec: budget.retryAfterSec,
+          notice: 'Too many live quote requests from this connection. Please wait before refreshing; the saved session close and news brief remain available.',
+        });
+      }
     }
 
     if (cached && cacheTtlMs > 0 && nowMs - cached.cachedAtMs < cacheTtlMs) {

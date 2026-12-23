@@ -12,8 +12,8 @@
 /news/*
   Cache-Control: public, max-age=31536000, immutable
 
-/research/v1/*/bundles/*
+/research/v1/:ticker/bundles/*
   Cache-Control: public, max-age=31536000, immutable
 
-/research/v1/*/index.json
+/research/v1/:ticker/index.json
   Cache-Control: public, max-age=60, must-revalidate

@@ -104,6 +104,38 @@ class AuditAppFixesTests(unittest.TestCase):
         self.assertEqual(seen_keys, ["bad", "good"])
         self.assertEqual(parsed["stance"], "Wait")
 
+    def test_groq_non_429_final_round_does_not_raise_rate_limit_error(self):
+        calls = []
+
+        def fake_http(_prompt, *, model_id, api_key, timeout):
+            calls.append((len(calls), api_key))
+            if len(calls) == 1:
+                raise urllib.error.HTTPError("https://api.groq.com", 429, "Rate Limited", Message(), None)
+            raise urllib.error.HTTPError("https://api.groq.com", 500, "Server Error", Message(), None)
+
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            assessment_pipeline._call_groq_with_resilience(
+                "prompt", model_id="m", api_keys=["k1", "k2"], timeout=5, max_retries=1,
+                http_fn=fake_http, sleep_fn=lambda _: None,
+            )
+        self.assertEqual(ctx.exception.code, 500)
+
+    def test_numeric_check_flags_ungrounded_price_when_cited_obs_has_no_close(self):
+        bundle = {
+            "bundle_id": "AAPL-2026-12-04-0123456789ab",
+            "ticker": "AAPL",
+            "session_date": "2026-12-04",
+            "cutoff": "2026-12-04T23:30:00+00:00",
+            "market": {"status": "ok", "observations": [], "returns": {}},
+            "articles": [{"id": "a1", "title": "Apple launches product at $499", "summary": "No percent."}],
+            "events": [{"id": "e1", "text": "Launch", "article_ids": ["a1"]}],
+        }
+        entry = {"text": "Price hit $999 and jumped 5%.", "evidence_ids": ["obs-missing", "a1"]}
+        errs = assessment_pipeline._check_entry_numeric_consistency(
+            entry, bundle, {"obs-missing": {"close": None}}, {"a1": bundle["articles"][0]}
+        )
+        self.assertEqual(errs, ["numeric_mismatch_price:$999.00", "numeric_mismatch_pct:5%"])
+
     def test_publish_z_timestamps_and_rollback_path_traversal_and_prune(self):
         report = {
             "started_at": "2026-12-09T23:31:00Z",
@@ -139,6 +171,49 @@ class AuditAppFixesTests(unittest.TestCase):
             self.assertEqual(res["removed"], [old_id])
             self.assertTrue((bdir / f"{keep_id}.json").is_file())
             self.assertFalse((bdir / f"{old_id}.json").is_file())
+
+    def test_prune_strips_missing_history_and_rollback_validates_and_shares_lock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pub = Path(tmp) / "pub"
+            shad = Path(tmp) / "shadow"
+            tdir = pub / "research" / "v1" / "AAPL"
+            bdir = tdir / "bundles"
+            bdir.mkdir(parents=True)
+            keep_id = "AAPL-2026-12-04-aaaaaaaaaaaa"
+            gone_id = "AAPL-2026-12-06-cccccccccccc"
+            (bdir / f"{keep_id}.json").write_text("{}", encoding="utf-8")
+            (tdir / "index.json").write_text(
+                json.dumps({"schema_version": 1, "ticker": "AAPL", "sessions": [
+                    {"session_date": "2026-12-04", "bundle_id": keep_id, "path": f"bundles/{keep_id}.json"}
+                ]}),
+                encoding="utf-8",
+            )
+            (tdir / ".history.json").write_text(
+                json.dumps({"schema_version": 1, "ticker": "AAPL", "revisions": [
+                    {"bundle_id": keep_id, "session_date": "2026-12-04", "sessions": [
+                        {"session_date": "2026-12-06", "bundle_id": gone_id, "path": f"bundles/{gone_id}.json"},
+                        {"session_date": "2026-12-04", "bundle_id": keep_id, "path": f"bundles/{keep_id}.json"},
+                    ]}
+                ]}),
+                encoding="utf-8",
+            )
+            # Rollback refuses missing bundle and creates no dotfile lock in publish_dir when shadow_dir is None.
+            with self.assertRaises(FileNotFoundError):
+                publish_research.rollback_ticker(pub, "AAPL")
+            self.assertFalse((tdir / ".rollback.lock").exists())
+
+            # Holding shared per-ticker lock blocks rollback_ticker.
+            ticker_lock = shad / "locks" / "AAPL.lock"
+            ticker_lock.parent.mkdir(parents=True, exist_ok=True)
+            ticker_lock.write_text("busy", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                publish_research.rollback_ticker(pub, "AAPL", shadow_dir=shad)
+            ticker_lock.unlink()
+
+            # Prune strips references to already-deleted bundles from .history.json.
+            publish_research.prune_superseded_bundles(pub, "AAPL", keep_per_session=1)
+            cleaned = json.loads((tdir / ".history.json").read_text(encoding="utf-8"))
+            self.assertEqual([s["bundle_id"] for s in cleaned["revisions"][0]["sessions"]], [keep_id])
 
     def test_publish_batch_loads_next_month_shard_for_month_end_utc7_rollover(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -180,13 +255,27 @@ class AuditAppFixesTests(unittest.TestCase):
 
 class AuditIngestionAndEvalFixesTests(unittest.TestCase):
     def test_collect_news_stamps_first_observed_at_and_preserves_existing(self):
-        articles = {}
+        articles = {
+            "legacy": {
+                "title": "Legacy article",
+                "summary": "s",
+                "pubDate": "2026-12-01 10:00:00",
+                "publisher": "Yahoo",
+                "link": "https://ex/legacy",
+                "affected_tickers": ["AAPL"],
+            }
+        }
         row = {"id": 1, "headline": "Apple update", "summary": "s", "datetime": 1700000000, "source": "Yahoo", "url": "https://ex/1"}
         collect_news.merge(articles, "AAPL", [row], observed_at="2026-12-23T06:30:00+07:00")
         self.assertEqual(articles["1"]["first_observed_at"], "2026-12-23T06:30:00+07:00")
         collect_news.merge(articles, "MSFT", [row], observed_at="2026-12-24T06:30:00+07:00")
         self.assertEqual(articles["1"]["first_observed_at"], "2026-12-23T06:30:00+07:00")
         self.assertEqual(articles["1"]["affected_tickers"], ["AAPL", "MSFT"])
+
+        legacy_row = {"id": "legacy", "headline": "Legacy article", "summary": "s", "datetime": 1700000000, "source": "Yahoo", "url": "https://ex/legacy"}
+        collect_news.merge(articles, "MSFT", [legacy_row], observed_at="2026-12-24T06:30:00+07:00")
+        self.assertNotIn("first_observed_at", articles["legacy"])
+        self.assertEqual(articles["legacy"]["affected_tickers"], ["AAPL", "MSFT"])
 
     def test_retry_after_http_date_and_caps_at_120(self):
         future = (datetime.now(timezone.utc) + timedelta(seconds=500)).strftime("%a, %d %b %Y %H:%M:%S GMT")

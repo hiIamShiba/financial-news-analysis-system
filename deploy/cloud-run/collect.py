@@ -196,6 +196,7 @@ def save_snapshot(checkout, run, publish, github):
             if rebase.returncode != 0:
                 subprocess.run(["git", "rebase", "--abort"], cwd=checkout)
                 raise subprocess.CalledProcessError(rebase.returncode, rebase.args)
+            base_revision = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=checkout, text=True).strip()
             revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
     if not public_changed and (github or revision is None):
         details = {"base_revision": base_revision}
