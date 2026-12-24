@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "bundle_id": "META-2026-12-24-6ccc3b1b27a8",
+  "ticker": "META",
+  "session_date": "2026-12-24",
+  "issued_at": "2026-12-25T06:35:55.465525+07:00",
+  "cutoff": "2026-12-25T06:35:55.465525+07:00",
+  "collection_at": "2026-12-25T06:35:55.465525+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-24",
+    "snapshot_revision": "df7a0a5ffd21",
+    "input_revision_hash": "6ccc3b1b27a8"
+  },
+  "market": {
+    "ticker": "META",
+    "session_date": "2026-12-24",
+    "as_of": "2026-12-24T18:35:55.465525-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:META:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-05",
+        "close": 605.080017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-06",
+        "close": 610.150024,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-09",
+        "close": 641.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-10",
+        "close": 641.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-11",
+        "close": 628.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-12",
+        "close": 623.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-13",
+        "close": 641.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-16",
+        "close": 626.409973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-17",
+        "close": 618.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-18",
+        "close": 616.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-19",
+        "close": 596.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-20",
+        "close": 560.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-23",
+        "close": 597.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-24",
+        "close": 589.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-25",
+        "close": 609.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-27",
+        "close": 628.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-11-30",
+        "close": 633.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-01",
+        "close": 647.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-02",
+        "close": 646.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-03",
+        "close": 627.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-04",
+        "close": 625.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-07",
+        "close": 650.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-08",
+        "close": 660.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-09",
+        "close": 651.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-10",
+        "close": 649.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-11",
+        "close": 687.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-14",
+        "close": 659.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-15",
+        "close": 657.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-16",
+        "close": 677.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-17",
+        "close": 703.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-18",
+        "close": 712.460022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-21",
+        "close": 722.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-22",
+        "close": 732.039978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-23",
+        "close": 730.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-24T18:35:55.465525-05:00",
+        "session_date": "2026-12-24",
+        "close": 736.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 4.701624,
+        "start_id": "px:META:2026-12-17:close",
+        "end_id": "px:META:2026-12-24:close"
+      },
+      "20": {
+        "pct": 20.823427,
+        "start_id": "px:META:2026-11-25:close",
+        "end_id": "px:META:2026-12-24:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-24"
+  },
+  "articles": [
+    {
+      "id": "144865544",
+      "title": "Worrying News For Meta Stock Fans",
+      "summary": "A Dutch court has dealt Meta a sharp blow by ordering smart glasses sales halted over covert filming risks",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6329d14b01a3a6de70c95c308f55f8742ecba1b207e762cd7313d2bfc511f43e",
+      "published_at": "2026-12-25T00:37:40+07:00",
+      "first_observed_at": "2026-12-25T06:31:46.762688+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.946059,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144865546",
+      "title": "Investor Sentiment Lifted Meta Platforms (META) Shares Following Rapid Adoption of Muse AI Agent",
+      "summary": "Parnassus Investments, an investment management firm, released its third-quarter 2026 investor letter for the “Parnassus Growth Equity Fund.” The letter can be downloaded here. The Fund (Investor Shares) returned 4.44% (net of fees), outperforming the Russell 1000 Growth Index’s 0.92% gain. Growth stocks faced a mixed market environment characterized by resilient economic growth, strong corporate […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=2d3fbaa5d5a898606a3a05c01172b0a5baa2bddbe81fb6f41d104765b952f087",
+      "published_at": "2026-12-24T23:29:05+07:00",
+      "first_observed_at": "2026-12-25T06:31:46.762688+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.878355,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144865547",
+      "title": "Meta Platforms (META) Shares Soared Following Launch of Consumer AI Agent Muse",
+      "summary": "John Hancock Investment Management’s Q3 2026 investor letter for the “John Hancock Fundamental Large Cap Core Fund” highlights a 2.30% gain in the S&P 500 Index, driven by strong corporate earnings and enthusiasm for AI. The letter can be downloaded here. The fund outperformed this benchmark, benefiting from effective security selection in the communication services […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d6a7e0eacfe2134523a839dbd9d982fc7c1788d6227e6f5c6b520ec27c342734",
+      "published_at": "2026-12-24T23:13:24+07:00",
+      "first_observed_at": "2026-12-25T06:31:46.762688+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.956701,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:META:2026-12-24:1",
+      "text": "Worrying News For Meta Stock Fans",
+      "article_ids": [
+        "144865544"
+      ],
+      "published_at": "2026-12-25T00:37:40+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:META:2026-12-24:2",
+      "text": "Investor Sentiment Lifted Meta Platforms (META) Shares Following Rapid Adoption of Muse AI Agent",
+      "article_ids": [
+        "144865546"
+      ],
+      "published_at": "2026-12-24T23:29:05+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-24:3",
+      "text": "Meta Platforms (META) Shares Soared Following Launch of Consumer AI Agent Muse",
+      "article_ids": [
+        "144865547"
+      ],
+      "published_at": "2026-12-24T23:13:24+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "META",
+    "bundle_id": "META-2026-12-24-6ccc3b1b27a8",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +4.70%.",
+        "evidence_ids": [
+          "px:META:2026-12-17:close",
+          "px:META:2026-12-24:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +20.82%.",
+        "evidence_ids": [
+          "px:META:2026-11-25:close",
+          "px:META:2026-12-24:close"
+        ]
+      },
+      {
+        "text": "Investor sentiment is positive following the rapid adoption of the Muse AI Agent, as highlighted in Parnassus Investments' Q3 2026 investor letter which noted the fund's outperformance.",
+        "evidence_ids": [
+          "144865546"
+        ]
+      },
+      {
+        "text": "Shares soared following the launch of the consumer AI agent Muse, with John Hancock Investment Management citing strong corporate earnings and AI enthusiasm as drivers for their fund's outperformance.",
+        "evidence_ids": [
+          "144865547"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "A Dutch court has ordered smart glasses sales halted over covert filming risks, which is a negative development for the company's hardware division.",
+        "evidence_ids": [
+          "144865544"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are investor letters from third-party funds (Parnassus and John Hancock) rather than direct company filings, so the specific attribution of returns to META's Muse AI agent is inferred from the context of 'communication services' and 'AI enthusiasm' rather than explicit company guidance.",
+      "The legal ruling in the Netherlands regarding smart glasses may have broader regulatory implications for Meta's hardware strategy that are not fully quantified in the provided data.",
+      "The 20-session return of +20.82% indicates significant recent momentum, which may lead to mean reversion or volatility in the next 5 sessions."
+    ],
+    "reconsideration": "Reconsider the stance if the Dutch court ruling leads to a broader EU ban on smart glasses or if the adoption metrics for the Muse AI agent fail to materialize in upcoming earnings reports, potentially invalidating the positive sentiment drivers."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
