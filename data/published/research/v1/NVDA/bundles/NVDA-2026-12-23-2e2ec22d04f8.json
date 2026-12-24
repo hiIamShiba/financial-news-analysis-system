@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "bundle_id": "NVDA-2026-12-23-2e2ec22d04f8",
+  "ticker": "NVDA",
+  "session_date": "2026-12-23",
+  "issued_at": "2026-12-24T06:34:33.240139+07:00",
+  "cutoff": "2026-12-24T06:34:33.240139+07:00",
+  "collection_at": "2026-12-24T06:34:33.240139+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-23",
+    "snapshot_revision": "94e9ae4c7e5b",
+    "input_revision_hash": "2e2ec22d04f8"
+  },
+  "market": {
+    "ticker": "NVDA",
+    "session_date": "2026-12-23",
+    "as_of": "2026-12-23T18:34:33.240139-05:00",
+    "status": "partial",
+    "observations": [
+      {
+        "id": "px:NVDA:2026-11-04:close",
+        "observed_at": "2026-11-04T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-04",
+        "close": 200.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-05:close",
+        "observed_at": "2026-11-05T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-05",
+        "close": 181.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-06:close",
+        "observed_at": "2026-11-06T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-06",
+        "close": 186.639999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-09",
+        "close": 178.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-10",
+        "close": 168.889999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-11",
+        "close": 173.729996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-12",
+        "close": 166.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-13",
+        "close": 162.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-16",
+        "close": 156.139999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-17",
+        "close": 155.460007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-18",
+        "close": 150.960007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-19",
+        "close": 145.979996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-20",
+        "close": 125.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-23",
+        "close": 165.050003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-24",
+        "close": 155.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-25",
+        "close": 149.300003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-27",
+        "close": 150.490005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-11-30",
+        "close": 152.550003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-01",
+        "close": 156.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-02",
+        "close": 151.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-03",
+        "close": 150.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-04",
+        "close": 138.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-07",
+        "close": 130.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-08",
+        "close": 129.860001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-09",
+        "close": 132.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-10",
+        "close": 125.57,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-11",
+        "close": 127.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-14",
+        "close": 123.620003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-15",
+        "close": 119.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-16",
+        "close": 123.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-17",
+        "close": 137.770004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-18",
+        "close": 141.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-21",
+        "close": 141.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:NVDA:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-23T18:34:33.240139-05:00",
+        "session_date": "2026-12-23",
+        "close": 140.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": null,
+        "start_id": "px:NVDA:2026-12-15:close",
+        "end_id": "px:NVDA:2026-12-23:close"
+      },
+      "20": {
+        "pct": null,
+        "start_id": "px:NVDA:2026-11-23:close",
+        "end_id": "px:NVDA:2026-12-23:close"
+      }
+    },
+    "gaps": [
+      {
+        "code": "missing_bar",
+        "field": "returns.5",
+        "reason": "Missing trading bar(s) 2026-12-22 in 5-session window."
+      },
+      {
+        "code": "missing_bar",
+        "field": "returns.20",
+        "reason": "Missing trading bar(s) 2026-12-22 in 20-session window."
+      }
+    ],
+    "revision": "yfinance:2026-12-23"
+  },
+  "articles": [
+    {
+      "id": "144852469",
+      "title": "Anthropic or Nvidia: Which AI Stock Wins in 2027?",
+      "summary": "Anthropic's Claude is driving rapid growth, while Nvidia supplies the compute behind AI. Here's how the two compare for investors in the year ahead.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=68c58bcd721143faa377a41ae75fd8d7e4adf25fa13db319ecd4d5f32fa6201d",
+      "published_at": "2026-12-24T04:50:02+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.6822,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144852471",
+      "title": "Elon Musk's Massive Chip Spending Puts Nvidia in a Bind",
+      "summary": "A massive AI opportunity comes with an overlooked financial risk.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=1c68fc36f09f8dd284dd2b0e6c165eaa5284a30ad947fac9c6927a1d85d1dfd0",
+      "published_at": "2026-12-24T04:18:55+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.472296,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144852472",
+      "title": "SpaceX Eyes $250 Billion Nvidia Chip Purchase in 2027",
+      "summary": "Elon Musk's company deepens its reliance on Nvidia.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c710a20d5057e477cc1be573134e57691981249e07ee36b32ea4e467688b0eef",
+      "published_at": "2026-12-24T04:18:14+07:00",
+      "first_observed_at": "2026-12-24T06:30:45.750169+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "NVDA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.923715,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:NVDA:2026-12-23:1",
+      "text": "Anthropic or Nvidia: Which AI Stock Wins in 2027?",
+      "article_ids": [
+        "144852469"
+      ],
+      "published_at": "2026-12-24T04:50:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:NVDA:2026-12-23:2",
+      "text": "Elon Musk's Massive Chip Spending Puts Nvidia in a Bind",
+      "article_ids": [
+        "144852471"
+      ],
+      "published_at": "2026-12-24T04:18:55+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:NVDA:2026-12-23:3",
+      "text": "SpaceX Eyes $250 Billion Nvidia Chip Purchase in 2027",
+      "article_ids": [
+        "144852472"
+      ],
+      "published_at": "2026-12-24T04:18:14+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "NVDA",
+    "bundle_id": "NVDA-2026-12-23-2e2ec22d04f8",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return percentage is null due to missing trading data for 2026-12-22, preventing a definitive short-term performance assessment.",
+        "evidence_ids": [
+          "px:NVDA:2026-12-15:close",
+          "px:NVDA:2026-12-23:close"
+        ]
+      },
+      {
+        "text": "The 20-session return percentage is null due to missing trading data for 2026-12-22, preventing a definitive medium-term performance assessment.",
+        "evidence_ids": [
+          "px:NVDA:2026-11-23:close",
+          "px:NVDA:2026-12-23:close"
+        ]
+      },
+      {
+        "text": "Article 144852469 discusses the competitive landscape between Anthropic and Nvidia for 2027, but the whole-article sentiment is Positive (0.6822) without specific quantitative implications for NVDA's near-term stock price.",
+        "evidence_ids": [
+          "144852469"
+        ]
+      },
+      {
+        "text": "Article 144852471 highlights financial risks associated with Elon Musk's chip spending, with a Neutral whole-article sentiment (0.472296), indicating mixed implications for Nvidia's financial position.",
+        "evidence_ids": [
+          "144852471"
+        ]
+      },
+      {
+        "text": "Article 144852472 reports on a potential $250 billion Nvidia chip purchase by SpaceX in 2027, with a Positive whole-article sentiment (0.923715), suggesting strong future demand but not immediate price impact.",
+        "evidence_ids": [
+          "144852472"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The absence of return_claims and null return percentages for both 5 and 20 session horizons means there is no quantitative evidence to support a directional stance.",
+        "evidence_ids": [
+          "px:NVDA:2026-12-15:close",
+          "px:NVDA:2026-12-23:close",
+          "px:NVDA:2026-11-23:close"
+        ]
+      },
+      {
+        "text": "Article 144852471 presents a Neutral sentiment and discusses financial risks, which counterbalances the positive sentiment in other articles regarding future demand.",
+        "evidence_ids": [
+          "144852471"
+        ]
+      }
+    ],
+    "limitations": [
+      "Missing trading bar for 2026-12-22 prevents calculation of 5-session and 20-session returns.",
+      "No return_claims are provided in the bundle, limiting quantitative analysis.",
+      "Article sentiments are whole-article and may not directly translate to specific company implications for NVDA's stock price in the next 5 sessions."
+    ],
+    "reconsideration": "Reconsider this assessment if complete trading data for 2026-12-22 becomes available, allowing for the calculation of 5-session and 20-session returns. Additionally, if new articles or observations provide specific quantitative forecasts or immediate market reactions to the SpaceX purchase or Musk's spending, the stance may need to be updated."
+  },
+  "assessment_status": "published",
+  "gaps": [
+    {
+      "code": "missing_bar",
+      "reason": "Missing trading bar(s) 2026-12-22 in 5-session window."
+    },
+    {
+      "code": "missing_bar",
+      "reason": "Missing trading bar(s) 2026-12-22 in 20-session window."
+    }
+  ]
+}
