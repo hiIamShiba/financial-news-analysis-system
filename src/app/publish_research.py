@@ -256,6 +256,8 @@ def publish_ticker_session(
         missing_returns = missing_market_returns(market_snapshot)
         if missing_returns and not market_error:
             market_error = ", ".join(missing_returns)
+        # A market-data abstention needs no model, even when the batch circuit is open.
+        rate_limit_applies = bool(skip_llm_reason) and not missing_returns
 
         effective_runs_path = collection_runs_path
         if effective_runs_path is None and collection_status is None and snapshot is None and snapshot_path is None:
@@ -298,7 +300,7 @@ def publish_ticker_session(
                 and (
                     (allow_public_stance and existing_status == "published")
                     or (not allow_public_stance and existing_status == "withheld")
-                    or (existing_status == "unavailable" and skip_llm_reason is not None)
+                    or (existing_status == "unavailable" and rate_limit_applies)
                 )
             )
             if policy_matches:
@@ -326,7 +328,7 @@ def publish_ticker_session(
                     "abstention_reasons": [g["code"] for g in existing_public.get("gaps", [])],
                 }
 
-        if skip_llm_reason:
+        if rate_limit_applies:
             shadow_result = {
                 "status": "rate_limited",
                 "error": skip_llm_reason,
@@ -417,7 +419,7 @@ def publish_ticker_session(
             "shadow_stance": validated.get("stance"),
             "market_latency_ms": market_latency_ms,
             "market_error": market_error,
-            "llm_calls": 0 if skip_llm_reason or missing_returns else 1,
+            "llm_calls": 0 if rate_limit_applies or missing_returns else 1,
             "llm_latency_ms": float(prov.get("latency_ms") or 0.0),
             "token_usage": prov.get("token_usage") or {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
             "estimated_cost_usd": float(prov.get("estimated_cost_usd") or 0.0),

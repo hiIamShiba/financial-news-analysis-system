@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.app import dashboard_market, publish_research
-from src.app.assessment_pipeline import find_shadow_leakage
+from src.app.assessment_pipeline import GroqRateLimitError, find_shadow_leakage
 
 
 class CollectionSessionTests(unittest.TestCase):
@@ -135,6 +135,62 @@ class MarketHistoryRecoveryTests(unittest.TestCase):
             )
             self.assertIsNone(market["returns"]["5"]["pct"])
             self.assertEqual(market["gaps"][0]["code"], "missing_session_bar")
+
+    def test_malformed_prior_timestamps_preserve_the_fresh_partial_series(self):
+        args = ("AAPL", self.day.isoformat(), self.cutoff)
+        last = self.prior["observations"][-1]
+        with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.incomplete, "yf")):
+            fresh = dashboard_market.get_session_market(*args, provider="yfinance")
+            self.assertEqual(fresh["status"], "partial")
+            for record, field in ((self.prior, "as_of"), (last, "observed_at"), (last, "fetched_at")):
+                for value in (123, None, "invalid", "0001-01-01T00:00:00+00:00"):
+                    with self.subTest(field=field, value=value), patch.dict(record, {field: value}):
+                        market, _, error = publish_research._fetch_market_snapshot(
+                            *args, market_provider="yfinance", prior_market=self.prior,
+                        )
+                        self.assertIsNone(error)
+                        self.assertEqual(market, fresh)
+
+    def test_rate_limit_allows_market_abstention_without_reopening_the_circuit(self):
+        with patch.object(dashboard_market, "_fetch_yfinance_series", side_effect=[
+            (self.rows, "yf"), (self.incomplete, "yf"), (self.rows, "yf"),
+        ]), patch("src.app.assessment_pipeline._invoke_client", side_effect=GroqRateLimitError("limited")) as invoke:
+            batch = publish_research.publish_batch(
+                ["MSFT", "AAPL", "NVDA"], [self.day], cutoff=self.cutoff,
+                publish_dir=self.root, shadow_dir=self.root / "shadow", market_provider="yfinance",
+                market_delay_seconds=0, snapshot={}, llm_client=object(), allow_public_stance=True,
+            )
+        invoke.assert_called_once()
+        first, partial, last = batch["results"]
+        self.assertTrue(first["llm_rate_limited"])
+        self.assertTrue(last["llm_rate_limited"])
+        self.assertEqual(last["llm_calls"], 0)
+        self.assertEqual(partial["llm_calls"], 0)
+        self.assertFalse(partial["llm_rate_limited"])
+        self.assertTrue(partial["valid_report"])
+        public = json.loads(Path(partial["public_bundle_path"]).read_text(encoding="utf-8"))
+        self.assertEqual(public["assessment_status"], "published")
+        self.assertEqual(public["assessment"]["stance"], "Insufficient evidence")
+        self.assertNotIn("provider_rate_limited", [gap["code"] for gap in public["gaps"]])
+        failures = batch["telemetry"]["provider_failures"]
+        self.assertEqual([f["provider"] for f in failures if f["ticker"] == "AAPL"], ["market"])
+
+    def test_cached_rate_limit_does_not_block_a_market_abstention(self):
+        def publish():
+            return publish_research.publish_ticker_session(
+                "AAPL", self.day, self.cutoff, publish_dir=self.root, shadow_dir=self.root / "shadow",
+                market_provider="yfinance", snapshot={}, allow_public_stance=True, skip_llm_reason="limited",
+            )
+
+        with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.incomplete, "yf")):
+            # Recreate an unavailable report saved by the previous publisher for the same inputs.
+            with patch.object(publish_research, "missing_market_returns", return_value=[]):
+                original = publish()
+            self.assertEqual(original["assessment_status"], "unavailable")
+            repaired = publish()
+            self.assertFalse(repaired["cache_hit"])
+            self.assertEqual(repaired["stance"], "Insufficient evidence")
+            self.assertTrue(publish()["cache_hit"])
 
     def test_unresolved_gap_abstains_without_model_preserves_warning_and_retries(self):
         with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.incomplete, "yf")), \

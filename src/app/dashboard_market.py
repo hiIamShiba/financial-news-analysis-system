@@ -457,6 +457,13 @@ def unavailable_market(
     }
 
 
+def _published_timestamp(value: object) -> datetime:
+    # Stored timestamps must be explicit. _to_ny_datetime(None) uses the current time.
+    if not isinstance(value, str):
+        raise TypeError("Expected a published timestamp string.")
+    return _to_ny_datetime(value)
+
+
 def _restore_missing_closes(
     current: dict[str, dict], prior: dict, ticker: str, target: date, cutoff: datetime,
 ) -> list[str]:
@@ -469,7 +476,7 @@ def _restore_missing_closes(
         return []
 
     try:
-        prior_cutoff = _to_ny_datetime(prior["as_of"])
+        prior_cutoff = _published_timestamp(prior["as_of"])
         if (prior["ticker"] != ticker or prior["status"] != "ok"
                 or not min(missing) <= prior["session_date"] < target.isoformat()
                 or prior_cutoff > cutoff):
@@ -484,15 +491,15 @@ def _restore_missing_closes(
                 return []
         for day in overlap | missing:
             row = previous[day]
-            observed = _to_ny_datetime(row["observed_at"])
+            observed = _published_timestamp(row["observed_at"])
             if (row["id"] != f"px:{ticker}:{day}:close" or row["provider"] != "yfinance"
                     or row["currency"] != current[target.isoformat()]["currency"]
                     or row["basis"] != PRICE_BASIS or row.get("corporate_action_unresolved")
                     or not _is_finite_number(row["close"]) or row["close"] <= 0
                     or observed != us_session_close(date.fromisoformat(day))
-                    or not observed <= _to_ny_datetime(row["fetched_at"]) <= prior_cutoff):
+                    or not observed <= _published_timestamp(row["fetched_at"]) <= prior_cutoff):
                 return []
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, OverflowError):
         return []
 
     current.update({day: previous[day] for day in missing})
