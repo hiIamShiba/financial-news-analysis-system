@@ -457,6 +457,48 @@ def unavailable_market(
     }
 
 
+def _restore_missing_closes(
+    current: dict[str, dict], prior: dict, ticker: str, target: date, cutoff: datetime,
+) -> list[str]:
+    """Recover only interior trading days from compatible, already published history."""
+    if target.isoformat() not in current or not is_us_trading_day(target):
+        return []
+    days = trading_days_in_range(target - timedelta(days=49), target)[-21:]
+    missing = {d.isoformat() for d in days} - current.keys()
+    if not missing or min(missing) <= min(current):
+        return []
+
+    try:
+        prior_cutoff = _to_ny_datetime(prior["as_of"])
+        if (prior["ticker"] != ticker or prior["status"] != "ok"
+                or not min(missing) <= prior["session_date"] < target.isoformat()
+                or prior_cutoff > cutoff):
+            return []
+        previous = {row["session_date"]: row for row in prior["observations"]}
+        # A split or revision may have changed the basis of the earlier series.
+        overlap = previous.keys() & current.keys()
+        if not missing <= previous.keys() or not overlap or min(overlap) >= min(missing):
+            return []
+        for day in overlap:
+            if previous[day]["close"] != current[day]["close"]:
+                return []
+        for day in overlap | missing:
+            row = previous[day]
+            observed = _to_ny_datetime(row["observed_at"])
+            if (row["id"] != f"px:{ticker}:{day}:close" or row["provider"] != "yfinance"
+                    or row["currency"] != current[target.isoformat()]["currency"]
+                    or row["basis"] != PRICE_BASIS or row.get("corporate_action_unresolved")
+                    or not _is_finite_number(row["close"]) or row["close"] <= 0
+                    or observed != us_session_close(date.fromisoformat(day))
+                    or not observed <= _to_ny_datetime(row["fetched_at"]) <= prior_cutoff):
+                return []
+    except (KeyError, TypeError, ValueError):
+        return []
+
+    current.update({day: previous[day] for day in missing})
+    return sorted(missing)
+
+
 def get_session_market(
     ticker: str,
     session_date: str | date,
@@ -465,6 +507,7 @@ def get_session_market(
     provider: str = "fixture",
     fixture_dir: str | Path | None = None,
     observations_override: list[dict[str, Any]] | None = None,
+    prior_market: dict | None = None,
     timeout: float = 5.0,
 ) -> dict[str, Any]:
     """Return point-in-time session closes, 5/20-session returns, and quality gaps."""
@@ -529,9 +572,13 @@ def get_session_market(
             if _to_ny_datetime(obs["observed_at"]) <= as_of_dt:
                 normalized_by_date[obs["session_date"]] = obs
 
+    target_day = date.fromisoformat(session_date_str)
+    if provider == "yfinance" and observations_override is None and prior_market:
+        restored = _restore_missing_closes(normalized_by_date, prior_market, canonical, target_day, as_of_dt)
+        if restored:
+            revision += f":restored:{','.join(restored)}"
     observations = [normalized_by_date[d] for d in sorted(normalized_by_date)]
 
-    target_day = date.fromisoformat(session_date_str)
     target_is_trading_day = is_us_trading_day(target_day)
     if target_day.weekday() >= 5:
         gaps.append({

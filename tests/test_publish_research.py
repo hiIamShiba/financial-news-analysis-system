@@ -1,10 +1,11 @@
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
-from src.app import publish_research
+from src.app import dashboard_market, publish_research
 from src.app.assessment_pipeline import find_shadow_leakage
 
 
@@ -58,9 +59,97 @@ class CollectionSessionTests(unittest.TestCase):
                 (directory / "index.json").write_text(json.dumps({
                     "sessions": [{"session_date": "2026-12-09", "path": "report.json"}]}))
                 (directory / "report.json").write_text(json.dumps({
-                    "assessment_status": "published", "collection_at": finished, "gaps": []}))
+                    "assessment_status": "published", "collection_at": finished, "gaps": [],
+                    "market": {"returns": {"5": {"pct": 0}, "20": {"pct": 1}}}}))
                 self.assertEqual(publish_research.main(args), 0)
                 batch.assert_called_once()
+
+
+class MarketHistoryRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.directory = self.root / "research/v1/AAPL"
+        days = dashboard_market.trading_days_in_range(date(2026, 11, 18), date(2026, 12, 23))
+        self.rows = [{"session_date": day.isoformat(), "close": 100 + i} for i, day in enumerate(days)]
+        self.day = days[-1]
+        self.cutoff = "2026-12-23T18:35:00-05:00"
+        self.prior = dashboard_market.get_session_market(
+            "AAPL", "2026-12-22", "2026-12-22T18:35:00-05:00",
+            provider="yfinance", observations_override=self.rows[:-1],
+        )
+        self.incomplete = self.rows[:-2] + self.rows[-1:]
+
+    def test_missing_previous_close_recovered_from_prior_publication(self):
+        bundle_id = "AAPL-2026-12-22-0123456789ab"
+        entry = {"bundle_id": bundle_id, "session_date": "2026-12-22", "path": f"bundles/{bundle_id}.json"}
+        (self.directory / "bundles").mkdir(parents=True)
+        (self.directory / "index.json").write_text(json.dumps({"sessions": [entry]}))
+        (self.directory / entry["path"]).write_text(json.dumps({
+            **entry, "ticker": "AAPL", "market": self.prior,
+        }))
+        calls = []
+
+        def model(prompt, model_id, timeout):
+            payload = json.loads(prompt.split("INPUT BUNDLE:\n", 1)[1])
+            calls.append(payload["return_claims"])
+            return {
+                "ticker": "AAPL", "bundle_id": payload["bundle_id"], "stance": "Insufficient evidence",
+                "horizon_sessions": 5, "reasons": payload["return_claims"], "counterevidence": [],
+                "limitations": ["No qualifying events."], "reconsideration": "Check for new events.",
+            }, {}
+
+        with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.incomplete, "yf")):
+            result = publish_research.publish_ticker_session(
+                "AAPL", self.day, self.cutoff, publish_dir=self.root, shadow_dir=self.root / "shadow",
+                market_provider="yfinance", snapshot={}, llm_client=model, allow_public_stance=True,
+            )
+        public = json.loads(Path(result["public_bundle_path"]).read_text(encoding="utf-8"))
+        market = public["market"]
+        self.assertTrue(result["valid_report"])
+        self.assertIsNone(result["market_error"])
+        self.assertEqual(market["status"], "ok")
+        self.assertEqual(market["observations"][-2], self.prior["observations"][-1])
+        self.assertIn("restored:2026-12-22", market["revision"])
+        self.assertEqual(len(calls[0]), 2)
+        for horizon in (5, 20):
+            expected = (self.rows[-1]["close"] / self.rows[-1-horizon]["close"] - 1) * 100
+            self.assertAlmostEqual(market["returns"][str(horizon)]["pct"], expected, places=5)
+
+    def test_rejects_incompatible_or_future_history_and_never_supplies_target(self):
+        for field, value, index in (
+            ("close", 999, -2), ("basis", "raw", -1), ("provider", "fixture", -1),
+            ("fetched_at", "2026-12-24T18:00:00-05:00", -1), ("id", "px:V:2026-12-22:close", -1),
+        ):
+            with self.subTest(field=field), patch.dict(self.prior["observations"][index], {field: value}), \
+                    patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.incomplete, "yf")):
+                market = dashboard_market.get_session_market(
+                    "AAPL", self.day, self.cutoff, provider="yfinance", prior_market=self.prior,
+                )
+                self.assertIsNone(market["returns"]["5"]["pct"])
+                self.assertEqual(market["status"], "partial")
+        with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.rows[:-1], "yf")):
+            market = dashboard_market.get_session_market(
+                "AAPL", self.day, self.cutoff, provider="yfinance", prior_market=self.prior,
+            )
+            self.assertIsNone(market["returns"]["5"]["pct"])
+            self.assertEqual(market["gaps"][0]["code"], "missing_session_bar")
+
+    def test_unresolved_gap_abstains_without_model_preserves_warning_and_retries(self):
+        with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.incomplete, "yf")), \
+                patch("src.app.assessment_pipeline._invoke_client") as invoke:
+            batch = publish_research.publish_batch(
+                ["AAPL"], [self.day], cutoff=self.cutoff, publish_dir=self.root, shadow_dir=self.root / "shadow",
+                market_provider="yfinance", snapshot={}, llm_client=object(), allow_public_stance=True,
+            )
+        invoke.assert_not_called()
+        telemetry = batch["telemetry"]
+        self.assertEqual(telemetry["llm_calls"], 0)
+        self.assertEqual(telemetry["invalid_reports"], 0)
+        self.assertEqual(telemetry["provider_failures"][0]["provider"], "market")
+        self.assertEqual(batch["results"][0]["stance"], "Insufficient evidence")
+        self.assertTrue(publish_research.needs_post_close_report(self.directory, self.day))
 
 
 def _market_fn(ticker, session_date, as_of):

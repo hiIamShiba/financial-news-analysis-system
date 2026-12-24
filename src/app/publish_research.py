@@ -21,7 +21,7 @@ if not __package__:
 
 from src.app.assessment_pipeline import (
     DEFAULT_GROQ_MODEL, SCHEMA_VERSION, build_bundle, finalize_assessment, find_shadow_leakage,
-    generate_shadow_assessment, validate_assessment,
+    generate_shadow_assessment, missing_market_returns, validate_assessment,
 )
 from src.app.company_brief import build_company_brief
 from src.app.dashboard_market import get_session_market, is_us_trading_day, unavailable_market, us_session_close
@@ -58,6 +58,7 @@ def _fetch_market_snapshot(
     as_of_str: str,
     *,
     market_provider: str,
+    prior_market: dict | None = None,
     market_fn=None,
     market_fixtures_dir: Path | str | None = None,
 ) -> tuple[dict, float, str | None]:
@@ -85,7 +86,8 @@ def _fetch_market_snapshot(
                     if isinstance(payload, dict) and session_date_str in payload:
                         return payload[session_date_str], round((time.perf_counter() - started) * 1000.0, 2), None
 
-        record = get_session_market(ticker, session_date_str, as_of_str, provider=market_provider)
+        record = get_session_market(ticker, session_date_str, as_of_str, provider=market_provider,
+                                    prior_market=prior_market)
         return record, round((time.perf_counter() - started) * 1000.0, 2), None
     except Exception as exc:
         latency = round((time.perf_counter() - started) * 1000.0, 2)
@@ -178,6 +180,28 @@ def _build_next_sessions(existing_sessions: list[dict], session_date_str: str, b
     return filtered
 
 
+def _prior_market(directory: Path, sessions: list[dict], session_date: str) -> dict | None:
+    """Find the latest complete market series in the ticker's earlier indexed releases."""
+    earliest = (date.fromisoformat(session_date) - timedelta(days=49)).isoformat()
+    for entry in sessions:
+        day = entry["session_date"]
+        if not earliest <= day < session_date:
+            continue
+        bundle_id = entry.get("bundle_id", "")
+        if not _BUNDLE_ID_PATTERN.fullmatch(bundle_id):
+            continue
+        try:
+            bundle = json.loads((directory / "bundles" / f"{bundle_id}.json").read_text(encoding="utf-8"))
+            market = bundle["market"]
+            if (bundle["bundle_id"] == bundle_id and bundle["ticker"] == directory.name
+                    and bundle["session_date"] == market["session_date"] == day
+                    and market["status"] == "ok" and not bundle.get("is_demo_sample")):
+                return market
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return None
+
+
 def publish_ticker_session(
     ticker: str,
     session_date: date | str,
@@ -214,14 +238,24 @@ def publish_ticker_session(
     _acquire_lock(lock_path)
 
     try:
+        ticker_pub_dir = pub_root / "research" / "v1" / canonical_ticker
+        index_path = ticker_pub_dir / "index.json"
+        current_index = _read_index(index_path, canonical_ticker)
+        prior_market = None
+        if market_provider == "yfinance" and market_fn is None:
+            prior_market = _prior_market(ticker_pub_dir, current_index["sessions"], session_date_str)
         market_snapshot, market_latency_ms, market_error = _fetch_market_snapshot(
             canonical_ticker,
             session_date_str,
             cutoff_str,
             market_provider=market_provider,
+            prior_market=prior_market,
             market_fn=market_fn,
             market_fixtures_dir=market_fixtures_dir,
         )
+        missing_returns = missing_market_returns(market_snapshot)
+        if missing_returns and not market_error:
+            market_error = ", ".join(missing_returns)
 
         effective_runs_path = collection_runs_path
         if effective_runs_path is None and collection_status is None and snapshot is None and snapshot_path is None:
@@ -240,14 +274,11 @@ def publish_ticker_session(
         bundle_id = bundle["bundle_id"]
         rel_bundle_path = f"bundles/{bundle_id}.json"
 
-        ticker_pub_dir = pub_root / "research" / "v1" / canonical_ticker
         public_bundle_path = ticker_pub_dir / rel_bundle_path
-        index_path = ticker_pub_dir / "index.json"
         history_path = ticker_pub_dir / ".history.json"
         shadow_bundle_path = shad_root / "research" / "v1" / canonical_ticker / rel_bundle_path
         shadow_release_path = shad_root / "releases" / f"{canonical_ticker}.json"
 
-        current_index = _read_index(index_path, canonical_ticker)
         matching_entry = next(
             (
                 s
@@ -386,7 +417,7 @@ def publish_ticker_session(
             "shadow_stance": validated.get("stance"),
             "market_latency_ms": market_latency_ms,
             "market_error": market_error,
-            "llm_calls": 0 if skip_llm_reason else 1,
+            "llm_calls": 0 if skip_llm_reason or missing_returns else 1,
             "llm_latency_ms": float(prov.get("latency_ms") or 0.0),
             "token_usage": prov.get("token_usage") or {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
             "estimated_cost_usd": float(prov.get("estimated_cost_usd") or 0.0),
@@ -816,6 +847,7 @@ def needs_post_close_report(directory: Path, day: date) -> bool:
                 bundle.get("assessment_status") == "published"
                 and collected
                 and parse_snapshot_timestamp(collected, default_tz=VN_TZ) >= us_session_close(day)
+                and not missing_market_returns(bundle.get("market") or {})
                 and not any(g["code"] == "stale_collection" for g in bundle["gaps"])
             )
     return True

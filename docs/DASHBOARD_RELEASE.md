@@ -20,6 +20,14 @@ Key-free Version 1 contract fixtures built from real December 2026 articles in `
 
 ## 3. Publication, Rollback, and Shadow Isolation
 
+### Missing market history
+
+If yfinance omits a trading day inside the 20-session window, the publisher checks the latest complete market history in the ticker's earlier indexed reports. Recovery requires a matching price basis, currency, provider and overlapping closes. Each restored observation keeps its original timestamps and evidence ID. The market revision records the restored dates. The current session's close must come from the current request.
+
+If either return remains unavailable, the publisher issues a cited **Insufficient evidence** assessment without calling the model. The monitor records a market provider warning. A repeat collection covering the same session retries the incomplete report. A successful recovery produces a new bundle and preserves the earlier publication for rollback.
+
+### Publication controls
+
 - **Shadow isolation:** Private LLM responses, prompt/schema/policy revisions, token usage, cost estimates, and withheld shadow stances are written only under `data/shadow/` (ignored in `.gitignore`). Public artifacts under `data/published/research/v1/` are passed through `to_public_bundle` and `find_shadow_leakage` before atomic `os.replace`.
 - **Idempotent publication:** `bundle_id` is deterministically derived from `(ticker, session_date, input_revision_hash)`. Re-running `publish_ticker_session` with identical inputs skips the LLM call and leaves both the immutable bundle and `index.json` untouched.
 - **Lockfile & partial-failure safety:** `publish_ticker_session` acquires `data/shadow/locks/{ticker}_{session_date}.lock` before processing. Validation, leakage, or bundle-write errors abort before touching `index.json`.

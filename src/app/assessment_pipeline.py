@@ -185,15 +185,17 @@ def _get_return_entry(market: dict, horizon: int) -> dict | None:
     return entry if isinstance(entry, dict) else None
 
 
+def missing_market_returns(market: dict) -> list[str]:
+    return [f"missing_return_{h}" for h in (5, 20)
+            if (_get_return_entry(market, h) or {}).get("pct") is None]
+
+
 def _bundle_quality_issues(bundle: dict) -> list[str]:
     issues: list[str] = []
     market = bundle.get("market") or {}
     if market.get("status") == "unavailable" or not market:
         issues.append("market_unavailable")
-    for horizon in (5, 20):
-        ret = _get_return_entry(market, horizon)
-        if not ret or ret.get("pct") is None:
-            issues.append(f"missing_return_{horizon}")
+    issues.extend(missing_market_returns(market))
     if not (bundle.get("events") or []):
         issues.append("no_qualifying_events")
     for gap in bundle.get("gaps") or []:
@@ -775,6 +777,21 @@ def generate_shadow_assessment(
         "token_usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
         "estimated_cost_usd": 0.0,
     }
+
+    # The validator permits only abstention when a required return is unknown.
+    # Keep this deterministic and avoid asking the model to guess a stance.
+    if missing_market_returns(bundle.get("market") or {}):
+        abstention = build_insufficient_evidence_assessment(bundle, _bundle_quality_issues(bundle))
+        validation = validate_assessment(bundle, abstention)
+        return {
+            "status": "insufficient_market_data",
+            "error": None,
+            "valid": validation["valid"],
+            "candidate": None,
+            "validated": validation["assessment"],
+            "validation_errors": validation["errors"],
+            "provenance": provenance,
+        }
 
     prompt = _build_assessment_prompt(bundle)
     started = time.perf_counter()
