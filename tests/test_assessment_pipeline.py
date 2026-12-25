@@ -128,6 +128,108 @@ class AssessmentPipelineTests(unittest.TestCase):
              "evidence_ids": [returns["20"]["start_id"], returns["20"]["end_id"]]},
         ])
 
+    def test_split_article_percentages_use_only_complete_figures(self):
+        brief = _sample_brief(ticker="JNJ")
+        brief["articles"][0].update({
+            "title": "Altria vs. Johnson & Johnson: Which Dividend Stock Pays You More in 10 Years?",
+            "summary": "Key TakeawaysAltria Group yields 5. 7% and Johnson & Johnson yields 2.",
+        })
+        bundle = build_bundle(_sample_market(ticker="JNJ"), brief)
+        saved_article = copy.deepcopy(bundle["articles"][0])
+        payload = json.loads(_build_assessment_prompt(bundle).split("INPUT BUNDLE:\n", 1)[1])
+        self.assertIn("Altria Group yields 5.7% and Johnson & Johnson yields 2.", payload["articles"][0]["summary"])
+        self.assertEqual(bundle["articles"][0], saved_article)
+
+        candidate = _valid_candidate(bundle, stance="Wait")
+        candidate["reasons"] = [{"text": "Altria Group yields 5.7%.", "evidence_ids": ["art-1"]}]
+        result = validate_assessment(bundle, candidate)
+        self.assertTrue(result["valid"], result["errors"])
+        candidate["reasons"][0]["text"] = "Altria Group yields 5. 7%."
+        self.assertEqual(validate_assessment(bundle, candidate)["assessment"]["reasons"][0]["text"],
+                         "Altria Group yields 5.7%.")
+
+        for pct in ("7", "2", "10"):
+            with self.subTest(pct=pct):
+                candidate["reasons"][0]["text"] = f"The dividend yield is {pct}%."
+                result = validate_assessment(bundle, candidate)
+                self.assertIn(f"numeric_mismatch_pct:{pct}%", result["errors"])
+        self.assertEqual(bundle["articles"][0], saved_article)
+
+    def test_percentage_claims_preserve_leading_decimals_and_check_written_units(self):
+        brief = _sample_brief()
+        brief["articles"][0]["summary"] = "Shares are rallying.2% after earnings."
+        bundle = build_bundle(_sample_market(), brief)
+        candidate = _valid_candidate(bundle, stance="Wait")
+        candidate["reasons"] = [{"text": "Shares rose 0.2%.", "evidence_ids": ["art-1"]}]
+        self.assertTrue(validate_assessment(bundle, candidate)["valid"])
+        candidate["reasons"][0]["text"] = "Shares rose 2 percent."
+        self.assertIn("numeric_mismatch_pct:2%", validate_assessment(bundle, candidate)["errors"])
+
+    def test_split_article_percentages_do_not_join_separate_sentences_or_fields(self):
+        brief = _sample_brief()
+        brief["articles"][0].update({
+            "title": "The share price rose 8.",
+            "summary": "6% of shares are held by employees. The index fell 9. 3% of investors sold.",
+        })
+        bundle = build_bundle(_sample_market(), brief)
+        payload = json.loads(_build_assessment_prompt(bundle).split("INPUT BUNDLE:\n", 1)[1])
+        self.assertEqual(payload["articles"][0]["summary"], brief["articles"][0]["summary"])
+
+        candidate = _valid_candidate(bundle, stance="Wait")
+        candidate["reasons"] = [{"text": "The article reports a 6% employee stake.", "evidence_ids": ["art-1"]}]
+        result = validate_assessment(bundle, candidate)
+        self.assertTrue(result["valid"], result["errors"])
+
+        for pct in ("8.6", "9.3"):
+            with self.subTest(pct=pct):
+                candidate["reasons"][0]["text"] = f"Shares moved {pct}%."
+                result = validate_assessment(bundle, candidate)
+                self.assertIn(f"numeric_mismatch_pct:{pct}%", result["errors"])
+
+    def test_cited_historical_stock_investment_supports_its_own_return(self):
+        brief = _sample_brief(ticker="JNJ")
+        source = "Counting dividends, $100,000 put in the stock a year ago is worth about $125,000 today"
+        brief["articles"][0]["summary"] = f"Johnson & Johnson had a good year. {source}."
+        bundle = build_bundle(_sample_market(ticker="JNJ"), brief)
+        payload = json.loads(_build_assessment_prompt(bundle).split("INPUT BUNDLE:\n", 1)[1])
+        claim = "The article's one-year stock investment example returned about 25.00% including dividends."
+        self.assertEqual(payload["articles"][0]["investment_returns"], [{
+            "source": source,
+            "text": claim,
+        }])
+
+        candidate = _valid_candidate(bundle, stance="Wait")
+        candidate["reasons"] = [{"text": claim, "evidence_ids": ["art-1"]}]
+        result = validate_assessment(bundle, candidate)
+        self.assertTrue(result["valid"], result["errors"])
+
+        for unsupported_claim, token in (
+            ("The stock returned -25% over the prior year.", "-25"),
+            ("The stock posted a 25% loss over the prior year.", "25"),
+            ("The article reports a 25% dividend yield.", "25"),
+            ("The article reports revenue growth of 25%.", "25"),
+            ("Shares are up 25% this week.", "25"),
+            ("We expect a 25% gain next year.", "25"),
+        ):
+            with self.subTest(claim=unsupported_claim):
+                candidate["reasons"][0]["text"] = unsupported_claim
+                result = validate_assessment(bundle, candidate)
+                self.assertIn(f"numeric_mismatch_pct:{token}%", result["errors"])
+
+        candidate["reasons"][0]["text"] = claim
+        for summary in (
+            "The company spent $100,000 on salaries and $125,000 on equipment. Revenue grew 25 million dollars.",
+            "$100,000 put in the stock a year ago. Another account is worth about $125,000 today.",
+            "$100,000 invested in the stock a year from now would be worth about $125,000 today.",
+            "$0 put in the stock a year ago is worth about $125,000 today.",
+        ):
+            with self.subTest(summary=summary):
+                bundle["articles"][0]["summary"] = summary
+                payload = json.loads(_build_assessment_prompt(bundle).split("INPUT BUNDLE:\n", 1)[1])
+                self.assertEqual(payload["articles"][0]["investment_returns"], [])
+                result = validate_assessment(bundle, candidate)
+                self.assertIn("numeric_mismatch_pct:25.00%", result["errors"])
+
     def test_valid_directional_assessment_and_shadow_strip(self):
         bundle = build_bundle(_sample_market(), _sample_brief())
 

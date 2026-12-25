@@ -4,15 +4,109 @@
   const replay = __REPLAY__;
   const tickers = Object.keys(replay.coverage).sort();
   const SENTIMENTS = ['Positive', 'Neutral', 'Negative'];
+  const PAGE_SIZE = 10;
   const monthCache = new Map();
 
-  let ticker = $state(tickers[0]);
-  let cutoff = $state(replay.last ? replay.last.slice(0, 10) : '');
-  let sentiment = $state('');
-  let page = $state(0);
+  function isCutoff(value) {
+    if (value === '') return true;
+    if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
+
+  function initialSelection() {
+    const params = new URLSearchParams(window.location.search);
+    const requestedTicker = params.get('ticker');
+    const requestedCutoff = params.get('cutoff');
+    const requestedSentiment = params.get('sentiment');
+    const requestedPage = params.get('page') ?? '';
+    const ticker = tickers.includes(requestedTicker) ? requestedTicker : tickers[0];
+    const cutoff = isCutoff(requestedCutoff) ? requestedCutoff : (replay.last?.slice(0, 10) ?? '');
+    const pageNumber = Number(requestedPage);
+    const lastPage = Math.ceil((replay.coverage[ticker]?.count ?? 0) / PAGE_SIZE);
+    return {
+      ticker,
+      cutoff,
+      sentiment: SENTIMENTS.includes(requestedSentiment) ? requestedSentiment : '',
+      page: cutoff && /^[1-9]\d*$/.test(requestedPage) && pageNumber <= lastPage ? pageNumber - 1 : 0,
+    };
+  }
+
+  const initial = initialSelection();
+  let ticker = $state(initial.ticker);
+  let cutoff = $state(initial.cutoff);
+  let sentiment = $state(initial.sentiment);
+  let page = $state(initial.page);
+  let articleHash = $state(window.location.hash);
   let retry = $state(0);
   let loadedVersion = $state(0);
   let loadState = $state('loading');
+  const legacyId = !new URLSearchParams(window.location.search).has('cutoff')
+    && /^#article-(\d+)$/.exec(window.location.hash)?.[1];
+  let resolving = $state(Boolean(legacyId && replay.citationPaths?.[legacyId.slice(-2)]));
+
+  // Old links have no filters. Recover a deterministic page through the
+  // publication day without scanning months of unrelated articles.
+  $effect(() => {
+    if (!resolving) return;
+    void retry;
+    loadState = 'loading';
+    const controller = new AbortController();
+    const { signal } = controller;
+    (async () => {
+      try {
+        const response = await fetch(replay.citationPaths[legacyId.slice(-2)], { signal });
+        if (!response.ok) throw new Error('Citation lookup failed');
+        const entry = (await response.json())[legacyId];
+        if (signal.aborted) return;
+        if (entry) {
+          const [symbol, day, offset] = entry;
+          ticker = symbol;
+          cutoff = day;
+          page = Math.floor(offset / PAGE_SIZE);
+          sentiment = '';
+        } else {
+          articleHash = '';
+        }
+        resolving = false;
+      } catch {
+        if (!signal.aborted) loadState = 'error';
+      }
+    })();
+    return () => controller.abort();
+  });
+
+  let replayUrl = $derived(`${window.location.pathname}?${new URLSearchParams({
+    view: 'replay', ticker, cutoff, sentiment, page: String(page + 1),
+  })}`);
+
+  function setPage(nextPage) {
+    resolving = false;
+    page = nextPage;
+    articleHash = '';
+  }
+
+  function restoreSelection() {
+    resolving = false;
+    ({ ticker, cutoff, sentiment, page } = initialSelection());
+    articleHash = window.location.hash;
+  }
+
+  $effect(() => {
+    if (resolving || window.location.protocol === 'file:') return;
+    const nextUrl = replayUrl + articleHash;
+    const { pathname, search, hash } = window.location;
+    if (nextUrl !== pathname + search + hash) {
+      window.history.replaceState(window.history.state, '', nextUrl);
+    }
+  });
+
+  $effect(() => {
+    if (loadState !== 'ready' || !articleHash.startsWith('#article-')) return;
+    const article = document.getElementById(articleHash.slice(1));
+    article?.scrollIntoView?.({ block: 'start' });
+    article?.focus({ preventScroll: true });
+  });
 
   let coverage = $derived(replay.coverage[ticker]);
   let monthList = $derived(
@@ -33,6 +127,7 @@
   // Lazy-load only the boundary month (for exact day-level cutoff counts) plus
   // enough earlier months (newest first) to populate the active page.
   $effect(() => {
+    if (resolving) return;
     const activeEligible = eligibleMonths;
     const activeSentiment = sentiment;
     const activePage = page;
@@ -46,8 +141,18 @@
       return;
     }
 
+    // Whole-month counts bound the requested page before any article files are read.
+    if (activePage > 0 && precomputed) {
+      const maxMatches = activeEligible.reduce((total, entry) =>
+        total + (activeSentiment ? (entry.counts[activeSentiment] || 0) : entry.count), 0);
+      if (activePage * PAGE_SIZE >= maxMatches) {
+        setPage(0);
+        return;
+      }
+    }
+
     const controller = new AbortController();
-    const needed = (activePage + 1) * 10;
+    const needed = (activePage + 1) * PAGE_SIZE;
 
     async function ensureMonth(entry) {
       if (monthCache.has(entry.path)) return monthCache.get(entry.path);
@@ -140,6 +245,10 @@
     sentiment ? (totals[sentiment] || 0) : (totals.Positive + totals.Neutral + totals.Negative)
   );
 
+  $effect(() => {
+    if (loadState === 'ready' && page > 0 && page * PAGE_SIZE >= totalMatchingCount) setPage(0);
+  });
+
   let loadedMatches = $derived.by(() => {
     void loadedVersion;
     if (!cutoff) return [];
@@ -155,7 +264,7 @@
     return collected;
   });
 
-  let selected = $derived(loadedMatches.slice(page * 10, (page + 1) * 10));
+  let selected = $derived(loadedMatches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE));
   let claims = $derived.by(() => {
     const sources = new Map();
     for (const row of selected) {
@@ -177,21 +286,23 @@
   }
 </script>
 
+<svelte:window onpopstate={restoreSelection} onhashchange={() => articleHash = window.location.hash} />
+
 <main class="replay-main">
   <h1>Historical news replay</h1>
   <p class="intro">Explore {replay.count.toLocaleString('en-US')} articles covering {tickers.length} tickers, published from {displayDate(replay.first)} to {displayDate(replay.last)}.</p>
 
   <section class="filters" aria-label="Replay filters">
     <label>Company ticker
-      <select name="ticker" bind:value={ticker} onchange={() => page = 0}>
+      <select name="ticker" bind:value={ticker} onchange={() => setPage(0)}>
         {#each tickers as symbol}<option value={symbol}>{symbol}</option>{/each}
       </select>
     </label>
     <label>Published through
-      <input type="date" bind:value={cutoff} oninput={() => page = 0} />
+      <input type="date" bind:value={cutoff} oninput={() => setPage(0)} />
     </label>
     <label>FinBERT sentiment
-      <select name="sentiment" bind:value={sentiment} onchange={() => page = 0}>
+      <select name="sentiment" bind:value={sentiment} onchange={() => setPage(0)}>
         <option value="">All sentiments</option>
         {#each SENTIMENTS as label}<option value={label}>{label}</option>{/each}
       </select>
@@ -215,7 +326,7 @@
   {:else if loadState === 'loading'}
     <p role="status">Loading {ticker} articles…</p>
   {:else if loadState === 'error'}
-    <p role="alert">Could not load {ticker} articles. <button type="button" onclick={() => retry++}>Retry</button></p>
+    <p role="alert">{resolving ? 'Could not locate the cited article.' : `Could not load ${ticker} articles.`} <button type="button" onclick={() => retry++}>Retry</button></p>
   {:else if selected.length}
     <div class="columns">
       <section class="brief">
@@ -223,7 +334,7 @@
         {#each claims as [headline, ids]}
           <p>{headline}
             {#each ids as id}
-              <a class="citation" href={'#article-' + id} aria-label={'Source for ' + headline}>Source</a>
+              <a class="citation" href={`${replayUrl}#article-${id}`} aria-label={'Source for ' + headline}>Source</a>
             {/each}
           </p>
         {/each}
@@ -232,7 +343,7 @@
         <h2>Source articles</h2>
         {#each selected as row (row.id)}
           {@const safeLink = safeExternalUrl(row.link)}
-          <article id={'article-' + row.id} tabindex="-1">
+          <article id={'article-' + row.id} class:replay-target={articleHash === '#article-' + row.id} tabindex="-1">
             <p class="metadata"><time datetime={row.pubDate}>{displayDate(row.pubDate)}</time> · {row.publisher}</p>
             <h3>{row.title}</h3>
             <p class="metadata sentiment">FinBERT sentiment &middot; <strong>{row.sentiment}</strong> ({Math.round((row.sentiment_score || 0) * 100)}% confidence)</p>
@@ -244,11 +355,11 @@
         {/each}
       </section>
     </div>
-    {#if totalMatchingCount > 10}
+    {#if totalMatchingCount > PAGE_SIZE}
       <nav aria-label="Article pages" class="replay-pagination">
-        <button type="button" disabled={page === 0} onclick={() => page--}>Previous</button>
-        <span>Page {page + 1} of {Math.ceil(totalMatchingCount / 10)}</span>
-        <button type="button" disabled={(page + 1) * 10 >= totalMatchingCount} onclick={() => page++}>Next</button>
+        <button type="button" disabled={page === 0} onclick={() => setPage(page - 1)}>Previous</button>
+        <span>Page {page + 1} of {Math.ceil(totalMatchingCount / PAGE_SIZE)}</span>
+        <button type="button" disabled={(page + 1) * PAGE_SIZE >= totalMatchingCount} onclick={() => setPage(page + 1)}>Next</button>
       </nav>
     {/if}
   {:else}

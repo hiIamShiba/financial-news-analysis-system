@@ -11,6 +11,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime
+from math import isfinite
 
 from .news_store import VN_TZ, parse_snapshot_timestamp
 
@@ -25,9 +26,9 @@ DIRECTIONAL_STANCES = ("Consider buying", "Avoid buying")
 DEFAULT_GROQ_MODEL = "qwen/qwen3.8-27b"
 GROQ_CHAT_COMPLETIONS_URL = "https://api.groq.com/openai/v1/chat/completions"
 
-PROMPT_REVISION = "research-prompt-v1.1"
+PROMPT_REVISION = "research-prompt-v1.2"
 SCHEMA_REVISION = "research-schema-v1"
-POLICY_REVISION = "research-policy-v1.0"
+POLICY_REVISION = "research-policy-v1.1"
 
 # Input/output USD per 1M tokens.
 GROQ_PRICING_PER_1M = {
@@ -65,7 +66,24 @@ _PRICE_PATTERN = re.compile(
     r"\$(\d+(?:,\d{3})*(?:\.\d+)?)(?!(?:\d|[.,]\d))(?!\s*(?:thousand|million|billion|trillion|[kmbt]n?\b))",
     re.I,
 )
-_PCT_PATTERN = re.compile(r"([+-]?\d+(?:\.\d+)?)\s*%")
+_PCT_PATTERN = re.compile(r"([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s*%|[ \t]+percent\b)", re.I)
+_RETRYABLE_PCT_ERROR = re.compile(
+    r"numeric_mismatch_(?:5d_|20d_)?pct:[+-]?(?:[0-9]{1,9}(?:\.[0-9]{1,9})?|\.[0-9]{1,9})%"
+)
+_SPLIT_ARTICLE_PCT_PATTERN = re.compile(
+    r"(?P<prefix>\b(?:yields?|yield (?:of|is|was|hit|reached)|up|down|rose|fell|"
+    r"gained|jumped|declined|lost|climbed|dropped)(?:[ \t]+(?:about|nearly|roughly|approximately))?[ \t]+)"
+    r"(?P<whole>[+-]?\d+)\.[ \t]+(?P<fraction>\d+)(?P<unit>[ \t]*%|[ \t]+percent\b)"
+    r"(?=$|[.,;!?)]|[ \t]+(?:and|but|while|after|before|in|on|over|this|last|to|during|heading)\b)",
+    re.I,
+)
+_ARTICLE_INVESTMENT_PATTERN = re.compile(
+    r"(?:^|(?<=\.)[ \t]+)(?P<dividends>counting dividends,[ \t]+)?"
+    r"\$(?P<start>\d+(?:,\d{3})*(?:\.\d+)?) (?:put|invested) in the (?:stock|shares) (?:a|one) year ago "
+    r"(?:is|would be) worth (?P<approx>about |approximately |roughly )?"
+    r"\$(?P<end>\d+(?:,\d{3})*(?:\.\d+)?) today(?=\.(?:\s|$)|$)",
+    re.I,
+)
 _HORIZON_5_PATTERN = re.compile(r"\b(?:5|five)[- ]?(?:session|day|d)\b", re.I)
 _HORIZON_20_PATTERN = re.compile(r"\b(?:20|twenty)[- ]?(?:session|day|d)\b", re.I)
 _NEGATIVE_DIR_PATTERN = re.compile(r"\b(?:fell|down|drop(?:ped)?|declin(?:ed|ing)|loss|slid|sank|lower|negative)\b", re.I)
@@ -217,6 +235,31 @@ def _extract_article_numbers(article: dict) -> set[float]:
     return nums
 
 
+def _normalize_article_percentages(text: str) -> str:
+    # Some excerpts put a sentence space after the decimal point in a percentage.
+    # Require nearby percentage language and keep ambiguous sentence breaks as written.
+    return _SPLIT_ARTICLE_PCT_PATTERN.sub(r"\g<prefix>\g<whole>.\g<fraction>\g<unit>", text)
+
+
+def _extract_article_investment_returns(article: dict) -> list[dict]:
+    returns = []
+    for field in ("title", "summary"):
+        for match in _ARTICLE_INVESTMENT_PATTERN.finditer(str(article.get(field) or "")):
+            start = float(match["start"].replace(",", ""))
+            end = float(match["end"].replace(",", ""))
+            if start <= 0 or not (isfinite(start) and isfinite(end)):
+                continue
+            pct = ((end - start) / start) * 100.0
+            if isfinite(pct):
+                approx = "about " if match["approx"] else ""
+                dividends = " including dividends" if match["dividends"] else ""
+                returns.append({
+                    "source": match[0].strip(),
+                    "text": f"The article's one-year stock investment example returned {approx}{pct:.2f}%{dividends}.",
+                })
+    return returns
+
+
 def _matches_any_value(value: float, candidates: list[float], tol_abs: float, tol_rel: float = 0.005) -> bool:
     for target in candidates:
         tol = max(tol_abs, tol_rel * abs(target))
@@ -243,7 +286,7 @@ def _check_entry_numeric_consistency(
     obs_by_id: dict[str, dict],
     articles_by_id: dict[str, dict],
 ) -> list[str]:
-    text = str(entry.get("text") or "")
+    text = _normalize_article_percentages(str(entry.get("text") or ""))
     evidence_ids = list(entry.get("evidence_ids") or [])
     cited_obs = [obs_by_id[eid] for eid in evidence_ids if eid in obs_by_id]
     cited_articles = [articles_by_id[eid] for eid in evidence_ids if eid in articles_by_id]
@@ -255,6 +298,17 @@ def _check_entry_numeric_consistency(
     for art in cited_articles:
         article_numbers.update(_extract_article_numbers(art))
     article_number_list = list(article_numbers)
+    article_pcts = [
+        abs(float(match[1]))
+        for art in cited_articles
+        for field in ("title", "summary")
+        for match in _PCT_PATTERN.finditer(_normalize_article_percentages(str(art.get(field) or "")))
+    ]
+    article_investment_claims = {
+        ret["text"]
+        for art in cited_articles
+        for ret in _extract_article_investment_returns(art)
+    }
 
     cited_closes = [float(o["close"]) for o in cited_obs if o.get("close") is not None]
     cited_price_values = list(cited_closes)
@@ -268,9 +322,9 @@ def _check_entry_numeric_consistency(
     ret_5 = _get_return_entry(market, 5)
     ret_20 = _get_return_entry(market, 20)
     known_pcts: list[float] = []
-    if ret_5 and ret_5.get("pct") is not None:
+    if cited_obs and ret_5 and ret_5.get("pct") is not None:
         known_pcts.append(float(ret_5["pct"]))
-    if ret_20 and ret_20.get("pct") is not None:
+    if cited_obs and ret_20 and ret_20.get("pct") is not None:
         known_pcts.append(float(ret_20["pct"]))
     for i, obs_a in enumerate(cited_obs):
         for obs_b in cited_obs[i + 1:]:
@@ -313,7 +367,10 @@ def _check_entry_numeric_consistency(
                     errors.append(f"numeric_mismatch_20d_pct:{raw_tok}%")
             continue
 
-        if cited_articles and _matches_any_value(abs(float(raw_tok)), article_number_list, 0.15, 0.01):
+        if _matches_any_value(abs(float(raw_tok)), article_pcts, 0.15, 0.01):
+            continue
+
+        if text.strip() in article_investment_claims:
             continue
 
         if known_pcts:
@@ -475,11 +532,11 @@ def validate_assessment(bundle: dict, candidate: dict | None) -> dict:
         "stance": stance,
         "horizon_sessions": 5,
         "reasons": [
-            {"text": str(e["text"]).strip(), "evidence_ids": [str(x) for x in e["evidence_ids"]]}
+            {"text": _normalize_article_percentages(str(e["text"]).strip()), "evidence_ids": [str(x) for x in e["evidence_ids"]]}
             for e in reasons
         ],
         "counterevidence": [
-            {"text": str(e["text"]).strip(), "evidence_ids": [str(x) for x in e["evidence_ids"]]}
+            {"text": _normalize_article_percentages(str(e["text"]).strip()), "evidence_ids": [str(x) for x in e["evidence_ids"]]}
             for e in counterevidence
         ],
         "limitations": [str(x).strip() for x in limitations if str(x).strip()],
@@ -520,11 +577,12 @@ def _build_assessment_prompt(bundle: dict) -> str:
     article_lines = [
         {
             "id": art["id"],
-            "title": art["title"],
-            "summary": art["summary"],
+            "title": _normalize_article_percentages(art["title"]),
+            "summary": _normalize_article_percentages(art["summary"]),
             "publisher": art["publisher"],
             "published_at": art["published_at"],
             "sentiment": art["sentiment"],
+            "investment_returns": _extract_article_investment_returns(art),
         }
         for art in articles
     ]
@@ -571,7 +629,9 @@ def _build_assessment_prompt(bundle: dict) -> str:
         f"Choose one case-sensitive stance from {json.dumps(ALLOWED_STANCES)}.\n"
         "When discussing a market return, copy its return_claims entry with its exact text and "
         "both evidence IDs. Give each horizon its own entry. Discuss an article in a separate "
-        "entry citing its article ID. Preserve the meaning and unit of any quoted figure.\n"
+        "entry citing its article ID. Use complete figures and preserve their meaning and units. "
+        "For a historical investment return, copy the text from investment_returns exactly in its own "
+        "entry and cite that article's ID.\n"
         "For directional stances (Consider buying / Avoid buying), reasons MUST cite BOTH at least one "
         "observation ID and at least one article ID, AND include counterevidence, limitations, and reconsideration.\n"
         "Return strict JSON with keys: ticker, bundle_id, stance, horizon_sessions (must be 5), "
@@ -762,8 +822,56 @@ def generate_shadow_assessment(
     max_retries: int = 2,
     sleep_fn=time.sleep,
     http_fn=None,
+    correction_delay_seconds: float = 0,
 ) -> dict:
-    """Evaluate the candidate LLM in shadow mode and validate its structured output."""
+    """Allow one fresh assessment for an isolated percentage mismatch."""
+    def attempt(instructions: str = "") -> dict:
+        return _assessment_attempt(
+            bundle, instructions, llm_client=llm_client, model_id=model_id, api_key=api_key,
+            timeout=timeout, max_retries=max_retries, sleep_fn=sleep_fn, http_fn=http_fn,
+        )
+
+    first = attempt()
+    errors = first["validation_errors"]
+    # Only validator-generated numeric tokens may enter the prompt or job log.
+    if not errors or not all(_RETRYABLE_PCT_ERROR.fullmatch(error) for error in errors):
+        return first
+    if _bundle_quality_issues(bundle):
+        return first
+
+    rejected = list(dict.fromkeys(errors))[:5]
+    if llm_client is None and correction_delay_seconds > 0:
+        sleep_fn(correction_delay_seconds)
+    second = attempt(
+        "A previous assessment failed percentage validation (" + ", ".join(rejected) + "). "
+        "Regenerate from the original evidence. Omit unsupported percentages. Use the supplied "
+        "signed return claims verbatim and cite each article figure with its source.\n"
+    )
+    # A failed correction must preserve the original, cited abstention.
+    result = second if second["valid"] else first
+    result["correction"] = {
+        "rejected": rejected,
+        "status": second["status"],
+        "accepted": second["valid"],
+        "validation_errors": second["validation_errors"],
+    }
+    before, after = first["provenance"], second["provenance"]
+    result["provenance"] = {
+        **before,
+        "latency_ms": before["latency_ms"] + after["latency_ms"],
+        "estimated_cost_usd": before["estimated_cost_usd"] + after["estimated_cost_usd"],
+        "token_usage": {
+            key: count + after["token_usage"].get(key, 0)
+            for key, count in before["token_usage"].items()
+        },
+    }
+    return result
+
+
+def _assessment_attempt(
+    bundle: dict, instructions: str, *, llm_client, model_id: str, api_key: str | None,
+    timeout: float, max_retries: int, sleep_fn, http_fn,
+) -> dict:
     revisions = bundle.get("revisions") or {}
     provenance = {
         "model_provider": "groq",
@@ -793,7 +901,7 @@ def generate_shadow_assessment(
             "provenance": provenance,
         }
 
-    prompt = _build_assessment_prompt(bundle)
+    prompt = instructions + _build_assessment_prompt(bundle)
     started = time.perf_counter()
 
     try:

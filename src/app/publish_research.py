@@ -222,6 +222,8 @@ def publish_ticker_session(
     gate_verified: bool = False,
     market_fixtures_dir: Path | str | None = None,
     skip_llm_reason: str | None = None,
+    llm_delay_seconds: float = 0,
+    sleep_fn=time.sleep,
 ) -> dict:
     """Publish one immutable ticker/session bundle atomically with idempotency and lockfile guard."""
     canonical_ticker = ticker.strip().upper()
@@ -350,6 +352,8 @@ def publish_ticker_session(
                 llm_client=llm_client,
                 model_id=model_id,
                 api_key=api_key,
+                correction_delay_seconds=llm_delay_seconds,
+                sleep_fn=sleep_fn,
             )
         public_bundle = finalize_assessment(
             bundle, shadow_result, allow_public_stance=allow_public_stance, gate_verified=gate_verified,
@@ -405,6 +409,16 @@ def publish_ticker_session(
             abstention_reasons.append("model_outage")
 
         prov = shadow_result.get("provenance") or {}
+        correction = shadow_result.get("correction")
+        # The scheduled job discards the shadow directory. Keep only bounded
+        # numeric diagnostics in its private logs, never the candidate or prompt.
+        if correction and os.environ.get("MONITOR_RESEARCH_SUMMARY"):
+            print(json.dumps({
+                "bundle_id": bundle_id,
+                "percentage_errors": correction["rejected"],
+                "correction_accepted": correction["accepted"],
+            }))
+        provider_status = correction["status"] if correction else shadow_result["status"]
         return {
             "status": "published",
             "cache_hit": False,
@@ -419,13 +433,13 @@ def publish_ticker_session(
             "shadow_stance": validated.get("stance"),
             "market_latency_ms": market_latency_ms,
             "market_error": market_error,
-            "llm_calls": 0 if rate_limit_applies or missing_returns else 1,
+            "llm_calls": 0 if rate_limit_applies or missing_returns else 1 + int(bool(correction)),
             "llm_latency_ms": float(prov.get("latency_ms") or 0.0),
             "token_usage": prov.get("token_usage") or {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
             "estimated_cost_usd": float(prov.get("estimated_cost_usd") or 0.0),
             "valid_report": bool(shadow_result.get("valid")),
-            "llm_outage": shadow_result["status"] == "outage",
-            "llm_rate_limited": shadow_result["status"] == "rate_limited",
+            "llm_outage": provider_status == "outage",
+            "llm_rate_limited": provider_status == "rate_limited",
             "abstention_reasons": sorted(set(abstention_reasons)),
         }
     finally:
@@ -723,6 +737,8 @@ def publish_batch(
                     gate_verified=gate_verified,
                     market_fixtures_dir=market_fixtures_dir,
                     skip_llm_reason=llm_circuit_open_reason,
+                    llm_delay_seconds=llm_delay_seconds,
+                    sleep_fn=sleep_fn,
                 )
                 results.append(res)
                 covered_tickers.add(ticker)

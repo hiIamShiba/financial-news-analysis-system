@@ -1,6 +1,9 @@
+import io
 import json
+import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
@@ -306,6 +309,69 @@ def _fake_llm_factory(calls_counter):
 
 
 class PublishResearchTests(unittest.TestCase):
+    def _publish_with_percentage_error(self, outcome):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        prompts, sleeps = [], []
+        model = _fake_llm_factory([])
+
+        def fake_http(prompt, *, model_id, api_key, timeout):
+            prompts.append(prompt)
+            if len(prompts) == 2 and outcome == "limited":
+                raise GroqRateLimitError("rate limited")
+            candidate, usage = model(prompt, model_id, timeout)
+            if len(prompts) == 1 or outcome == "invalid":
+                candidate["reasons"][0]["text"] = "Unverified figure of 47.25%."
+            else:
+                payload = json.loads(prompt.split("INPUT BUNDLE:\n", 1)[1])
+                candidate["reasons"] = payload["return_claims"]
+            if outcome == "bad_citation":
+                candidate["reasons"][0]["evidence_ids"].append("missing")
+            return candidate, usage
+
+        output = io.StringIO()
+        with patch("src.app.assessment_pipeline._call_groq_http", side_effect=fake_http), \
+                patch.dict(os.environ, MONITOR_RESEARCH_SUMMARY="summary"), redirect_stdout(output):
+            batch = publish_research.publish_batch(
+                tickers=["AAPL"], session_dates=["2026-12-03"], cutoff="2026-12-04T08:17:00+07:00",
+                publish_dir=root / "public", shadow_dir=root / "private", market_fn=_market_fn,
+                snapshot=_snapshot_data(), api_key="fixture", allow_public_stance=True,
+                collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                llm_delay_seconds=65, sleep_fn=sleeps.append,
+            )
+        result = batch["results"][0]
+        public = Path(result["public_bundle_path"]).read_text(encoding="utf-8")
+        self.assertEqual(find_shadow_leakage(json.loads(public)), [])
+        self.assertNotIn("47.25%", public)
+        self.assertNotIn("Unverified figure", output.getvalue())
+        self.assertEqual(batch["telemetry"]["llm_calls"], len(prompts))
+        self.assertEqual(sleeps, [65] if len(prompts) > 1 else [])
+        return batch, prompts, output.getvalue()
+
+    def test_percentage_correction_revalidates_counts_both_calls_and_limits_logs(self):
+        batch, prompts, log = self._publish_with_percentage_error("corrected")
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("numeric_mismatch_pct:47.25%", prompts[1])
+        self.assertEqual(prompts[0].split("INPUT BUNDLE:")[1], prompts[1].split("INPUT BUNDLE:")[1])
+        self.assertEqual(batch["telemetry"]["invalid_reports"], 0)
+        self.assertEqual(batch["telemetry"]["token_usage"]["total_tokens"], 360)
+        self.assertEqual(batch["results"][0]["stance"], "Wait")
+        self.assertEqual(json.loads(log), {
+            "bundle_id": batch["results"][0]["bundle_id"],
+            "percentage_errors": ["numeric_mismatch_pct:47.25%"],
+            "correction_accepted": True,
+        })
+
+    def test_bad_or_rate_limited_correction_preserves_abstention_without_a_third_call(self):
+        for outcome in ("invalid", "limited", "bad_citation"):
+            with self.subTest(outcome=outcome):
+                batch, prompts, _ = self._publish_with_percentage_error(outcome)
+                self.assertEqual(len(prompts), 1 if outcome == "bad_citation" else 2)
+                self.assertEqual(batch["telemetry"]["invalid_reports"], 1)
+                self.assertEqual(batch["results"][0]["stance"], "Insufficient evidence")
+                self.assertEqual(batch["results"][0]["llm_rate_limited"], outcome == "limited")
+
     def test_idempotent_publish_preserves_bundle_and_skips_repeat_llm(self):
         with tempfile.TemporaryDirectory() as tmp:
             pub_dir = Path(tmp) / "published"

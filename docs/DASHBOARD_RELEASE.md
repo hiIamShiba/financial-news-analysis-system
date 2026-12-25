@@ -68,6 +68,7 @@ If either return remains unavailable, the publisher issues a cited **Insufficien
   - Supports optional backup keys (`FINNHUB_API_KEY_BACKUP` or comma-separated `FINNHUB_API_KEYS`) and enters an automatic upstream cooldown circuit breaker on HTTP `429` — serving stale cached quotes with a friendly notice or HTTP `429` (`Retry-After`) while keeping the saved session close and news brief usable.
   - [CompanyResearch.svelte](../frontend/src/lib/CompanyResearch.svelte) displays a cooldown notice and disables manual refresh for 30 seconds or the server-provided `retry_after_seconds`.
 - **Groq & `yfinance` Batch Pacing (`src/app/assessment_pipeline.py`, `src/app/publish_research.py`):**
+  - If only percentage checks fail and all input quality checks pass, the publisher requests one correction using the same evidence and batch delay. It validates the entire response again. If correction fails, the public report keeps the original cited abstention. The scheduled job logs the bundle ID, up to five rejected percentage tokens and whether correction succeeded. The public bundle excludes these diagnostics.
   - Supports optional `GROQ_API_KEY_BACKUP` / `GROQ_API_KEYS` rotation, bounded `Retry-After` backoff on HTTP `429`, `--llm-delay-seconds` pacing (`2.5s` default, `65s` in scheduled/CI runs), and a batch circuit breaker that preserves live `yfinance` closes and Finnhub news briefs for remaining tickers whenever Groq hits a rate limit (`provider_rate_limited`).
 
 ### Public Deployment Security Controls

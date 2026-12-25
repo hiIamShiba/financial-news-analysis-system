@@ -154,13 +154,35 @@ function getBundleData() {
     .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.id.localeCompare(b.id));
 
   const companies = new Map();
+  // Older citation links carry only an ID. Keep their lookup off the initial
+  // load and split it by ID suffix so recovery only downloads one small file.
+  const lookup = new Map();
+  const dailyCounts = new Map();
   for (const { affected_tickers, ...article } of rows) {
+    const day = article.pubDate.slice(0, 10);
+    const primary = [...affected_tickers].sort()[0];
     for (const ticker of affected_tickers) {
       if (!companies.has(ticker)) companies.set(ticker, []);
       companies.get(ticker).push(article);
+      const key = ticker + day;
+      const offset = dailyCounts.get(key) ?? 0;
+      dailyCounts.set(key, offset + 1);
+      if (ticker === primary && /^\d+$/.test(article.id)) {
+        const suffix = article.id.slice(-2);
+        if (!lookup.has(suffix)) lookup.set(suffix, {});
+        lookup.get(suffix)[article.id] = [ticker, day, offset];
+      }
     }
   }
   const assets = new Map();
+  const citationPaths = {};
+  for (const [suffix, entries] of lookup) {
+    const source = JSON.stringify(entries);
+    const hash = createHash('sha256').update(source).digest('hex').slice(0, 16);
+    const assetPath = `news/citations-${suffix}-${hash}.json`;
+    assets.set(assetPath, source);
+    citationPaths[suffix] = assetPath;
+  }
   const coverage = {};
   for (const [ticker, articles] of companies) {
     const months = new Map();
@@ -197,6 +219,7 @@ function getBundleData() {
   }
 
   const replay = {
+    citationPaths,
     count: rows.length,
     first: rows.length ? rows.at(-1).pubDate : '',
     last: rows.length ? rows[0].pubDate : '',

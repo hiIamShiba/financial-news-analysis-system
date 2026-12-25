@@ -30,6 +30,8 @@ flowchart LR
 
 [The collector](../src/ingestion/collect_news.py) merges articles by source ID and [sentiment inference](../src/ingestion/sentiment_inference.py) scores new and edited English texts. The [build](../frontend/vite.config.js) groups the processed files by ticker and month. [ReplayView.svelte](../frontend/src/lib/ReplayView.svelte) filters these files by inclusive publication date and sentiment, then links headline citations to the corresponding cards.
 
+Citation URLs store the ticker, cutoff, sentiment and one-based page number alongside the article ID. Older links carry only the ID. For those links, the browser loads a lookup file by ID suffix and opens the article on its publication day under its alphabetically first ticker, with all sentiments included.
+
 ### System Status
 
 [The observer](MONITORING_OBSERVER.md) reads scheduler, collection and publication evidence. It publishes a validated snapshot through a separate Worker. [SystemStatus.svelte](../frontend/src/lib/SystemStatus.svelte) displays that evidence and checks its expiry. The other views can load when the status feed is unavailable.

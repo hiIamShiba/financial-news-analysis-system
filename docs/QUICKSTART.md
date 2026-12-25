@@ -16,6 +16,10 @@ npm run preview
 `npm test` builds the production site and exercises its controls. Open the local
 URL printed by Vite. For a development server with live updates, run `npm run dev`.
 
+With Google Chrome installed, run `npm run test:browser` after `npm test` to
+check the built archive at mobile widths and reload a historical citation.
+The browser tests serve the built files locally and run in CI before publication.
+
 GitHub Actions tests pull requests. On a push to `main`, the **Test and publish**
 workflow waits for both the frontend walkthrough and the Python offline suite,
 uploads the tested build to the existing `financial-news-replay` Pages project,
