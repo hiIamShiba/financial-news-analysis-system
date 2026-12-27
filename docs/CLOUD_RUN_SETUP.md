@@ -2,7 +2,15 @@
 
 ## Production configuration
 
-Cloud Scheduler invokes the regional `news-collector` job at `30 18 * * *` in `America/New_York`. The collector runs one task with 2 vCPU, 4 GiB and a 40-minute timeout. Scheduler and task retries are both zero. The model cache lives in a same-region Standard bucket. A repository-scoped deploy key allows the job to push snapshots to main and trigger the dashboard deployment. GitHub's collection workflow is available for manual recovery.
+Cloud Scheduler invokes the regional `news-collector` job at `30 18 * * *` in `America/New_York`. The collector runs one task with 2 vCPU, 4 GiB, a 40-minute timeout and zero task retries. The model cache lives in a same-region Standard bucket. A repository-scoped deploy key allows the job to push snapshots to main and trigger the dashboard deployment.
+
+If the Cloud Run launch request fails, `news-daily-1830` retries after 60 seconds and then after another 120 seconds. The [retry policy](https://docs.cloud.google.com/scheduler/docs/configuring/retry-jobs) uses a count limit with no duration override. To restore it on the existing HTTP job, run this command in the production project.
+
+```sh
+gcloud scheduler jobs update http news-daily-1830 --location=us-central1 --max-retry-attempts=2 --min-backoff=60s --max-backoff=120s --max-doublings=1 --max-retry-duration=0s
+```
+
+Once Cloud Run accepts the request, failures inside the collector follow the [collection recovery rules](MONITORING_OBSERVER.md#automatic-collection-recovery). If all launch attempts fail, check Cloud Run executions and GitHub runs before starting **Collect Finnhub news** on `main`. A lost acknowledgement can leave a job running. Leave the backfill date blank for a missed daily run. Manual recovery refreshes the archive while the missed scheduled start remains in monitoring history.
 
 The scheduler uses daily collection even on market holidays. The publisher selects the latest completed US session covered by the collection and skips already published, fresh assessments. Use `REFRESH_SESSION=1` on a single Cloud Run execution when a deliberate re-assessment of that session is needed.
 
