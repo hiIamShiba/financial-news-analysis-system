@@ -193,6 +193,17 @@ class CollectionMonitoringTests(unittest.TestCase):
         empty = run(22, scheduled["started_at"], 0)
         self.assertEqual(detect_anomalies(empty, history + [recovery])[0]["kind"], "zero_new")
 
+    def test_pre_schedule_backfill_defers_only_the_daily_volume_warning(self):
+        history = [{"window": {"to": f"2026-12-{day:02d}"},
+                    "by_ticker": {"TSLA": {"new_articles": 60}}} for day in range(14, 19)]
+        manual = {"trigger": "manual", "started_at": "2026-12-28T23:04:00+07:00",
+                  "by_ticker": {"TSLA": {"new_articles": 3, "fetched_rows": 12}},
+                  "api": {"retries": 1}}
+        self.assertEqual([a["kind"] for a in detect_anomalies(manual, history)], ["api_retries"])
+        later = dict(manual, started_at="2026-12-29T06:30:00+07:00", api={})
+        self.assertEqual(detect_anomalies(later, history + [manual])[0]["detail"],
+                         "6 new today vs daily median 60")
+
     def test_anomaly_weekend_severity_rolling_median_and_retries(self):
         history = [
             {

@@ -2,7 +2,7 @@
 import json
 from bisect import bisect_right
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from math import fsum
 from pathlib import Path
 from statistics import median
@@ -111,8 +111,8 @@ def _is_weekend(day_str):
         return False
 
 
-def _session_calendar_date(report):
-    """Use the America/New_York date of execution so 18:30 ET runs are not shifted +1 day."""
+def _new_york_start(report):
+    """Use the execution clock so 18:30 ET runs are not shifted to tomorrow."""
     stamp = report.get("started_at") or report.get("collection_finished_at") or report.get("finished_at")
     if isinstance(stamp, str) and stamp.strip():
         text = stamp.strip()
@@ -123,10 +123,20 @@ def _session_calendar_date(report):
             if dt.utcoffset() is not None:
                 from src.app.dashboard_market import get_ny_timezone
 
-                return dt.astimezone(get_ny_timezone()).date().isoformat()
+                return dt.astimezone(get_ny_timezone())
         except ValueError:
             pass
-    return report.get("window", {}).get("to", "")
+    return None
+
+
+def _volume_period(report):
+    start = _new_york_start(report)
+    if start is None:
+        return report.get("window", {}).get("to", ""), True
+    # A recovery before the daily collection contributes IDs to today's
+    # total, but cannot yet be compared with a completed collection day.
+    partial = report.get("trigger") == "manual" and start.time() < time(18, 30)
+    return start.date().isoformat(), not partial
 
 
 def snapshot_baseline(articles):
@@ -315,7 +325,7 @@ def _select_notable_headlines(articles, batch_ids):
 def detect_anomalies(report, history=()):
     """Identify capped feeds, zero-volume tickers, rolling volume drops, and API retries."""
     anomalies = []
-    current_day = _session_calendar_date(report)
+    current_day, compare_volume = _volume_period(report)
     is_weekend = _is_weekend(current_day)
     by_ticker = report.get("by_ticker", {})
 
@@ -323,19 +333,22 @@ def detect_anomalies(report, history=()):
     # Each committed run counts only new IDs. A manual recovery and a
     # scheduled collection can split one New York day's additions.
     daily = {}
+    completed_days = set()
     for prior in history:
         if current_key is not None and _history_key(prior) == current_key:
             continue
-        prior_day = _session_calendar_date(prior)
+        prior_day, complete = _volume_period(prior)
         if not prior_day or not current_day or prior_day > current_day or _is_weekend(prior_day) != is_weekend:
             continue
         counts = daily.setdefault(prior_day, Counter())
+        if complete and prior_day != current_day:
+            completed_days.add(prior_day)
         for ticker, previous in prior.get("by_ticker", {}).items():
             count = previous.get("new_articles")
             if isinstance(count, (int, float)):
                 counts[ticker] += count
-    earlier_today = daily.pop(current_day, Counter())
-    recent_history = [daily[d] for d in sorted(daily)[-14:]]
+    earlier_today = daily.get(current_day, Counter())
+    recent_history = [daily[d] for d in sorted(completed_days)[-14:]]
 
     for sym, info in by_ticker.items():
         capped_days = info.get("capped_days") or []
@@ -366,7 +379,7 @@ def detect_anomalies(report, history=()):
                 "ticker": sym,
                 "detail": f"0 new articles ({fetched} rows fetched)",
             })
-        elif len(recent_history) >= 5:
+        elif compare_volume and len(recent_history) >= 5:
             prior_counts = [counts[sym] for counts in recent_history if sym in counts]
             if len(prior_counts) >= 5:
                 med = median(prior_counts)
