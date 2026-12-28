@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "bundle_id": "TSLA-2026-12-28-d42c6ccf7f4b",
+  "ticker": "TSLA",
+  "session_date": "2026-12-28",
+  "issued_at": "2026-12-29T06:35:47.818177+07:00",
+  "cutoff": "2026-12-29T06:35:47.818177+07:00",
+  "collection_at": "2026-12-29T06:35:47.818177+07:00",
+  "availability_mode": "historical_reconstruction",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-28",
+    "snapshot_revision": "0251e843360a",
+    "input_revision_hash": "d42c6ccf7f4b"
+  },
+  "market": {
+    "ticker": "TSLA",
+    "session_date": "2026-12-28",
+    "as_of": "2026-12-28T18:35:47.818177-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:TSLA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-09",
+        "close": 378.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-10",
+        "close": 379.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-11",
+        "close": 390.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-12",
+        "close": 397.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-13",
+        "close": 390.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-16",
+        "close": 379.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-17",
+        "close": 380.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-18",
+        "close": 383.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-19",
+        "close": 374.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-20",
+        "close": 345.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-23",
+        "close": 385.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-24",
+        "close": 384.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-25",
+        "close": 380.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-27",
+        "close": 400.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-30",
+        "close": 413.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-01",
+        "close": 424.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-02",
+        "close": 424.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-03",
+        "close": 424.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-04",
+        "close": 410.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-07",
+        "close": 368.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-08",
+        "close": 364.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-09",
+        "close": 349.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-10",
+        "close": 347.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-11",
+        "close": 349.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-14",
+        "close": 362.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-15",
+        "close": 366.179993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-16",
+        "close": 363.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-17",
+        "close": 376.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-18",
+        "close": 393.329987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-21",
+        "close": 391.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-22",
+        "close": 392.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-23",
+        "close": 394.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-24",
+        "close": 393.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:TSLA:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-28",
+        "close": 385.829987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -1.906796,
+        "start_id": "px:TSLA:2026-12-18:close",
+        "end_id": "px:TSLA:2026-12-28:close"
+      },
+      "20": {
+        "pct": -3.542503,
+        "start_id": "px:TSLA:2026-11-27:close",
+        "end_id": "px:TSLA:2026-12-28:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-28"
+  },
+  "articles": [
+    {
+      "id": "144929987",
+      "title": "Musk: “China Is Making a Lot of Smart Moves” on Solar. Tesla’s 100GW Factory Has to Catch Up",
+      "summary": "Key TakeawaysElon Musk posted that most of China’s energy growth in 2026 came from solar and coal fell below half of its power, adding that China “is making a lot of smart moves. ”Tesla’s answer, a $10 billion Texas plant built for 100GW of solar a year, isn’t expected to start commercial operations until early 2029.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f2c6b816aa990f2f51acabd0e4983075b9ce048c09d27be811ab5f03c5404c89",
+      "published_at": "2026-12-29T04:26:23+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.795446,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144929029",
+      "title": "Tesla faces unexpected twist as 20 EVs disappear",
+      "summary": "America’s electric vehicle market is changing rapidly, and a surprising shift in buying habits could complicate Elon Musk’s plans for 2027.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=00871f6d3d67d06924adc7c709f3f58c0dd0f7d4f47de132a4a423c0b40e1c40",
+      "published_at": "2026-12-29T02:33:00+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.587075,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144929988",
+      "title": "Tesla’s New 96-Stall Robotaxi Charging Hub Has Investors Betting on a Massive Fleet Expansion: ‘The Tsunami Is Building’",
+      "summary": "Quick Read Tesla’s new 96-stall charging hub is fueling speculation that the company is preparing to scale its robotaxi fleet, with investors viewing the infrastructure buildout as a sign of growing ambitions for autonomous ride-hailing. The expansion could support more...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e3b3fdb78aff0ac0367a530ef3377670fafa6ba5f7dce0dd7d24472849aa0eaa",
+      "published_at": "2026-12-29T02:30:05+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.868944,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144815366",
+      "title": "Tesla’s New 96-Stall Robotaxi Charging Hub Has Investors Betting on a Massive Fleet Expansion: ‘The Tsunami Is Building’",
+      "summary": "Investor Jo Bhakdi says Elon Musk-led Tesla’s robotaxi-only Austin charging station signals major fleet expansion.",
+      "publisher": "Benzinga",
+      "url": "https://finnhub.io/api/news?id=1660662fbe3e469e3620164f72db4d48a6326fd2edc88aeaca2fc4c84c5138ba",
+      "published_at": "2026-12-22T13:32:05+07:00",
+      "first_observed_at": null,
+      "availability_mode": "historical_reconstruction",
+      "affected_tickers": [
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.807179,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:TSLA:2026-12-28:1",
+      "text": "Musk: “China Is Making a Lot of Smart Moves” on Solar. Tesla’s 100GW Factory Has to Catch Up",
+      "article_ids": [
+        "144929987"
+      ],
+      "published_at": "2026-12-29T04:26:23+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-28:2",
+      "text": "Tesla faces unexpected twist as 20 EVs disappear",
+      "article_ids": [
+        "144929029"
+      ],
+      "published_at": "2026-12-29T02:33:00+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:TSLA:2026-12-28:3",
+      "text": "Tesla’s New 96-Stall Robotaxi Charging Hub Has Investors Betting on a Massive Fleet Expansion: ‘The Tsunami Is Building’",
+      "article_ids": [
+        "144929988",
+        "144815366"
+      ],
+      "published_at": "2026-12-29T02:30:05+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "TSLA",
+    "bundle_id": "TSLA-2026-12-28-d42c6ccf7f4b",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -1.91%.",
+        "evidence_ids": [
+          "px:TSLA:2026-12-18:close",
+          "px:TSLA:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -3.54%.",
+        "evidence_ids": [
+          "px:TSLA:2026-11-27:close",
+          "px:TSLA:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "Tesla's new 96-stall charging hub is fueling speculation that the company is preparing to scale its robotaxi fleet, with investors viewing the infrastructure buildout as a sign of growing ambitions for autonomous ride-hailing.",
+        "evidence_ids": [
+          "144929988"
+        ]
+      },
+      {
+        "text": "Tesla’s answer, a $10 billion Texas plant built for 100GW of solar a year, isn’t expected to start commercial operations until early 2029.",
+        "evidence_ids": [
+          "144929987"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "America’s electric vehicle market is changing rapidly, and a surprising shift in buying habits could complicate Elon Musk’s plans for 2027.",
+        "evidence_ids": [
+          "144929029"
+        ]
+      },
+      {
+        "text": "Elon Musk posted that most of China’s energy growth in 2026 came from solar and coal fell below half of its power, adding that China “is making a lot of smart moves.”",
+        "evidence_ids": [
+          "144929987"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session and 20-session returns are negative, indicating recent downward price momentum.",
+      "Tesla's 100GW solar factory is not expected to start commercial operations until early 2029, which is well beyond the 5-session horizon.",
+      "A shift in EV buying habits could complicate Tesla's 2027 plans, introducing uncertainty into near-term demand."
+    ],
+    "reconsideration": "Reconsider the stance if the robotaxi fleet expansion materializes faster than expected or if the EV market buying habits stabilize, potentially reversing the recent negative price momentum."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

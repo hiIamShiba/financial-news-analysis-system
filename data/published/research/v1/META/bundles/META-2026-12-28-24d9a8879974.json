@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "bundle_id": "META-2026-12-28-24d9a8879974",
+  "ticker": "META",
+  "session_date": "2026-12-28",
+  "issued_at": "2026-12-29T06:35:47.818177+07:00",
+  "cutoff": "2026-12-29T06:35:47.818177+07:00",
+  "collection_at": "2026-12-29T06:35:47.818177+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-28",
+    "snapshot_revision": "9346c0f88051",
+    "input_revision_hash": "24d9a8879974"
+  },
+  "market": {
+    "ticker": "META",
+    "session_date": "2026-12-28",
+    "as_of": "2026-12-28T18:35:47.818177-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:META:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-09",
+        "close": 641.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-10",
+        "close": 641.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-11",
+        "close": 628.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-12",
+        "close": 623.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-13",
+        "close": 641.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-16",
+        "close": 626.409973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-17",
+        "close": 618.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-18",
+        "close": 616.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-19",
+        "close": 596.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-20",
+        "close": 560.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-23",
+        "close": 597.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-24",
+        "close": 589.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-25",
+        "close": 609.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-27",
+        "close": 628.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-30",
+        "close": 633.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-01",
+        "close": 647.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-02",
+        "close": 646.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-03",
+        "close": 627.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-04",
+        "close": 625.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-07",
+        "close": 650.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-08",
+        "close": 660.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-09",
+        "close": 651.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-10",
+        "close": 649.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-11",
+        "close": 687.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-14",
+        "close": 659.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-15",
+        "close": 657.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-16",
+        "close": 677.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-17",
+        "close": 703.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-18",
+        "close": 712.460022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-21",
+        "close": 722.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-22",
+        "close": 732.039978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-23",
+        "close": 730.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-24",
+        "close": 736.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-28",
+        "close": 729.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.336968,
+        "start_id": "px:META:2026-12-18:close",
+        "end_id": "px:META:2026-12-28:close"
+      },
+      "20": {
+        "pct": 15.923105,
+        "start_id": "px:META:2026-11-27:close",
+        "end_id": "px:META:2026-12-28:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-28"
+  },
+  "articles": [
+    {
+      "id": "144929977",
+      "title": "Meta Stock Has Gained About 30% Since Nov. 20. Here's the 1 Number That Could Change My Mind About It.",
+      "summary": "The social media giant's next earnings report could give investors a good idea of how much of next year's revenue growth will translate to profit growth.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=1a9094be24958c3b203c4d3566e661bac53c6deeb9c52167f950d7cb95ef5e84",
+      "published_at": "2026-12-29T03:39:02+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.896952,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144926902",
+      "title": "Meta Spends $104 Billion. Would Halving It Help?",
+      "summary": "You own Meta stock, and you worry the AI boom could end. Here is the odd part. If Meta spent less on AI, it would keep more of its cash. Could that be good for you.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b9ab6a0c2671f65e1be0a3de5e73bd5c6083d489db3225ce8cdd3f19638b89eb",
+      "published_at": "2026-12-28T22:25:06+07:00",
+      "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AMZN",
+        "MSFT",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.590963,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, MSFT, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144925726",
+      "title": "META near-term technical setup: bullish trend, crowded oscillators",
+      "summary": "Investing.com -- Meta Platforms Inc (META) has a constructive near-term setup, but momentum is becoming crowded.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=886692bb408e66b76c1d8dc592c1009539c0075b9a80b1b6e242bea864db2339",
+      "published_at": "2026-12-28T20:36:57+07:00",
+      "first_observed_at": "2026-12-28T23:04:39.321343+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.402138,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144862918",
+      "title": "META near-term technical setup: bullish trend, crowded oscillators",
+      "summary": "Investing.com -- Meta Platforms Inc (META) remains technically bullish, but the near-term setup is stretched.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=8d0c88200dd3deb12722ba6c50bc1fed2fd77035cde4ba5affb03495022d07a0",
+      "published_at": "2026-12-24T19:35:55+07:00",
+      "first_observed_at": "2026-12-25T06:31:46.762688+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.431617,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:META:2026-12-28:1",
+      "text": "Meta Stock Has Gained About 30% Since Nov. 20. Here's the 1 Number That Could Change My Mind About It.",
+      "article_ids": [
+        "144929977"
+      ],
+      "published_at": "2026-12-29T03:39:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-28:2",
+      "text": "Meta Spends $104 Billion. Would Halving It Help?",
+      "article_ids": [
+        "144926902"
+      ],
+      "published_at": "2026-12-28T22:25:06+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:META:2026-12-28:3",
+      "text": "META near-term technical setup: bullish trend, crowded oscillators",
+      "article_ids": [
+        "144925726",
+        "144862918"
+      ],
+      "published_at": "2026-12-28T20:36:57+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "META",
+    "bundle_id": "META-2026-12-28-24d9a8879974",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.34%.",
+        "evidence_ids": [
+          "px:META:2026-12-18:close",
+          "px:META:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +15.92%.",
+        "evidence_ids": [
+          "px:META:2026-11-27:close",
+          "px:META:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "Meta Platforms Inc (META) has a constructive near-term setup, but momentum is becoming crowded.",
+        "evidence_ids": [
+          "144925726"
+        ]
+      },
+      {
+        "text": "Meta Platforms Inc (META) remains technically bullish, but the near-term setup is stretched.",
+        "evidence_ids": [
+          "144862918"
+        ]
+      },
+      {
+        "text": "The social media giant's next earnings report could give investors a good idea of how much of next year's revenue growth will translate to profit growth.",
+        "evidence_ids": [
+          "144929977"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "You own Meta stock, and you worry the AI boom could end. Here is the odd part. If Meta spent less on AI, it would keep more of its cash. Could that be good for you.",
+        "evidence_ids": [
+          "144926902"
+        ]
+      }
+    ],
+    "limitations": [
+      "Stored sentiment for article 144926902 reflects whole-article text rather than isolated company impact due to shared multi-company coverage.",
+      "Technical indicators indicate crowded oscillators and a stretched setup, suggesting potential short-term volatility or pullback risk.",
+      "Upcoming earnings report may significantly alter valuation metrics and profit growth expectations."
+    ],
+    "reconsideration": "Reassess stance after the next earnings report to evaluate revenue-to-profit translation and clarify AI spending efficiency."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

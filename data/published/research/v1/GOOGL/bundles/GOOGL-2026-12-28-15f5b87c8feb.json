@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-28-15f5b87c8feb",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-28",
+  "issued_at": "2026-12-29T06:35:47.818177+07:00",
+  "cutoff": "2026-12-29T06:35:47.818177+07:00",
+  "collection_at": "2026-12-29T06:35:47.818177+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-28",
+    "snapshot_revision": "5d1130635dee",
+    "input_revision_hash": "15f5b87c8feb"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-28",
+    "as_of": "2026-12-28T18:35:47.818177-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-09",
+        "close": 288.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-10",
+        "close": 287.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-11",
+        "close": 293.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-12",
+        "close": 298.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-13",
+        "close": 295.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-16",
+        "close": 283.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-17",
+        "close": 280.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-18",
+        "close": 282.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-19",
+        "close": 272.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-20",
+        "close": 265.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-23",
+        "close": 282.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-24",
+        "close": 279.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-27",
+        "close": 274.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-11-30",
+        "close": 295.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-01",
+        "close": 299.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-02",
+        "close": 291.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-03",
+        "close": 291.709991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-04",
+        "close": 285.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-07",
+        "close": 287.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-08",
+        "close": 284.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-09",
+        "close": 282.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-10",
+        "close": 271.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-11",
+        "close": 268.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-14",
+        "close": 266.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-15",
+        "close": 262.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-16",
+        "close": 266.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-17",
+        "close": 279.920013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-18",
+        "close": 282.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-21",
+        "close": 290.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-22",
+        "close": 289.920013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-23",
+        "close": 289.420013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-24",
+        "close": 292.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-28T18:35:47.818177-05:00",
+        "session_date": "2026-12-28",
+        "close": 290.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.715145,
+        "start_id": "px:GOOGL:2026-12-18:close",
+        "end_id": "px:GOOGL:2026-12-28:close"
+      },
+      "20": {
+        "pct": 5.528082,
+        "start_id": "px:GOOGL:2026-11-27:close",
+        "end_id": "px:GOOGL:2026-12-28:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-28"
+  },
+  "articles": [
+    {
+      "id": "144929975",
+      "title": "Google's Gemini Crackdown Reveals a Bigger Threat",
+      "summary": "AI's growing capabilities could reshape the cybersecurity market.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=741eb088ed9a2a014f6d60ad61952e6189d3e4c7106e2072005d69175b306e39",
+      "published_at": "2026-12-29T03:32:55+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.447887,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144928971",
+      "title": "The gigawatt club: How Big Tech hyperscalers win either way on AI in 2027",
+      "summary": "Looking ahead to AI in 2027, Shay Boloor, Futurum Chief Market Strategist, argues that 'gigawatt club' hyperscalers like Alphabet (GOOG), Meta (META), and Microsoft (MSFT) are the obvious winners over heavily leveraged players like SpaceX thanks to their dominance in data, distribution, data centers, and dollars.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=5befe73786ba04ada9fa3afa578dadf7b852ffb62876fefff5159b5b35eeb4be",
+      "published_at": "2026-12-29T01:47:07+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.84445,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144928992",
+      "title": "Germany’s TV Ad Market Blows Open as Streaming Giants Move in, Google’s Oliver Friedrich Says",
+      "summary": "LONDON – Germany, the country that gave the world the printing press, the automobile and a remarkably broad interpretation of what constitutes a breakfast meat, is undergoing another technological revolution. Advertisers are discovering they can bid for commercial time on television. For years, much of Germany’s connected TV advertising business operated like a particularly snooty country club. Then Amazon, Netflix and Disney showed up, presumably without the requisite letters of introduction, and started putting commercial inventory up for auction. The",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=771e98836396a84bc00ed9db1dee803dbd8aaca1406f16c146cc2f429b23788e",
+      "published_at": "2026-12-29T01:35:02+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.512581,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-28:1",
+      "text": "Google's Gemini Crackdown Reveals a Bigger Threat",
+      "article_ids": [
+        "144929975"
+      ],
+      "published_at": "2026-12-29T03:32:55+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-28:2",
+      "text": "The gigawatt club: How Big Tech hyperscalers win either way on AI in 2027",
+      "article_ids": [
+        "144928971"
+      ],
+      "published_at": "2026-12-29T01:47:07+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:GOOGL:2026-12-28:3",
+      "text": "Germany’s TV Ad Market Blows Open as Streaming Giants Move in, Google’s Oliver Friedrich Says",
+      "article_ids": [
+        "144928992"
+      ],
+      "published_at": "2026-12-29T01:35:02+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "GOOGL",
+    "bundle_id": "GOOGL-2026-12-28-15f5b87c8feb",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.72%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-18:close",
+          "px:GOOGL:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +5.53%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-27:close",
+          "px:GOOGL:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "The stock closed at 290.160004 USD on 2026-12-28, up from 282.48999 USD on 2026-12-18, indicating positive short-term momentum.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-28:close",
+          "px:GOOGL:2026-12-18:close"
+        ]
+      },
+      {
+        "text": "Shay Boloor, Futurum Chief Market Strategist, argues that 'gigawatt club' hyperscalers like Alphabet (GOOG) are the obvious winners over heavily leveraged players like SpaceX thanks to their dominance in data, distribution, data centers, and dollars.",
+        "evidence_ids": [
+          "144928971"
+        ]
+      },
+      {
+        "text": "Germany’s TV Ad Market Blows Open as Streaming Giants Move in, Google’s Oliver Friedrich Says, indicating expansion in advertising revenue streams.",
+        "evidence_ids": [
+          "144928992"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "AI's growing capabilities could reshape the cybersecurity market, posing a potential threat to Google's Gemini.",
+        "evidence_ids": [
+          "144929975"
+        ]
+      }
+    ],
+    "limitations": [
+      "The sentiment for article 144928971 is a whole-article score and reflects a shared multi-company context (MSFT, GOOGL, META), not an isolated impact on GOOGL.",
+      "The sentiment for article 144928992 is a whole-article score and reflects a shared multi-company context (GOOGL, AMZN), not an isolated impact on GOOGL.",
+      "No historical investment returns were provided in the bundle to assess long-term performance."
+    ],
+    "reconsideration": "Reconsider if the cybersecurity threat outlined in article 144929975 materializes into significant competitive disadvantage or regulatory action, or if the 'gigawatt club' advantage described in article 144928971 is challenged by new market entrants or technological shifts."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
