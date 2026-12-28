@@ -29,6 +29,37 @@ def _load_monitor_module():
 
 
 class CollectionMonitoringTests(unittest.TestCase):
+    def test_repeated_manual_window_keeps_zero_new_visible_as_information(self):
+        def run(hour, new, fetched=10):
+            return {
+                "run_id": hour, "trigger": "manual",
+                "started_at": f"2026-12-28T{hour:02d}:00:00-05:00",
+                "window": {"from": "2026-12-26", "to": "2026-12-28"},
+                "classification": {"state": "passed", "ids_match": True},
+                "by_ticker": {"MA": {"queried": True, "fetched_rows": fetched, "new_articles": new}},
+            }
+
+        first, second, repeat = run(8, 2), run(9, 0), run(10, 0)
+        history = [first, second]
+        alerts = detect_anomalies(dict(repeat, api={"retries": 1}), history)
+        self.assertEqual([(a["kind"], a["severity"]) for a in alerts],
+                         [("zero_new", "info"), ("api_retries", "warn")])
+        for current, prior in (
+            (repeat, []), (repeat, [second]), (repeat, [run(11, 2)]),
+            (repeat, [dict(first, trigger="scheduled")]),
+            (repeat, [dict(first, started_at="2026-12-24T08:00:00-05:00")]),
+            (repeat, [dict(first, classification={})]),
+            (repeat, [dict(first, window={"from": "2026-12-25", "to": "2026-12-28"})]),
+            (dict(repeat, trigger="scheduled"), history),
+            (dict(repeat, classification={"state": "failed", "ids_match": False}), history),
+            (run(10, 0, 9), history), (run(10, 0, 11), history),
+            (repeat, [first, run(9, 0, 11)]),
+        ):
+            with self.subTest(current=current, prior=prior):
+                self.assertEqual(detect_anomalies(current, prior)[0]["severity"], "warn")
+        empty = detect_anomalies(run(10, 0, 0), history)[0]
+        self.assertEqual((empty["kind"], empty["severity"]), ("zero_fetched", "warn"))
+
     def test_linked_article_is_counted_once_across_symbols(self):
         report = build_collection_report(
             {"1"}, {"1": {"AAPL"}},

@@ -322,6 +322,16 @@ def _select_notable_headlines(articles, batch_ids):
     return result
 
 
+def _verified_manual_window(report):
+    """Only compare completed manual passes with a known query window."""
+    window = report.get("window") or {}
+    check = report.get("classification") or {}
+    if (report.get("trigger") == "manual" and window.get("from") and window.get("to")
+            and check.get("state") in ("passed", "skipped") and check.get("ids_match") is True):
+        return window
+    return None
+
+
 def detect_anomalies(report, history=()):
     """Identify capped feeds, zero-volume tickers, rolling volume drops, and API retries."""
     anomalies = []
@@ -334,12 +344,26 @@ def detect_anomalies(report, history=()):
     # scheduled collection can split one New York day's additions.
     daily = {}
     completed_days = set()
+    manual_window = _verified_manual_window(report)
+    previous_rows = {}
+    previously_added = set()
+    start = _new_york_start(report) if manual_window else None
     for prior in history:
         if current_key is not None and _history_key(prior) == current_key:
             continue
         prior_day, complete = _volume_period(prior)
         if not prior_day or not current_day or prior_day > current_day or _is_weekend(prior_day) != is_weekend:
             continue
+        if start and prior_day == current_day and _verified_manual_window(prior) == manual_window:
+            prior_start = _new_york_start(prior)
+            if prior_start and prior_start < start:
+                # History is appended in collection order. Compare against
+                # the last pass, even when an earlier pass had more rows.
+                previous_rows = prior.get("by_ticker", {})
+                previously_added.update(
+                    s for s, row in previous_rows.items()
+                    if row.get("queried") is True and (row.get("new_articles") or 0) > 0
+                )
         counts = daily.setdefault(prior_day, Counter())
         if complete and prior_day != current_day:
             completed_days.add(prior_day)
@@ -373,11 +397,15 @@ def detect_anomalies(report, history=()):
                 "detail": "0 rows fetched from Finnhub",
             })
         elif new_articles == 0:
+            prior_info = previous_rows.get(sym, {})
+            repeat = (sym in previously_added and info.get("queried") is True
+                      and prior_info.get("queried") is True and prior_info.get("fetched_rows") == fetched)
             anomalies.append({
                 "kind": "zero_new",
-                "severity": "info" if is_weekend else "warn",
+                "severity": "info" if is_weekend or repeat else "warn",
                 "ticker": sym,
-                "detail": f"0 new articles ({fetched} rows fetched)",
+                "detail": f"0 new articles ({fetched} rows fetched)"
+                          + (" on a repeated manual window" if repeat else ""),
             })
         elif compare_volume and len(recent_history) >= 5:
             prior_counts = [counts[sym] for counts in recent_history if sym in counts]

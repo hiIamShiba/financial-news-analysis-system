@@ -77,6 +77,8 @@ The dashboard reports the last 30 New York dates. It multiplies request and exec
 
 ## Automatic collection recovery
 
+See the [December 2026 collection incident](INCIDENT_2026-12-28_FINNHUB.md) for launch failures, late ticker associations and how to audit volume warnings.
+
 The observer stays read-only toward collection. A separate [recovery workflow](../.github/workflows/recover-collection.yml) runs after a successful observation on main. Its standard Ubuntu runner checks the validated public snapshot and the recent collection workflow list. It uses no Google credentials or R2 write access. Set the repository variable `COLLECTION_RECOVERY_DISABLED=true` to pause automatic dispatch without stopping observation, scheduled collection or manual recovery.
 
 The [recovery check](../src/ingestion/recover_collection.py) requires a failed current scheduled slot and a failed collection stage with reason `collection_failed`. This reason includes exhausted [empty-feed probes](../src/ingestion/AGENTS.md#daily-refresh) and other collector process errors. A publication or model error alone does not qualify. Expired evidence, a missing source, an active run, a successful collection or the final three hours before the next scheduled slot suppress dispatch.
