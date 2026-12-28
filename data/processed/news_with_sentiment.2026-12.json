@@ -182670,7 +182670,8 @@
         "link": "https://finnhub.io/api/news?id=fe99dc55fc2908642da9ba1169b553b2d4da5116fa40382eda9fdf2fbd420a8f",
         "affected_tickers": [
             "AAPL",
-            "GOOGL"
+            "GOOGL",
+            "META"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Positive",
@@ -182686,7 +182687,10 @@
         "affected_tickers": [
             "AAPL",
             "GOOGL",
-            "AMZN"
+            "AMZN",
+            "MSFT",
+            "NVDA",
+            "META"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -182700,7 +182704,9 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=b6e09c6954613b4efc0834dfe43910ff275bfb9a9c391e9572e1a150a66c614a",
         "affected_tickers": [
-            "AAPL"
+            "AAPL",
+            "MSFT",
+            "NVDA"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -182757,7 +182763,8 @@
         "link": "https://finnhub.io/api/news?id=7bbc536b0b25e6a42e7ce79cf88af3e2b3c5ac06c7907ffa8958f59cf36b1401",
         "affected_tickers": [
             "AAPL",
-            "GOOGL"
+            "GOOGL",
+            "MSFT"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -182785,7 +182792,8 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=76bce1acde0a8200f0d628fabddab3d716ecd850b5e795e038ceaf38a1c31097",
         "affected_tickers": [
-            "AAPL"
+            "AAPL",
+            "META"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -182799,7 +182807,8 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=11abc060d87633b27bd59410c67c473b84221d92cfb1392c1700befbd87e1f5b",
         "affected_tickers": [
-            "GOOGL"
+            "GOOGL",
+            "TSLA"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -182813,7 +182822,9 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=30af3baff6a2774bc8ad3378ad50a2abded484538cd594bab43055c36f636147",
         "affected_tickers": [
-            "GOOGL"
+            "GOOGL",
+            "MSFT",
+            "META"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -182869,7 +182880,9 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=3bb2a717acd31ea73bc0c66023772d7ee7dab63d159e25b2bf577bfc397a43e2",
         "affected_tickers": [
-            "GOOGL"
+            "GOOGL",
+            "MSFT",
+            "META"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Positive",
@@ -182883,7 +182896,8 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=741b966de18260dd8a81cc8f3d032cbb273b3805612e4b8fc9861309d662b30b",
         "affected_tickers": [
-            "GOOGL"
+            "GOOGL",
+            "NVDA"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -182897,7 +182911,8 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=5c31e7d9f87ff68563c915f2e435e33fc883de656ec34d6276abf219f23ce198",
         "affected_tickers": [
-            "GOOGL"
+            "GOOGL",
+            "TSLA"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Negative",
@@ -182925,7 +182940,8 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=e102cc85888c639e4d4039c9c966241a102b91f3b3712044922b07730d6914ee",
         "affected_tickers": [
-            "GOOGL"
+            "GOOGL",
+            "MSFT"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Positive",
@@ -182953,7 +182969,9 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=b9ab6a0c2671f65e1be0a3de5e73bd5c6083d489db3225ce8cdd3f19638b89eb",
         "affected_tickers": [
-            "AMZN"
+            "AMZN",
+            "MSFT",
+            "META"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Positive",
@@ -182981,7 +182999,8 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=21e2dc2a2beac6a2c774f638977d89b0663c4d46003ad2f567e2a23f7466b27d",
         "affected_tickers": [
-            "AMZN"
+            "AMZN",
+            "MSFT"
         ],
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Neutral",
@@ -183126,6 +183145,345 @@
         "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
         "sentiment": "Positive",
         "sentiment_score": 0.710428774356842,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926901": {
+        "title": "AMD’s 10-Year Return Is Extraordinary. Can AI Fuel Another Run?",
+        "summary": "AMD's record quarter still sent the stock tumbling, and the AI orders keep stacking up. One chip rollout, a cash flow slide, and a swelling inventory pile will decide whether the next leg higher arrives or stalls.",
+        "pubDate": "2026-12-28 22:33:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=b4b551c6b36291eaf17420ffa0a25910f572b5dfbc352000058448afd5ed71b2",
+        "affected_tickers": [
+            "MSFT",
+            "NVDA",
+            "META"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Negative",
+        "sentiment_score": 0.6199520230293274,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926903": {
+        "title": "Do You Already Own $42,000 Of Nvidia And Anthropic?",
+        "summary": "Your neighbor bought Anthropic stock, and brings it up every time you meet. You retire in a few months. Now you want some too.",
+        "pubDate": "2026-12-28 21:55:05",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=7e19c7ff996d4aa48aaae163bb0a0152aab99b8a6ba21f981d8cec3bd4dc7851",
+        "affected_tickers": [
+            "MSFT",
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.880582332611084,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926895": {
+        "title": "Hacks and outages push investors to price in companies’ tech dependence",
+        "summary": "Investing.com -- A run of cyberattacks and technology outages is pushing investors to ask the question of how long a company could keep operating if its systems went down.",
+        "pubDate": "2026-12-28 21:50:39",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0e0244b506b9efd1a3b0a2df45b79c77a46ca5d8f2481d00a8673de843f744c2",
+        "affected_tickers": [
+            "MSFT"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.6483174562454224,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926896": {
+        "title": "Microsoft vs. Alibaba: Which AI Cloud Stock Has an Edge Right Now?",
+        "summary": "MSFT's accelerating Azure growth and positive free cash flow outlook give it an edge over BABA despite the latter's cheaper valuation.",
+        "pubDate": "2026-12-28 21:23:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=6b48b671d6998adebb10913c0cdb67141ae28c3477a9b1f0494924b5ae88c802",
+        "affected_tickers": [
+            "MSFT"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Positive",
+        "sentiment_score": 0.9278122186660767,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926910": {
+        "title": "Trump Refused To Sign AI Chip Export Bill. But Nvidia's Blackwell Chip Sales To China Still Face a Ban From Jan. 1.",
+        "summary": "The legislation passed Congress unanimously despite Trump's warnings that tighter semiconductor export restrictions could trigger a trade war with China.",
+        "pubDate": "2026-12-28 22:46:35",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9b27fd0ebc2846e6aa319f99806edb77c97ce8406cd9c3e5e2a2074a990cd2f4",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Negative",
+        "sentiment_score": 0.4512549340724945,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926911": {
+        "title": "After Its CEO Reversal, Could NVIDIA Stock Swing Big?",
+        "summary": "NVIDIA's board said on November 17 that it did not intend to bring back its chief executive, who had resigned on November 12. On November 23, the company reinstated him. A reversal like that at the top makes the next year harder to call for NVIDIA stock, because its price now has to reflect who runs the company as well as how fast it grows. So how far could the stock move on you over the coming year, and is that more than you have already sat through.",
+        "pubDate": "2026-12-28 22:40:05",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=0456794a11bb0955bb46cafacd3df3fec2d9c11820414d0cdf5a0e1a4f5371d8",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.46836766600608826,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926919": {
+        "title": "Michael Burry Sends Stark Warning on Netflix Stock",
+        "summary": "Michael Burry Backs Broadcom While Casting Sharp Doubts on Netflix",
+        "pubDate": "2026-12-28 22:33:57",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=4f14f83e092eb6325d621ce674323fb0b54f7600fe1740b30df9512f2e6f0910",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Negative",
+        "sentiment_score": 0.949152946472168,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926923": {
+        "title": "BC-Most Active Stocks",
+        "summary": "NEW YORK (AP) — prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks. Nasdaq most active stocks:Stock Name Volume High Low Last Change  HUACHEN AI PKG MGMT TECHN.",
+        "pubDate": "2026-12-28 22:30:26",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=318f83e35daac0beb9d3def30fbaee5efadeb23e28e31e6b2c45a49e61dc2630",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.7242833971977234,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926918": {
+        "title": "Disney cuts health coverage for some employee spouses starting in 2027",
+        "summary": "Former Medtronic (MDT) CEO Bill George joins Yahoo Finance Executive Editor Brian Sozzi to discuss rising healthcare costs and Disney's (DIS) plan to drop coverage for some spouses and partners, showing how serious the problem has become.",
+        "pubDate": "2026-12-28 22:24:59",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=75df34310b50c3a70ffce8af34473d9e337f7ed3dd01afd9e132bc144be5aefd",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.8828955888748169,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926906": {
+        "title": "Chip stocks fall as Trump lets AI chip export limits on China become law",
+        "summary": "Chip stocks are falling Monday morning after the Export Controls bill is likely to take effect.",
+        "pubDate": "2026-12-28 22:21:01",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=57bc4c2128b68e1f208fdc6837037157917e6d6ae713cf67afb43ae8cd96ffd9",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Negative",
+        "sentiment_score": 0.4665922224521637,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926912": {
+        "title": "History Says the Market Could Face Turmoil in 2027. 2 Strategies Can Turn Adversity Into Opportunity.",
+        "summary": "Not all is lost if the AI boom is interrupted.",
+        "pubDate": "2026-12-28 22:20:02",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=61d6a51e3abe3c3b0205b9f05d2fd9dc0041bd01e89d61697a1f68b869bd0798",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Negative",
+        "sentiment_score": 0.8504493832588196,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926913": {
+        "title": "How Much Nvidia Stock Is Too Much?",
+        "summary": "Say you have $1 million saved. You hold 20% of it in Nvidia stock. After its 2021 peak, Nvidia fell 66%. A repeat would cost you $133,000. With 5% in Nvidia, it would cost about $33,000.",
+        "pubDate": "2026-12-28 22:15:05",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=fcea76bddca6f7fe0687f281cfed149bbb8f7bcd03dcc414d35fe16c3a2e306c",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.6922669410705566,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926914": {
+        "title": "These 2 ETFs Offer Very Different Ways to Play Nvidia in 2027",
+        "summary": "One fund doubles Nvidia's daily swings. The other pays weekly cash but caps the upside. For anyone near retirement, one of these paths hides a trapdoor, and last year's results showed which one hit harder than the math suggests.",
+        "pubDate": "2026-12-28 22:13:13",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=785a53a36f56cc72949c7d835d168a64a9031a8e1a0ff0c5afc4cf41aff6505c",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.7933320999145508,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926915": {
+        "title": "US Stocks Fall In Morning Trade –  NVDA, INTC, USAR, CRML Shares In Focus Amid Chip Export Control, Cuba Strike",
+        "summary": "Semiconductor stocks came under pressure on Monday after President Donald Trump said he would allow the chip export control bill to become a law, while rare earth stocks extended gains amid concerns over Chinese retaliation.",
+        "pubDate": "2026-12-28 22:11:22",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=dab0772530e7984283932718d81585518cde9d516350275ffef1527103507005",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Negative",
+        "sentiment_score": 0.42098674178123474,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926907": {
+        "title": "2027 expectations in markets, AI, and healthcare",
+        "summary": "Yahoo Finance Executive Editor Brian Sozzi discusses Goldman Sachs's expectation that AI investment will rise another $500 billion in 2027, to an annualized $1.4 trillion by year-end, despite growing political backlash against data centers. Medtronic Former CEO & Harvard University Executive Education Fellow Bill George joins the show to talk about healthcare and leadership issues that are on the horizon in 2027.",
+        "pubDate": "2026-12-28 22:06:36",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3e81951517561af58aaa15d834fee30ecee726893c3eb1d9f07936c7040dbeeb",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.8825944066047668,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926908": {
+        "title": "Elon Musk is getting the Nvidia treatment that most companies can only dream of",
+        "summary": "SpaceX could be building another important competitive advantage.",
+        "pubDate": "2026-12-28 22:03:48",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=6e74619887835285a1b3915a91cbe726a5970db66a322f3d0fe2046c136cf7b6",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Positive",
+        "sentiment_score": 0.910591185092926,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926879": {
+        "title": "Nvidia Replaced Enron In The S&P 500 - That's Not All They Have In Common (Rating Upgrade)",
+        "summary": "",
+        "pubDate": "2026-12-28 17:54:20",
+        "publisher": "SeekingAlpha",
+        "link": "https://finnhub.io/api/news?id=2a21b5e70907a8634fe9472884adb6f10c75085532abb1d6889134a3aba599d9",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.9104326367378235,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144926977": {
+        "title": "Michael Burry Puts Uber in His “Fat Pitches” Zone. AI Robotaxis Don’t Scare Him",
+        "summary": "Key TakeawaysMichael Burry’s updated rankings put Uber in his “Fat Pitches” zone, rate its moat a “Castle” with low threat from AI, and rank it 21st of 70 stocks with a 12. 8% implied annual return.",
+        "pubDate": "2026-12-28 20:36:32",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=428e65ccb326531be28cb867347cd0755704464df127993075dd97287f716bfc",
+        "affected_tickers": [
+            "TSLA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.8322793245315552,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144927016": {
+        "title": "Half Of $2 Million In Mastercard Is Too Much",
+        "summary": "If Mastercard is now a big part of your savings, it probably got there slowly. You bought shares years ago, or got them at work, and they kept climbing. At its highest close in a year, the stock feels like a reward, but it is also a risk. Once you retire and live on this money, half your savings in Mastercard is too much, and a quarter is already a lot.",
+        "pubDate": "2026-12-28 22:11:23",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=a61375e41addcc1b589536ff37e16e99c6e052cc25ba14d51af44bf46df90b02",
+        "affected_tickers": [
+            "MA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.7542237043380737,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144927015": {
+        "title": "Visa Just Hit a Record High After a 24.5% Run Since September: Take Profits, or Buy More?",
+        "summary": "Key TakeawaysVisa closed at a record $447. 41 on December 24 and is up 24.",
+        "pubDate": "2026-12-28 15:55:40",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=16c0f8a1132092cc89d03c51dbcab1a1b919db5153fe0ec4b66f43946cb6f210",
+        "affected_tickers": [
+            "MA"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Positive",
+        "sentiment_score": 0.9686166048049927,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144927057": {
+        "title": "Kimberly-Clark Stock At $103: Is The Dividend Safe?",
+        "summary": "Say you own Kimberly-Clark, the maker of Kleenex and Huggies, for its dividend. In November 2026 it bought Kenvue, the maker of Tylenol and Band-Aid. It paid mostly with new shares.",
+        "pubDate": "2026-12-28 21:45:06",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=3a480b9fb06a97d5d8849dbf9e3849fe5bd8361013691bb7ab03b8206b1b70c3",
+        "affected_tickers": [
+            "PG"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.8195221424102783,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144927048": {
+        "title": "These Blue Chip Dividend Stocks Have a Habit of Raising Payouts in January",
+        "summary": "Some boards treat the dividend raise like a standing appointment, and retirees can plan around it. Three blue chips keep that January date, but each faces a specific threat that could make its board skip the habit this year.",
+        "pubDate": "2026-12-28 21:32:48",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=dedd6796ade475a2eaa476a0ecb29cf886619e58906e0e74c23c23a747d0f8c8",
+        "affected_tickers": [
+            "PG"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.884056031703949,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144927055": {
+        "title": "Is Most-Watched Stock Procter & Gamble Company (The) (PG) Worth Betting on Now?",
+        "summary": "P&G (PG) has received quite a bit of attention from Zacks.com users lately. Therefore, it is wise to be aware of the facts that can impact the stock's prospects.",
+        "pubDate": "2026-12-28 20:00:11",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=1c8edde1d344f0614827a361d4a91d04b7b614aecc8b220125561c74633ced4b",
+        "affected_tickers": [
+            "PG"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Neutral",
+        "sentiment_score": 0.8304393291473389,
+        "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
+    },
+    "144927058": {
+        "title": "Beat the Market the Zacks Way: LSCC, BR, ZIM in Focus",
+        "summary": "LSCC, BR and ZIM deliver impressive returns despite market uncertainty, highlighting the strength of Zacks' time-tested investment strategies.",
+        "pubDate": "2026-12-28 20:00:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=e16121d9aceac1ab76dd5e131c3e6252febfd263bca846a30c87c291a07579d9",
+        "affected_tickers": [
+            "PG"
+        ],
+        "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+        "sentiment": "Positive",
+        "sentiment_score": 0.9589760899543762,
         "sentiment_model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af"
     }
 }
