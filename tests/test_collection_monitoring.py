@@ -171,6 +171,28 @@ class CollectionMonitoringTests(unittest.TestCase):
         self.assertIn(("capped", "NVDA", "warn"), kinds)
         self.assertIn(("zero_fetched", "MSFT", "warn"), kinds)
 
+    def test_weekend_volume_combines_recovery_and_schedule_on_new_york_date(self):
+        def run(key, stamp, count):
+            return {"run_id": key, "started_at": stamp,
+                    "by_ticker": {"TSLA": {"fetched_rows": 27, "new_articles": count}}}
+
+        history = [run(i, f"2026-12-{day:02d}T18:30:00-05:00", 38)
+                   for i, day in enumerate((5, 6, 12, 13, 19))]
+        recovery = run(20, "2026-12-27T16:04:00+07:00", 20)
+        scheduled = run(21, "2026-12-28T06:31:00+07:00", 8)
+        self.assertEqual(detect_anomalies(scheduled, history)[0]["kind"], "low_volume")
+        self.assertEqual(detect_anomalies(scheduled, history + [recovery]), [])
+        # Replaying the same run must not count its additions twice.
+        self.assertEqual(detect_anomalies(scheduled, history + [scheduled])[0]["kind"], "low_volume")
+        self.assertEqual(detect_anomalies(scheduled, history[:4] + [recovery]), [])
+        # Split historical dates contribute one sample each, not two.
+        split = [run(30, "2026-12-20T08:00:00-05:00", 19),
+                 run(31, "2026-12-20T18:30:00-05:00", 19)]
+        self.assertEqual(detect_anomalies(scheduled, history[:3] + split), [])
+        self.assertEqual(detect_anomalies(scheduled, history[:4] + split)[0]["kind"], "low_volume")
+        empty = run(22, scheduled["started_at"], 0)
+        self.assertEqual(detect_anomalies(empty, history + [recovery])[0]["kind"], "zero_new")
+
     def test_anomaly_weekend_severity_rolling_median_and_retries(self):
         history = [
             {

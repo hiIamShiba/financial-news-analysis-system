@@ -48,11 +48,36 @@ class EmptyCollectionTests(unittest.TestCase):
                 clock.now.return_value = datetime(2026, 12, 21, tzinfo=timezone.utc)
                 with self.assertRaisesRegex(RuntimeError, "checkpoint unchanged"):
                     news.main()
-                self.assertEqual(fetch.call_count, 45 + 9)
-                self.assertEqual(fetch.call_args_list[0].args[1], self.day)
+                self.assertEqual(fetch.call_count, 4 * len(news.TICKERS) + 9)
+                self.assertEqual(fetch.call_args_list[0].args[1], self.day - news.DAY)
                 write.assert_not_called()
                 self.assertEqual(cursor.read_text(), "2026-12-20")
                 self.assertEqual(json.loads(raw.read_text()), {})
+
+    def test_late_tsla_story_on_oldest_overlap_day_bypasses_cache(self):
+        with tempfile.TemporaryDirectory() as root:
+            cursor, raw, report = [Path(root, name) for name in ("cursor", "news.json", "report.json")]
+            cursor.write_text("2026-12-21")
+            raw.write_text("{}")
+            stale = Path(root, "TSLA_2026-12-19_2026-12-19.json")
+            stale.write_text(json.dumps([dict(self.row, id=99)]))
+
+            def feed(symbol, first, last, key, **kwargs):
+                return [self.row] if symbol == "TSLA" and first == last == self.day else []
+
+            with patch.multiple(news, RAW=raw, CURSOR=cursor, CACHE=Path(root)), \
+                 patch.dict(news.os.environ, FINNHUB_API_KEY="fixture", FINNHUB_BACKFILL_FROM=""), \
+                 patch("sys.argv", ["collect", "--report", str(report)]), \
+                 patch.object(news, "company_news", side_effect=feed), \
+                 patch.object(news, "datetime", wraps=datetime) as clock:
+                instant = datetime(2026, 12, 21, 23, 30, tzinfo=timezone.utc)
+                clock.now.side_effect = lambda zone: instant.astimezone(zone)
+                news.main()
+                self.assertEqual(cursor.read_text().strip(), "2026-12-22")
+                archive = news.read_snapshot(raw)
+                self.assertEqual(list(archive), ["42"])
+                self.assertEqual(archive["42"]["affected_tickers"], ["TSLA"])
+                self.assertEqual(json.loads(report.read_text())["by_ticker"]["TSLA"]["new_articles"], 1)
 
     def test_recovered_probe_requires_full_sweep_and_duplicate_is_valid(self):
         calls, waits, stats, articles = [], [], {}, {}

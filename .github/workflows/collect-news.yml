@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       backfill_from:
-        description: Optional earlier UTC start date (YYYY-MM-DD, up to six extra days)
+        description: Optional UTC start date (YYYY-MM-DD, one to seven days before the cursor)
         type: string
         required: false
 

@@ -23,6 +23,7 @@ from src.ingestion.snapshot import RAW, ROOT, atomic_text_writer, read_snapshot,
 CURSOR = ROOT / "data/raw/finnhub_through.txt"
 CACHE = ROOT / ".finnhub-cache"
 DAY = timedelta(days=1)
+OVERLAP = 2 * DAY
 EMPTY_RETRY_DELAYS = (60, 180, 300)
 PROBES = ("AAPL", "MSFT", "NVDA")
 
@@ -203,16 +204,18 @@ def main():
     if not key:
         parser.error("Set FINNHUB_API_KEY in the environment")
     previous = date.fromisoformat(CURSOR.read_text().strip())
-    start = previous - DAY  # Revisit late arrivals and the previous partial day.
+    # At 18:30 ET the Vietnam cursor is already a day ahead of UTC.
+    # Recheck the preceding full UTC day as well as the partial day.
+    start = previous - OVERLAP
     backfill = (os.environ.get("FINNHUB_BACKFILL_FROM") or "").strip()
     if backfill:
         try:
             requested = date.fromisoformat(backfill)
         except ValueError:
             parser.error(f"Invalid FINNHUB_BACKFILL_FROM date: {backfill!r}")
-        if requested < previous - 7 * DAY or requested > start:
-            parser.error("Backfill must extend the normal window by at most six days")
-        start = requested
+        if not previous - 7 * DAY <= requested < previous:
+            parser.error("Backfill must start one to seven days before the cursor")
+        start = min(start, requested)
     if args.through > datetime.now(LOCAL_TIME).date():
         parser.error("--through cannot be in the future")
     if args.through < previous:
@@ -229,7 +232,8 @@ def main():
 
     def fetch(symbol, first, last):
         path = CACHE / f"{symbol}_{first}_{last}.json"
-        cacheable = not backfill and not api_stats.get("empty_retries") and last < today - 2 * DAY
+        # Keep the whole daily sweep fresh even when both dates are in UTC.
+        cacheable = not backfill and not api_stats.get("empty_retries") and last < today - DAY - OVERLAP
         if cacheable and path.exists():
             cached = json.loads(path.read_text(encoding="utf-8"))
             if cached:

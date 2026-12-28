@@ -315,18 +315,27 @@ def _select_notable_headlines(articles, batch_ids):
 def detect_anomalies(report, history=()):
     """Identify capped feeds, zero-volume tickers, rolling volume drops, and API retries."""
     anomalies = []
-    is_weekend = _is_weekend(_session_calendar_date(report))
+    current_day = _session_calendar_date(report)
+    is_weekend = _is_weekend(current_day)
     by_ticker = report.get("by_ticker", {})
 
     current_key = _history_key(report)
-    matching_history = []
+    # Each committed run counts only new IDs. A manual recovery and a
+    # scheduled collection can split one New York day's additions.
+    daily = {}
     for prior in history:
         if current_key is not None and _history_key(prior) == current_key:
             continue
         prior_day = _session_calendar_date(prior)
-        if prior_day and _is_weekend(prior_day) == is_weekend:
-            matching_history.append(prior)
-    recent_history = matching_history[-14:]
+        if not prior_day or not current_day or prior_day > current_day or _is_weekend(prior_day) != is_weekend:
+            continue
+        counts = daily.setdefault(prior_day, Counter())
+        for ticker, previous in prior.get("by_ticker", {}).items():
+            count = previous.get("new_articles")
+            if isinstance(count, (int, float)):
+                counts[ticker] += count
+    earlier_today = daily.pop(current_day, Counter())
+    recent_history = [daily[d] for d in sorted(daily)[-14:]]
 
     for sym, info in by_ticker.items():
         capped_days = info.get("capped_days") or []
@@ -358,19 +367,16 @@ def detect_anomalies(report, history=()):
                 "detail": f"0 new articles ({fetched} rows fetched)",
             })
         elif len(recent_history) >= 5:
-            prior_counts = [
-                h.get("by_ticker", {}).get(sym, {}).get("new_articles")
-                for h in recent_history
-            ]
-            prior_counts = [c for c in prior_counts if isinstance(c, (int, float))]
+            prior_counts = [counts[sym] for counts in recent_history if sym in counts]
             if len(prior_counts) >= 5:
                 med = median(prior_counts)
-                if med >= 8 and 0 < new_articles < 0.25 * med:
+                daily_count = earlier_today[sym] + new_articles
+                if med >= 8 and 0 < daily_count < 0.25 * med:
                     anomalies.append({
                         "kind": "low_volume",
                         "severity": "warn",
                         "ticker": sym,
-                        "detail": f"{new_articles} new vs median {med:.0f}",
+                        "detail": f"{daily_count} new today vs daily median {med:.0f}",
                     })
 
     retries = (report.get("api") or {}).get("retries", 0)

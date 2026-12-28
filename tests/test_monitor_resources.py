@@ -130,7 +130,7 @@ class ResourceReportingTests(unittest.TestCase):
         self.assertEqual(stats, {"requests": 1, "retries": 1, "http_attempts": 2})
 
     def test_failed_collection_reports_disk_hits_and_attempted_http_requests(self):
-        report_date = "2026-12-17"
+        report_date = "2026-12-16"  # First overlap day for the December 18 cursor.
         stamp = datetime.fromisoformat(report_date).replace(tzinfo=timezone.utc)
         row = {"id": 9, "datetime": int(stamp.timestamp()), "headline": "Fixture",
                "source": "Fixture", "url": "https://example.test/article"}
