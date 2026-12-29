@@ -11,7 +11,7 @@ from unittest import TestCase
 from src.ingestion.monitor_export import encode_snapshot, read_snapshot
 from src.ingestion.monitor_observer import review_incidents, run_check
 from src.ingestion.monitor_reader import status_text
-from src.ingestion.run_report import PUBLISHED_MODEL, finalize_report
+from src.ingestion.run_report import API_RETRY_WARN_THRESHOLD, PUBLISHED_MODEL, finalize_report
 from test_monitor_history import NOW, attempt, check, ci
 from test_monitor_observer import Object
 from test_monitor_telemetry import COLLECTED, FINISHED, article, collection_report
@@ -28,7 +28,7 @@ def replay():
     articles = {"1": article("Private headline", sentiment="Positive", sentiment_score=1.0,
                             sentiment_model=checkpoint)}
     report = collection_report({}, articles, fetched=1)
-    report["api"].update(requests=3, retries=1, cache_hits=0)
+    report["api"].update(requests=3, retries=API_RETRY_WARN_THRESHOLD, cache_hits=0)
     item = attempt()
     item["telemetry"] = finalize_report(
         report, articles, list(articles), raw_ids=set(articles), processed_ids=set(articles),
@@ -77,7 +77,7 @@ class PhaseFourTests(TestCase):
         self.assertEqual((incident["reason"], incident["detected_at"], incident["recovered_at"]),
                          ("publication_failed", NOW, RECOVERED))
         self.assertEqual(current["model"]["revisions"][0]["score_buckets"][-1], 1)
-        self.assertEqual(current["resources"]["attempts"][0]["requests"], 4)
+        self.assertEqual(current["resources"]["attempts"][0]["requests"], 8)
         self.assertIsNone(current["resources"]["estimate"])
         self.assertIn("incident_monitor", private)
         payload = encode_snapshot(current)
@@ -87,7 +87,7 @@ class PhaseFourTests(TestCase):
         desktop = status_text(payload, RECOVERED)
         self.assertIn("Mean time to recovery · 6.0 min", desktop)
         self.assertIn("Building baseline", desktop)
-        self.assertIn("4 HTTP requests", desktop)
+        self.assertIn("8 HTTP requests", desktop)
         self.assertIn("Cost estimate unavailable", desktop)
         self.assertEqual(json.loads(FIXTURE.read_text(encoding="utf-8")), current)
 

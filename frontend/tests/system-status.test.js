@@ -133,7 +133,7 @@ test('the observer fixture shows verified recovery, a new baseline and unpriced 
   assert.match(document.querySelector('.model').textContent, /Building baseline/);
   assert.equal(document.querySelectorAll('.model .histogram li').length, 10);
   assert.match(document.querySelector('.resources').textContent, /Cost estimate unavailable/);
-  assert.equal(document.querySelector('.resources tbody td').textContent, '4');
+  assert.equal(document.querySelector('.resources tbody td').textContent, '8');
 });
 
 test('open duration stops at observation time and excludes unresolved incidents from the mean', async t => {

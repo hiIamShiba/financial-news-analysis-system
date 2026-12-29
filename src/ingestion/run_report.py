@@ -14,6 +14,8 @@ VN = timezone(timedelta(hours=7))
 SENTIMENT_LABELS = ("Positive", "Neutral", "Negative")
 PUBLISHED_MODEL = "PhongTuThe/finbert-financial-sentiment"
 SCORE_CUTS = tuple(step / 10 for step in range(1, 10))
+API_RETRY_WARN_THRESHOLD = 5
+ZERO_NEW_WARN_MIN_TICKERS = 3
 
 
 def _parse_run_id(value):
@@ -107,6 +109,15 @@ def valid_prediction(row):
 def _is_weekend(day_str):
     try:
         return date.fromisoformat(str(day_str)[:10]).weekday() >= 5
+    except ValueError:
+        return False
+
+
+def _is_market_holiday(day_str):
+    try:
+        from src.app.dashboard_market import is_us_market_holiday
+
+        return is_us_market_holiday(date.fromisoformat(str(day_str)[:10]))
     except ValueError:
         return False
 
@@ -322,14 +333,9 @@ def _select_notable_headlines(articles, batch_ids):
     return result
 
 
-def _verified_manual_window(report):
-    """Only compare completed manual passes with a known query window."""
-    window = report.get("window") or {}
+def _has_verified_classification(report):
     check = report.get("classification") or {}
-    if (report.get("trigger") == "manual" and window.get("from") and window.get("to")
-            and check.get("state") in ("passed", "skipped") and check.get("ids_match") is True):
-        return window
-    return None
+    return check.get("state") in ("passed", "skipped") and check.get("ids_match") is True
 
 
 def detect_anomalies(report, history=()):
@@ -337,31 +343,32 @@ def detect_anomalies(report, history=()):
     anomalies = []
     current_day, compare_volume = _volume_period(report)
     is_weekend = _is_weekend(current_day)
+    is_holiday = _is_market_holiday(current_day)
+    is_quiet_day = is_weekend or is_holiday
     by_ticker = report.get("by_ticker", {})
+    current_verified = _has_verified_classification(report)
+    is_manual = report.get("trigger") == "manual"
+    start = _new_york_start(report)
 
     current_key = _history_key(report)
     # Each committed run counts only new IDs. A manual recovery and a
     # scheduled collection can split one New York day's additions.
     daily = {}
     completed_days = set()
-    manual_window = _verified_manual_window(report)
-    previous_rows = {}
-    previously_added = set()
-    start = _new_york_start(report) if manual_window else None
+    earlier_verified_added = set()
     for prior in history:
         if current_key is not None and _history_key(prior) == current_key:
             continue
         prior_day, complete = _volume_period(prior)
         if not prior_day or not current_day or prior_day > current_day or _is_weekend(prior_day) != is_weekend:
             continue
-        if start and prior_day == current_day and _verified_manual_window(prior) == manual_window:
+        if not is_weekend and _is_market_holiday(prior_day):
+            continue
+        if prior_day == current_day and _has_verified_classification(prior):
             prior_start = _new_york_start(prior)
-            if prior_start and prior_start < start:
-                # History is appended in collection order. Compare against
-                # the last pass, even when an earlier pass had more rows.
-                previous_rows = prior.get("by_ticker", {})
-                previously_added.update(
-                    s for s, row in previous_rows.items()
+            if start is not None and prior_start is not None and prior_start < start:
+                earlier_verified_added.update(
+                    s for s, row in prior.get("by_ticker", {}).items()
                     if row.get("queried") is True and (row.get("new_articles") or 0) > 0
                 )
         counts = daily.setdefault(prior_day, Counter())
@@ -373,6 +380,20 @@ def detect_anomalies(report, history=()):
                 counts[ticker] += count
     earlier_today = daily.get(current_day, Counter())
     recent_history = [daily[d] for d in sorted(completed_days)[-14:]]
+
+    zero_new_state = {}
+    for sym, info in by_ticker.items():
+        if info.get("fetched_rows", 0) > 0 and info.get("new_articles", 0) == 0:
+            prior_added_today = (
+                is_manual
+                and current_verified
+                and info.get("queried") is True
+                and sym in earlier_verified_added
+            )
+            expected = is_quiet_day or not compare_volume or prior_added_today
+            zero_new_state[sym] = (expected, prior_added_today)
+    unexplained_zero_new = sum(1 for expected, _ in zero_new_state.values() if not expected)
+    widespread_zero_new = unexplained_zero_new >= ZERO_NEW_WARN_MIN_TICKERS
 
     for sym, info in by_ticker.items():
         capped_days = info.get("capped_days") or []
@@ -397,17 +418,15 @@ def detect_anomalies(report, history=()):
                 "detail": "0 rows fetched from Finnhub",
             })
         elif new_articles == 0:
-            prior_info = previous_rows.get(sym, {})
-            repeat = (sym in previously_added and info.get("queried") is True
-                      and prior_info.get("queried") is True and prior_info.get("fetched_rows") == fetched)
+            expected, prior_added_today = zero_new_state[sym]
             anomalies.append({
                 "kind": "zero_new",
-                "severity": "info" if is_weekend or repeat else "warn",
+                "severity": "info" if (expected or not widespread_zero_new) else "warn",
                 "ticker": sym,
                 "detail": f"0 new articles ({fetched} rows fetched)"
-                          + (" on a repeated manual window" if repeat else ""),
+                          + (" on a follow-up manual run" if prior_added_today else ""),
             })
-        elif compare_volume and len(recent_history) >= 5:
+        elif compare_volume and not is_holiday and len(recent_history) >= 5:
             prior_counts = [counts[sym] for counts in recent_history if sym in counts]
             if len(prior_counts) >= 5:
                 med = median(prior_counts)
@@ -424,7 +443,7 @@ def detect_anomalies(report, history=()):
     if retries > 0:
         anomalies.append({
             "kind": "api_retries",
-            "severity": "warn",
+            "severity": "warn" if retries >= API_RETRY_WARN_THRESHOLD else "info",
             "ticker": None,
             "detail": f"{retries} Finnhub API retries",
         })

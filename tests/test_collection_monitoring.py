@@ -8,6 +8,8 @@ from pathlib import Path
 
 from src.ingestion.collect_news import collect_day
 from src.ingestion.run_report import (
+    API_RETRY_WARN_THRESHOLD,
+    ZERO_NEW_WARN_MIN_TICKERS,
     append_history,
     build_collection_report,
     detect_anomalies,
@@ -30,35 +32,289 @@ def _load_monitor_module():
 
 class CollectionMonitoringTests(unittest.TestCase):
     def test_repeated_manual_window_keeps_zero_new_visible_as_information(self):
-        def run(hour, new, fetched=10):
+        def run(hour, new, fetched=10, tickers=("MA", "JNJ", "V")):
             return {
                 "run_id": hour, "trigger": "manual",
                 "started_at": f"2026-12-28T{hour:02d}:00:00-05:00",
                 "window": {"from": "2026-12-26", "to": "2026-12-28"},
                 "classification": {"state": "passed", "ids_match": True},
-                "by_ticker": {"MA": {"queried": True, "fetched_rows": fetched, "new_articles": new}},
+                "by_ticker": {
+                    sym: {"queried": True, "fetched_rows": fetched, "new_articles": new}
+                    for sym in tickers
+                },
             }
 
-        first, second, repeat = run(8, 2), run(9, 0), run(10, 0)
+        first, second, repeat = run(19, 2), run(20, 0), run(21, 0)
         history = [first, second]
         alerts = detect_anomalies(dict(repeat, api={"retries": 1}), history)
-        self.assertEqual([(a["kind"], a["severity"]) for a in alerts],
-                         [("zero_new", "info"), ("api_retries", "warn")])
+        self.assertEqual(
+            [(a["kind"], a["severity"]) for a in alerts],
+            [("zero_new", "info"), ("zero_new", "info"), ("zero_new", "info"), ("api_retries", "info")],
+        )
+        self.assertTrue(all("on a follow-up manual run" in a["detail"] for a in alerts if a["kind"] == "zero_new"))
         for current, prior in (
-            (repeat, []), (repeat, [second]), (repeat, [run(11, 2)]),
-            (repeat, [dict(first, trigger="scheduled")]),
-            (repeat, [dict(first, started_at="2026-12-24T08:00:00-05:00")]),
+            (repeat, []), (repeat, [second]), (repeat, [run(22, 2)]),
+            (repeat, [dict(first, started_at="2026-12-24T19:00:00-05:00")]),
             (repeat, [dict(first, classification={})]),
-            (repeat, [dict(first, window={"from": "2026-12-25", "to": "2026-12-28"})]),
             (dict(repeat, trigger="scheduled"), history),
             (dict(repeat, classification={"state": "failed", "ids_match": False}), history),
-            (run(10, 0, 9), history), (run(10, 0, 11), history),
-            (repeat, [first, run(9, 0, 11)]),
         ):
             with self.subTest(current=current, prior=prior):
-                self.assertEqual(detect_anomalies(current, prior)[0]["severity"], "warn")
-        empty = detect_anomalies(run(10, 0, 0), history)[0]
+                self.assertEqual(
+                    [a["severity"] for a in detect_anomalies(current, prior)],
+                    ["warn"] * ZERO_NEW_WARN_MIN_TICKERS,
+                )
+        empty = detect_anomalies(run(21, 0, 0, tickers=("MA",)), history)[0]
         self.assertEqual((empty["kind"], empty["severity"]), ("zero_fetched", "warn"))
+
+    def test_zero_new_threshold_and_followup_manual_runs(self):
+        def make_run(stamp, counts, *, trigger=None, window_from="2026-12-26", window_to="2026-12-29",
+                     classification=None):
+            return {
+                "run_id": stamp,
+                "trigger": trigger,
+                "started_at": stamp,
+                "window": {"from": window_from, "to": window_to},
+                "classification": (
+                    {"state": "passed", "ids_match": True} if classification is None else classification
+                ),
+                "by_ticker": {
+                    sym: {"queried": True, "fetched_rows": 15, "new_articles": new}
+                    for sym, new in counts.items()
+                },
+            }
+
+        # Scheduled weekday: 1 or 2 zero_new stay info; 3 (threshold) warn.
+        one_quiet = make_run("2026-12-28T18:30:00-05:00", {"BRK-B": 0, "AAPL": 5}, trigger="scheduled")
+        two_quiet = make_run("2026-12-28T18:30:00-05:00", {"BRK-B": 0, "MA": 0, "AAPL": 5}, trigger="scheduled")
+        three_quiet = make_run("2026-12-28T18:30:00-05:00", {"BRK-B": 0, "MA": 0, "JNJ": 0}, trigger="scheduled")
+        self.assertEqual([(a["ticker"], a["severity"]) for a in detect_anomalies(one_quiet, ())],
+                         [("BRK-B", "info")])
+        self.assertEqual([(a["ticker"], a["severity"]) for a in detect_anomalies(two_quiet, ())],
+                         [("BRK-B", "info"), ("MA", "info")])
+        self.assertEqual([(a["ticker"], a["severity"]) for a in detect_anomalies(three_quiet, ())],
+                         [("BRK-B", "warn"), ("MA", "warn"), ("JNJ", "warn")])
+
+        # Post-schedule manual run with 4 zero_new tickers covered by earlier Cloud Run scheduled run (trigger=None).
+        cloud_run = make_run(
+            "2026-12-28T18:32:00-05:00",
+            {"LLY": 4, "V": 4, "JNJ": 1, "MA": 2},
+            trigger=None,
+            window_from="2026-12-26",
+        )
+        followup = make_run(
+            "2026-12-28T21:26:00-05:00",
+            {"LLY": 0, "V": 0, "JNJ": 0, "MA": 0},
+            trigger="manual",
+            window_from="2026-12-27",
+        )
+        followup_alerts = detect_anomalies(followup, [cloud_run])
+        self.assertEqual([a["severity"] for a in followup_alerts], ["info"] * 4)
+        self.assertTrue(all("on a follow-up manual run" in a["detail"] for a in followup_alerts))
+
+        # Safety checks on a post-schedule manual run with 3 zero_new tickers.
+        manual_three = make_run(
+            "2026-12-28T21:34:00-05:00",
+            {"LLY": 0, "V": 0, "JNJ": 0},
+            trigger="manual",
+            window_from="2026-12-27",
+        )
+        prior_same_day_zero = make_run("2026-12-28T18:32:00-05:00", {"LLY": 0, "V": 0, "JNJ": 0})
+        prior_later = make_run("2026-12-28T22:00:00-05:00", {"LLY": 3, "V": 2, "JNJ": 1})
+        prior_earlier_day = make_run("2026-12-24T18:32:00-05:00", {"LLY": 3, "V": 2, "JNJ": 1})
+        prior_unverified = make_run("2026-12-28T18:32:00-05:00", {"LLY": 3, "V": 2, "JNJ": 1}, classification={})
+        failed_current = make_run(
+            "2026-12-28T21:34:00-05:00",
+            {"LLY": 0, "V": 0, "JNJ": 0},
+            trigger="manual",
+            classification={"state": "failed", "ids_match": False},
+        )
+        for label, current, prior in (
+            ("empty_history", manual_three, []),
+            ("prior_added_zero", manual_three, [prior_same_day_zero]),
+            ("prior_later", manual_three, [prior_later]),
+            ("prior_earlier_ny_date", manual_three, [prior_earlier_day]),
+            ("prior_unverified", manual_three, [prior_unverified]),
+            ("current_failed_classification", failed_current, [cloud_run]),
+        ):
+            with self.subTest(case=label):
+                alerts = detect_anomalies(current, prior)
+                self.assertEqual([a["severity"] for a in alerts], ["warn"] * 3)
+
+        # Pre-schedule manual run (before 18:30 ET): zero_new is info, zero_fetched still warns.
+        pre_schedule = {
+            "trigger": "manual",
+            "started_at": "2026-12-28T11:15:00-05:00",
+            "window": {"from": "2026-12-26", "to": "2026-12-28"},
+            "classification": {"state": "passed", "ids_match": True},
+            "by_ticker": {
+                "LLY": {"queried": True, "fetched_rows": 10, "new_articles": 0},
+                "V": {"queried": True, "fetched_rows": 10, "new_articles": 0},
+                "JNJ": {"queried": True, "fetched_rows": 10, "new_articles": 0},
+                "MA": {"queried": True, "fetched_rows": 10, "new_articles": 0},
+                "PG": {"queried": True, "fetched_rows": 0, "new_articles": 0},
+            },
+        }
+        pre_by_ticker = {a["ticker"]: (a["kind"], a["severity"]) for a in detect_anomalies(pre_schedule, ())}
+        self.assertEqual(pre_by_ticker["LLY"], ("zero_new", "info"))
+        self.assertEqual(pre_by_ticker["V"], ("zero_new", "info"))
+        self.assertEqual(pre_by_ticker["JNJ"], ("zero_new", "info"))
+        self.assertEqual(pre_by_ticker["MA"], ("zero_new", "info"))
+        self.assertEqual(pre_by_ticker["PG"], ("zero_fetched", "warn"))
+
+    def test_us_market_holiday_suppresses_low_volume_and_zero_new_and_excludes_from_baseline(self):
+        trading_history = [
+            {
+                "run_id": i,
+                "started_at": f"2026-12-{day:02d}T18:30:00-05:00",
+                "by_ticker": {"AAPL": {"queried": True, "fetched_rows": 30, "new_articles": 20}},
+            }
+            for i, day in enumerate((17, 18, 21, 22, 23))
+        ]
+        christmas = {
+            "run_id": 99,
+            "started_at": "2026-12-25T18:30:00-05:00",  # Christmas Day (Friday)
+            "by_ticker": {
+                "AAPL": {"queried": True, "fetched_rows": 10, "new_articles": 2},
+                "LLY": {"queried": True, "fetched_rows": 5, "new_articles": 0},
+                "V": {"queried": True, "fetched_rows": 5, "new_articles": 0},
+                "JNJ": {"queried": True, "fetched_rows": 5, "new_articles": 0},
+                "PG": {"queried": True, "fetched_rows": 0, "new_articles": 0},
+            },
+        }
+        xmas_by_key = {(a["kind"], a["ticker"]): a["severity"] for a in detect_anomalies(christmas, trading_history)}
+        self.assertNotIn(("low_volume", "AAPL"), xmas_by_key)
+        self.assertEqual(xmas_by_key[("zero_new", "LLY")], "info")
+        self.assertEqual(xmas_by_key[("zero_new", "V")], "info")
+        self.assertEqual(xmas_by_key[("zero_new", "JNJ")], "info")
+        self.assertEqual(xmas_by_key[("zero_fetched", "PG")], "warn")
+
+        # Thanksgiving (2026-11-26) must not count toward weekday baseline or pull median down.
+        four_normal = [
+            {
+                "run_id": i,
+                "started_at": f"2026-11-{day:02d}T18:30:00-05:00",
+                "by_ticker": {"AAPL": {"queried": True, "fetched_rows": 30, "new_articles": 20}},
+            }
+            for i, day in enumerate((20, 23, 24, 25))
+        ]
+        thanksgiving = {
+            "run_id": 50,
+            "started_at": "2026-11-26T18:30:00-05:00",
+            "by_ticker": {"AAPL": {"queried": True, "fetched_rows": 5, "new_articles": 1}},
+        }
+        next_day = {
+            "run_id": 51,
+            "started_at": "2026-11-27T18:30:00-05:00",
+            "by_ticker": {"AAPL": {"queried": True, "fetched_rows": 10, "new_articles": 2}},
+        }
+        self.assertEqual(detect_anomalies(next_day, four_normal + [thanksgiving]), [])
+
+        fifth_normal = {
+            "run_id": 52,
+            "started_at": "2026-11-19T18:30:00-05:00",
+            "by_ticker": {"AAPL": {"queried": True, "fetched_rows": 30, "new_articles": 20}},
+        }
+        alerts = detect_anomalies(next_day, [fifth_normal] + four_normal + [thanksgiving])
+        self.assertEqual(len(alerts), 1)
+        self.assertEqual((alerts[0]["kind"], alerts[0]["severity"]), ("low_volume", "warn"))
+        self.assertEqual(alerts[0]["detail"], "2 new today vs daily median 20")
+
+    def test_api_retries_warn_threshold(self):
+        base = {
+            "started_at": "2026-12-28T18:30:00-05:00",
+            "by_ticker": {"AAPL": {"queried": True, "fetched_rows": 10, "new_articles": 5}},
+        }
+        self.assertEqual(detect_anomalies(dict(base, api={"retries": 0}), ()), [])
+        for count, expected in (
+            (1, "info"),
+            (API_RETRY_WARN_THRESHOLD - 1, "info"),
+            (API_RETRY_WARN_THRESHOLD, "warn"),
+            (8, "warn"),
+        ):
+            with self.subTest(retries=count):
+                alerts = detect_anomalies(dict(base, api={"retries": count}), ())
+                self.assertEqual([(a["kind"], a["severity"]) for a in alerts], [("api_retries", expected)])
+
+    def test_dec28_recovery_sequence_clears_collection_warnings_and_reaches_operational(self):
+        from src.ingestion.monitor_summary import CLOUD, summarize
+
+        tickers = ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "BRK-B",
+                   "LLY", "V", "JPM", "WMT", "JNJ", "MA", "PG"]
+        attempt_35 = {
+            "schema_version": 2, "source": "cloud_run", "execution_id": "news-collector-grmzt", "attempt": 1,
+            "trigger": None, "started_at": "2026-12-29T06:32:08+07:00",
+            "window": {"from": "2026-12-26", "to": "2026-12-29"},
+            "classification": {"state": "passed", "ids_match": True},
+            "by_ticker": {
+                sym: {"queried": True, "fetched_rows": 20, "new_articles": 0 if sym == "BRK-B" else 5}
+                for sym in tickers
+            },
+            "api": {"retries": 0},
+        }
+        attempt_36 = {
+            "schema_version": 2, "source": "github", "execution_id": "52432895206", "attempt": 1,
+            "trigger": "manual", "started_at": "2026-12-29T09:26:10+07:00",
+            "window": {"from": "2026-12-27", "to": "2026-12-29"},
+            "classification": {"state": "passed", "ids_match": True},
+            "by_ticker": {
+                sym: {
+                    "queried": True, "fetched_rows": 20,
+                    "new_articles": 0 if sym in {"LLY", "V", "JNJ", "MA"} else 5,
+                }
+                for sym in tickers
+            },
+            "api": {"retries": 0},
+        }
+        attempt_37 = {
+            "schema_version": 2, "source": "github", "execution_id": "52434015625", "attempt": 1,
+            "trigger": "manual", "started_at": "2026-12-29T09:34:47+07:00",
+            "window": {"from": "2026-12-27", "to": "2026-12-29"},
+            "classification": {"state": "skipped", "ids_match": True},
+            "by_ticker": {
+                sym: {"queried": True, "fetched_rows": 20, "new_articles": 0}
+                for sym in tickers
+            },
+            "api": {"retries": 0},
+        }
+        a35 = detect_anomalies(attempt_35, [])
+        a36 = detect_anomalies(attempt_36, [attempt_35])
+        a37 = detect_anomalies(attempt_37, [attempt_35, attempt_36])
+        for label, alerts in (("35", a35), ("36", a36), ("37", a37)):
+            with self.subTest(attempt=label):
+                self.assertEqual(sum(1 for a in alerts if a["severity"] == "warn"), 0)
+
+        now = "2026-12-29T03:00:00Z"
+        stage_names = ("collection", "classification", "research", "snapshot", "checks", "publication")
+        stages = {name: {"state": "passed", "reason": f"{name}_passed"} for name in stage_names}
+        stages["classification"] = {"state": "skipped", "reason": "no_text_to_score"}
+        stages["research"] = {"state": "passed", "reason": "research_complete"}
+        stages["publication"] = {"state": "passed", "reason": "production_verified"}
+        data = {
+            "merged": [{
+                "run": {"event": "manual", "createdAt": "2026-12-29T02:33:40Z",
+                        "status": "completed", "conclusion": "success"},
+                "health": "ok",
+                "warn_count": sum(1 for a in a37 if a["severity"] == "warn"),
+                "stages": stages,
+                "telemetry": {"schema_version": 2, "collection_finished_at": "2026-12-29T02:35:44Z"},
+            }],
+            "checked": now,
+            "scheduler": {
+                "state": "ENABLED", "schedule": "30 18 * * *", "time_zone": "America/New_York",
+                "observed_at": now, "last_attempt_at": "2026-12-28T23:30:00Z", "invocation_failed": False,
+            },
+            "executions_observed_at": now,
+            "last_verified": {
+                "revision": "3" * 40,
+                "collection_finished_at": "2026-12-29T02:35:44Z",
+                "published_at": "2026-12-29T02:44:59Z",
+            },
+            "runs": [{"event": "scheduled", "createdAt": "2026-12-28T23:30:30Z",
+                      "scheduled_at": "2026-12-28T23:30:00Z"}],
+        }
+        summary, _, _ = summarize(data, CLOUD, now)
+        self.assertEqual(summary, {"state": "operational", "reasons": []})
 
     def test_linked_article_is_counted_once_across_symbols(self):
         report = build_collection_report(
@@ -261,9 +517,16 @@ class CollectionMonitoringTests(unittest.TestCase):
         anoms = detect_anomalies(weekday_report, history)
         by_key = {(a["kind"], a["ticker"]): a for a in anoms}
         self.assertEqual(by_key[("low_volume", "AAPL")]["severity"], "warn")
-        self.assertEqual(by_key[("zero_new", "MSFT")]["severity"], "warn")
+        self.assertEqual(by_key[("zero_new", "MSFT")]["severity"], "info")
         self.assertEqual(by_key[("zero_fetched", "NVDA")]["severity"], "warn")
-        self.assertEqual(by_key[("api_retries", None)]["severity"], "warn")
+        self.assertEqual(by_key[("api_retries", None)]["severity"], "info")
+
+        high_retries = detect_anomalies(
+            {**weekday_report, "api": {"retries": API_RETRY_WARN_THRESHOLD}},
+            history,
+        )
+        high_by_key = {(a["kind"], a["ticker"]): a for a in high_retries}
+        self.assertEqual(high_by_key[("api_retries", None)]["severity"], "warn")
 
         # Insufficient matching weekend history -> no low_volume, and zero counts are info
         weekend_report = {
