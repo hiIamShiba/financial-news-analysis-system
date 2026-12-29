@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "bundle_id": "JNJ-2026-12-29-5a4bf6218dff",
+  "ticker": "JNJ",
+  "session_date": "2026-12-29",
+  "issued_at": "2026-12-30T06:35:44.160766+07:00",
+  "cutoff": "2026-12-30T06:35:44.160766+07:00",
+  "collection_at": "2026-12-30T06:35:44.160766+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-29",
+    "snapshot_revision": "df53ca097e88",
+    "input_revision_hash": "5a4bf6218dff"
+  },
+  "market": {
+    "ticker": "JNJ",
+    "session_date": "2026-12-29",
+    "as_of": "2026-12-29T18:35:44.160766-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:JNJ:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-10",
+        "close": 280.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-11",
+        "close": 280.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-12",
+        "close": 283.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-13",
+        "close": 285.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-16",
+        "close": 282.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-17",
+        "close": 278.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-18",
+        "close": 272.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-19",
+        "close": 267.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-20",
+        "close": 270.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-23",
+        "close": 270.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-24",
+        "close": 276.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-27",
+        "close": 275.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-30",
+        "close": 270.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-01",
+        "close": 265.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-02",
+        "close": 267.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-03",
+        "close": 264.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-04",
+        "close": 268.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-07",
+        "close": 267.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-08",
+        "close": 267.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-09",
+        "close": 266.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-10",
+        "close": 257.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-11",
+        "close": 258.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-14",
+        "close": 259.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-15",
+        "close": 255.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-16",
+        "close": 253.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-17",
+        "close": 252.919998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-18",
+        "close": 254.110001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-21",
+        "close": 254.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-22",
+        "close": 254.419998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-23",
+        "close": 256.170013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-24",
+        "close": 257.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-28",
+        "close": 259.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:JNJ:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-29",
+        "close": 259.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.110598,
+        "start_id": "px:JNJ:2026-12-21:close",
+        "end_id": "px:JNJ:2026-12-29:close"
+      },
+      "20": {
+        "pct": -4.11869,
+        "start_id": "px:JNJ:2026-11-30:close",
+        "end_id": "px:JNJ:2026-12-29:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-29"
+  },
+  "articles": [
+    {
+      "id": "144944963",
+      "title": "Pharma’s “Major Patent Cliff” Puts $500 Billion of Revenue at Risk by 2032. Expect J&J to Go Shopping",
+      "summary": "Key TakeawaysMore than $500 billion of worldwide drug sales could face generic competition between 2026 and 2032, according to Evaluate’s forecasts. Analysts expect Pfizer’s revenue to fall to $55.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c9d0d03326cd808b210eb42f94a66d28a13a8d06fa90d911b83985a1868a0572",
+      "published_at": "2026-12-30T04:32:12+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "LLY",
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.480451,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (LLY, JNJ); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144944990",
+      "title": "J&J moves forward with $5.5 billion talc settlement",
+      "summary": "Johnson & Johnson said it will make an initial $3 billion payment early next year under a prior settlement over claims that its talc products can cause cancer.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=66785de7a54410ed7c240a2a291699354f18f4c65603857e53384b3dedbf361e",
+      "published_at": "2026-12-30T04:23:01+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.516681,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144944991",
+      "title": "Johnson & Johnson to start paying out $5.5 billion settlement over talc cancer claims",
+      "summary": "Johnson & Johnson is advancing a $5.5 billion settlement to cover 70,000 lawsuits alleging its talc baby powder caused ovarian cancer.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b95f770b97d312ea30150c149bb2e42562f9249058b863c8d3fbc679aaf90ecd",
+      "published_at": "2026-12-30T04:09:09+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.481518,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:JNJ:2026-12-29:1",
+      "text": "Pharma’s “Major Patent Cliff” Puts $500 Billion of Revenue at Risk by 2032. Expect J&J to Go Shopping",
+      "article_ids": [
+        "144944963"
+      ],
+      "published_at": "2026-12-30T04:32:12+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:JNJ:2026-12-29:2",
+      "text": "J&J moves forward with $5.5 billion talc settlement",
+      "article_ids": [
+        "144944990"
+      ],
+      "published_at": "2026-12-30T04:23:01+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:JNJ:2026-12-29:3",
+      "text": "Johnson & Johnson to start paying out $5.5 billion settlement over talc cancer claims",
+      "article_ids": [
+        "144944991"
+      ],
+      "published_at": "2026-12-30T04:09:09+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "JNJ",
+    "bundle_id": "JNJ-2026-12-29-5a4bf6218dff",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.11%.",
+        "evidence_ids": [
+          "px:JNJ:2026-12-21:close",
+          "px:JNJ:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -4.12%.",
+        "evidence_ids": [
+          "px:JNJ:2026-11-30:close",
+          "px:JNJ:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "Johnson & Johnson said it will make an initial $3 billion payment early next year under a prior settlement over claims that its talc products can cause cancer.",
+        "evidence_ids": [
+          "144944990"
+        ]
+      },
+      {
+        "text": "Johnson & Johnson is advancing a $5.5 billion settlement to cover 70,000 lawsuits alleging its talc baby powder caused ovarian cancer.",
+        "evidence_ids": [
+          "144944991"
+        ]
+      },
+      {
+        "text": "More than $500 billion of worldwide drug sales could face generic competition between 2026 and 2032, according to Evaluate’s forecasts.",
+        "evidence_ids": [
+          "144944963"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -4.12%, indicating a recent downward trend in share price.",
+        "evidence_ids": [
+          "px:JNJ:2026-11-30:close",
+          "px:JNJ:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "The $5.5 billion talc settlement represents a significant cash outflow and potential liability, which may weigh on near-term financials.",
+        "evidence_ids": [
+          "144944990",
+          "144944991"
+        ]
+      },
+      {
+        "text": "The patent cliff risk of $500 billion in revenue by 2032 suggests long-term structural headwinds for the pharmaceutical sector, including J&J.",
+        "evidence_ids": [
+          "144944963"
+        ]
+      }
+    ],
+    "limitations": [
+      "The sentiment for article 144944963 is labeled 'Neutral' but reflects the whole article covering multiple companies, not isolated J&J impact.",
+      "No specific financial metrics (e.g., EPS, revenue growth) for J&J are provided in the bundle to assess fundamental health.",
+      "The 5-session return is positive, but the 20-session return is negative, creating conflicting short-term signals."
+    ],
+    "reconsideration": "Reconsider if J&J announces a strategic acquisition to offset patent cliff risks or if the talc settlement is fully reserved and no further legal liabilities emerge."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

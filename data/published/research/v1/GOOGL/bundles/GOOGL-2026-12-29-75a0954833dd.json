@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "bundle_id": "GOOGL-2026-12-29-75a0954833dd",
+  "ticker": "GOOGL",
+  "session_date": "2026-12-29",
+  "issued_at": "2026-12-30T06:35:44.160766+07:00",
+  "cutoff": "2026-12-30T06:35:44.160766+07:00",
+  "collection_at": "2026-12-30T06:35:44.160766+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-29",
+    "snapshot_revision": "72f2b94cf086",
+    "input_revision_hash": "75a0954833dd"
+  },
+  "market": {
+    "ticker": "GOOGL",
+    "session_date": "2026-12-29",
+    "as_of": "2026-12-29T18:35:44.160766-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:GOOGL:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-10",
+        "close": 287.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-11",
+        "close": 293.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-12",
+        "close": 298.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-13",
+        "close": 295.769989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-16",
+        "close": 283.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-17",
+        "close": 280.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-18",
+        "close": 282.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-19",
+        "close": 272.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-20",
+        "close": 265.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-23",
+        "close": 282.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-24",
+        "close": 279.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-25",
+        "close": 273.100006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-27",
+        "close": 274.959991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-30",
+        "close": 295.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-01",
+        "close": 299.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-02",
+        "close": 291.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-03",
+        "close": 291.709991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-04",
+        "close": 285.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-07",
+        "close": 287.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-08",
+        "close": 284.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-09",
+        "close": 282.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-10",
+        "close": 271.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-11",
+        "close": 268.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-14",
+        "close": 266.589996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-15",
+        "close": 262.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-16",
+        "close": 266.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-17",
+        "close": 279.920013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-18",
+        "close": 282.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-21",
+        "close": 290.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-22",
+        "close": 289.920013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-23",
+        "close": 289.420013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-24",
+        "close": 292.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-28",
+        "close": 290.160004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:GOOGL:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-29",
+        "close": 285.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -1.588784,
+        "start_id": "px:GOOGL:2026-12-21:close",
+        "end_id": "px:GOOGL:2026-12-29:close"
+      },
+      "20": {
+        "pct": -3.255867,
+        "start_id": "px:GOOGL:2026-11-30:close",
+        "end_id": "px:GOOGL:2026-12-29:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-29"
+  },
+  "articles": [
+    {
+      "id": "144944902",
+      "title": "3 of My Favorite AI Stocks for 2027",
+      "summary": "Alphabet, Amazon, and Broadcom are three of my favorite stocks to own for 2027.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=67dbae71c0b607930d9fad21458745761dfbbffe6af9259d9e09188db4540f58",
+      "published_at": "2026-12-30T04:50:02+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.892812,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144944915",
+      "title": "How Google's Gemini hack is a 'double-edged sword' for AI adoption",
+      "summary": "Alphabet (GOOG, GOOGL) has reported that hackers stole code from Google's Gemini 4 AI model in a cyberattack that took place over the Christmas holiday. Foundation Capital partner Jaya Gupta joins Deirdre Bosa to discuss what the Gemini could mean for further AI adoption.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=0614a8f615df8228723c6fd8f85311ea1c4ee59c218942edd07d6886bf0f8a9a",
+      "published_at": "2026-12-30T04:37:55+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.816796,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144944916",
+      "title": "Hacker Steals Google Gemini AI Code",
+      "summary": "Alphabet Inc.'s Google says a hacker breached its cloud-testing environment and stole copies of code for Google's Gemini 4  Hydrogen and Gemini 4 Carbon models. No customer or training data was accessed. Bloomberg's Tom Giles reports.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=0fac9ea97b389de5bf72b94b3b8e18315611fbb80d24e81790de5db9fe222495",
+      "published_at": "2026-12-30T04:33:20+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "GOOGL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.625855,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:GOOGL:2026-12-29:1",
+      "text": "3 of My Favorite AI Stocks for 2027",
+      "article_ids": [
+        "144944902"
+      ],
+      "published_at": "2026-12-30T04:50:02+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:GOOGL:2026-12-29:2",
+      "text": "How Google's Gemini hack is a 'double-edged sword' for AI adoption",
+      "article_ids": [
+        "144944915"
+      ],
+      "published_at": "2026-12-30T04:37:55+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:GOOGL:2026-12-29:3",
+      "text": "Hacker Steals Google Gemini AI Code",
+      "article_ids": [
+        "144944916"
+      ],
+      "published_at": "2026-12-30T04:33:20+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "GOOGL",
+    "bundle_id": "GOOGL-2026-12-29-75a0954833dd",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -1.59%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-21:close",
+          "px:GOOGL:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -3.26%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-30:close",
+          "px:GOOGL:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "Alphabet (GOOG, GOOGL) has reported that hackers stole code from Google's Gemini 4 AI model in a cyberattack that took place over the Christmas holiday. Foundation Capital partner Jaya Gupta joins Deirdre Bosa to discuss what the Gemini could mean for further AI adoption.",
+        "evidence_ids": [
+          "144944915"
+        ]
+      },
+      {
+        "text": "Alphabet Inc.'s Google says a hacker breached its cloud-testing environment and stole copies of code for Google's Gemini 4  Hydrogen and Gemini 4 Carbon models. No customer or training data was accessed. Bloomberg's Tom Giles reports.",
+        "evidence_ids": [
+          "144944916"
+        ]
+      },
+      {
+        "text": "Alphabet, Amazon, and Broadcom are three of my favorite stocks to own for 2027.",
+        "evidence_ids": [
+          "144944902"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -1.59%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-12-21:close",
+          "px:GOOGL:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -3.26%.",
+        "evidence_ids": [
+          "px:GOOGL:2026-11-30:close",
+          "px:GOOGL:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "Alphabet, Amazon, and Broadcom are three of my favorite stocks to own for 2027.",
+        "evidence_ids": [
+          "144944902"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided evidence does not include specific financial impact estimates or revenue projections related to the Gemini code breach.",
+      "The sentiment scores are derived from whole-article text and may not accurately reflect the isolated impact on GOOGL's stock price or fundamental value.",
+      "The 5-session and 20-session returns are negative, indicating recent price weakness, but the long-term investment thesis from article 144944902 suggests potential upside for 2027."
+    ],
+    "reconsideration": "Reconsider the stance if further details emerge regarding the financial impact of the Gemini code breach, such as remediation costs or potential liability. Additionally, monitor the stock's price action over the next 5 sessions to see if the negative trend reverses or if the positive long-term thesis from article 144944902 begins to materialize in the price."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

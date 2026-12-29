@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MSFT-2026-12-29-023535b0e9ca",
+  "ticker": "MSFT",
+  "session_date": "2026-12-29",
+  "issued_at": "2026-12-30T06:35:44.160766+07:00",
+  "cutoff": "2026-12-30T06:35:44.160766+07:00",
+  "collection_at": "2026-12-30T06:35:44.160766+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-29",
+    "snapshot_revision": "87251047b262",
+    "input_revision_hash": "023535b0e9ca"
+  },
+  "market": {
+    "ticker": "MSFT",
+    "session_date": "2026-12-29",
+    "as_of": "2026-12-29T18:35:44.160766-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:MSFT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-10",
+        "close": 533.159973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-11",
+        "close": 521.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-12",
+        "close": 523.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-13",
+        "close": 523.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-16",
+        "close": 517.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-17",
+        "close": 506.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-18",
+        "close": 508.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-19",
+        "close": 498.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-20",
+        "close": 484.519989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-23",
+        "close": 492.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-24",
+        "close": 496.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-25",
+        "close": 489.929993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-27",
+        "close": 492.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-11-30",
+        "close": 487.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-01",
+        "close": 475.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-02",
+        "close": 476.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-03",
+        "close": 467.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-04",
+        "close": 450.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-07",
+        "close": 458.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-08",
+        "close": 476.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-09",
+        "close": 457.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-10",
+        "close": 441.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-11",
+        "close": 439.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-14",
+        "close": 428.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-15",
+        "close": 422.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-16",
+        "close": 422.290009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-17",
+        "close": 439.200012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-18",
+        "close": 452.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-21",
+        "close": 458.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-22",
+        "close": 458.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-23",
+        "close": 460.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-24",
+        "close": 466.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-28",
+        "close": 463.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MSFT:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-29T18:35:44.160766-05:00",
+        "session_date": "2026-12-29",
+        "close": 461.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.671372,
+        "start_id": "px:MSFT:2026-12-21:close",
+        "end_id": "px:MSFT:2026-12-29:close"
+      },
+      "20": {
+        "pct": -5.205258,
+        "start_id": "px:MSFT:2026-11-30:close",
+        "end_id": "px:MSFT:2026-12-29:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-29"
+  },
+  "articles": [
+    {
+      "id": "144944874",
+      "title": "Microsoft Stock: Azure's Lead Over Google Cloud Shrinks to $2.5 Billion",
+      "summary": "Shares move lower 0.29% as a projection has Microsoft's cloud business losing second place as soon as this quarter.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7ce1701ab393717d1a1cb9c41cfc082508e3a57d4ed3d209686fd828b8d89739",
+      "published_at": "2026-12-30T04:08:32+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.880805,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144944876",
+      "title": "What Is Hewlett Packard Enterprise (HPE) Proving With Its New Multicloud Software Win?",
+      "summary": "Hewlett Packard Enterprise (NYSE:HPE) is supplying its HPE Morpheus Software to power I-NET Corp's new multicloud management platform. The I-NET Corp platform supports large scale virtual machine migrations involving thousands of VMs across AWS, Microsoft Azure, and private infrastructure. The deployment includes unified control of access permissions and spend monitoring across public cloud services and on premises environments. HPE Morpheus Software underpinning I-NET Corp's multicloud...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=f4a4f6e3b91197fa5595425bf6e313a3c5ccdd72f9f6458a36d9d6f561e1a7a3",
+      "published_at": "2026-12-30T03:10:03+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.645577,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144944030",
+      "title": "How Deep Could Microsoft Stock's Next Fall Go?",
+      "summary": "Microsoft stock closed on Monday, December 28, about 17% below its November 2026 peak. Over the past month it lost about 5% while the S&P 500 gained about 3%, so a market-wide sell-off would come on top of this slide. If the whole market turns, how much more could Microsoft stock lose, and how long might you wait to get it back.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=40fea2ac5c327eb32eecdc7ed878fc4bddf04fbc38fa28c4305f57399a32f9bc",
+      "published_at": "2026-12-30T02:11:04+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT",
+        "GOOGL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.558552,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, GOOGL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MSFT:2026-12-29:1",
+      "text": "Microsoft Stock: Azure's Lead Over Google Cloud Shrinks to $2.5 Billion",
+      "article_ids": [
+        "144944874"
+      ],
+      "published_at": "2026-12-30T04:08:32+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-29:2",
+      "text": "What Is Hewlett Packard Enterprise (HPE) Proving With Its New Multicloud Software Win?",
+      "article_ids": [
+        "144944876"
+      ],
+      "published_at": "2026-12-30T03:10:03+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MSFT:2026-12-29:3",
+      "text": "How Deep Could Microsoft Stock's Next Fall Go?",
+      "article_ids": [
+        "144944030"
+      ],
+      "published_at": "2026-12-30T02:11:04+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MSFT",
+    "bundle_id": "MSFT-2026-12-29-023535b0e9ca",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.67%.",
+        "evidence_ids": [
+          "px:MSFT:2026-12-21:close",
+          "px:MSFT:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -5.21%.",
+        "evidence_ids": [
+          "px:MSFT:2026-11-30:close",
+          "px:MSFT:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "Article 144944874 reports that shares moved lower 0.29% as a projection has Microsoft's cloud business losing second place as soon as this quarter, with Azure's lead over Google Cloud shrinking to $2.5 Billion.",
+        "evidence_ids": [
+          "144944874"
+        ]
+      },
+      {
+        "text": "Article 144944030 notes that Microsoft stock closed on Monday, December 28, about 17% below its November 2026 peak, and over the past month it lost about 5% while the S&P 500 gained about 3%.",
+        "evidence_ids": [
+          "144944030"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Article 144944876 highlights a positive development where HPE Morpheus Software is powering I-NET Corp's new multicloud management platform, which supports large scale virtual machine migrations involving thousands of VMs across AWS, Microsoft Azure, and private infrastructure.",
+        "evidence_ids": [
+          "144944876"
+        ]
+      }
+    ],
+    "limitations": [
+      "The sentiment for articles 144944874 and 144944030 is labeled as 'Negative' but the scope is 'whole_article' and includes a company_implication note stating it reflects whole-article text rather than isolated company impact.",
+      "The 5-session return is positive (+0.67%), which contrasts with the negative 20-session return (-5.21%), indicating short-term stabilization but longer-term weakness.",
+      "The article 144944876 is primarily about HPE, and while it mentions Azure, the direct financial impact on MSFT is not quantified in the provided text."
+    ],
+    "reconsideration": "Reconsider the stance if Azure's cloud revenue lead stabilizes or expands, or if the stock shows a sustained reversal from its 17% decline from the November 2026 peak. Monitor the next quarter's cloud business performance to confirm or refute the projection of losing second place."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
