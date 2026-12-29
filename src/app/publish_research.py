@@ -47,6 +47,37 @@ def _append_jsonl(path: Path, record: dict) -> None:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+_ALLOWED_PROVIDER_DIAGNOSTIC_KEYS = (
+    "event",
+    "ticker",
+    "session_date",
+    "provider",
+    "error_type",
+    "http_status",
+    "limit_scope",
+    "daily_exhausted",
+    "retry_after_s",
+    "remaining_requests",
+    "remaining_tokens",
+    "attempts",
+    "circuit_breaker",
+)
+
+
+def _emit_provider_diagnostic(ticker: str, session_date: str, diagnostic: dict) -> None:
+    """Emit sanitized provider error metadata to private job logs when monitoring is active."""
+    if not os.environ.get("MONITOR_RESEARCH_SUMMARY") or not isinstance(diagnostic, dict):
+        return
+    record = {
+        "event": "provider_error",
+        "ticker": ticker,
+        "session_date": session_date,
+        **diagnostic,
+    }
+    clean = {k: record[k] for k in _ALLOWED_PROVIDER_DIAGNOSTIC_KEYS if record.get(k) is not None}
+    print(json.dumps(clean, separators=(",", ":")), flush=True)
+
+
 def _default_cutoff(session_date_str: str) -> str:
     sess = date.fromisoformat(session_date_str)
     return datetime.combine(sess, dt_time(18, 30), tzinfo=NY_TZ).astimezone(VN_TZ).isoformat()
@@ -334,6 +365,13 @@ def publish_ticker_session(
             shadow_result = {
                 "status": "rate_limited",
                 "error": skip_llm_reason,
+                "limit_scope": "rate_limit",
+                "daily_exhausted": False,
+                "provider_diagnostic": {
+                    "provider": "groq",
+                    "error_type": "rate_limited",
+                    "circuit_breaker": True,
+                },
                 "valid": False,
                 "candidate": None,
                 "validated": None,
@@ -419,6 +457,21 @@ def publish_ticker_session(
                 "correction_accepted": correction["accepted"],
             }))
         provider_status = correction["status"] if correction else shadow_result["status"]
+        provider_source = (
+            correction if correction and correction.get("status") in ("rate_limited", "outage") else shadow_result
+        )
+        raw_diag = provider_source.get("provider_diagnostic")
+        provider_diagnostic = dict(raw_diag) if isinstance(raw_diag, dict) else None
+        if market_error:
+            _emit_provider_diagnostic(canonical_ticker, session_date_str, {
+                "provider": "market",
+                "error_type": "missing_returns" if missing_returns else "market_error",
+            })
+        if provider_status in ("rate_limited", "outage"):
+            diag_to_log = dict(provider_diagnostic or {"provider": "groq", "error_type": provider_status})
+            diag_to_log["circuit_breaker"] = bool(rate_limit_applies)
+            _emit_provider_diagnostic(canonical_ticker, session_date_str, diag_to_log)
+            provider_diagnostic = diag_to_log
         return {
             "status": "published",
             "cache_hit": False,
@@ -440,6 +493,10 @@ def publish_ticker_session(
             "valid_report": bool(shadow_result.get("valid")),
             "llm_outage": provider_status == "outage",
             "llm_rate_limited": provider_status == "rate_limited",
+            "llm_daily_exhausted": bool(provider_source.get("daily_exhausted")),
+            "llm_limit_scope": provider_source.get("limit_scope"),
+            "llm_retry_after_seconds": provider_source.get("retry_after_seconds"),
+            "provider_diagnostic": provider_diagnostic,
             "abstention_reasons": sorted(set(abstention_reasons)),
         }
     finally:
@@ -702,13 +759,18 @@ def publish_batch(
             }
 
     llm_circuit_open_reason: str | None = None
+    consecutive_rate_limits = 0
+    rate_limit_cooldown_s = 0
     prev_made_live_llm = False
     prev_hit_live_market = False
 
     for session_date_str in target_dates:
         for ticker in target_tickers:
             try:
-                if (
+                if rate_limit_cooldown_s > 0 and llm_circuit_open_reason is None and llm_client is None:
+                    sleep_fn(rate_limit_cooldown_s)
+                    rate_limit_cooldown_s = 0
+                elif (
                     prev_made_live_llm
                     and llm_circuit_open_reason is None
                     and llm_client is None
@@ -745,9 +807,26 @@ def publish_batch(
                 prev_made_live_llm = bool(res.get("llm_calls") and not res.get("cache_hit"))
                 prev_hit_live_market = bool(not res.get("cache_hit"))
                 if res.get("llm_rate_limited") and llm_circuit_open_reason is None:
-                    llm_circuit_open_reason = (
-                        "Skipped after upstream assessment provider rate limit tripped batch circuit breaker."
+                    is_transient = (
+                        res.get("llm_limit_scope") in ("tokens_per_minute", "requests_per_minute", "capacity")
+                        and not res.get("llm_daily_exhausted")
                     )
+                    if is_transient:
+                        consecutive_rate_limits += 1
+                        if consecutive_rate_limits >= 2:
+                            llm_circuit_open_reason = (
+                                "Skipped after repeated upstream assessment provider rate limits tripped batch circuit breaker."
+                            )
+                        else:
+                            retry_hint = int(res.get("llm_retry_after_seconds") or 60)
+                            rate_limit_cooldown_s = max(llm_delay_seconds, min(90, retry_hint))
+                    else:
+                        llm_circuit_open_reason = (
+                            "Skipped after upstream assessment provider rate limit tripped batch circuit breaker."
+                        )
+                elif res.get("llm_calls") and not res.get("llm_rate_limited"):
+                    consecutive_rate_limits = 0
+                    rate_limit_cooldown_s = 0
                 market_latencies.append(float(res.get("market_latency_ms") or 0.0))
                 if res.get("market_error"):
                     provider_failures.append({
@@ -757,12 +836,18 @@ def publish_batch(
                         "error": res["market_error"],
                     })
                 if res.get("llm_rate_limited"):
-                    provider_failures.append({
+                    failure_entry = {
                         "ticker": ticker,
                         "session_date": session_date_str,
                         "provider": "groq",
                         "error": "provider_rate_limited",
-                    })
+                    }
+                    diag = res.get("provider_diagnostic")
+                    if isinstance(diag, dict):
+                        for key in ("limit_scope", "http_status", "daily_exhausted"):
+                            if diag.get(key) is not None:
+                                failure_entry[key] = diag[key]
+                    provider_failures.append(failure_entry)
                 elif res.get("llm_outage"):
                     provider_failures.append({
                         "ticker": ticker,

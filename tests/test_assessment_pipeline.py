@@ -471,6 +471,160 @@ class AssessmentPipelineTests(unittest.TestCase):
         verify_public_bundle(pub_fallback)
         self.assertEqual(pub_fallback["assessment"]["stance"], "Insufficient evidence")
 
+    def test_parse_duration_seconds_variants(self):
+        from src.app.assessment_pipeline import _parse_duration_seconds
+
+        cases = (
+            ("19.717s", 20),
+            ("250ms", 1),
+            ("1m12.5s", 73),
+            ("14m24s", 864),
+            ("0.4", 1),
+            ("12", 12),
+            ("0", None),
+            ("", None),
+            (None, None),
+            ("not-a-duration", None),
+        )
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(_parse_duration_seconds(raw), expected)
+
+    def test_groq_429_daily_exhaustion_fails_fast_and_rotates_backup_key(self):
+        import io
+        import os
+        import urllib.error
+        from unittest.mock import patch
+
+        bundle = build_bundle(_sample_market(), _sample_brief())
+        secret = "gsk_" + "Z" * 24
+        seen_keys = []
+        sleeps = []
+
+        def daily_429_http(prompt, *, model_id, api_key, timeout):
+            seen_keys.append(api_key)
+            body = json.dumps({
+                "error": {
+                    "message": f"Rate limit reached for tokens per day (TPD). Try again in 14m24s. key={secret}",
+                    "type": "tokens",
+                    "code": "rate_limit_exceeded",
+                }
+            }).encode("utf-8")
+            raise urllib.error.HTTPError(
+                url="https://api.groq.com/openai/v1/chat/completions",
+                code=429,
+                msg="Too Many Requests",
+                hdrs={"x-ratelimit-remaining-requests": "0", "x-ratelimit-reset-requests": "14m24s"},
+                fp=io.BytesIO(body),
+            )
+
+        with patch.dict(os.environ, {"GROQ_API_KEY": "primary-key", "GROQ_API_KEY_BACKUP": "backup-key"}):
+            res = generate_shadow_assessment(
+                bundle,
+                max_retries=2,
+                sleep_fn=sleeps.append,
+                http_fn=daily_429_http,
+            )
+        self.assertEqual(res["status"], "rate_limited")
+        self.assertTrue(res["daily_exhausted"])
+        self.assertEqual(res["limit_scope"], "tokens_per_day")
+        self.assertEqual(seen_keys, ["primary-key", "backup-key"])
+        self.assertEqual(sleeps, [])
+        diag = res["provider_diagnostic"]
+        self.assertEqual(diag["http_status"], 429)
+        self.assertEqual(diag["limit_scope"], "tokens_per_day")
+        self.assertTrue(diag["daily_exhausted"])
+        self.assertEqual(diag["attempts"], 2)
+        self.assertNotIn(secret, json.dumps(diag))
+
+        bundle["shadow"] = res
+        public = to_public_bundle(bundle, allow_public_stance=True)
+        self.assertEqual(find_shadow_leakage(public), [])
+        self.assertNotIn(secret, json.dumps(public))
+
+        # Retry-After > 300s also classifies as daily exhausted without wasting retries.
+        calls_ra = []
+
+        def long_retry_after(*args, **kwargs):
+            calls_ra.append(1)
+            raise urllib.error.HTTPError(
+                url="https://api.groq.com/openai/v1/chat/completions",
+                code=429,
+                msg="Too Many Requests",
+                hdrs={"Retry-After": "900"},
+                fp=io.BytesIO(b""),
+            )
+
+        res_ra = generate_shadow_assessment(
+            bundle, api_key="only-key", max_retries=2, sleep_fn=sleeps.append, http_fn=long_retry_after,
+        )
+        self.assertEqual(len(calls_ra), 1)
+        self.assertTrue(res_ra["daily_exhausted"])
+        self.assertEqual(res_ra["retry_after_seconds"], 900)
+        self.assertEqual(sleeps, [])
+
+    def test_groq_429_per_minute_uses_reset_header_and_recovers(self):
+        import io
+        import urllib.error
+
+        bundle = build_bundle(_sample_market(), _sample_brief())
+        calls = []
+        sleeps = []
+
+        def tpm_then_ok(prompt, *, model_id, api_key, timeout):
+            calls.append(1)
+            if len(calls) == 1:
+                body = json.dumps({
+                    "error": {
+                        "message": "Rate limit reached for tokens per minute (TPM).",
+                        "type": "tokens",
+                    }
+                }).encode("utf-8")
+                raise urllib.error.HTTPError(
+                    url="https://api.groq.com/openai/v1/chat/completions",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={"x-ratelimit-reset-tokens": "22.4s", "x-ratelimit-remaining-tokens": "0"},
+                    fp=io.BytesIO(body),
+                )
+            return _valid_candidate(bundle), {"prompt_tokens": 50, "completion_tokens": 30, "total_tokens": 80}
+
+        res = generate_shadow_assessment(
+            bundle, api_key="only-key", max_retries=2, sleep_fn=sleeps.append, http_fn=tpm_then_ok,
+        )
+        self.assertEqual(res["status"], "ok")
+        self.assertTrue(res["valid"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [23])
+
+    def test_groq_5xx_retries_on_single_key_and_recovers(self):
+        import io
+        import urllib.error
+
+        bundle = build_bundle(_sample_market(), _sample_brief())
+        calls = []
+        sleeps = []
+
+        def err503_then_ok(prompt, *, model_id, api_key, timeout):
+            calls.append(1)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(
+                    url="https://api.groq.com/openai/v1/chat/completions",
+                    code=503,
+                    msg="Service Unavailable",
+                    hdrs={},
+                    fp=io.BytesIO(b"upstream error"),
+                )
+            return _valid_candidate(bundle), {"prompt_tokens": 50, "completion_tokens": 30, "total_tokens": 80}
+
+        res = generate_shadow_assessment(
+            bundle, api_key="only-key", max_retries=2, sleep_fn=sleeps.append, http_fn=err503_then_ok,
+        )
+        self.assertEqual(res["status"], "ok")
+        self.assertTrue(res["valid"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [5])
+
 
 if __name__ == "__main__":
     unittest.main()

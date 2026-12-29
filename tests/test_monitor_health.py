@@ -209,6 +209,46 @@ class MonitorHealthTests(unittest.TestCase):
                                          last_verified=baseline, scheduled_slot_state=slot_state)
                 self.assertEqual(result, {"state": expected_state, "reasons": [expected_reason]})
 
+    def test_summarize_keeps_collection_and_research_warnings_together(self):
+        from src.ingestion.monitor_summary import CLOUD, summarize
+
+        now = "2026-12-29T00:00:00Z"
+        latest = {
+            "run": {
+                "event": "scheduled",
+                "createdAt": "2026-12-28T23:30:30Z",
+                "status": "completed",
+                "conclusion": "success",
+            },
+            "scheduled_at": "2026-12-28T23:30:00Z",
+            "health": "warn",
+            "warn_count": 1,
+            "stages": stages(
+                research={"state": "passed", "reason": "research_provider_warning"},
+                publication={"state": "passed", "reason": "Production files verified"},
+            ),
+            "telemetry": {
+                "schema_version": 2,
+                "collection_finished_at": "2026-12-28T23:33:28Z",
+            },
+        }
+        data = {
+            "merged": [latest],
+            "checked": now,
+            "scheduler": scheduler_observation(now, last_attempt_at="2026-12-28T23:30:00Z", invocation_failed=False),
+            "executions_observed_at": now,
+            "last_verified": {
+                "revision": "c" * 40,
+                "collection_finished_at": "2026-12-28T23:33:28Z",
+                "published_at": "2026-12-28T23:48:47Z",
+            },
+            "runs": [{"event": "scheduled", "createdAt": "2026-12-28T23:30:30Z", "scheduled_at": "2026-12-28T23:30:00Z"}],
+        }
+        summary, _, _ = summarize(data, CLOUD, now)
+        self.assertEqual(summary["state"], "degraded")
+        self.assertIn("1 collection warnings", summary["reasons"])
+        self.assertIn("Research completed with warnings", summary["reasons"])
+
 
 if __name__ == "__main__":
     unittest.main()

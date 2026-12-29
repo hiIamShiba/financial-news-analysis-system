@@ -590,6 +590,193 @@ class PublishResearchTests(unittest.TestCase):
             pub_payload = json.loads(Path(verified["public_bundle_path"]).read_text(encoding="utf-8"))
             self.assertEqual(pub_payload["gate_status"], "verified")
 
+    def test_transient_per_minute_429_cools_down_and_recovers_without_tripping_circuit(self):
+        import urllib.error
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            calls = []
+            sleeps = []
+            model = _fake_llm_factory([])
+
+            def fake_http(prompt, *, model_id, api_key, timeout):
+                calls.append(1)
+                if len(calls) <= 3:
+                    body = json.dumps({
+                        "error": {"message": "Rate limit reached for tokens per minute (TPM)."}
+                    }).encode("utf-8")
+                    raise urllib.error.HTTPError(
+                        url="https://api.groq.com/openai/v1/chat/completions",
+                        code=429,
+                        msg="Too Many Requests",
+                        hdrs={"x-ratelimit-reset-tokens": "15s", "x-ratelimit-remaining-tokens": "0"},
+                        fp=io.BytesIO(body),
+                    )
+                return model(prompt, model_id, timeout)
+
+            snapshot = {
+                "art-aapl": {
+                    "title": "Apple unveils foldable prototype in Asia",
+                    "summary": "Apple tested supply chain capacity for foldable screens.",
+                    "pubDate": "2026-12-03 21:00:00",
+                    "publisher": "Yahoo",
+                    "link": "https://example.com/aapl",
+                    "affected_tickers": ["AAPL"],
+                    "sentiment": "Positive",
+                    "sentiment_score": 0.85,
+                    "sentiment_model": "finbert-v1",
+                    "first_observed_at": "2026-12-04T08:00:00+07:00",
+                },
+                "art-msft": {
+                    "title": "Microsoft expands cloud capacity",
+                    "summary": "Microsoft added regional data center capacity.",
+                    "pubDate": "2026-12-03 21:00:00",
+                    "publisher": "Yahoo",
+                    "link": "https://example.com/msft",
+                    "affected_tickers": ["MSFT"],
+                    "sentiment": "Positive",
+                    "sentiment_score": 0.85,
+                    "sentiment_model": "finbert-v1",
+                    "first_observed_at": "2026-12-04T08:00:00+07:00",
+                },
+                "art-nvda": {
+                    "title": "NVIDIA ships next-gen server accelerators",
+                    "summary": "NVIDIA ramped production for data center customers.",
+                    "pubDate": "2026-12-03 21:00:00",
+                    "publisher": "Yahoo",
+                    "link": "https://example.com/nvda",
+                    "affected_tickers": ["NVDA"],
+                    "sentiment": "Positive",
+                    "sentiment_score": 0.85,
+                    "sentiment_model": "finbert-v1",
+                    "first_observed_at": "2026-12-04T08:00:00+07:00",
+                },
+            }
+
+            with patch("src.app.assessment_pipeline._call_groq_http", side_effect=fake_http):
+                batch = publish_research.publish_batch(
+                    tickers=["AAPL", "MSFT", "NVDA"],
+                    session_dates=["2026-12-03"],
+                    cutoff="2026-12-04T08:17:00+07:00",
+                    publish_dir=pub_dir,
+                    shadow_dir=shad_dir,
+                    market_fn=_market_fn,
+                    snapshot=snapshot,
+                    collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                    api_key="test-key",
+                    allow_public_stance=True,
+                    llm_delay_seconds=5.0,
+                    sleep_fn=sleeps.append,
+                )
+
+            self.assertEqual([r["llm_rate_limited"] for r in batch["results"]], [True, False, False])
+            self.assertEqual([r["assessment_status"] for r in batch["results"]], ["unavailable", "published", "published"])
+            self.assertEqual(batch["results"][1]["llm_calls"], 1)
+            self.assertEqual(batch["results"][2]["llm_calls"], 1)
+            # 2 internal retries (15s each) + 15s cooldown before ticker 2 + 5s normal delay before ticker 3.
+            self.assertEqual(sleeps, [15, 15, 15, 5.0])
+
+    def test_two_consecutive_transient_429s_open_circuit_breaker(self):
+        import urllib.error
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            calls = []
+            sleeps = []
+
+            def always_tpm(*args, **kwargs):
+                calls.append(1)
+                body = json.dumps({
+                    "error": {"message": "Rate limit reached for tokens per minute (TPM)."}
+                }).encode("utf-8")
+                raise urllib.error.HTTPError(
+                    url="https://api.groq.com/openai/v1/chat/completions",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={"x-ratelimit-reset-tokens": "10s", "x-ratelimit-remaining-tokens": "0"},
+                    fp=io.BytesIO(body),
+                )
+
+            with patch("src.app.assessment_pipeline._call_groq_http", side_effect=always_tpm):
+                batch = publish_research.publish_batch(
+                    tickers=["AAPL", "MSFT", "NVDA"],
+                    session_dates=["2026-12-03"],
+                    cutoff="2026-12-04T08:17:00+07:00",
+                    publish_dir=pub_dir,
+                    shadow_dir=shad_dir,
+                    market_fn=_market_fn,
+                    snapshot=_snapshot_data(),
+                    collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                    api_key="test-key",
+                    llm_delay_seconds=5.0,
+                    sleep_fn=sleeps.append,
+                )
+
+            # 3 attempts on ticker 1 + 3 attempts on ticker 2; ticker 3 is skipped by circuit breaker.
+            self.assertEqual(len(calls), 6)
+            self.assertEqual([r["llm_calls"] for r in batch["results"]], [1, 1, 0])
+            self.assertTrue(all(r["llm_rate_limited"] for r in batch["results"]))
+
+    def test_daily_quota_429_trips_circuit_after_one_call_and_logs_sanitized_diagnostics(self):
+        import urllib.error
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = Path(tmp) / "published"
+            shad_dir = Path(tmp) / "shadow"
+            calls = []
+            secret = "gsk_" + "Q" * 24
+
+            def daily_429(*args, **kwargs):
+                calls.append(1)
+                body = json.dumps({
+                    "error": {"message": f"Rate limit reached for tokens per day (TPD). secret={secret}"}
+                }).encode("utf-8")
+                raise urllib.error.HTTPError(
+                    url="https://api.groq.com/openai/v1/chat/completions",
+                    code=429,
+                    msg="Too Many Requests",
+                    hdrs={"x-ratelimit-remaining-requests": "0", "x-ratelimit-reset-requests": "1h"},
+                    fp=io.BytesIO(body),
+                )
+
+            output = io.StringIO()
+            with patch("src.app.assessment_pipeline._call_groq_http", side_effect=daily_429), \
+                    patch.dict(os.environ, MONITOR_RESEARCH_SUMMARY="summary"), redirect_stdout(output):
+                batch = publish_research.publish_batch(
+                    tickers=["AAPL", "MSFT"],
+                    session_dates=["2026-12-03"],
+                    cutoff="2026-12-04T08:17:00+07:00",
+                    publish_dir=pub_dir,
+                    shadow_dir=shad_dir,
+                    market_fn=_market_fn,
+                    snapshot=_snapshot_data(),
+                    collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
+                    api_key="test-key",
+                    llm_delay_seconds=0.0,
+                    sleep_fn=lambda _: None,
+                )
+
+            self.assertEqual(len(calls), 1)
+            self.assertEqual([r["llm_calls"] for r in batch["results"]], [1, 0])
+            raw_log = output.getvalue()
+            self.assertNotIn(secret, raw_log)
+            self.assertNotIn("INPUT BUNDLE", raw_log)
+            events = [json.loads(line) for line in raw_log.splitlines() if line.strip()]
+            self.assertEqual(len(events), 2)
+            self.assertEqual(events[0]["event"], "provider_error")
+            self.assertEqual(events[0]["ticker"], "AAPL")
+            self.assertEqual(events[0]["limit_scope"], "tokens_per_day")
+            self.assertTrue(events[0]["daily_exhausted"])
+            self.assertFalse(events[0]["circuit_breaker"])
+            self.assertEqual(events[1]["ticker"], "MSFT")
+            self.assertTrue(events[1]["circuit_breaker"])
+            failure = batch["telemetry"]["provider_failures"][0]
+            self.assertEqual(failure["limit_scope"], "tokens_per_day")
+            self.assertEqual(failure["http_status"], 429)
+            self.assertTrue(failure["daily_exhausted"])
+
 
 if __name__ == "__main__":
     unittest.main()

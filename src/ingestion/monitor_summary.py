@@ -49,7 +49,10 @@ def summarize(data, source, now, request_failed=False):
     warnings = []
     if latest.get("warn_count"):
         warnings.append(f"{latest['warn_count']} collection warnings")
-    if latest.get("health") == "warn" and not warnings:
+    research_reason = (latest.get("stages") or {}).get("research", {}).get("reason")
+    if research_reason in ("research_provider_warning", "research_invalid_reports"):
+        warnings.append("Research completed with warnings")
+    elif latest.get("health") == "warn" and not warnings:
         warnings.append("Research completed with warnings")
     unresolved = False
     stages = latest.get("stages", {})

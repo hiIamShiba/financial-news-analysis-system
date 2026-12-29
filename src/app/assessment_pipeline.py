@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime
-from math import isfinite
+from math import ceil, isfinite
 
 from .news_store import VN_TZ, parse_snapshot_timestamp
 
@@ -663,12 +663,90 @@ _SECRET_VALUE_PATTERNS = (
 )
 
 
+_DURATION_PART_RE = re.compile(r"([0-9]+(?:\.[0-9]+)?)(ms|s|m|h)", re.I)
+_TRY_AGAIN_RE = re.compile(
+    r"try\s+again\s+in\s+([0-9]+(?:\.[0-9]+)?(?:ms|s|m|h)(?:[0-9]+(?:\.[0-9]+)?(?:ms|s|m|h))*)",
+    re.I,
+)
+_PROVIDER_DIAGNOSTIC_KEYS = (
+    "http_status",
+    "limit_scope",
+    "daily_exhausted",
+    "retry_after_s",
+    "remaining_requests",
+    "remaining_tokens",
+    "attempts",
+)
+
+
 class GroqRateLimitError(RuntimeError):
     """Raised when Groq rejects requests with HTTP 429 after key rotation/retries."""
 
-    def __init__(self, message: str, retry_after_seconds: int = 60):
+    def __init__(
+        self,
+        message: str,
+        retry_after_seconds: int = 60,
+        *,
+        limit_scope: str = "rate_limit",
+        daily_exhausted: bool = False,
+        diagnostic: dict | None = None,
+    ):
         super().__init__(message)
         self.retry_after_seconds = retry_after_seconds
+        self.limit_scope = limit_scope
+        self.daily_exhausted = bool(daily_exhausted)
+        self.diagnostic = dict(diagnostic) if isinstance(diagnostic, dict) else {}
+
+
+def _get_header(headers, name: str) -> str | None:
+    if not headers:
+        return None
+    target = name.lower()
+    if hasattr(headers, "get"):
+        val = headers.get(name)
+        if val is not None:
+            return str(val).strip()
+    if hasattr(headers, "items"):
+        for key, val in headers.items():
+            if str(key).lower() == target and val is not None:
+                return str(val).strip()
+    return None
+
+
+def _parse_duration_seconds(raw) -> int | None:
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    try:
+        numeric = float(text)
+    except ValueError:
+        pass
+    else:
+        if isfinite(numeric) and numeric > 0:
+            return max(1, ceil(numeric))
+        return None
+
+    parts = _DURATION_PART_RE.findall(text)
+    if not parts or "".join(f"{num}{unit}" for num, unit in parts).lower() != text.lower():
+        return None
+    multipliers = {"ms": 0.001, "s": 1.0, "m": 60.0, "h": 3600.0}
+    total = sum(float(num) * multipliers[unit.lower()] for num, unit in parts)
+    if isfinite(total) and total > 0:
+        return max(1, ceil(total))
+    return None
+
+
+def _parse_int_header(headers, name: str) -> int | None:
+    raw = _get_header(headers, name)
+    if raw is None or not raw:
+        return None
+    try:
+        val = int(raw)
+    except ValueError:
+        return None
+    return val if val >= 0 else None
 
 
 def _resolve_groq_keys(api_key: str | None = None) -> list[str]:
@@ -687,16 +765,92 @@ def _resolve_groq_keys(api_key: str | None = None) -> list[str]:
     return keys
 
 
-def _parse_retry_after_seconds(headers, default_sec: int = 15) -> int:
+def _parse_retry_after_seconds(headers, default_sec: int = 15, *, max_wait: int = 90) -> int:
+    for header_name in ("Retry-After", "x-ratelimit-reset-tokens"):
+        parsed = _parse_duration_seconds(_get_header(headers, header_name))
+        if parsed is not None:
+            return min(max_wait, max(1, parsed))
+    return min(max_wait, default_sec)
+
+
+def _classify_groq_429(exc: urllib.error.HTTPError) -> dict:
+    headers = exc.headers or {}
+    raw_body = ""
     try:
-        raw = headers.get("Retry-After") if headers else None
-        if raw is not None:
-            val = int(float(str(raw).strip()))
-            if val > 0:
-                return min(60, val)
-    except (TypeError, ValueError):
-        pass
-    return default_sec
+        raw_bytes = exc.read(4096) if hasattr(exc, "read") else b""
+        if isinstance(raw_bytes, (bytes, bytearray)):
+            raw_body = raw_bytes.decode("utf-8", errors="replace")
+        elif isinstance(raw_bytes, str):
+            raw_body = raw_bytes[:4096]
+    except (OSError, ValueError, UnicodeDecodeError):
+        raw_body = ""
+
+    msg_parts: list[str] = []
+    if raw_body:
+        try:
+            payload = json.loads(raw_body)
+        except (ValueError, TypeError):
+            msg_parts.append(raw_body)
+        else:
+            if isinstance(payload, dict):
+                err = payload.get("error")
+                if isinstance(err, dict):
+                    for key in ("message", "type", "code"):
+                        val = err.get(key)
+                        if isinstance(val, str):
+                            msg_parts.append(val)
+                elif isinstance(err, str):
+                    msg_parts.append(err)
+    msg_text = " ".join(msg_parts)
+    lower = msg_text.lower()
+
+    hint_match = _TRY_AGAIN_RE.search(msg_text)
+    body_hint = _parse_duration_seconds(hint_match.group(1)) if hint_match else None
+    retry_after = _parse_duration_seconds(_get_header(headers, "Retry-After"))
+    reset_tokens = _parse_duration_seconds(_get_header(headers, "x-ratelimit-reset-tokens"))
+    reset_requests = _parse_duration_seconds(_get_header(headers, "x-ratelimit-reset-requests"))
+    remaining_requests = _parse_int_header(headers, "x-ratelimit-remaining-requests")
+    remaining_tokens = _parse_int_header(headers, "x-ratelimit-remaining-tokens")
+
+    if "tokens per day" in lower or re.search(r"\btpd\b", lower):
+        limit_scope = "tokens_per_day"
+    elif "requests per day" in lower or re.search(r"\brpd\b", lower):
+        limit_scope = "requests_per_day"
+    elif "tokens per minute" in lower or re.search(r"\btpm\b", lower):
+        limit_scope = "tokens_per_minute"
+    elif "requests per minute" in lower or re.search(r"\brpm\b", lower):
+        limit_scope = "requests_per_minute"
+    elif any(term in lower for term in ("capacity", "overloaded", "service tier")):
+        limit_scope = "capacity"
+    elif remaining_requests == 0 and (reset_requests or 0) > 300:
+        limit_scope = "requests_per_day"
+    elif remaining_tokens == 0:
+        limit_scope = "tokens_per_minute"
+    else:
+        limit_scope = "rate_limit"
+
+    if retry_after is not None:
+        raw_wait_s = retry_after
+    elif body_hint is not None:
+        raw_wait_s = body_hint
+    elif limit_scope == "requests_per_day" and reset_requests is not None:
+        raw_wait_s = reset_requests
+    elif reset_tokens is not None and reset_tokens <= 300:
+        raw_wait_s = reset_tokens
+    else:
+        raw_wait_s = None
+
+    daily_exhausted = limit_scope in ("tokens_per_day", "requests_per_day") or (
+        raw_wait_s is not None and raw_wait_s > 300
+    )
+    return {
+        "http_status": 429,
+        "limit_scope": limit_scope,
+        "daily_exhausted": bool(daily_exhausted),
+        "retry_after_s": raw_wait_s,
+        "remaining_requests": remaining_requests,
+        "remaining_tokens": remaining_tokens,
+    }
 
 
 def _call_groq_http(prompt: str, *, model_id: str, api_key: str, timeout: float) -> tuple[dict, dict]:
@@ -751,37 +905,66 @@ def _call_groq_with_resilience(
     caller = http_fn or _call_groq_http
     last_retry_after = 60
     last_err: Exception | None = None
+    last_diag: dict | None = None
     last_round_rate_limited = False
+    attempts = 0
 
     for attempt in range(max_retries + 1):
         round_retry_after = None
         round_saw_rate_limit = False
         for key in api_keys:
+            attempts += 1
             try:
                 return caller(prompt, model_id=model_id, api_key=key, timeout=timeout)
             except urllib.error.HTTPError as exc:
                 last_err = exc
                 if exc.code == 429:
+                    diag = _classify_groq_429(exc)
+                    last_diag = diag
                     round_saw_rate_limit = True
-                    wait = _parse_retry_after_seconds(exc.headers, default_sec=15)
-                    last_retry_after = wait
+                    if diag["daily_exhausted"]:
+                        last_retry_after = diag["retry_after_s"] or 60
+                        continue  # Do not sleep on daily-exhausted key; try next backup key.
+                    if diag["retry_after_s"] is not None:
+                        wait = min(90, max(1, diag["retry_after_s"]))
+                        last_retry_after = diag["retry_after_s"]
+                    else:
+                        wait = min(90, 20 * (attempt + 1))
+                        last_retry_after = wait
                     round_retry_after = wait if round_retry_after is None else min(round_retry_after, wait)
                     continue  # Try next backup key immediately before sleeping.
-                if exc.code in (401, 403) or exc.code >= 500:
-                    continue  # Fail over to next backup key.
+                if exc.code in (401, 403):
+                    continue  # Fail over to next backup key without retrying auth errors.
+                if exc.code >= 500:
+                    wait = min(30, 5 * (attempt + 1))
+                    round_retry_after = wait if round_retry_after is None else min(round_retry_after, wait)
+                    continue  # Fail over to backup key and retry transient 5xx.
                 raise
         last_round_rate_limited = round_saw_rate_limit
+        if round_saw_rate_limit and round_retry_after is None:
+            break  # All keys are daily-exhausted; fail fast without sleeping.
         if round_retry_after is not None and attempt < max_retries:
-            sleep_fn(min(60, round_retry_after))
+            sleep_fn(round_retry_after)
             continue
         if last_err is not None and not last_round_rate_limited:
             raise last_err
         break
 
     if last_round_rate_limited:
+        diag = last_diag or {
+            "http_status": 429,
+            "limit_scope": "rate_limit",
+            "daily_exhausted": False,
+            "retry_after_s": last_retry_after,
+            "remaining_requests": None,
+            "remaining_tokens": None,
+        }
         raise GroqRateLimitError(
             f"Assessment provider rate limit reached ({last_err}).",
             retry_after_seconds=last_retry_after,
+            limit_scope=diag["limit_scope"],
+            daily_exhausted=diag["daily_exhausted"],
+            diagnostic={**diag, "attempts": attempts},
         )
     if last_err is not None:
         raise last_err
@@ -855,6 +1038,11 @@ def generate_shadow_assessment(
         "accepted": second["valid"],
         "validation_errors": second["validation_errors"],
     }
+    if second["status"] in ("rate_limited", "outage"):
+        result["correction"]["limit_scope"] = second.get("limit_scope")
+        result["correction"]["daily_exhausted"] = bool(second.get("daily_exhausted"))
+        result["correction"]["retry_after_seconds"] = second.get("retry_after_seconds")
+        result["correction"]["provider_diagnostic"] = second.get("provider_diagnostic")
     before, after = first["provenance"], second["provenance"]
     result["provenance"] = {
         **before,
@@ -922,10 +1110,22 @@ def _assessment_attempt(
             )
     except GroqRateLimitError as exc:
         provenance["latency_ms"] = round((time.perf_counter() - started) * 1000.0, 2)
+        diag = {
+            "provider": "groq",
+            "error_type": "rate_limited",
+            **{k: exc.diagnostic[k] for k in _PROVIDER_DIAGNOSTIC_KEYS if k in exc.diagnostic},
+        }
+        diag.setdefault("http_status", 429)
+        diag.setdefault("limit_scope", exc.limit_scope)
+        diag.setdefault("daily_exhausted", bool(exc.daily_exhausted))
+        diag.setdefault("retry_after_s", exc.retry_after_seconds)
         return {
             "status": "rate_limited",
             "error": str(exc),
             "retry_after_seconds": exc.retry_after_seconds,
+            "limit_scope": exc.limit_scope,
+            "daily_exhausted": bool(exc.daily_exhausted),
+            "provider_diagnostic": diag,
             "valid": False,
             "candidate": None,
             "validated": None,
@@ -948,6 +1148,12 @@ def _assessment_attempt(
         return {
             "status": "outage",
             "error": str(exc),
+            "provider_diagnostic": {
+                "provider": "groq",
+                "error_type": "outage",
+                "http_status": exc.code if isinstance(exc, urllib.error.HTTPError) else None,
+                "error_class": type(exc).__name__,
+            },
             "valid": False,
             "candidate": None,
             "validated": None,
