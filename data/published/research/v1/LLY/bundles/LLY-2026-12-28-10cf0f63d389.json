@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "bundle_id": "LLY-2026-12-28-10cf0f63d389",
+  "ticker": "LLY",
+  "session_date": "2026-12-28",
+  "issued_at": "2026-12-29T09:35:49.900018+07:00",
+  "cutoff": "2026-12-29T09:35:49.900018+07:00",
+  "collection_at": "2026-12-29T09:35:49.900018+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-28",
+    "snapshot_revision": "bd691ce6378b",
+    "input_revision_hash": "10cf0f63d389"
+  },
+  "market": {
+    "ticker": "LLY",
+    "session_date": "2026-12-28",
+    "as_of": "2026-12-28T21:35:49.900018-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:LLY:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-09",
+        "close": 1411.949951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-10",
+        "close": 1432.290039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-11",
+        "close": 1437.290039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-12",
+        "close": 1427.280029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-13",
+        "close": 1443.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-16",
+        "close": 1431.670044,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-17",
+        "close": 1415.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-18",
+        "close": 1382.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-19",
+        "close": 1351.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-20",
+        "close": 1347.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-23",
+        "close": 1364.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-24",
+        "close": 1407.589966,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-25",
+        "close": 1392.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-27",
+        "close": 1392.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-30",
+        "close": 1394.319946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-01",
+        "close": 1376.939941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-02",
+        "close": 1410.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-03",
+        "close": 1390.949951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-04",
+        "close": 1424.069946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-07",
+        "close": 1428.540039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-08",
+        "close": 1424.099976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-09",
+        "close": 1407.689941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-10",
+        "close": 1369.97998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-11",
+        "close": 1374.859985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-14",
+        "close": 1363.349976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-15",
+        "close": 1347.47998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-16",
+        "close": 1331.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-17",
+        "close": 1325.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-18",
+        "close": 1315.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-21",
+        "close": 1314.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-22",
+        "close": 1321.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-23",
+        "close": 1329.22998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-24",
+        "close": 1349.810059,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-28",
+        "close": 1346.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.375665,
+        "start_id": "px:LLY:2026-12-18:close",
+        "end_id": "px:LLY:2026-12-28:close"
+      },
+      "20": {
+        "pct": -3.313752,
+        "start_id": "px:LLY:2026-11-27:close",
+        "end_id": "px:LLY:2026-12-28:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-28"
+  },
+  "articles": [
+    {
+      "id": "144929965",
+      "title": "The Obesity-Drug Race Just Got Reset. Here's Where Lilly, Novo, Viking, and Pfizer Stand Heading Into 2027",
+      "summary": "After winning the most recent round of the fight for the anti-obesity drugs market, Eli Lilly is getting ready to win the next round in 2027.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=8123d9dc55c2b6b1742c648680ac14939b8e166adf6574f7274762b181c40708",
+      "published_at": "2026-12-29T03:50:02+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "NVDA",
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.877189,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, LLY); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144926979",
+      "title": "Eli Lilly is Up 25%, With 25 Buys and 2 Sells, and a $1,530+ Consensus Target",
+      "summary": "Lilly's obesity drugs are growing at a pace that leaves Novo Nordisk and Merck far behind, yet prices are sliding and the valuation sits above nearly every Mag Seven stock. Which force wins out, and what does our model make of it?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c6fdc94162eced770893e7fde8d6f980ad9c462813c1875ba3461d9cc98ab6f6",
+      "published_at": "2026-12-28T21:03:32+07:00",
+      "first_observed_at": "2026-12-28T23:16:41.598274+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.425752,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144925745",
+      "title": "Weight-Loss Wars Heat Up Ahead Of 2027 — NVO, LLY, GPCR, ABBV And AMGN Lead Biotech’s Year-End Watchlist",
+      "summary": "Novo will cut Wegovy’s list price by about 50% and Ozempic’s by 35%, while Lilly plans price cuts of up to 71% on two diabetes treatments.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=36e71e2c06a5e0ec9493267aa99cdbf37a868968033d6f2ad46dfd80daffaf7c",
+      "published_at": "2026-12-28T20:08:10+07:00",
+      "first_observed_at": "2026-12-28T23:04:39.321343+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.592631,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:LLY:2026-12-28:1",
+      "text": "The Obesity-Drug Race Just Got Reset. Here's Where Lilly, Novo, Viking, and Pfizer Stand Heading Into 2027",
+      "article_ids": [
+        "144929965"
+      ],
+      "published_at": "2026-12-29T03:50:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:LLY:2026-12-28:2",
+      "text": "Eli Lilly is Up 25%, With 25 Buys and 2 Sells, and a $1,530+ Consensus Target",
+      "article_ids": [
+        "144926979"
+      ],
+      "published_at": "2026-12-28T21:03:32+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:LLY:2026-12-28:3",
+      "text": "Weight-Loss Wars Heat Up Ahead Of 2027 — NVO, LLY, GPCR, ABBV And AMGN Lead Biotech’s Year-End Watchlist",
+      "article_ids": [
+        "144925745"
+      ],
+      "published_at": "2026-12-28T20:08:10+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "LLY",
+    "bundle_id": "LLY-2026-12-28-10cf0f63d389",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.38%.",
+        "evidence_ids": [
+          "px:LLY:2026-12-18:close",
+          "px:LLY:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -3.31%.",
+        "evidence_ids": [
+          "px:LLY:2026-11-27:close",
+          "px:LLY:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "Article 144929965 reports that after winning the most recent round of the fight for the anti-obesity drugs market, Eli Lilly is getting ready to win the next round in 2027.",
+        "evidence_ids": [
+          "144929965"
+        ]
+      },
+      {
+        "text": "Article 144926979 notes that Lilly's obesity drugs are growing at a pace that leaves Novo Nordisk and Merck far behind, yet prices are sliding and the valuation sits above nearly every Mag Seven stock.",
+        "evidence_ids": [
+          "144926979"
+        ]
+      },
+      {
+        "text": "Article 144925745 states that Novo will cut Wegovy’s list price by about 50% and Ozempic’s by 35%, while Lilly plans price cuts of up to 71% on two diabetes treatments.",
+        "evidence_ids": [
+          "144925745"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Article 144926979 highlights that prices are sliding and the valuation sits above nearly every Mag Seven stock, suggesting potential overvaluation despite strong growth.",
+        "evidence_ids": [
+          "144926979"
+        ]
+      },
+      {
+        "text": "Article 144925745 indicates significant price cuts by competitors and Lilly itself (up to 71% on two diabetes treatments), which may pressure margins and revenue growth.",
+        "evidence_ids": [
+          "144925745"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 20-session return is negative (-3.31%), indicating recent price weakness despite positive long-term growth narratives.",
+      "Sentiment scores are based on whole-article text and may not isolate company-specific impacts accurately.",
+      "Price cut announcements may have delayed market reactions or uncertain long-term margin impacts."
+    ],
+    "reconsideration": "Reassess if price stabilization occurs or if new data confirms margin resilience despite price cuts. Monitor competitive dynamics in the obesity drug market closely."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

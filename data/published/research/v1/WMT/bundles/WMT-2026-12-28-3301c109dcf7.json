@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "bundle_id": "WMT-2026-12-28-3301c109dcf7",
+  "ticker": "WMT",
+  "session_date": "2026-12-28",
+  "issued_at": "2026-12-29T09:35:49.900018+07:00",
+  "cutoff": "2026-12-29T09:35:49.900018+07:00",
+  "collection_at": "2026-12-29T09:35:49.900018+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-28",
+    "snapshot_revision": "41b408f83eb9",
+    "input_revision_hash": "3301c109dcf7"
+  },
+  "market": {
+    "ticker": "WMT",
+    "session_date": "2026-12-28",
+    "as_of": "2026-12-28T21:35:49.900018-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:WMT:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-09",
+        "close": 125.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-10",
+        "close": 125.550003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-11",
+        "close": 125.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-12",
+        "close": 126.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-13",
+        "close": 128.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-16",
+        "close": 128.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-17",
+        "close": 127.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-18",
+        "close": 127.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-19",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-20",
+        "close": 127.949997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-23",
+        "close": 129.580002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-24",
+        "close": 132.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-25",
+        "close": 131.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-27",
+        "close": 133.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-11-30",
+        "close": 130.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-01",
+        "close": 127.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-02",
+        "close": 126.639999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-03",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-04",
+        "close": 126.760002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-07",
+        "close": 125.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-08",
+        "close": 126.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-09",
+        "close": 126.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-10",
+        "close": 124.620003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-11",
+        "close": 124.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-14",
+        "close": 122.599998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-15",
+        "close": 120.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-16",
+        "close": 119.43,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-17",
+        "close": 120.120003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-18",
+        "close": 121.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-21",
+        "close": 121.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-22",
+        "close": 122.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-23",
+        "close": 123.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-24",
+        "close": 124.709999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:35:49.900018-05:00",
+        "session_date": "2026-12-28",
+        "close": 124.330002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.093942,
+        "start_id": "px:WMT:2026-12-18:close",
+        "end_id": "px:WMT:2026-12-28:close"
+      },
+      "20": {
+        "pct": -6.610082,
+        "start_id": "px:WMT:2026-11-27:close",
+        "end_id": "px:WMT:2026-12-28:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-28"
+  },
+  "articles": [
+    {
+      "id": "144928013",
+      "title": "Walmart (WMT) Received FTC Information Orders Over Personalized Pricing",
+      "summary": "Walmart (NasdaqGS:WMT) received formal information orders from the FTC on 27 December 2026 regarding its personalized pricing tools. The regulator is seeking details on how Walmart collects and uses shopper data when tailoring product prices across channels. Walmart has publicly defended its pricing practices and said it will cooperate with the FTC inquiry into its data use. The FTC probe into Walmart's personalized pricing technology highlights only one angle of the wider story on the...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=2629d1838957ec564562818356bcc6507ff8c2c591dfece21f7e7f9d6e066489",
+      "published_at": "2026-12-28T23:06:07+07:00",
+      "first_observed_at": "2026-12-29T06:32:08.282966+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.579016,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144927020",
+      "title": "Diesel Fell $1.74. Does Walmart Stock Gain?",
+      "summary": "Diesel just got a lot cheaper, and nearly everything in your grocery cart rode in a truck. In September a gallon hit a record $6.53. By December 21 it was $4.79. So will you pay less at the store? And should you buy Walmart stock.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=cf396f09eddda10a2beff1ca22a0e60a8226d6fb4baac5b473380dc4666a99c4",
+      "published_at": "2026-12-28T21:35:06+07:00",
+      "first_observed_at": "2026-12-28T23:24:40.289328+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.417086,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144925771",
+      "title": "Can Walmart Sustain Double-Digit Digital Incremental Margins in 2027?",
+      "summary": "Walmart's digital incremental margins top 12% in Q3 FY27. Can advertising growth and fulfillment efficiencies sustain double-digit profitability?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=14fc65584a002c239e7a5305adf774d6272c66f6507d8ee64d3e311235e20503",
+      "published_at": "2026-12-28T19:18:00+07:00",
+      "first_observed_at": "2026-12-28T23:04:39.321343+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.935962,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:WMT:2026-12-28:1",
+      "text": "Walmart (WMT) Received FTC Information Orders Over Personalized Pricing",
+      "article_ids": [
+        "144928013"
+      ],
+      "published_at": "2026-12-28T23:06:07+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-28:2",
+      "text": "Diesel Fell $1.74. Does Walmart Stock Gain?",
+      "article_ids": [
+        "144927020"
+      ],
+      "published_at": "2026-12-28T21:35:06+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:WMT:2026-12-28:3",
+      "text": "Can Walmart Sustain Double-Digit Digital Incremental Margins in 2027?",
+      "article_ids": [
+        "144925771"
+      ],
+      "published_at": "2026-12-28T19:18:00+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "WMT",
+    "bundle_id": "WMT-2026-12-28-3301c109dcf7",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.09%.",
+        "evidence_ids": [
+          "px:WMT:2026-12-18:close",
+          "px:WMT:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -6.61%.",
+        "evidence_ids": [
+          "px:WMT:2026-11-27:close",
+          "px:WMT:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "Walmart (NasdaqGS:WMT) received formal information orders from the FTC on 27 December 2026 regarding its personalized pricing tools. The regulator is seeking details on how Walmart collects and uses shopper data when tailoring product prices across channels. Walmart has publicly defended its pricing practices and said it will cooperate with the FTC inquiry into its data use. The FTC probe into Walmart's personalized pricing technology highlights only one angle of the wider story on the...",
+        "evidence_ids": [
+          "144928013"
+        ]
+      },
+      {
+        "text": "Diesel just got a lot cheaper, and nearly everything in your grocery cart rode in a truck. In September a gallon hit a record $6.53. By December 21 it was $4.79. So will you pay less at the store? And should you buy Walmart stock.",
+        "evidence_ids": [
+          "144927020"
+        ]
+      },
+      {
+        "text": "Walmart's digital incremental margins top 12% in Q3 FY27. Can advertising growth and fulfillment efficiencies sustain double-digit profitability?",
+        "evidence_ids": [
+          "144925771"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -6.61%, indicating a significant recent decline in stock price.",
+        "evidence_ids": [
+          "px:WMT:2026-11-27:close",
+          "px:WMT:2026-12-28:close"
+        ]
+      },
+      {
+        "text": "Walmart (NasdaqGS:WMT) received formal information orders from the FTC on 27 December 2026 regarding its personalized pricing tools. The regulator is seeking details on how Walmart collects and uses shopper data when tailoring product prices across channels. Walmart has publicly defended its pricing practices and said it will cooperate with the FTC inquiry into its data use. The FTC probe into Walmart's personalized pricing technology highlights only one angle of the wider story on the...",
+        "evidence_ids": [
+          "144928013"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return of +2.09% is a short-term metric and may not reflect long-term trends.",
+      "The 20-session return of -6.61% suggests a recent downward trend, which could indicate broader market or company-specific issues.",
+      "The FTC inquiry into personalized pricing tools could lead to regulatory changes that impact Walmart's business model.",
+      "The drop in diesel prices may not directly translate to lower consumer prices or increased demand for Walmart products.",
+      "The sustainability of double-digit digital incremental margins in 2027 is uncertain and depends on future advertising growth and fulfillment efficiencies."
+    ],
+    "reconsideration": "Reconsider the stance if the FTC inquiry results in favorable outcomes or if Walmart demonstrates sustained growth in digital margins and advertising revenue. Additionally, monitor the impact of lower diesel prices on consumer spending and Walmart's sales performance."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
