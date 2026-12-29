@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "bundle_id": "MA-2026-12-28-ad8a629cf76c",
+  "ticker": "MA",
+  "session_date": "2026-12-28",
+  "issued_at": "2026-12-29T09:27:22.992533+07:00",
+  "cutoff": "2026-12-29T09:27:22.992533+07:00",
+  "collection_at": "2026-12-29T09:27:22.992533+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-28",
+    "snapshot_revision": "ca95761f4592",
+    "input_revision_hash": "ad8a629cf76c"
+  },
+  "market": {
+    "ticker": "MA",
+    "session_date": "2026-12-28",
+    "as_of": "2026-12-28T21:27:22.992533-05:00",
+    "status": "partial",
+    "observations": [
+      {
+        "id": "px:MA:2026-11-09:close",
+        "observed_at": "2026-11-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-09",
+        "close": 655.809998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-10",
+        "close": 658.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-11",
+        "close": 660.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-12",
+        "close": 652.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-13",
+        "close": 661.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-16",
+        "close": 661.710022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-17",
+        "close": 645.72998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-18",
+        "close": 643.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-19",
+        "close": 626.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-20",
+        "close": 625.590027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-23",
+        "close": 635.47998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-24",
+        "close": 647.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-25",
+        "close": 659.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-27",
+        "close": 666.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-11-30",
+        "close": 663.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-01",
+        "close": 661.419983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-02",
+        "close": 672.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-03",
+        "close": 666.830017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-04",
+        "close": 668.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-07",
+        "close": 674.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-08",
+        "close": 677.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-09",
+        "close": 676.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-10",
+        "close": 663.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-11",
+        "close": 661.330017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-14",
+        "close": 656.650024,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-15",
+        "close": 639.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-16",
+        "close": 642.640015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-17",
+        "close": 645.77002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-18",
+        "close": 654.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-21",
+        "close": 658.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-22",
+        "close": 669.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-23",
+        "close": 673.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:MA:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-28T21:27:22.992533-05:00",
+        "session_date": "2026-12-24",
+        "close": 685.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": null,
+        "start_id": null,
+        "end_id": null
+      },
+      "20": {
+        "pct": null,
+        "start_id": null,
+        "end_id": null
+      }
+    },
+    "gaps": [
+      {
+        "code": "missing_session_bar",
+        "field": "observations",
+        "reason": "No closing observation recorded for trading session 2026-12-28."
+      },
+      {
+        "code": "missing_session_bar",
+        "field": "returns.5",
+        "reason": "Missing closing observation for 2026-12-28; cannot compute 5-session return."
+      },
+      {
+        "code": "missing_session_bar",
+        "field": "returns.20",
+        "reason": "Missing closing observation for 2026-12-28; cannot compute 20-session return."
+      }
+    ],
+    "revision": "yfinance:2026-12-28"
+  },
+  "articles": [
+    {
+      "id": "144927016",
+      "title": "Half Of $2 Million In Mastercard Is Too Much",
+      "summary": "If Mastercard is now a big part of your savings, it probably got there slowly. You bought shares years ago, or got them at work, and they kept climbing. At its highest close in a year, the stock feels like a reward, but it is also a risk. Once you retire and live on this money, half your savings in Mastercard is too much, and a quarter is already a lot.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a61375e41addcc1b589536ff37e16e99c6e052cc25ba14d51af44bf46df90b02",
+      "published_at": "2026-12-28T22:11:23+07:00",
+      "first_observed_at": "2026-12-28T23:20:53.724484+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MA",
+        "V"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.754224,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MA, V); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144897514",
+      "title": "Mastercard Stock Tops 3 High Quality US Large Caps Built For Higher Rates",
+      "summary": "Higher-for-longer interest rates, sticky inflation above 3%, and pressure on consumer and corporate budgets are reshaping which US large-cap stocks investors pay attention to. Some businesses with solid profits and healthier balance sheets may be better placed to cope with this new cost of money. This article walks through three stocks exposed to these macro crosswinds and explains how the recent Fed signals and oil shock could matter for each one. The three examples below are just a starting...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=67fcc9047d6f2c2a0d4ba231669f9d585a6f7742f244bbd305c43d0de7f8ce26",
+      "published_at": "2026-12-27T23:07:51+07:00",
+      "first_observed_at": "2026-12-28T06:31:44.880662+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.426232,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144896841",
+      "title": "Mastercard Just Raised Its Quarterly Dividend to $1 but Visa Is Growing Its Payout Faster",
+      "summary": "Mastercard's $1 quarterly payout makes the bigger splash, but a closer look at growth rates, starting yield, and payout room reveals a split decision. Which card giant better serves a retiree living off dividends?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=9b05c3e70584f635a3a3082a42479be9ed3f5ab93e30191d3dfc0034ef19bb83",
+      "published_at": "2026-12-27T21:07:31+07:00",
+      "first_observed_at": "2026-12-28T06:31:44.880662+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "V",
+        "MA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.636823,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (V, MA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:MA:2026-12-28:1",
+      "text": "Half Of $2 Million In Mastercard Is Too Much",
+      "article_ids": [
+        "144927016"
+      ],
+      "published_at": "2026-12-28T22:11:23+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:MA:2026-12-28:2",
+      "text": "Mastercard Stock Tops 3 High Quality US Large Caps Built For Higher Rates",
+      "article_ids": [
+        "144897514"
+      ],
+      "published_at": "2026-12-27T23:07:51+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:MA:2026-12-28:3",
+      "text": "Mastercard Just Raised Its Quarterly Dividend to $1 but Visa Is Growing Its Payout Faster",
+      "article_ids": [
+        "144896841"
+      ],
+      "published_at": "2026-12-27T21:07:31+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "MA",
+    "bundle_id": "MA-2026-12-28-ad8a629cf76c",
+    "stance": "Insufficient evidence",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "Assessment abstained with Insufficient evidence because: missing_return_5, missing_return_20.",
+        "evidence_ids": [
+          "px:MA:2026-12-24:close",
+          "144927016"
+        ]
+      }
+    ],
+    "counterevidence": [],
+    "limitations": [
+      "Quality or validation gate prevented a directional stance (missing_return_5, missing_return_20)."
+    ],
+    "reconsideration": "Re-evaluate after complete 5- and 20-session market data, fresh news collection, and qualifying company events pass validation."
+  },
+  "assessment_status": "published",
+  "gaps": [
+    {
+      "code": "missing_session_bar",
+      "reason": "No closing observation recorded for trading session 2026-12-28."
+    },
+    {
+      "code": "missing_session_bar",
+      "reason": "Missing closing observation for 2026-12-28; cannot compute 5-session return."
+    },
+    {
+      "code": "missing_session_bar",
+      "reason": "Missing closing observation for 2026-12-28; cannot compute 20-session return."
+    }
+  ]
+}
