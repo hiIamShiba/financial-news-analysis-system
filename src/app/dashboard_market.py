@@ -467,9 +467,10 @@ def _published_timestamp(value: object) -> datetime:
 def _restore_missing_closes(
     current: dict[str, dict], prior: dict, ticker: str, target: date, cutoff: datetime,
 ) -> list[str]:
-    """Recover only interior trading days from compatible, already published history."""
-    if target.isoformat() not in current or not is_us_trading_day(target):
+    """Recover missing trading days from compatible, already published history."""
+    if not current or not is_us_trading_day(target):
         return []
+    target_iso = target.isoformat()
     days = trading_days_in_range(target - timedelta(days=49), target)[-21:]
     missing = {d.isoformat() for d in days} - current.keys()
     if not missing or min(missing) <= min(current):
@@ -477,23 +478,34 @@ def _restore_missing_closes(
 
     try:
         prior_cutoff = _published_timestamp(prior["as_of"])
-        if (prior["ticker"] != ticker or prior["status"] != "ok"
-                or not min(missing) <= prior["session_date"] < target.isoformat()
-                or prior_cutoff > cutoff):
+        prior_session = prior["session_date"]
+        same_session = prior_session == target_iso
+        if prior["ticker"] != ticker or prior["status"] != "ok" or prior_cutoff > cutoff:
+            return []
+        if same_session:
+            if prior_cutoff < us_session_close(target):
+                return []
+        elif target_iso not in current or not min(missing) <= prior_session < target_iso:
             return []
         previous = {row["session_date"]: row for row in prior["observations"]}
         # A split or revision may have changed the basis of the earlier series.
         overlap = previous.keys() & current.keys()
-        if not missing <= previous.keys() or not overlap or min(overlap) >= min(missing):
+        if not missing <= previous.keys() or not overlap:
+            return []
+        if not same_session and min(overlap) >= min(missing):
             return []
         for day in overlap:
             if previous[day]["close"] != current[day]["close"]:
                 return []
+        expected_currency = (
+            current[target_iso]["currency"] if target_iso in current
+            else next(iter(current.values()))["currency"]
+        )
         for day in overlap | missing:
             row = previous[day]
             observed = _published_timestamp(row["observed_at"])
             if (row["id"] != f"px:{ticker}:{day}:close" or row["provider"] != "yfinance"
-                    or row["currency"] != current[target.isoformat()]["currency"]
+                    or row["currency"] != expected_currency
                     or row["basis"] != PRICE_BASIS or row.get("corporate_action_unresolved")
                     or not _is_finite_number(row["close"]) or row["close"] <= 0
                     or observed != us_session_close(date.fromisoformat(day))

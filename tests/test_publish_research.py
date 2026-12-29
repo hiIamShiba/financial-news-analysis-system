@@ -210,6 +210,104 @@ class MarketHistoryRecoveryTests(unittest.TestCase):
         self.assertEqual(batch["results"][0]["stance"], "Insufficient evidence")
         self.assertTrue(publish_research.needs_post_close_report(self.directory, self.day))
 
+    def test_same_session_missing_close_recovered_from_prior_same_session_history(self):
+        complete_same = dashboard_market.get_session_market(
+            "AAPL", self.day, "2026-12-23T18:35:00-05:00",
+            provider="yfinance", observations_override=self.rows,
+        )
+        partial_same = dashboard_market.get_session_market(
+            "AAPL", self.day, "2026-12-23T20:00:00-05:00",
+            provider="yfinance", observations_override=self.rows[:-1],
+        )
+        self.assertEqual(complete_same["status"], "ok")
+        self.assertEqual(partial_same["status"], "partial")
+
+        ok_id = "AAPL-2026-12-23-aaaaaaaaaaaa"
+        bad_id = "AAPL-2026-12-23-bbbbbbbbbbbb"
+        (self.directory / "bundles").mkdir(parents=True)
+        (self.directory / "bundles" / f"{ok_id}.json").write_text(json.dumps({
+            "bundle_id": ok_id, "ticker": "AAPL", "session_date": "2026-12-23",
+            "assessment_status": "unavailable", "market": complete_same,
+        }))
+        (self.directory / "bundles" / f"{bad_id}.json").write_text(json.dumps({
+            "bundle_id": bad_id, "ticker": "AAPL", "session_date": "2026-12-23",
+            "assessment_status": "published", "market": partial_same,
+        }))
+        (self.directory / "index.json").write_text(json.dumps({
+            "sessions": [{"session_date": "2026-12-23", "bundle_id": bad_id, "path": f"bundles/{bad_id}.json"}],
+        }))
+        (self.directory / ".history.json").write_text(json.dumps({
+            "schema_version": 1, "ticker": "AAPL",
+            "revisions": [{
+                "recorded_at": "2026-12-23T20:00:00-05:00", "bundle_id": bad_id, "session_date": "2026-12-23",
+                "sessions": [{"session_date": "2026-12-23", "bundle_id": ok_id, "path": f"bundles/{ok_id}.json"}],
+            }],
+        }))
+
+        calls = []
+
+        def model(prompt, model_id, timeout):
+            payload = json.loads(prompt.split("INPUT BUNDLE:\n", 1)[1])
+            calls.append(payload["return_claims"])
+            return {
+                "ticker": "AAPL", "bundle_id": payload["bundle_id"], "stance": "Insufficient evidence",
+                "horizon_sessions": 5, "reasons": payload["return_claims"], "counterevidence": [],
+                "limitations": ["No qualifying events."], "reconsideration": "Check for new events.",
+            }, {}
+
+        retry_cutoff = "2026-12-23T21:00:00-05:00"
+        with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.rows[:-1], "yf")):
+            result = publish_research.publish_ticker_session(
+                "AAPL", self.day, retry_cutoff, publish_dir=self.root, shadow_dir=self.root / "shadow",
+                market_provider="yfinance", snapshot={}, llm_client=model, allow_public_stance=True,
+            )
+        public = json.loads(Path(result["public_bundle_path"]).read_text(encoding="utf-8"))
+        market = public["market"]
+        self.assertTrue(result["valid_report"])
+        self.assertIsNone(result["market_error"])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(len(calls[0]), 2)
+        self.assertEqual(market["status"], "ok")
+        self.assertEqual(market["observations"][-1], complete_same["observations"][-1])
+        self.assertIn("restored:2026-12-23", market["revision"])
+        for horizon in (5, 20):
+            expected = (self.rows[-1]["close"] / self.rows[-1 - horizon]["close"] - 1) * 100
+            self.assertAlmostEqual(market["returns"][str(horizon)]["pct"], expected, places=5)
+
+        # Negative safety checks for same-session recovery.
+        with patch.object(dashboard_market, "_fetch_yfinance_series", return_value=(self.rows[:-1], "yf")):
+            # Overlapping close mismatch (split/revision).
+            split_prior = json.loads(json.dumps(complete_same))
+            split_prior["observations"][-2]["close"] = 999.0
+            bad_split = dashboard_market.get_session_market(
+                "AAPL", self.day, retry_cutoff, provider="yfinance", prior_market=split_prior,
+            )
+            self.assertEqual(bad_split["status"], "partial")
+            self.assertIsNone(bad_split["returns"]["5"]["pct"])
+
+            # Pre-close prior snapshot.
+            preclose_prior = json.loads(json.dumps(complete_same))
+            preclose_prior["as_of"] = "2026-12-23T15:59:00-05:00"
+            bad_preclose = dashboard_market.get_session_market(
+                "AAPL", self.day, retry_cutoff, provider="yfinance", prior_market=preclose_prior,
+            )
+            self.assertEqual(bad_preclose["status"], "partial")
+
+            # Future prior snapshot beyond cutoff.
+            future_prior = json.loads(json.dumps(complete_same))
+            future_prior["as_of"] = "2026-12-23T22:00:00-05:00"
+            bad_future = dashboard_market.get_session_market(
+                "AAPL", self.day, retry_cutoff, provider="yfinance", prior_market=future_prior,
+            )
+            self.assertEqual(bad_future["status"], "partial")
+
+            # Earlier session can never supply the target session's close.
+            bad_earlier = dashboard_market.get_session_market(
+                "AAPL", self.day, retry_cutoff, provider="yfinance", prior_market=self.prior,
+            )
+            self.assertEqual(bad_earlier["status"], "partial")
+            self.assertEqual(bad_earlier["gaps"][0]["code"], "missing_session_bar")
+
 
 def _market_fn(ticker, session_date, as_of):
     dates = [f"2026-11-{d:02d}" for d in range(10, 31)]

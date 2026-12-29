@@ -211,25 +211,51 @@ def _build_next_sessions(existing_sessions: list[dict], session_date_str: str, b
     return filtered
 
 
+def _load_complete_market(directory: Path, bundle_id: str, expected_day: str) -> dict | None:
+    if not _BUNDLE_ID_PATTERN.fullmatch(bundle_id):
+        return None
+    try:
+        bundle = json.loads((directory / "bundles" / f"{bundle_id}.json").read_text(encoding="utf-8"))
+        market = bundle["market"]
+        if (bundle["bundle_id"] == bundle_id and bundle["ticker"] == directory.name
+                and bundle["session_date"] == market["session_date"] == expected_day
+                and market["status"] == "ok" and not missing_market_returns(market)
+                and not bundle.get("is_demo_sample")):
+            return market
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return None
+
+
 def _prior_market(directory: Path, sessions: list[dict], session_date: str) -> dict | None:
-    """Find the latest complete market series in the ticker's earlier indexed releases."""
+    """Prefer a complete same-session bundle (indexed or historical), else latest complete earlier release."""
+    seen_same: set[str] = set()
+    for entry in sessions:
+        if entry.get("session_date") == session_date:
+            bundle_id = entry.get("bundle_id", "")
+            if bundle_id and bundle_id not in seen_same:
+                seen_same.add(bundle_id)
+                if (market := _load_complete_market(directory, bundle_id, session_date)) is not None:
+                    return market
+
+    history = _read_history(directory / ".history.json", directory.name)
+    for rev in reversed(history.get("revisions", [])):
+        for candidate in (rev, *(rev.get("sessions") or [])):
+            if isinstance(candidate, dict) and candidate.get("session_date") == session_date:
+                bundle_id = candidate.get("bundle_id", "")
+                if bundle_id and bundle_id not in seen_same:
+                    seen_same.add(bundle_id)
+                    if (market := _load_complete_market(directory, bundle_id, session_date)) is not None:
+                        return market
+
     earliest = (date.fromisoformat(session_date) - timedelta(days=49)).isoformat()
     for entry in sessions:
         day = entry["session_date"]
         if not earliest <= day < session_date:
             continue
         bundle_id = entry.get("bundle_id", "")
-        if not _BUNDLE_ID_PATTERN.fullmatch(bundle_id):
-            continue
-        try:
-            bundle = json.loads((directory / "bundles" / f"{bundle_id}.json").read_text(encoding="utf-8"))
-            market = bundle["market"]
-            if (bundle["bundle_id"] == bundle_id and bundle["ticker"] == directory.name
-                    and bundle["session_date"] == market["session_date"] == day
-                    and market["status"] == "ok" and not bundle.get("is_demo_sample")):
-                return market
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
+        if (market := _load_complete_market(directory, bundle_id, day)) is not None:
+            return market
     return None
 
 
