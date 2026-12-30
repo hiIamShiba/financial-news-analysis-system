@@ -668,11 +668,19 @@ _TRY_AGAIN_RE = re.compile(
     r"try\s+again\s+in\s+([0-9]+(?:\.[0-9]+)?(?:ms|s|m|h)(?:[0-9]+(?:\.[0-9]+)?(?:ms|s|m|h))*)",
     re.I,
 )
-_PROVIDER_DIAGNOSTIC_KEYS = (
+PROVIDER_DIAGNOSTIC_KEYS = (
     "http_status",
     "limit_scope",
     "daily_exhausted",
     "retry_after_s",
+    "retry_header_s",
+    "body_wait_s",
+    "token_reset_s",
+    "token_limit",
+    "used_tokens",
+    "requested_tokens",
+    "prompt_chars",
+    "prompt_bytes",
     "remaining_requests",
     "remaining_tokens",
     "attempts",
@@ -829,7 +837,15 @@ def _classify_groq_429(exc: urllib.error.HTTPError) -> dict:
     else:
         limit_scope = "rate_limit"
 
-    if retry_after is not None:
+    # Some TPM errors include numeric usage even when the headers show a full budget.
+    token_counts = {}
+    if limit_scope == "tokens_per_minute":
+        for label in ("used", "requested"):
+            match = re.search(rf"\b{label}\s*:?\s*([0-9]{{1,10}})\b", lower)
+            if match:
+                token_counts[f"{label}_tokens"] = int(match.group(1))
+        raw_wait_s = max((v for v in (retry_after, body_hint, reset_tokens) if v is not None), default=None)
+    elif retry_after is not None:
         raw_wait_s = retry_after
     elif body_hint is not None:
         raw_wait_s = body_hint
@@ -848,6 +864,11 @@ def _classify_groq_429(exc: urllib.error.HTTPError) -> dict:
         "limit_scope": limit_scope,
         "daily_exhausted": bool(daily_exhausted),
         "retry_after_s": raw_wait_s,
+        "retry_header_s": retry_after,
+        "body_wait_s": body_hint,
+        "token_reset_s": reset_tokens,
+        "token_limit": _parse_int_header(headers, "x-ratelimit-limit-tokens"),
+        **token_counts,
         "remaining_requests": remaining_requests,
         "remaining_tokens": remaining_tokens,
     }
@@ -901,6 +922,7 @@ def _call_groq_with_resilience(
     max_retries: int = 2,
     sleep_fn=time.sleep,
     http_fn=None,
+    diagnostic_fn=None,
 ) -> tuple[dict, dict]:
     caller = http_fn or _call_groq_http
     last_retry_after = 60
@@ -908,42 +930,60 @@ def _call_groq_with_resilience(
     last_diag: dict | None = None
     last_round_rate_limited = False
     attempts = 0
+    size = {"prompt_chars": len(prompt), "prompt_bytes": len(prompt.encode("utf-8"))}
+    exhausted_keys = set()
 
     for attempt in range(max_retries + 1):
         round_retry_after = None
         round_saw_rate_limit = False
         for key in api_keys:
+            if key in exhausted_keys:
+                continue
             attempts += 1
             try:
-                return caller(prompt, model_id=model_id, api_key=key, timeout=timeout)
+                candidate, usage = caller(prompt, model_id=model_id, api_key=key, timeout=timeout)
+                if diagnostic_fn:
+                    diagnostic_fn({"event": "provider_usage", **size, "attempts": attempts,
+                                   **{k: int(usage.get(k) or 0) for k in
+                                      ("prompt_tokens", "completion_tokens", "total_tokens")}})
+                return candidate, usage
             except urllib.error.HTTPError as exc:
                 last_err = exc
                 if exc.code == 429:
                     diag = _classify_groq_429(exc)
+                    diag.update(size)
                     last_diag = diag
                     round_saw_rate_limit = True
                     if diag["daily_exhausted"]:
+                        exhausted_keys.add(key)
                         last_retry_after = diag["retry_after_s"] or 60
                         continue  # Do not sleep on daily-exhausted key; try next backup key.
-                    if diag["retry_after_s"] is not None:
+                    if diag["limit_scope"] == "tokens_per_minute":
+                        # A short Retry-After can otherwise burn both retries in two seconds.
+                        wait = max(min(90, 15 * (attempt + 1)), diag["retry_after_s"] or 0)
+                        last_retry_after = diag["retry_after_s"] or wait
+                    elif diag["retry_after_s"] is not None:
                         wait = min(90, max(1, diag["retry_after_s"]))
                         last_retry_after = diag["retry_after_s"]
                     else:
                         wait = min(90, 20 * (attempt + 1))
                         last_retry_after = wait
-                    round_retry_after = wait if round_retry_after is None else min(round_retry_after, wait)
+                    round_retry_after = max(round_retry_after or 0, wait)
                     continue  # Try next backup key immediately before sleeping.
                 if exc.code in (401, 403):
                     continue  # Fail over to next backup key without retrying auth errors.
                 if exc.code >= 500:
                     wait = min(30, 5 * (attempt + 1))
-                    round_retry_after = wait if round_retry_after is None else min(round_retry_after, wait)
+                    round_retry_after = max(round_retry_after or 0, wait)
                     continue  # Fail over to backup key and retry transient 5xx.
                 raise
         last_round_rate_limited = round_saw_rate_limit
         if round_saw_rate_limit and round_retry_after is None:
             break  # All keys are daily-exhausted; fail fast without sleeping.
         if round_retry_after is not None and attempt < max_retries:
+            if diagnostic_fn and round_saw_rate_limit:
+                diagnostic_fn({"event": "provider_retry", **last_diag, "attempts": attempts,
+                               "wait_s": round_retry_after})
             sleep_fn(round_retry_after)
             continue
         if last_err is not None and not last_round_rate_limited:
@@ -1099,6 +1139,13 @@ def _assessment_attempt(
             api_keys = _resolve_groq_keys(api_key)
             if not api_keys:
                 raise RuntimeError("Assessment provider credentials are not configured.")
+
+            def log_attempt(fields):
+                if os.environ.get("MONITOR_RESEARCH_SUMMARY"):
+                    print(json.dumps({"provider": "groq", "ticker": bundle["ticker"],
+                                      "session_date": bundle["session_date"], **fields},
+                                     separators=(",", ":")), flush=True)
+
             candidate, usage = _call_groq_with_resilience(
                 prompt,
                 model_id=model_id,
@@ -1107,13 +1154,14 @@ def _assessment_attempt(
                 max_retries=max_retries,
                 sleep_fn=sleep_fn,
                 http_fn=http_fn,
+                diagnostic_fn=log_attempt,
             )
     except GroqRateLimitError as exc:
         provenance["latency_ms"] = round((time.perf_counter() - started) * 1000.0, 2)
         diag = {
             "provider": "groq",
             "error_type": "rate_limited",
-            **{k: exc.diagnostic[k] for k in _PROVIDER_DIAGNOSTIC_KEYS if k in exc.diagnostic},
+            **{k: exc.diagnostic[k] for k in PROVIDER_DIAGNOSTIC_KEYS if k in exc.diagnostic},
         }
         diag.setdefault("http_status", 429)
         diag.setdefault("limit_scope", exc.limit_scope)

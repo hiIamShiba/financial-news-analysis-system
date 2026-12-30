@@ -20,7 +20,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.app.assessment_pipeline import (
-    DEFAULT_GROQ_MODEL, SCHEMA_VERSION, build_bundle, finalize_assessment, find_shadow_leakage,
+    DEFAULT_GROQ_MODEL, PROVIDER_DIAGNOSTIC_KEYS, SCHEMA_VERSION, build_bundle, finalize_assessment, find_shadow_leakage,
     generate_shadow_assessment, missing_market_returns, validate_assessment,
 )
 from src.app.company_brief import build_company_brief
@@ -53,13 +53,7 @@ _ALLOWED_PROVIDER_DIAGNOSTIC_KEYS = (
     "session_date",
     "provider",
     "error_type",
-    "http_status",
-    "limit_scope",
-    "daily_exhausted",
-    "retry_after_s",
-    "remaining_requests",
-    "remaining_tokens",
-    "attempts",
+    *PROVIDER_DIAGNOSTIC_KEYS,
     "circuit_breaker",
 )
 
@@ -790,8 +784,23 @@ def publish_batch(
     prev_made_live_llm = False
     prev_hit_live_market = False
 
-    for session_date_str in target_dates:
-        for ticker in target_tickers:
+    pending = []
+    recovery_errors = []
+    recovery_attempts = recovered_reports = 0
+    transient_circuit = False
+    initial = [(ticker, day, None) for day in target_dates for ticker in target_tickers]
+    for recovering, jobs in ((False, initial), (True, pending)):
+        if recovering:
+            if not jobs or (llm_circuit_open_reason and not transient_circuit):
+                break  # Never reopen daily or unclassified limits.
+            llm_circuit_open_reason = None
+            # A previously open circuit gets one probe. Isolated failures
+            # still get the usual two consecutive strikes during recovery.
+            consecutive_rate_limits = int(transient_circuit)
+            rate_limit_cooldown_s = max(65, llm_delay_seconds, rate_limit_cooldown_s)
+        for ticker, session_date_str, result_index in jobs:
+            if recovering and llm_circuit_open_reason:
+                break
             try:
                 if rate_limit_cooldown_s > 0 and llm_circuit_open_reason is None and llm_client is None:
                     sleep_fn(rate_limit_cooldown_s)
@@ -806,6 +815,8 @@ def publish_batch(
                 if market_provider == "yfinance" and market_fn is None and market_delay_seconds > 0 and prev_hit_live_market:
                     sleep_fn(market_delay_seconds)
 
+                if recovering:
+                    recovery_attempts += 1
                 res = publish_ticker_session(
                     ticker,
                     session_date_str,
@@ -828,7 +839,16 @@ def publish_batch(
                     llm_delay_seconds=llm_delay_seconds,
                     sleep_fn=sleep_fn,
                 )
-                results.append(res)
+                if recovering:
+                    results[result_index] = res
+                    provider_failures = [
+                        failure for failure in provider_failures
+                        if (failure["ticker"], failure["session_date"]) != (ticker, session_date_str)
+                    ]
+                    if res.get("valid_report"):
+                        recovered_reports += 1
+                else:
+                    results.append(res)
                 covered_tickers.add(ticker)
                 prev_made_live_llm = bool(res.get("llm_calls") and not res.get("cache_hit"))
                 prev_hit_live_market = bool(not res.get("cache_hit"))
@@ -839,13 +859,13 @@ def publish_batch(
                     )
                     if is_transient:
                         consecutive_rate_limits += 1
+                        retry_hint = int(res.get("llm_retry_after_seconds") or 60)
+                        rate_limit_cooldown_s = max(llm_delay_seconds, retry_hint)
                         if consecutive_rate_limits >= 2:
+                            transient_circuit = True
                             llm_circuit_open_reason = (
                                 "Skipped after repeated upstream assessment provider rate limits tripped batch circuit breaker."
                             )
-                        else:
-                            retry_hint = int(res.get("llm_retry_after_seconds") or 60)
-                            rate_limit_cooldown_s = max(llm_delay_seconds, min(90, retry_hint))
                     else:
                         llm_circuit_open_reason = (
                             "Skipped after upstream assessment provider rate limit tripped batch circuit breaker."
@@ -853,6 +873,14 @@ def publish_batch(
                 elif res.get("llm_calls") and not res.get("llm_rate_limited"):
                     consecutive_rate_limits = 0
                     rate_limit_cooldown_s = 0
+                if not recovering and not res.get("valid_report") and not res.get("market_error"):
+                    diag = res.get("provider_diagnostic") or {}
+                    transient_outage = res.get("llm_outage") and (
+                        (diag.get("http_status") or 0) >= 500
+                        or diag.get("error_class") in ("TimeoutError", "URLError", "OSError")
+                    )
+                    if transient_outage or (res.get("llm_rate_limited") and consecutive_rate_limits):
+                        pending.append((ticker, session_date_str, len(results) - 1))
                 market_latencies.append(float(res.get("market_latency_ms") or 0.0))
                 if res.get("market_error"):
                     provider_failures.append({
@@ -870,7 +898,7 @@ def publish_batch(
                     }
                     diag = res.get("provider_diagnostic")
                     if isinstance(diag, dict):
-                        for key in ("limit_scope", "http_status", "daily_exhausted"):
+                        for key in PROVIDER_DIAGNOSTIC_KEYS:
                             if diag.get(key) is not None:
                                 failure_entry[key] = diag[key]
                     provider_failures.append(failure_entry)
@@ -886,20 +914,27 @@ def publish_batch(
                 llm_calls += int(res.get("llm_calls") or 0)
                 if res.get("llm_calls"):
                     llm_latencies.append(float(res.get("llm_latency_ms") or 0.0))
-                if not res.get("valid_report", True):
-                    invalid_reports += 1
                 run_cost_usd += float(res.get("estimated_cost_usd") or 0.0)
                 usage = res.get("token_usage") or {}
                 for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
                     total_tokens[k] += int(usage.get(k) or 0)
-                for reason in res.get("abstention_reasons") or []:
-                    abstention_counts[reason] = abstention_counts.get(reason, 0) + 1
             except Exception as exc:
+                if recovering:
+                    recovery_errors.append({"ticker": ticker, "session_date": session_date_str,
+                                            "error_class": type(exc).__name__})
+                    continue
                 missing_sessions.append({
                     "ticker": ticker,
                     "session_date": session_date_str,
                     "error": str(exc),
                 })
+
+    # Count usage across both passes, but only warn for outstanding failures.
+    for res in results:
+        if not res.get("valid_report", True):
+            invalid_reports += 1
+        for reason in res.get("abstention_reasons") or []:
+            abstention_counts[reason] = abstention_counts.get(reason, 0) + 1
 
     finished_dt = datetime.now(VN_TZ)
     cumulative_daily_cost = round(prior_daily_cost + run_cost_usd, 8)
@@ -918,6 +953,9 @@ def publish_batch(
             "llm_avg": round(sum(llm_latencies) / len(llm_latencies), 2) if llm_latencies else 0.0,
         },
         "provider_failures": provider_failures,
+        "recovery_attempts": recovery_attempts,
+        "recovered_reports": recovered_reports,
+        "recovery_errors": recovery_errors,
         "cache_hits": cache_hits,
         "llm_calls": llm_calls,
         "token_usage": total_tokens,

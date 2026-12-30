@@ -69,7 +69,9 @@ If either return remains unavailable, the publisher issues a cited **Insufficien
   - [CompanyResearch.svelte](../frontend/src/lib/CompanyResearch.svelte) displays a cooldown notice and disables manual refresh for 30 seconds or the server-provided `retry_after_seconds`.
 - **Groq & `yfinance` Batch Pacing (`src/app/assessment_pipeline.py`, `src/app/publish_research.py`):**
   - If only percentage checks fail and all input quality checks pass, the publisher requests one correction using the same evidence and batch delay. It validates the entire response again. If correction fails, the public report keeps the original cited abstention. The scheduled job logs the bundle ID, up to five rejected percentage tokens and whether correction succeeded. The public bundle excludes these diagnostics.
-  - Supports optional `GROQ_API_KEY_BACKUP` / `GROQ_API_KEYS` rotation, bounded `Retry-After` backoff on HTTP `429`, `--llm-delay-seconds` pacing (`2.5s` default, `65s` in scheduled/CI runs), and a batch circuit breaker that preserves live `yfinance` closes and Finnhub news briefs for remaining tickers whenever Groq hits a rate limit (`provider_rate_limited`).
+  - Scheduled and CI jobs wait 65 seconds between tickers. For a tokens-per-minute 429, retries wait at least 15 and 30 seconds after key rotation. Longer provider hints take precedence. A wait over 300 seconds or exhausted daily quota retires that key for the request.
+  - After the batch, the publisher waits at least 65 seconds and retries incomplete assessments affected by transient rate limits or network and server outages once. Two consecutive transient limits open the circuit. Recovery probes it once before resuming. Daily or unclassified limits keep it closed to further requests. Market closes and cited news remain available during rate limits.
+  - Private monitoring logs record prompt size in characters and bytes, retry and token-reset hints, and token counts on successful calls. The final warning count covers unresolved failures. Run usage includes both passes.
 
 ### Public Deployment Security Controls
 - **Cloudflare Pages Security Headers (`frontend/public/_headers`):**

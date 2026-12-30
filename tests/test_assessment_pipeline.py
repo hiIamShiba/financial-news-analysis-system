@@ -597,6 +597,52 @@ class AssessmentPipelineTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(sleeps, [23])
 
+    def test_tpm_retry_floors_and_private_token_diagnostics(self):
+        import io
+        import os
+        import urllib.error
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+
+        bundle = build_bundle(_sample_market(), _sample_brief())
+        for reset, expected in (("1s", [15, 30]), ("105s", [105, 105])):
+            with self.subTest(reset=reset):
+                waits, prompts = [], []
+                output = io.StringIO()
+
+                def provider(prompt, **kwargs):
+                    prompts.append(prompt)
+                    if len(prompts) == 3:
+                        return _valid_candidate(bundle), {
+                            "prompt_tokens": 120, "completion_tokens": 60, "total_tokens": 180,
+                        }
+                    raise urllib.error.HTTPError("mock", 429, "limited", {
+                        "Retry-After": "1", "x-ratelimit-reset-tokens": reset,
+                        "x-ratelimit-limit-tokens": "8000", "x-ratelimit-remaining-tokens": "8000",
+                    }, io.BytesIO(b'{"error":{"message":"TPM limit. Used 6432, Requested 1700. Try again in 1s. private-body"}}'))
+
+                with patch.dict(os.environ, {"MONITOR_RESEARCH_SUMMARY": "test"}, clear=True), redirect_stdout(output):
+                    result = generate_shadow_assessment(
+                        bundle, api_key="private-key", http_fn=provider, sleep_fn=waits.append,
+                    )
+                self.assertTrue(result["valid"])
+                self.assertEqual(waits, expected)
+                log = output.getvalue()
+                for sensitive in ("private-key", "private-body", "INPUT BUNDLE"):
+                    self.assertNotIn(sensitive, log)
+                first, second, success = map(json.loads, log.splitlines())
+                self.assertEqual([first["wait_s"], second["wait_s"]], expected)
+                self.assertEqual(first["retry_header_s"], 1)
+                self.assertEqual(first["token_reset_s"], int(reset[:-1]))
+                self.assertEqual(first["token_limit"], 8000)
+                self.assertEqual(first["used_tokens"], 6432)
+                self.assertEqual(first["requested_tokens"], 1700)
+                self.assertEqual(first["remaining_tokens"], 8000)
+                self.assertEqual(success["prompt_bytes"], len(prompts[0].encode()))
+                self.assertEqual(success["prompt_chars"], len(prompts[0]))
+                self.assertEqual(success["attempts"], 3)
+                self.assertEqual(success["total_tokens"], 180)
+
     def test_groq_5xx_retries_on_single_key_and_recovers(self):
         import io
         import urllib.error

@@ -455,7 +455,9 @@ class PublishResearchTests(unittest.TestCase):
         self.assertEqual(batch["telemetry"]["invalid_reports"], 0)
         self.assertEqual(batch["telemetry"]["token_usage"]["total_tokens"], 360)
         self.assertEqual(batch["results"][0]["stance"], "Wait")
-        self.assertEqual(json.loads(log), {
+        events = [json.loads(line) for line in log.splitlines()]
+        self.assertEqual([e["total_tokens"] for e in events[:-1]], [180, 180])
+        self.assertEqual(events[-1], {
             "bundle_id": batch["results"][0]["bundle_id"],
             "percentage_errors": ["numeric_mismatch_pct:47.25%"],
             "correction_accepted": True,
@@ -711,7 +713,9 @@ class PublishResearchTests(unittest.TestCase):
                         hdrs={"x-ratelimit-reset-tokens": "15s", "x-ratelimit-remaining-tokens": "0"},
                         fp=io.BytesIO(body),
                     )
-                return model(prompt, model_id, timeout)
+                candidate, usage = model(prompt, model_id, timeout)
+                candidate["reasons"][0]["text"] = "The headline leaves demand uncertain."
+                return candidate, usage
 
             snapshot = {
                 "art-aapl": {
@@ -764,16 +768,54 @@ class PublishResearchTests(unittest.TestCase):
                     collection_status={"status": "ok", "collection_at": "2026-12-04T08:17:00+07:00"},
                     api_key="test-key",
                     allow_public_stance=True,
-                    llm_delay_seconds=5.0,
+                    llm_delay_seconds=65,
                     sleep_fn=sleeps.append,
                 )
 
-            self.assertEqual([r["llm_rate_limited"] for r in batch["results"]], [True, False, False])
-            self.assertEqual([r["assessment_status"] for r in batch["results"]], ["unavailable", "published", "published"])
+            self.assertEqual([r["llm_rate_limited"] for r in batch["results"]], [False] * 3)
+            self.assertEqual([r["assessment_status"] for r in batch["results"]], ["published"] * 3)
+            self.assertEqual(batch["telemetry"]["recovered_reports"], 1)
+            self.assertEqual(batch["telemetry"]["provider_failures"], [])
+            self.assertEqual(batch["telemetry"]["invalid_reports"], 0)
+            self.assertEqual(batch["telemetry"]["llm_calls"], 4)
             self.assertEqual(batch["results"][1]["llm_calls"], 1)
             self.assertEqual(batch["results"][2]["llm_calls"], 1)
-            # 2 internal retries (15s each) + 15s cooldown before ticker 2 + 5s normal delay before ticker 3.
-            self.assertEqual(sleeps, [15, 15, 15, 5.0])
+            self.assertEqual(sleeps, [15, 30, 65, 65, 65])
+            self.assertEqual(batch["telemetry"]["token_usage"]["total_tokens"], 540)
+            self.assertEqual(batch["telemetry"]["abstention_reasons"], {})
+            self.assertEqual([r["ticker"] for r in batch["results"]], ["AAPL", "MSFT", "NVDA"])
+            public = json.loads(Path(batch["results"][0]["public_bundle_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(public["assessment_status"], "published")
+            self.assertFalse(find_shadow_leakage(public))
+
+    def test_isolated_failures_retry_only_incomplete_reports_after_the_batch(self):
+        calls, waits = [], []
+
+        def publish(ticker, day, **kwargs):
+            calls.append(ticker)
+            failed = ticker == "META" or (ticker == "BRK-B" and calls.count(ticker) == 1)
+            return {
+                "ticker": ticker, "session_date": day, "llm_calls": 1,
+                "llm_rate_limited": failed, "llm_limit_scope": "tokens_per_minute" if failed else None,
+                "llm_retry_after_seconds": 1, "valid_report": not failed,
+                "abstention_reasons": ["provider_rate_limited"] if failed else [],
+            }
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            publish_research, "publish_ticker_session", side_effect=publish,
+        ):
+            batch = publish_research.publish_batch(
+                tickers=["META", "TSLA", "BRK-B"], session_dates=["2026-12-29"],
+                shadow_dir=tmp, snapshot={}, llm_delay_seconds=65, sleep_fn=waits.append,
+            )
+        self.assertEqual(calls, ["META", "TSLA", "BRK-B", "META", "BRK-B"])
+        self.assertEqual(waits, [65] * 4)
+        telemetry = batch["telemetry"]
+        self.assertEqual(telemetry["recovery_attempts"], 2)
+        self.assertEqual(telemetry["recovered_reports"], 1)
+        self.assertEqual(telemetry["invalid_reports"], 1)
+        self.assertEqual(telemetry["abstention_reasons"], {"provider_rate_limited": 1})
+        self.assertEqual([f["ticker"] for f in telemetry["provider_failures"]], ["META"])
 
     def test_two_consecutive_transient_429s_open_circuit_breaker(self):
         import urllib.error
@@ -812,8 +854,10 @@ class PublishResearchTests(unittest.TestCase):
                     sleep_fn=sleeps.append,
                 )
 
-            # 3 attempts on ticker 1 + 3 attempts on ticker 2; ticker 3 is skipped by circuit breaker.
-            self.assertEqual(len(calls), 6)
+            # Two failed tickers, then one probe after cooldown. No more calls on failure.
+            self.assertEqual(len(calls), 9)
+            self.assertEqual(batch["telemetry"]["recovery_attempts"], 1)
+            self.assertEqual(len(batch["telemetry"]["provider_failures"]), 3)
             self.assertEqual([r["llm_calls"] for r in batch["results"]], [1, 1, 0])
             self.assertTrue(all(r["llm_rate_limited"] for r in batch["results"]))
 
