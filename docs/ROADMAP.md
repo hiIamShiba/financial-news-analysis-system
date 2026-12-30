@@ -56,6 +56,8 @@ Investigate uncertain cases and known disputes for development. For acceptance, 
 
 ### 5.2 Compare policies on development data
 
+**Implemented offline.** Run `python -m evaluation.relevance_compare` from the repository root. The [development scorecard](RELEVANCE_BENCHMARK.md) documents the inputs, candidate, fallback, limitations and regression checks. Both text matchers retained only 5 of 19 relevant pairs in the targeted article audit. The candidate remains evaluation-only.
+
 Compare accepting every tag, the deployed Company Research matcher (`capped_news.v1`) and a versioned candidate on identical pairs. Separate direct Finnhub tags from recovered or uncertain associations. Record keep, exclude or defer, with reason, rule version, original tag and text revision. Keep full-article evidence out of the snippet classifier.
 
 ### 5.3 Refine and freeze the candidate

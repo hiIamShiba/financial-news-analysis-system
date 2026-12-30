@@ -55,9 +55,13 @@ def verify_source(manifest, pairs):
     rows = draw(articles, date.fromisoformat(manifest["through"]), manifest["seed"])
     if fingerprint(rows) != manifest["sample_sha256"]:
         raise ValueError("Original draw differs from frozen source fields")
-    recovered = [key for key, row in pairs.items()
-                 if row["ticker"] in articles[row["article_id"]].get("ticker_evidence", {})]
-    print("Original draw verified. Recovery evidence on", recovered)
+    recovered = {key: articles[row["article_id"]]["ticker_evidence"][row["ticker"]]
+                 for key, row in pairs.items()
+                 if row["ticker"] in articles[row["article_id"]].get("ticker_evidence", {})}
+    pins = json.loads((DATA / "benchmark.json").read_text(encoding="utf-8"))
+    if recovered != pins["recovery_evidence"]:
+        raise ValueError("Archived recovery evidence differs from benchmark provenance")
+    print("Original draw verified. Recovery evidence on", sorted(recovered))
 
 
 def main():

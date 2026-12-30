@@ -1,6 +1,6 @@
 # Bilingual sentiment benchmark
 
-The [Finnhub article–ticker study](../evaluation/data/news_2026-12-04/README.md) is awaiting human labels. The results below cover a separate sentence benchmark.
+See the [Phase 5.2 relevance benchmark](RELEVANCE_BENCHMARK.md) for the Finnhub article–ticker development results. Human sign-off and a representative evaluation are outstanding. The results below cover a separate sentence benchmark.
 
 ## Measured results
 

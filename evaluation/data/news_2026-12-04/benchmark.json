@@ -1,0 +1,11 @@
+{
+  "review_revision": "d94d46c2f83192a4230905c07f0b0f03ff409f9f",
+  "guide_revision": 1,
+  "snippet_sha256": "894c2c6503b7c044802dcad50dd297eae8c90f0c961e5da3abd34f4ae13e26b4",
+  "article_sha256": "a434f54153d278bfe2728935aad0a7ea1f20acb8138c3a7a38c17e047ca6d385",
+  "matcher_version": "capped_news.v1",
+  "matcher_keep_sha256": "2bce6ce87c2b8881bfa50c477d45b4efcede0ca3eeb879b8c9b5183cd143090a",
+  "recovery_evidence": {
+    "144050049/NVDA": {"method": "headline", "finnhub_source_symbols": ["AAPL"]}
+  }
+}
