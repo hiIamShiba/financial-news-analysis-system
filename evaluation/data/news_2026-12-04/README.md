@@ -1,30 +1,76 @@
-# Label the daily news sample
+# December 4 development sample
 
-Open [labels.csv](labels.csv) as UTF-8. When using a spreadsheet, import the source columns as text so dates and IDs keep their original formatting. Sorting whole rows is fine. Save as UTF-8 CSV. Edit only `relevance` and `sentiment`.
+Use this sample to refine definitions. Reserve a later blind sample for the [Milestone 5 evaluation](../../../docs/ROADMAP.md#5-correct-ticker-relevance-in-company-feeds). Each row describes one article and one target company. Judge the same story separately for each ticker.
 
-Judge the named ticker using only the headline and summary shown. A ticker tag alone is insufficient evidence of relevance. Apply the following rules independently on each row, including when the same article appears twice.
+## Review files
 
-| What the text says about the target company | relevance | sentiment |
+| File | Role |
+| --- | --- |
+| [Snippet review](snippet_review.csv) | First pass for all 200 pairs. Contains only the supplied text, identifiers and blank review fields. |
+| [Article review](article_review.csv) | Second pass for selected pairs. Record the article finding and its evidence independently. |
+| [Frozen source](labels.csv) and [manifest](manifest.json) | Original sample and source fingerprint. Leave unchanged. |
+| [AI draft](labels_ai_draft.csv) and [19 disputed pairs](labels_to_decide.csv) | Historical proposals. Even the `final_*` columns require owner review. |
+| [Original full-article investigation](labels_to_decide_full_article.csv) and [extended investigation](labels_to_decide_full_article_codex.csv) | Preserve both evidence records. Use them in the second pass to locate sources, compare interpretations and resolve gaps. |
+
+Import CSV as UTF-8, keeping identifiers and source text as text. Join on `pair_id`, never line number. Keep each pair exactly once per sheet. Leave identifiers and snippet text unchanged. Record the reviewer, ISO date (`YYYY-MM-DD`) and a short explanation in `review_notes`. Blank relevance means unreviewed in either sheet.
+
+## Pass 1 · What can the snippet establish?
+
+Open only the snippet sheet. Use the headline and summary available at publication. Avoid article text, previous proposals, filter decisions, model outputs and subsequent market moves. Recognize established company aliases using the frozen guide. A ticker tag alone gives no evidence of a substantive connection.
+
+| `snippet_relevance` | Decision rule | Example |
 | --- | --- | --- |
-| No substantive connection to the company | irrelevant | leave blank |
-| Favorable development, such as winning a contract | relevant | positive |
-| Unfavorable development, such as losing a contract | relevant | negative |
-| Factual update with no directional implication, such as announcing a meeting date | relevant | neutral |
-| Implications conflict or the available text is insufficient to judge direction | relevant | unclear |
+| `relevant` | The text establishes a company action, event, result or exposure. | The company guaranteed a loan or explicitly reported no material impact from an outage. |
+| `irrelevant` | The text makes the company's role clearly incidental or establishes an unrelated subject. | The only connection is a new director's former employer. |
+| `insufficient` | The available text cannot settle the connection. State what is missing. | A truncated roundup lists tickers without developments, or a pricing story leaves affected drugmakers unnamed. |
 
-For example, if a customer transfers an existing order from company A to company B, label A negative and B positive when both implications are supported by the text. Judge the evidence available at publication without using subsequent stock moves.
+A sector move or comparison alone does not establish relevance. Distinguish an explicit passing comparison from an incomplete account of possible exposure. If the evidence cannot distinguish these, select `insufficient`.
+
+Fill `snippet_sentiment` only for `relevant` pairs. Use `positive` for favorable developments, `negative` for adverse ones, `neutral` for facts with no directional implication (including explicit no-impact statements), and `unclear` for conflicting or uncertain implications. A company can be clearly involved even when direction is unclear. Leave sentiment blank for both other relevance labels.
+
+Lock the completed snippet sheet and guide revision before opening the investigations. Record any prior exposure to the cases. Use fresh blinded reviewers for acceptance. Preserve the first pass even if later evidence changes the conclusion.
+
+## Pass 2 · What does the article establish?
+
+For development, prioritize insufficient snippets, disputed cases and potential misses. For acceptance, also draw a representative audit across all snippet classes independently of filter predictions. Set `review_reason` to `representative`, `targeted` or `both` before inspecting the article. Keep the original sampling designation if a case also becomes interesting later.
+
+1. Match the original story by publisher, headline, date and version. Use the preserved investigations to find the original or a verified equivalent syndication. Recheck the evidence before approving a proposal. Related reporting or a later correction cannot establish what this article said at publication.
+2. Record `evidence_source` as `original`, `syndication`, `partial`, `related_only` or `unavailable`. Record the source URL when available and the evidence publication date in `evidence_available_on` when known. Keep the review date separate. Explain version checks, access limitations and the supporting passage in your own words.
+3. Set `article_relevance` to `relevant` for a substantive connection or `irrelevant` when sufficient coverage establishes only incidental or absent involvement. A verified passage can demonstrate relevance. A missing mention in a partial extract cannot establish irrelevance. Use `unknown` for unavailable, unrelated-only, conflicting or inadequate evidence. Never copy a snippet label into an unverified article row.
+4. Document disagreements and the owner's resolution with evidence. Preserve both historical investigations, including their differing sentiment assessments. Never revise snippet sentiment based on full-text findings.
+
+## Compare the two judgments
+
+Derive `evidence_gap` after joining the locked sheets. Do not manually enter a third verdict.
+
+| Snippet | Article | Gap | Interpretation |
+| --- | --- | --- | --- |
+| Relevant or irrelevant | Same decisive label | `no` | Agreement |
+| Relevant or irrelevant | Opposite decisive label | `yes` | Reversal. Review whether missing context or a labeling error explains it. |
+| Insufficient | Relevant or irrelevant | `yes` | Fuller evidence resolves uncertainty. |
+| Any | Unknown or unreviewed | `unknown` | Keep unsuccessful reviews separate from unselected cases. |
+
+For example, the snippet for `143848996/LLY` discusses drugmakers without naming Lilly. A first-pass judgment of `insufficient` can coexist with `relevant` if the matching article confirms Lilly's exposure. This illustrates the rule and leaves the actual review open.
+
+For the gap rate, divide confirmed gaps by pairs with a completed snippet judgment and a decisive article finding. Report reversals and resolved uncertainty separately, along with review attempts, unknowns and unreviewed counts. Count hidden relevance when a relevant article had an insufficient or irrelevant snippet. Report actual filter misses separately using the final keep/exclude action. Use representative cases (including `both` once) and design weights for population estimates. The 19 targeted cases alone cannot estimate prevalence.
+
+Before sign-off, verify each sheet against the source pair IDs and tickers, check snippet text and allowed values, and freeze separate digests of the sorted reviews with guide version, reviewer and date. The source fingerprint does not protect review fields.
 
 ## Sample design
 
 The raw Finnhub snapshot at Git revision `669383ef821b501167314bb6889922b5f1fdaa6d` supplies the 30 calendar days from November 5 through December 4, 2026, inclusive. The sampler uses stored publication dates, sorts article IDs, shuffles within dates using seed 42, and cycles through publication days separately for single-company and multi-company stories. It draws 120 single-company stories and 40 multi-company stories. For each multi-company story it randomly chooses two distinct tagged tickers. The shuffled 200 rows cover 160 articles, 15 tickers and five publishers. Publisher and ticker frequencies follow the draw. The overall score describes this date-balanced sample with its fixed multi-company share.
 
-The manifest fingerprints the original source columns independently of annotations and row order. Future collection runs do not change the frozen CSV. To recreate the blank sample at the source revision using the current sampler and that revision's raw data, run from the repository root into a fresh directory:
+One pair has headline recovery evidence. The sampler draws from all stored associations. For an exact, read-only reproduction check from the repository root with the source commit available locally, run
 
 ```sh
-python -m evaluation.news_sample --through 2026-12-04 --output build/news-sample-copy
+python -m evaluation.audit_news_sample --source
 ```
 
-## Compare the models
+Omit `--source` in a shallow checkout to check the tracked files and draft disagreements only. Running `evaluation.news_sample` against a newer archive with the same end date can produce a different sample.
+
+## Legacy sentiment comparison
+
+The following instructions apply only to a separate, complete binary-label copy of the original schema. The current `news_compare` command cannot ingest the two review sheets or represent `insufficient`. Do not recode insufficient evidence as irrelevant to run it. The revised Milestone 6 evaluation needs an explicit adapter and separate coverage reporting.
 
 Use the benchmark environment described in [BENCHMARKS.md](../../../docs/BENCHMARKS.md) with the pinned English checkpoints cached locally. To populate a new machine's cache while connected, install the documented torch and transformers versions, then run:
 
@@ -32,10 +78,10 @@ Use the benchmark environment described in [BENCHMARKS.md](../../../docs/BENCHMA
 python -c "from evaluation.models.runners import CHECKPOINTS, _load_transformer; [_load_transformer(n, 'cpu', False, None) for n in ('finbert', 'roberta')]"
 ```
 
-After labeling all 200 rows, run from the repository root:
+For an existing binary-label copy, run from the repository root with its path supplied explicitly.
 
 ```sh
-python -m evaluation.news_compare
+python -m evaluation.news_compare --labels PATH
 ```
 
 The command checks the frozen sample and annotations, runs both pinned models from the local cache and writes `build/news-comparison/report.json`. Use `--labels PATH` for a labeled copy. To verify model availability before labeling, add `--predict-only`. This writes a separate predictions file. Keep model outputs closed while labeling.

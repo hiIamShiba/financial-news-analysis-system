@@ -1,6 +1,6 @@
 # Bilingual sentiment benchmark
 
-The [recent Finnhub article–ticker evaluation](../evaluation/data/news_2026-12-04/README.md) tests the two English models on the daily news feed with human annotations.
+The [Finnhub article–ticker study](../evaluation/data/news_2026-12-04/README.md) is awaiting human labels. The results below cover a separate sentence benchmark.
 
 ## Measured results
 
