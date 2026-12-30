@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "bundle_id": "BRK-B-2026-12-29-9e4fbeffb3c1",
+  "ticker": "BRK-B",
+  "session_date": "2026-12-29",
+  "issued_at": "2026-12-30T14:46:08.319656+07:00",
+  "cutoff": "2026-12-30T14:46:08.319656+07:00",
+  "collection_at": "2026-12-30T14:46:08.319656+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-29",
+    "snapshot_revision": "b83d9c993042",
+    "input_revision_hash": "9e4fbeffb3c1"
+  },
+  "market": {
+    "ticker": "BRK-B",
+    "session_date": "2026-12-29",
+    "as_of": "2026-12-30T02:46:08.319656-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:BRK-B:2026-11-10:close",
+        "observed_at": "2026-11-10T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-10",
+        "close": 583.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-11",
+        "close": 588.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-12",
+        "close": 589.830017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-13",
+        "close": 592.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-16",
+        "close": 592.849976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-17",
+        "close": 586.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-18",
+        "close": 574.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-19",
+        "close": 572.039978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-20",
+        "close": 570.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-23",
+        "close": 572.359985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-24",
+        "close": 577.210022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-25",
+        "close": 579.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-27",
+        "close": 580.789978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-11-30",
+        "close": 574.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-01",
+        "close": 573.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-02",
+        "close": 575.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-03",
+        "close": 574.460022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-04",
+        "close": 581.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-07",
+        "close": 576.280029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-08",
+        "close": 577.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-09",
+        "close": 571.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-10",
+        "close": 563.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-11",
+        "close": 560.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-14",
+        "close": 561.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-15",
+        "close": 554.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-16",
+        "close": 558.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-17",
+        "close": 566.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-18",
+        "close": 576.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-21",
+        "close": 577.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-22",
+        "close": 584.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-23",
+        "close": 585.419983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-24",
+        "close": 587.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-28",
+        "close": 589.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-30T02:46:08.319656-05:00",
+        "session_date": "2026-12-29",
+        "close": 590.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 2.274382,
+        "start_id": "px:BRK-B:2026-12-21:close",
+        "end_id": "px:BRK-B:2026-12-29:close"
+      },
+      "20": {
+        "pct": 2.919252,
+        "start_id": "px:BRK-B:2026-11-30:close",
+        "end_id": "px:BRK-B:2026-12-29:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-29"
+  },
+  "articles": [
+    {
+      "id": "144945826",
+      "title": "Berkshire’s BNSF Could Add “Almost $600 Million a Year” Without a Single New Customer, per Kyle Grieve",
+      "summary": "Key TakeawaysBerkshire Hathaway (BRK-B) could generate roughly $600 million in additional annual operating cash flow at BNSF by narrowing its margin gap with Union Pacific (UNP). Union Pacific’s proposed acquisition of Norfolk Southern (NSC) could create a coast-to-coast competing rail network and put pressure on BNSF’s pricing power.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=8ef2627928ea62b796a3051d002f58e5f38edae2a8f95402e36de050747c7d1b",
+      "published_at": "2026-12-30T06:30:04+07:00",
+      "first_observed_at": "2026-12-30T14:45:01.294337+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.483523,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144947574",
+      "title": "Greg Abel's First Year Running Berkshire Hathaway Is Almost Over. Here's My Top Buy for the New Year.",
+      "summary": "Berkshire Hathaway may have a new CEO, but it's seen the same old results -- and a surprising new stock pick.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a4cc28335a687465015378fe913782df727f1faf6a9872e8606592aac6be870a",
+      "published_at": "2026-12-30T02:59:02+07:00",
+      "first_observed_at": "2026-12-30T14:45:01.294337+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.664343,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144943207",
+      "title": "Warren Buffett’s Favorite Consumer Stock Has 64 Straight Dividend Raises and Is Up 34% This Year. Here’s What a $10,000 Investment Could Generate in Passive Income Next Year.",
+      "summary": "This long-time Berkshire Hathaway holding deserves serious consideration.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e65eb4bb673a801b71b51183f7df277c457740913455c6e5e39454a6ff261d1f",
+      "published_at": "2026-12-29T23:20:02+07:00",
+      "first_observed_at": "2026-12-30T06:31:36.794439+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "NVDA",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.635975,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:BRK-B:2026-12-29:1",
+      "text": "Berkshire’s BNSF Could Add “Almost $600 Million a Year” Without a Single New Customer, per Kyle Grieve",
+      "article_ids": [
+        "144945826"
+      ],
+      "published_at": "2026-12-30T06:30:04+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:BRK-B:2026-12-29:2",
+      "text": "Greg Abel's First Year Running Berkshire Hathaway Is Almost Over. Here's My Top Buy for the New Year.",
+      "article_ids": [
+        "144947574"
+      ],
+      "published_at": "2026-12-30T02:59:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:BRK-B:2026-12-29:3",
+      "text": "Warren Buffett’s Favorite Consumer Stock Has 64 Straight Dividend Raises and Is Up 34% This Year. Here’s What a $10,000 Investment Could Generate in Passive Income Next Year.",
+      "article_ids": [
+        "144943207"
+      ],
+      "published_at": "2026-12-29T23:20:02+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "BRK-B",
+    "bundle_id": "BRK-B-2026-12-29-9e4fbeffb3c1",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +2.27%.",
+        "evidence_ids": [
+          "px:BRK-B:2026-12-21:close",
+          "px:BRK-B:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +2.92%.",
+        "evidence_ids": [
+          "px:BRK-B:2026-11-30:close",
+          "px:BRK-B:2026-12-29:close"
+        ]
+      },
+      {
+        "text": "Berkshire Hathaway (BRK-B) could generate roughly $600 million in additional annual operating cash flow at BNSF by narrowing its margin gap with Union Pacific (UNP).",
+        "evidence_ids": [
+          "144945826"
+        ]
+      },
+      {
+        "text": "Berkshire Hathaway may have a new CEO, but it's seen the same old results -- and a surprising new stock pick.",
+        "evidence_ids": [
+          "144947574"
+        ]
+      },
+      {
+        "text": "This long-time Berkshire Hathaway holding deserves serious consideration.",
+        "evidence_ids": [
+          "144943207"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Union Pacific’s proposed acquisition of Norfolk Southern (NSC) could create a coast-to-coast competing rail network and put pressure on BNSF’s pricing power.",
+        "evidence_ids": [
+          "144945826"
+        ]
+      }
+    ],
+    "limitations": [
+      "The sentiment for article 144943207 reflects whole-article text rather than isolated company impact, as it is a shared multi-company article.",
+      "The potential $600 million cash flow increase at BNSF is a projection based on narrowing margin gaps, not a guaranteed outcome.",
+      "The competitive threat from Union Pacific's proposed acquisition of Norfolk Southern is a future event that may or may not materialize."
+    ],
+    "reconsideration": "Reconsider if Union Pacific successfully completes the acquisition of Norfolk Southern and significantly disrupts BNSF's pricing power, or if Berkshire's operational results under Greg Abel diverge from historical performance."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
