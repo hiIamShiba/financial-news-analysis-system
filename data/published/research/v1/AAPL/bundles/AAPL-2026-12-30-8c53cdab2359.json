@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AAPL-2026-12-30-8c53cdab2359",
+  "ticker": "AAPL",
+  "session_date": "2026-12-30",
+  "issued_at": "2026-12-31T06:35:18.857519+07:00",
+  "cutoff": "2026-12-31T06:35:18.857519+07:00",
+  "collection_at": "2026-12-31T06:35:18.857519+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-30",
+    "snapshot_revision": "1cb3cc9856a2",
+    "input_revision_hash": "8c53cdab2359"
+  },
+  "market": {
+    "ticker": "AAPL",
+    "session_date": "2026-12-30",
+    "as_of": "2026-12-30T18:35:18.857519-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AAPL:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-11",
+        "close": 355.630005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-12",
+        "close": 354.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-13",
+        "close": 356.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-16",
+        "close": 352.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-17",
+        "close": 351.910004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-18",
+        "close": 352.450012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-19",
+        "close": 349.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-20",
+        "close": 342.559998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-23",
+        "close": 349.079987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-24",
+        "close": 354.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-25",
+        "close": 355.579987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-27",
+        "close": 358.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-30",
+        "close": 354.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-01",
+        "close": 351.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-02",
+        "close": 350.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-03",
+        "close": 346.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-04",
+        "close": 345.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-07",
+        "close": 349.459991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-08",
+        "close": 354.049988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-09",
+        "close": 352.269989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-10",
+        "close": 341.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-11",
+        "close": 338.649994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-14",
+        "close": 332.670013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-15",
+        "close": 327.679993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-16",
+        "close": 326.570007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-17",
+        "close": 328.730011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-18",
+        "close": 337.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-21",
+        "close": 342.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-22",
+        "close": 341.540009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-23",
+        "close": 342.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-24",
+        "close": 345.670013,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-28",
+        "close": 343.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-29",
+        "close": 343.399994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AAPL:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-30",
+        "close": 339.980011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.456754,
+        "start_id": "px:AAPL:2026-12-22:close",
+        "end_id": "px:AAPL:2026-12-30:close"
+      },
+      "20": {
+        "pct": -3.192002,
+        "start_id": "px:AAPL:2026-12-01:close",
+        "end_id": "px:AAPL:2026-12-30:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-30"
+  },
+  "articles": [
+    {
+      "id": "144959029",
+      "title": "Netflix Stock Fell A Third, Its Business Did Not",
+      "summary": "You might think of Netflix as a streaming business whose fast-growth years are behind it. The shares lost about a third of their value over the past year, the worst result among the five companies in Netflix's peer group. Yet Netflix keeps more of its sales as operating profit than any of the others except Apple, and its shares are the second cheapest of the five on earnings. We think the price treats a slowdown as a decline that Netflix's results don't show.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=a9bd95b7948ce21d981cba676d9c0eb3582af657141514888759d5d89c6a4e70",
+      "published_at": "2026-12-31T03:17:08+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.622339,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144957095",
+      "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
+      "summary": "Apple is paying up and stockpiling parts. The last time its inventory jumped like this, Micron's stock was cut in half.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=07fdfd160dfb73ded54705112084421d9812e78159c802b5e0013301c00a30a3",
+      "published_at": "2026-12-31T00:49:07+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.675072,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144957099",
+      "title": "Apple and Amazon Went From Worst to First in the \"Magnificent Seven\"",
+      "summary": "One of this year’s megacap winners appears to have a more repeatable source of growth than the other.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=af884671e58ad21543132af3fe5c1f099f19b4bfef8eec5f0b0551b0bc054406",
+      "published_at": "2026-12-30T23:20:02+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL",
+        "NVDA",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.702889,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, NVDA, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AAPL:2026-12-30:1",
+      "text": "Netflix Stock Fell A Third, Its Business Did Not",
+      "article_ids": [
+        "144959029"
+      ],
+      "published_at": "2026-12-31T03:17:08+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:AAPL:2026-12-30:2",
+      "text": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
+      "article_ids": [
+        "144957095"
+      ],
+      "published_at": "2026-12-31T00:49:07+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AAPL:2026-12-30:3",
+      "text": "Apple and Amazon Went From Worst to First in the \"Magnificent Seven\"",
+      "article_ids": [
+        "144957099"
+      ],
+      "published_at": "2026-12-30T23:20:02+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AAPL",
+    "bundle_id": "AAPL-2026-12-30-8c53cdab2359",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -0.46%.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-22:close",
+          "px:AAPL:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -3.19%.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-01:close",
+          "px:AAPL:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "Apple's memory costs are surging, with the company paying up and stockpiling parts, a pattern that previously coincided with significant declines in supplier stocks like Micron.",
+        "evidence_ids": [
+          "144957095"
+        ]
+      },
+      {
+        "text": "Apple is noted as having a more repeatable source of growth compared to Amazon within the 'Magnificent Seven' group, having moved from worst to first in performance.",
+        "evidence_ids": [
+          "144957099"
+        ]
+      },
+      {
+        "text": "Apple retains more of its sales as operating profit than any peer except Apple itself (in the context of a peer group comparison including Netflix), and its shares are among the cheapest on earnings.",
+        "evidence_ids": [
+          "144959029"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The recent 5-session and 20-session price declines suggest short-term momentum is negative, and the surge in memory costs poses a direct margin risk that could offset operational strengths.",
+        "evidence_ids": [
+          "px:AAPL:2026-12-22:close",
+          "px:AAPL:2026-12-30:close",
+          "px:AAPL:2026-12-01:close",
+          "144957095"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are shared multi-company pieces, so the stored sentiment scores reflect the whole article rather than isolated company-specific impact.",
+      "No specific investment return figures were provided in the investment_returns fields of the articles.",
+      "The evidence for 'repeatable growth' is qualitative and comparative to Amazon, lacking specific quantitative metrics for Apple's future revenue streams."
+    ],
+    "reconsideration": "Reconsider the stance if Apple announces a significant reduction in memory component costs or if the stock stabilizes and reverses the 20-session downtrend, confirming that the 'repeatable growth' narrative is outweighing the margin pressures from inventory stockpiling."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

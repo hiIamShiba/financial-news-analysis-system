@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "bundle_id": "PG-2026-12-30-2f419bf65641",
+  "ticker": "PG",
+  "session_date": "2026-12-30",
+  "issued_at": "2026-12-31T06:35:18.857519+07:00",
+  "cutoff": "2026-12-31T06:35:18.857519+07:00",
+  "collection_at": "2026-12-31T06:35:18.857519+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-30",
+    "snapshot_revision": "6bce944f5dc1",
+    "input_revision_hash": "2f419bf65641"
+  },
+  "market": {
+    "ticker": "PG",
+    "session_date": "2026-12-30",
+    "as_of": "2026-12-30T18:35:18.857519-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:PG:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-11",
+        "close": 167.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-12",
+        "close": 168.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-13",
+        "close": 169.800003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-16",
+        "close": 173.020004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-17",
+        "close": 171.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-18",
+        "close": 170.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-19",
+        "close": 167.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-20",
+        "close": 169.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-23",
+        "close": 169.600006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-24",
+        "close": 172.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-25",
+        "close": 173.229996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-27",
+        "close": 172.860001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-30",
+        "close": 172.960007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-01",
+        "close": 172.020004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-02",
+        "close": 174.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-03",
+        "close": 175.149994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-04",
+        "close": 175.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-07",
+        "close": 176.770004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-08",
+        "close": 177.080002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-09",
+        "close": 176.529999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-10",
+        "close": 173.729996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-11",
+        "close": 173.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-14",
+        "close": 172.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-15",
+        "close": 171.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-16",
+        "close": 172.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-17",
+        "close": 171.899994,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-18",
+        "close": 174.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-21",
+        "close": 173.059998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-22",
+        "close": 173.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-23",
+        "close": 175.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-24",
+        "close": 176.490005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-28",
+        "close": 175.350006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-29",
+        "close": 175.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:PG:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-30",
+        "close": 173.850006,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.05174,
+        "start_id": "px:PG:2026-12-22:close",
+        "end_id": "px:PG:2026-12-30:close"
+      },
+      "20": {
+        "pct": 1.063831,
+        "start_id": "px:PG:2026-12-01:close",
+        "end_id": "px:PG:2026-12-30:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-30"
+  },
+  "articles": [
+    {
+      "id": "144956065",
+      "title": "A $1.3 Billion Fund Bought These 3 Dividend Stocks Last Quarter",
+      "summary": "Key TakeawaysNight Squared, a $1. 3 billion fund, opened new positions in Procter & Gamble and Coca-Cola in the third quarter and raised its AT&T stake 346%.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=2a14a7855d9da354b418ae5efe1504b5505622da5a1d24e959dde2aeeab9232e",
+      "published_at": "2026-12-30T20:52:05+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.914454,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144955465",
+      "title": "Same Cash For 10 Years: Dividend Fund SCHD Left $434,000 Less Than An S&P 500 Fund",
+      "summary": "Say you stop working with $1 million, and you want it to pay you. Many people pick SCHD. It owns about a hundred US companies that pay steady dividends, such as Procter & Gamble and Coca-Cola.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c548568bee997caee367ff0ab1e1693863acdc044e79a249a481f26e02064f23",
+      "published_at": "2026-12-30T20:41:19+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.93465,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144955010",
+      "title": "Staples Fund XLP Beat The S&P 500 By $9,100 On $100,000 In A Year. Buy More?",
+      "summary": "Say you own XLP, a fund of companies whose goods people buy in any economy. It holds Walmart, Costco, Procter & Gamble and others like them. You put in $100,000 in late December 2025.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=53c66b9dbf72db02b91bd9d2579d4b6159f4121c45ac601232acd90f6efe323e",
+      "published_at": "2026-12-30T20:30:55+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT",
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.485099,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (WMT, PG); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:PG:2026-12-30:1",
+      "text": "A $1.3 Billion Fund Bought These 3 Dividend Stocks Last Quarter",
+      "article_ids": [
+        "144956065"
+      ],
+      "published_at": "2026-12-30T20:52:05+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:PG:2026-12-30:2",
+      "text": "Same Cash For 10 Years: Dividend Fund SCHD Left $434,000 Less Than An S&P 500 Fund",
+      "article_ids": [
+        "144955465"
+      ],
+      "published_at": "2026-12-30T20:41:19+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:PG:2026-12-30:3",
+      "text": "Staples Fund XLP Beat The S&P 500 By $9,100 On $100,000 In A Year. Buy More?",
+      "article_ids": [
+        "144955010"
+      ],
+      "published_at": "2026-12-30T20:30:55+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "PG",
+    "bundle_id": "PG-2026-12-30-2f419bf65641",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -0.05%.",
+        "evidence_ids": [
+          "px:PG:2026-12-22:close",
+          "px:PG:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +1.06%.",
+        "evidence_ids": [
+          "px:PG:2026-12-01:close",
+          "px:PG:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "Night Squared, a $1.3 billion fund, opened new positions in Procter & Gamble and Coca-Cola in the third quarter and raised its AT&T stake 346%.",
+        "evidence_ids": [
+          "144956065"
+        ]
+      },
+      {
+        "text": "Say you stop working with $1 million, and you want it to pay you. Many people pick SCHD. It owns about a hundred US companies that pay steady dividends, such as Procter & Gamble and Coca-Cola.",
+        "evidence_ids": [
+          "144955465"
+        ]
+      },
+      {
+        "text": "Say you own XLP, a fund of companies whose goods people buy in any economy. It holds Walmart, Costco, Procter & Gamble and others like them. You put in $100,000 in late December 2025.",
+        "evidence_ids": [
+          "144955010"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was -0.05%.",
+        "evidence_ids": [
+          "px:PG:2026-12-22:close",
+          "px:PG:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "Say you stop working with $1 million, and you want it to pay you. Many people pick SCHD. It owns about a hundred US companies that pay steady dividends, such as Procter & Gamble and Coca-Cola.",
+        "evidence_ids": [
+          "144955465"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are multi-company or fund-focused, making it difficult to isolate specific fundamental drivers for Procter & Gamble alone.",
+      "The 5-session return is nearly flat (-0.05%), providing limited directional signal for a 5-session horizon.",
+      "No specific earnings data, guidance, or company-specific operational metrics were provided in the bundle."
+    ],
+    "reconsideration": "Reconsider the stance if new company-specific earnings data or guidance is released that confirms the positive sentiment from institutional buying (Night Squared) and validates the defensive dividend thesis."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

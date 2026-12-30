@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "bundle_id": "LLY-2026-12-30-4a437be21eea",
+  "ticker": "LLY",
+  "session_date": "2026-12-30",
+  "issued_at": "2026-12-31T06:35:18.857519+07:00",
+  "cutoff": "2026-12-31T06:35:18.857519+07:00",
+  "collection_at": "2026-12-31T06:35:18.857519+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-30",
+    "snapshot_revision": "58a577df4a92",
+    "input_revision_hash": "4a437be21eea"
+  },
+  "market": {
+    "ticker": "LLY",
+    "session_date": "2026-12-30",
+    "as_of": "2026-12-30T18:35:18.857519-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:LLY:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-11",
+        "close": 1437.290039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-12",
+        "close": 1427.280029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-13",
+        "close": 1443.5,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-16",
+        "close": 1431.670044,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-17",
+        "close": 1415.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-18",
+        "close": 1382.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-19",
+        "close": 1351.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-20",
+        "close": 1347.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-23",
+        "close": 1364.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-24",
+        "close": 1407.589966,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-25",
+        "close": 1392.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-27",
+        "close": 1392.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-30",
+        "close": 1394.319946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-01",
+        "close": 1376.939941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-02",
+        "close": 1410.550049,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-03",
+        "close": 1390.949951,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-04",
+        "close": 1424.069946,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-07",
+        "close": 1428.540039,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-08",
+        "close": 1424.099976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-09",
+        "close": 1407.689941,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-10",
+        "close": 1369.97998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-11",
+        "close": 1374.859985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-14",
+        "close": 1363.349976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-15",
+        "close": 1347.47998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-16",
+        "close": 1331.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-17",
+        "close": 1325.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-18",
+        "close": 1315.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-21",
+        "close": 1314.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-22",
+        "close": 1321.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-23",
+        "close": 1329.22998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-24",
+        "close": 1349.810059,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-28",
+        "close": 1346.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-29",
+        "close": 1350.390015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:LLY:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-30",
+        "close": 1339.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 1.326304,
+        "start_id": "px:LLY:2026-12-22:close",
+        "end_id": "px:LLY:2026-12-30:close"
+      },
+      "20": {
+        "pct": -2.737225,
+        "start_id": "px:LLY:2026-12-01:close",
+        "end_id": "px:LLY:2026-12-30:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-30"
+  },
+  "articles": [
+    {
+      "id": "144957206",
+      "title": "Merck, Lilly, Teva and United Therapeutics emerge as BofA's top picks for 2027",
+      "summary": "Merck & Co Inc (NYSE:MRK, XETRA:6MK), Eli Lilly and Co (NYSE:LLY), Teva Pharmaceutical Industries (NASDAQ:TEVA) and United Therapeutics Corporation (NASDAQ:UTHR) are Bank of America's top picks among US biopharmaceutical companies for 2027, as the bank remains constructive but selective on...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=7714cfec367b87aa03433a6731bf81b02691f4abed123a72449eeec595d30dba",
+      "published_at": "2026-12-31T00:10:00+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "LLY"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.795514,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144954891",
+      "title": "We May Be Witnessing a Historic Rotation Into Healthcare Stocks (and I'm Not Talking About Eli Lilly)",
+      "summary": "Tech stocks have been getting sold like they're going out of style, and healthcare stocks could benefit.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=34c01e31fe44730fde578bc07936ff2e0d174dff735452890c5cf78c7505f775",
+      "published_at": "2026-12-30T20:24:02+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "NVDA",
+        "LLY",
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.790154,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, LLY, JNJ); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144954974",
+      "title": "Own Eli Lilly? Its Supply Quiet Is Good News",
+      "summary": "At Tuesday's close, Eli Lilly stock cost about 44 times the company's earnings over the past year, roughly twice the S&P 500's 22 times. At that price, you want to know what management thinks you are buying. In 2025, it kept making the case that Lilly could make enough of its weight-loss and diabetes drugs. On its October 2026 call, management no longer emphasized that, and we think the quiet is reassuring.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e9943d8d64354912bb39a4a8a8189b79afa3367f459f70c869b5bb63ea5cf735",
+      "published_at": "2026-12-30T19:15:39+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "LLY",
+        "JNJ"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.656823,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (LLY, JNJ); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:LLY:2026-12-30:1",
+      "text": "Merck, Lilly, Teva and United Therapeutics emerge as BofA's top picks for 2027",
+      "article_ids": [
+        "144957206"
+      ],
+      "published_at": "2026-12-31T00:10:00+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:LLY:2026-12-30:2",
+      "text": "We May Be Witnessing a Historic Rotation Into Healthcare Stocks (and I'm Not Talking About Eli Lilly)",
+      "article_ids": [
+        "144954891"
+      ],
+      "published_at": "2026-12-30T20:24:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:LLY:2026-12-30:3",
+      "text": "Own Eli Lilly? Its Supply Quiet Is Good News",
+      "article_ids": [
+        "144954974"
+      ],
+      "published_at": "2026-12-30T19:15:39+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "LLY",
+    "bundle_id": "LLY-2026-12-30-4a437be21eea",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +1.33%.",
+        "evidence_ids": [
+          "px:LLY:2026-12-22:close",
+          "px:LLY:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -2.74%.",
+        "evidence_ids": [
+          "px:LLY:2026-12-01:close",
+          "px:LLY:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "Merck & Co Inc (NYSE:MRK, XETRA:6MK), Eli Lilly and Co (NYSE:LLY), Teva Pharmaceutical Industries (NASDAQ:TEVA) and United Therapeutics Corporation (NASDAQ:UTHR) are Bank of America's top picks among US biopharmaceutical companies for 2027, as the bank remains constructive but selective on...",
+        "evidence_ids": [
+          "144957206"
+        ]
+      },
+      {
+        "text": "Tech stocks have been getting sold like they're going out of style, and healthcare stocks could benefit.",
+        "evidence_ids": [
+          "144954891"
+        ]
+      },
+      {
+        "text": "At Tuesday's close, Eli Lilly stock cost about 44 times the company's earnings over the past year, roughly twice the S&P 500's 22 times. At that price, you want to know what management thinks you are buying. In 2025, it kept making the case that Lilly could make enough of its weight-loss and diabetes drugs. On its October 2026 call, management no longer emphasized that, and we think the quiet is reassuring.",
+        "evidence_ids": [
+          "144954974"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -2.74%.",
+        "evidence_ids": [
+          "px:LLY:2026-12-01:close",
+          "px:LLY:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "At Tuesday's close, Eli Lilly stock cost about 44 times the company's earnings over the past year, roughly twice the S&P 500's 22 times.",
+        "evidence_ids": [
+          "144954974"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 20-session return is negative (-2.74%), indicating recent underperformance over the longer horizon.",
+      "The stock is trading at a premium valuation of 44x earnings, which is roughly twice the S&P 500 average.",
+      "Article 144954891 is a shared multi-company article, so the positive sentiment may not be specific to LLY."
+    ],
+    "reconsideration": "Reconsider if the 20-session negative trend continues or if the premium valuation (44x earnings) is not supported by future earnings growth. Monitor the 'supply quiet' narrative from article 144954974 for any changes in management guidance."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

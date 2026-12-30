@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "bundle_id": "WMT-2026-12-30-c713c6d4923d",
+  "ticker": "WMT",
+  "session_date": "2026-12-30",
+  "issued_at": "2026-12-31T06:35:18.857519+07:00",
+  "cutoff": "2026-12-31T06:35:18.857519+07:00",
+  "collection_at": "2026-12-31T06:35:18.857519+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-30",
+    "snapshot_revision": "ddd444762150",
+    "input_revision_hash": "c713c6d4923d"
+  },
+  "market": {
+    "ticker": "WMT",
+    "session_date": "2026-12-30",
+    "as_of": "2026-12-30T18:35:18.857519-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:WMT:2026-11-11:close",
+        "observed_at": "2026-11-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-11",
+        "close": 125.669998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-12",
+        "close": 126.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-13",
+        "close": 128.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-16",
+        "close": 128.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-17",
+        "close": 127.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-18",
+        "close": 127.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-19",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-20",
+        "close": 127.949997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-23",
+        "close": 129.580002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-24",
+        "close": 132.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-25",
+        "close": 131.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-27",
+        "close": 133.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-11-30",
+        "close": 130.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-01",
+        "close": 127.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-02",
+        "close": 126.639999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-03",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-04",
+        "close": 126.760002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-07",
+        "close": 125.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-08",
+        "close": 126.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-09",
+        "close": 126.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-10",
+        "close": 124.620003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-11",
+        "close": 124.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-14",
+        "close": 122.599998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-15",
+        "close": 120.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-16",
+        "close": 119.43,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-17",
+        "close": 120.120003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-18",
+        "close": 121.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-21",
+        "close": 121.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-22",
+        "close": 122.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-23",
+        "close": 123.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-24",
+        "close": 124.709999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-28",
+        "close": 124.330002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-29",
+        "close": 124.610001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-30T18:35:18.857519-05:00",
+        "session_date": "2026-12-30",
+        "close": 123.300003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.292827,
+        "start_id": "px:WMT:2026-12-22:close",
+        "end_id": "px:WMT:2026-12-30:close"
+      },
+      "20": {
+        "pct": -3.180208,
+        "start_id": "px:WMT:2026-12-01:close",
+        "end_id": "px:WMT:2026-12-30:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-30"
+  },
+  "articles": [
+    {
+      "id": "144959059",
+      "title": "Is Walmart Stock Really That Expensive?",
+      "summary": "At Tuesday's close, Walmart shares cost about 46 times the company's adjusted profit over the past twelve months, counting net income before unusual items. That is a high price for one year of a retailer's profit, but the price looks different once you set it against the profit expected this fiscal year and next. So is Walmart stock really as expensive as it looks.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=8151b00054a32f5d64b260ec026ec65ce889cbfba57cef34ef5743cdf0fee91a",
+      "published_at": "2026-12-31T02:43:00+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AMZN",
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.592892,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AMZN, WMT); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144957233",
+      "title": "Target Pays Nearly 4 Times Walmart’s Dividend Yield but Walmart Is Growing Its Payout Faster",
+      "summary": "Two retail giants have raised dividends for over 50 straight years, yet the cash funding those checks tells a very different story. One stock looks cheap and pays more today, but a closer look at free cash flow and tariff refunds changes the picture for retirees.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c4e61e48c19242199529ac6f46dcb9b7c49beec11492ed74e324798fc2569b72",
+      "published_at": "2026-12-31T00:17:39+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.497156,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144955010",
+      "title": "Staples Fund XLP Beat The S&P 500 By $9,100 On $100,000 In A Year. Buy More?",
+      "summary": "Say you own XLP, a fund of companies whose goods people buy in any economy. It holds Walmart, Costco, Procter & Gamble and others like them. You put in $100,000 in late December 2025.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=53c66b9dbf72db02b91bd9d2579d4b6159f4121c45ac601232acd90f6efe323e",
+      "published_at": "2026-12-30T20:30:55+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT",
+        "PG"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.485099,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (WMT, PG); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:WMT:2026-12-30:1",
+      "text": "Is Walmart Stock Really That Expensive?",
+      "article_ids": [
+        "144959059"
+      ],
+      "published_at": "2026-12-31T02:43:00+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:WMT:2026-12-30:2",
+      "text": "Target Pays Nearly 4 Times Walmart’s Dividend Yield but Walmart Is Growing Its Payout Faster",
+      "article_ids": [
+        "144957233"
+      ],
+      "published_at": "2026-12-31T00:17:39+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-30:3",
+      "text": "Staples Fund XLP Beat The S&P 500 By $9,100 On $100,000 In A Year. Buy More?",
+      "article_ids": [
+        "144955010"
+      ],
+      "published_at": "2026-12-30T20:30:55+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "WMT",
+    "bundle_id": "WMT-2026-12-30-c713c6d4923d",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.29%.",
+        "evidence_ids": [
+          "px:WMT:2026-12-22:close",
+          "px:WMT:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -3.18%.",
+        "evidence_ids": [
+          "px:WMT:2026-12-01:close",
+          "px:WMT:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "At Tuesday's close, Walmart shares cost about 46 times the company's adjusted profit over the past twelve months, counting net income before unusual items. That is a high price for one year of a retailer's profit, but the price looks different once you set it against the profit expected this fiscal year and next. So is Walmart stock really as expensive as it looks.",
+        "evidence_ids": [
+          "144959059"
+        ]
+      },
+      {
+        "text": "Two retail giants have raised dividends for over 50 straight years, yet the cash funding those checks tells a very different story. One stock looks cheap and pays more today, but a closer look at free cash flow and tariff refunds changes the picture for retirees.",
+        "evidence_ids": [
+          "144957233"
+        ]
+      },
+      {
+        "text": "Say you own XLP, a fund of companies whose goods people buy in any economy. It holds Walmart, Costco, Procter & Gamble and others like them. You put in $100,000 in late December 2025.",
+        "evidence_ids": [
+          "144955010"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 20-session return was -3.18%.",
+        "evidence_ids": [
+          "px:WMT:2026-12-01:close",
+          "px:WMT:2026-12-30:close"
+        ]
+      },
+      {
+        "text": "At Tuesday's close, Walmart shares cost about 46 times the company's adjusted profit over the past twelve months, counting net income before unusual items. That is a high price for one year of a retailer's profit, but the price looks different once you set it against the profit expected this fiscal year and next. So is Walmart stock really as expensive as it looks.",
+        "evidence_ids": [
+          "144959059"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles do not contain specific historical investment return figures for WMT.",
+      "The 5-session return is minimal (+0.29%), offering limited directional conviction for a 5-session horizon.",
+      "The 20-session return is negative (-3.18%), indicating recent downward pressure on the stock price."
+    ],
+    "reconsideration": "Reconsider the stance if the 46x trailing P/E is confirmed to be significantly lower on a forward basis, or if the free cash flow and tariff refund dynamics mentioned in the dividend comparison article prove to be a strong tailwind for WMT relative to peers."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
