@@ -46,7 +46,7 @@ Freeze the rules and acceptance thresholds before inspecting final results. Eval
 
 ## 5. Correct ticker relevance in company feeds
 
-**Status** — Development sample verified. Both review stages are open. See the [audit](MILESTONE_5_AUDIT.md) and [labeling guide](../evaluation/data/news_2026-12-04/README.md).
+**Status** — Seven policies approved. All 200 development snippets were reassessed and frozen. The [targeted investigation](../evaluation/data/news_2026-12-04/PHASE_5_1_REVIEW.md) yielded 20 determinate and seven unknown article judgments. Independent evaluation and human sign-off on the remaining draft labels are outstanding. See the [audit](MILESTONE_5_AUDIT.md) and [labeling guide](../evaluation/data/news_2026-12-04/README.md).
 
 ### 5.1 Review two kinds of evidence
 

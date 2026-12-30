@@ -6,7 +6,7 @@ Use this sample to refine definitions. Reserve a later blind sample for the [Mil
 
 | File | Role |
 | --- | --- |
-| [Snippet review](snippet_review.csv) | First pass for all 200 pairs. Contains only the supplied text, identifiers and blank review fields. |
+| [Snippet review](snippet_review.csv) | Frozen development judgments. See the [review record](PHASE_5_1_REVIEW.md) and [owner decisions](phase_5_1_flags.csv). |
 | [Article review](article_review.csv) | Second pass for selected pairs. Record the article finding and its evidence independently. |
 | [Frozen source](labels.csv) and [manifest](manifest.json) | Original sample and source fingerprint. Leave unchanged. |
 | [AI draft](labels_ai_draft.csv) and [19 disputed pairs](labels_to_decide.csv) | Historical proposals. Even the `final_*` columns require owner review. |
@@ -29,6 +29,18 @@ A sector move or comparison alone does not establish relevance. Distinguish an e
 Fill `snippet_sentiment` only for `relevant` pairs. Use `positive` for favorable developments, `negative` for adverse ones, `neutral` for facts with no directional implication (including explicit no-impact statements), and `unclear` for conflicting or uncertain implications. A company can be clearly involved even when direction is unclear. Leave sentiment blank for both other relevance labels.
 
 Lock the completed snippet sheet and guide revision before opening the investigations. Record any prior exposure to the cases. Use fresh blinded reviewers for acceptance. Preserve the first pass even if later evidence changes the conclusion.
+
+## Approved policies · revision 1
+
+Apply these seven rules independently for each target in both passes. Only the evidence available to that pass can support its judgment.
+
+1. **Calendars and watchlists.** A scheduled earnings announcement is relevant and neutral. A bare watchlist or roundup without a specific development is insufficient. An explicit trade or rating is evidence.
+2. **Share classes.** Include issuer-wide developments across classes, including changes in underlying valuation. Keep prices, targets, volume and voting rights tied to their class. A class-specific event needs a demonstrated connection to another class to qualify there.
+3. **Executives.** Require a business implication. Leadership changes qualify. Personal events and general market advice alone do not. Flag ambiguous warnings or remarks that could describe an executive's company role as insufficient. A broad rally alone gives no direction to a leadership change.
+4. **Indirect connections.** Exclude incidental benchmarks, former employers, marketplace hosts, platform use and investor descriptors. Where the text suggests a specific exposure but leaves the connection unresolved, use insufficient. A substantial identified commercial commitment can establish relevance without establishing revenue.
+5. **Research and commentary.** Include substantive company profiles, stock analysis and explicit assessments of performance. Exclude generic participant lists and a research provider merely commenting on other subjects. An industry forecast alone cannot establish company growth.
+6. **Investor actions and returns.** Include explicit trades, attributable rally or decline leadership, and company-specific historical returns. Preserve the historical horizon in the rationale. Score the direction conveyed, without assuming future returns. Use unclear for conflicting positions or missing transaction details that could reverse the interpretation.
+7. **Strategic developments.** A factual acquisition, project or planned workload is neutral without a stated directional implication. A quantified workload using Nvidia GPUs establishes commercial use, not incremental Nvidia sales. Require evidence of benefit or harm for positive or negative sentiment. Use unclear when competing signals or a consequential missing qualification prevent judging direction. An unknown future payoff alone does not make a factual announcement unclear.
 
 ## Pass 2 · What does the article establish?
 

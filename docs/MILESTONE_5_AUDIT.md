@@ -1,5 +1,7 @@
 # Milestone 5 audit — ticker relevance
 
+**Follow-up** — See the [Phase 5.1 review](../evaluation/data/news_2026-12-04/PHASE_5_1_REVIEW.md) for the approved policies, reassessed labels and targeted evidence. Counts below describe the earlier AI draft.
+
 **Decision at revision `3a5e55a`** — Keep the existing site behavior while the owner reviews the development labels. There is no human-validated estimate of relevance quality yet. The [roadmap](ROADMAP.md#5-correct-ticker-relevance-in-company-feeds) owns the rollout thresholds.
 
 ## What the evidence supports

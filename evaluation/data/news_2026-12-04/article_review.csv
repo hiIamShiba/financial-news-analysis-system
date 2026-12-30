@@ -18,12 +18,12 @@
 143845138/AMZN,AMZN,,,,,,,,
 143993135/NVDA,NVDA,,,,,,,,
 143985995/AAPL,AAPL,,,,,,,,
-144015505/NVDA,NVDA,,,,,,,,
+144015505/NVDA,NVDA,targeted,relevant,partial,https://ca.finance.yahoo.com/news/what-just-happened-to-tech-stocks-162354774.html/,2026-11-21,"Yahoo Finance, Nov 21. The matched text discusses Nvidia's five-day fall and loss of market-value rank.",Codex (AI evidence review),2026-12-30
 143811924/BRK-B,BRK-B,,,,,,,,
 143691583/META,META,,,,,,,,
 143985764/JNJ,JNJ,,,,,,,,
 143985995/META,META,,,,,,,,
-144316104/MSFT,MSFT,,,,,,,,
+144316104/MSFT,MSFT,targeted,unknown,partial,https://newxc.com/article/351624,2026-12-03,Dec 3 coverage attributes an industry warning to Microsoft. I could not verify a distinct company action or assess whether its role goes beyond commentary.,Codex (AI evidence review),2026-12-30
 143740202/META,META,,,,,,,,
 143849024/WMT,WMT,,,,,,,,
 143493533/NVDA,NVDA,,,,,,,,
@@ -31,7 +31,7 @@
 144022300/JPM,JPM,,,,,,,,
 144267147/NVDA,NVDA,,,,,,,,
 144026520/AAPL,AAPL,,,,,,,,
-144015241/AMZN,AMZN,,,,,,,,
+144015241/AMZN,AMZN,targeted,relevant,partial,https://influalpha.com/pt/video_analyses/market-sell-off-continues-whats-next-11-20,2026-11-20,"The Nov 20 Halftime Report transcript matches the final trades segment. Simpson picks Amazon and discusses retail, cloud and its Anthropic investment.",Codex (AI evidence review),2026-12-30
 144155893/META,META,,,,,,,,
 144270760/JNJ,JNJ,,,,,,,,
 143804470/MSFT,MSFT,,,,,,,,
@@ -45,28 +45,28 @@
 144082817/NVDA,NVDA,,,,,,,,
 143613369/NVDA,NVDA,,,,,,,,
 143871289/NVDA,NVDA,,,,,,,,
-143624634/BRK-B,BRK-B,,,,,,,,
+143624634/BRK-B,BRK-B,targeted,relevant,partial,https://www.fool.com/investing/2026/11/07/warren-buffett-greg-abel-just-sent-shockwaves-through-wall-street-with-377-billion-warning/,2026-11-07,The Nov 7 US article matches the Nov 8 archive entry. The amount identifies Berkshire's cash position and the analysis covers its net equity sales.,Codex (AI evidence review),2026-12-30
 143543031/NVDA,NVDA,,,,,,,,
 143910906/AAPL,AAPL,,,,,,,,
 143921123/GOOGL,GOOGL,,,,,,,,
 143766708/MSFT,MSFT,,,,,,,,
 144331302/GOOGL,GOOGL,,,,,,,,
 143840182/TSLA,TSLA,,,,,,,,
-143939739/NVDA,NVDA,,,,,,,,
+143939739/NVDA,NVDA,targeted,relevant,partial,https://in.investing.com/news/stock-market-news/premarket-movers-palo-alto-soars-chip-stocks-rally-ahead-of-anthropic-debut-5715151,2026-11-19,"Investing.com, Nov 19. The matching premarket report identifies Nvidia as a gainer and quantifies its move separately.",Codex (AI evidence review),2026-12-30
 144232163/AMZN,AMZN,,,,,,,,
 144225337/AMZN,AMZN,,,,,,,,
 143989335/AAPL,AAPL,,,,,,,,
-144081650/NVDA,NVDA,,,,,,,,
+144081650/NVDA,NVDA,targeted,irrelevant,partial,https://www.fool.com/investing/2026/11/24/stock-market-sell-off-5-magnificent-stocks-i-d-love-to-buy-at-the-right-price/,2026-11-24,"The Nov 24 publisher's exhaustive list names Costco, Rollins, Cintas, Roper and McKesson. Nvidia appears in a separate subscription promotion, outside the five-stock analysis.",Codex (AI evidence review),2026-12-30
 144016350/GOOGL,GOOGL,,,,,,,,
 143942845/JNJ,JNJ,,,,,,,,
 143882790/AMZN,AMZN,,,,,,,,
-143943905/NVDA,NVDA,,,,,,,,
-144225319/MSFT,MSFT,,,,,,,,
+143943905/NVDA,NVDA,targeted,relevant,partial,https://www.wol.com/2026/11/19/elon-musk-jensen-huang-midterms-html/,2026-11-19,The matching Nov 19 reproduction discusses Nvidia's board and the decision to remove Huang. The comments directly concern corporate leadership.,Codex (AI evidence review),2026-12-30
+144225319/MSFT,MSFT,targeted,relevant,original,https://www.marketbeat.com/articles/recent-tech-outages-put-cybersecurity-back-in-focus3-etfs-worth-a-closer-look/,2026-11-28,The Nov 28 MarketBeat report identifies Microsoft's Outlook disruption among the operational incidents behind the ETF discussion.,Codex (AI evidence review),2026-12-30
 144179552/JPM,JPM,,,,,,,,
 143691583/V,V,,,,,,,,
 144128051/AMZN,AMZN,,,,,,,,
 144211598/NVDA,NVDA,,,,,,,,
-144233265/META,META,,,,,,,,
+144233265/META,META,targeted,relevant,original,https://uk.investing.com/news/stock-market-news/premarket-movers-microchip-circle-and-globus-medical-gain-5008339,2026-11-30,The Nov 30 Investing.com premarket roundup explicitly reports a gain for Meta Platforms.,Codex (AI evidence review),2026-12-30
 144089900/NVDA,NVDA,,,,,,,,
 143921123/MSFT,MSFT,,,,,,,,
 143495621/NVDA,NVDA,,,,,,,,
@@ -74,7 +74,7 @@
 144182780/GOOGL,GOOGL,,,,,,,,
 143990882/MSFT,MSFT,,,,,,,,
 144158519/PG,PG,,,,,,,,
-143770426/NVDA,NVDA,,,,,,,,
+143770426/NVDA,NVDA,targeted,unknown,related_only,https://www.marketalleys.com/post/cnbc-late-morning-rundown-for-nov-12-2026-2026-11-12,,A Nov 12 recap adds an Nvidia quote from a later independent price feed. That quote does not verify what the CNBC segment covered. Need the broadcast or a transcript.,Codex (AI evidence review),2026-12-30
 144085305/GOOGL,GOOGL,,,,,,,,
 144124210/AAPL,AAPL,,,,,,,,
 143803062/NVDA,NVDA,,,,,,,,
@@ -85,24 +85,24 @@
 144356688/TSLA,TSLA,,,,,,,,
 144356688/GOOGL,GOOGL,,,,,,,,
 143841649/NVDA,NVDA,,,,,,,,
-143988236/NVDA,NVDA,,,,,,,,
+143988236/NVDA,NVDA,targeted,relevant,partial,https://finance.yahoo.com/video/how-anthropic-compares-to-other-tech-companies-154845765.html,2026-11-20,The Nov 20 Yahoo Finance transcript discusses Nvidia's CEO search and questions raised by the earnings call.,Codex (AI evidence review),2026-12-30
 143847471/LLY,LLY,,,,,,,,
 144328972/META,META,,,,,,,,
 144240444/NVDA,NVDA,,,,,,,,
 144126916/NVDA,NVDA,,,,,,,,
 143690223/NVDA,NVDA,,,,,,,,
 143567747/GOOGL,GOOGL,,,,,,,,
-143848996/LLY,LLY,,,,,,,,
-143663255/GOOGL,GOOGL,,,,,,,,
+143848996/LLY,LLY,targeted,relevant,original,https://www.healthcaredive.com/news/glp-1s-save-money-priced-350-month-cvs-lilly-novo/874705/,2026-11-16,The Nov 16 Healthcare Dive article names Lilly as a target of CVS pricing pressure and discusses employer costs for its medicines.,Codex (AI evidence review),2026-12-30
+143663255/GOOGL,GOOGL,targeted,unknown,partial,https://seekingalpha.com/article/4965512-eto-decent-performance-but-concentrated-hyperscaler-exposure-presents-risks,,The accessible Seeking Alpha summary confirms broad technology concentration. It does not identify a specific Alphabet holding or exposure. Need the portfolio discussion.,Codex (AI evidence review),2026-12-30
 144174375/META,META,,,,,,,,
-144209594/JPM,JPM,,,,,,,,
+144209594/JPM,JPM,targeted,relevant,partial,https://www.benzinga.com/crypto/cryptocurrency/26/11/63676270/eth-trades-at-2021-prices-wall-street-keeps-building-on-ethereum-anyway,2026-11-27,The Nov 27 Benzinga article identifies JPMorgan's launch of tokenized deposits as an example of bank activity.,Codex (AI evidence review),2026-12-30
 144086155/MSFT,MSFT,,,,,,,,
 144154234/NVDA,NVDA,,,,,,,,
 143992134/GOOGL,GOOGL,,,,,,,,
 143918631/NVDA,NVDA,,,,,,,,
 144232163/AAPL,AAPL,,,,,,,,
 143849546/NVDA,NVDA,,,,,,,,
-143877993/TSLA,TSLA,,,,,,,,
+143877993/TSLA,TSLA,targeted,relevant,partial,https://finance.yahoo.com/markets/stocks/articles/cathie-wood-jim-cramer-agree-132819758.html,,The matching 13F story states that Tesla was Wood's largest disclosed holding at quarter end and describes Cramer's view on Tesla.,Codex (AI evidence review),2026-12-30
 144207823/AMZN,AMZN,,,,,,,,
 144359221/MSFT,MSFT,,,,,,,,
 143607380/BRK-B,BRK-B,,,,,,,,
@@ -111,7 +111,7 @@
 143802924/AMZN,AMZN,,,,,,,,
 143654141/MSFT,MSFT,,,,,,,,
 144085305/MSFT,MSFT,,,,,,,,
-144316104/GOOGL,GOOGL,,,,,,,,
+144316104/GOOGL,GOOGL,targeted,unknown,partial,https://newxc.com/article/351624,2026-12-03,Dec 3 coverage attributes an industry warning to Google. I could not verify a distinct company action or assess whether its role goes beyond commentary.,Codex (AI evidence review),2026-12-30
 143766708/GOOGL,GOOGL,,,,,,,,
 143840200/GOOGL,GOOGL,,,,,,,,
 144207823/WMT,WMT,,,,,,,,
@@ -119,15 +119,15 @@
 143807349/GOOGL,GOOGL,,,,,,,,
 144260475/NVDA,NVDA,,,,,,,,
 144085323/NVDA,NVDA,,,,,,,,
-144224893/META,META,,,,,,,,
+144224893/META,META,targeted,relevant,partial,https://www.marketbeat.com/articles/marketbeat-week-in-review-nov-23-nov-27/,2026-11-28,The Nov 28 MarketBeat review discusses Meta's plans to monetize Muse transactions and restrictions imposed by banks.,Codex (AI evidence review),2026-12-30
 144125547/AMZN,AMZN,,,,,,,,
 144333131/MSFT,MSFT,,,,,,,,
 143588258/MSFT,MSFT,,,,,,,,
 143640239/MSFT,MSFT,,,,,,,,
-144124588/PG,PG,,,,,,,,
+144124588/PG,PG,targeted,relevant,original,https://247wallst.com/investing/2026/11/25/turn-100000-into-lifetime-paychecks-with-these-forever-passive-income-dividend-stocks/,2026-11-25,The Nov 25 four-stock analysis includes P&G and describes its dividend and buyback plans.,Codex (AI evidence review),2026-12-30
 144156525/GOOGL,GOOGL,,,,,,,,
 143740202/AMZN,AMZN,,,,,,,,
-143918608/MSFT,MSFT,,,,,,,,
+143918608/MSFT,MSFT,targeted,unknown,related_only,https://ttm.financial/m/news/2684945249,,An earlier Nov 18 MT Newswires version covers the talks but says no reply was received. The archived update specifically adds a response. Need that revision to verify the qualification.,Codex (AI evidence review),2026-12-30
 143764810/META,META,,,,,,,,
 143770419/NVDA,NVDA,,,,,,,,
 143840271/NVDA,NVDA,,,,,,,,
@@ -140,7 +140,7 @@
 143687236/META,META,,,,,,,,
 143845138/NVDA,NVDA,,,,,,,,
 144291502/META,META,,,,,,,,
-143663255/AMZN,AMZN,,,,,,,,
+143663255/AMZN,AMZN,targeted,unknown,partial,https://seekingalpha.com/article/4965512-eto-decent-performance-but-concentrated-hyperscaler-exposure-presents-risks,,The accessible Seeking Alpha summary confirms broad technology concentration. It does not identify a specific Amazon holding or exposure. Need the portfolio discussion.,Codex (AI evidence review),2026-12-30
 144154234/LLY,LLY,,,,,,,,
 143642671/NVDA,NVDA,,,,,,,,
 143803869/TSLA,TSLA,,,,,,,,
@@ -148,17 +148,17 @@
 144225331/NVDA,NVDA,,,,,,,,
 143539290/AAPL,AAPL,,,,,,,,
 143840029/WMT,WMT,,,,,,,,
-143848949/AMZN,AMZN,,,,,,,,
+143848949/AMZN,AMZN,targeted,relevant,partial,https://www.zacks.com/stock/news/3030189/company-news-for-nov-16-2026,2026-11-16,The Nov 16 Zacks roundup contains an Amazon entry attributing its share decline to the technology selloff.,Codex (AI evidence review),2026-12-30
 144300260/AMZN,AMZN,,,,,,,,
 144240444/MSFT,MSFT,,,,,,,,
 144084426/LLY,LLY,,,,,,,,
-144164709/WMT,WMT,,,,,,,,
+144164709/WMT,WMT,targeted,relevant,original,https://www.tikr.com/blog/forget-walmart-nike-has-more-to-lose-from-vietnams-proposed-tariff-of-up-to-35,2026-11-27,The Nov 27 TIKR article uses Walmart's US grocery mix to explain its capacity to absorb tariff costs relative to Nike.,Codex (AI evidence review),2026-12-30
 144291502/GOOGL,GOOGL,,,,,,,,
 143639598/AMZN,AMZN,,,,,,,,
-144359228/AMZN,AMZN,,,,,,,,
+144359228/AMZN,AMZN,targeted,relevant,syndication,https://www.tradingview.com/news/stocktwits:e307ab1b6094b:0-stock-futures-slide-as-ai-fears-rattle-tech-nvda-s-amzn-in-focus-while-jobs-data-looms/,,The matched Stocktwits report on TradingView gives a premarket loss for Amazon and describes preliminary memory sourcing talks for Trainium.,Codex (AI evidence review),2026-12-30
 143849024/V,V,,,,,,,,
 144157740/WMT,WMT,,,,,,,,
-144233265/GOOGL,GOOGL,,,,,,,,
+144233265/GOOGL,GOOGL,targeted,relevant,original,https://uk.investing.com/news/stock-market-news/premarket-movers-microchip-circle-and-globus-medical-gain-5008339,2026-11-30,The Nov 30 Investing.com premarket roundup explicitly reports a gain for Alphabet.,Codex (AI evidence review),2026-12-30
 143643445/NVDA,NVDA,,,,,,,,
 143533631/META,META,,,,,,,,
 143992155/NVDA,NVDA,,,,,,,,
@@ -181,7 +181,7 @@
 143848435/NVDA,NVDA,,,,,,,,
 143607439/PG,PG,,,,,,,,
 143537729/GOOGL,GOOGL,,,,,,,,
-143805258/AMZN,AMZN,,,,,,,,
+143805258/AMZN,AMZN,targeted,unknown,unavailable,https://finnhub.io/api/news?id=377481e8996c0e10b5c8220d2adebaa9baea179035e5ccb61147b28920ad88d8,,The Nov 14 archive entry describes a Friday session. Other editions with the same title covered different dates. Need the Nov 13 US afternoon edition of the wire.,Codex (AI evidence review),2026-12-30
 143656116/NVDA,NVDA,,,,,,,,
 143802924/META,META,,,,,,,,
 143584029/NVDA,NVDA,,,,,,,,
@@ -189,9 +189,9 @@
 144322789/NVDA,NVDA,,,,,,,,
 143584473/META,META,,,,,,,,
 143584473/GOOGL,GOOGL,,,,,,,,
-144215096/MSFT,MSFT,,,,,,,,
+144215096/MSFT,MSFT,targeted,relevant,partial,https://finance.yahoo.com/markets/options/articles/bill-ackmans-microsoft-sale-hides-030300513.html,2026-11-28,The Nov 28 US report matches the Nov 29 archive entry. Pershing Square retained substantial Microsoft exposure via long-dated options despite reducing its shares.,Codex (AI evidence review),2026-12-30
 143850077/JNJ,JNJ,,,,,,,,
-143614739/BRK-B,BRK-B,,,,,,,,
+143614739/BRK-B,BRK-B,targeted,relevant,original,https://www.berkshirehathaway.com/news/nov0726.pdf#page=1,2026-11-07,Berkshire's Nov 7 company release reports third-quarter and nine-month consolidated results for both share classes.,Codex (AI evidence review),2026-12-30
 143652399/META,META,,,,,,,,
 143685947/AMZN,AMZN,,,,,,,,
 143734469/NVDA,NVDA,,,,,,,,
