@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "bundle_id": "BRK-B-2026-12-31-e66366ffe3d9",
+  "ticker": "BRK-B",
+  "session_date": "2026-12-31",
+  "issued_at": "2027-01-01T06:35:17.074796+07:00",
+  "cutoff": "2027-01-01T06:35:17.074796+07:00",
+  "collection_at": "2027-01-01T06:35:17.074796+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-31",
+    "snapshot_revision": "e3a11ba65d34",
+    "input_revision_hash": "e66366ffe3d9"
+  },
+  "market": {
+    "ticker": "BRK-B",
+    "session_date": "2026-12-31",
+    "as_of": "2026-12-31T18:35:17.074796-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:BRK-B:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-12",
+        "close": 589.830017,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-13",
+        "close": 592.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-16",
+        "close": 592.849976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-17",
+        "close": 586.76001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-18",
+        "close": 574.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-19",
+        "close": 572.039978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-20",
+        "close": 570.0,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-23",
+        "close": 572.359985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-24",
+        "close": 577.210022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-25",
+        "close": 579.320007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-27",
+        "close": 580.789978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-30",
+        "close": 574.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-01",
+        "close": 573.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-02",
+        "close": 575.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-03",
+        "close": 574.460022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-04",
+        "close": 581.950012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-07",
+        "close": 576.280029,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-08",
+        "close": 577.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-09",
+        "close": 571.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-10",
+        "close": 563.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-11",
+        "close": 560.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-14",
+        "close": 561.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-15",
+        "close": 554.25,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-16",
+        "close": 558.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-17",
+        "close": 566.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-18",
+        "close": 576.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-21",
+        "close": 577.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-22",
+        "close": 584.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-23",
+        "close": 585.419983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-24",
+        "close": 587.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-28",
+        "close": 589.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-29",
+        "close": 590.880005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-30",
+        "close": 591.359985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:BRK-B:2026-12-31:close",
+        "observed_at": "2026-12-31T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-31",
+        "close": 587.01001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": 0.271604,
+        "start_id": "px:BRK-B:2026-12-23:close",
+        "end_id": "px:BRK-B:2026-12-31:close"
+      },
+      "20": {
+        "pct": 1.918534,
+        "start_id": "px:BRK-B:2026-12-02:close",
+        "end_id": "px:BRK-B:2026-12-31:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-31"
+  },
+  "articles": [
+    {
+      "id": "144968862",
+      "title": "Warren Buffett's Successor, Greg Abel, Enters 2027 With 61% of Berkshire Hathaway's $352 Billion Portfolio in 5 Unstoppable Stocks",
+      "summary": "Berkshire’s new boss has more than $215 billion of his company’s assets invested in five time-tested companies.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=34683161c5ba7c271ca3ce6ac04f7f861e98ca17af334f31cdeba76b814656fe",
+      "published_at": "2026-12-31T17:26:02+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "NVDA",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.96806,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (NVDA, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144959120",
+      "title": "Bank Stocks Fell Into a Bear Market. 4 Financial Stocks to Buy That Are Within 5% of Their Highs.",
+      "summary": "Bank stocks remain deeply depressed, but Berkshire Hathaway, Visa, Mastercard, and Progressive are doing just fine.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=b941066f87a150d82f748a027c3b539d92d7c9ac3b878254fb2ae32a7ed7f974",
+      "published_at": "2026-12-31T04:35:01+07:00",
+      "first_observed_at": "2026-12-31T06:31:01.771585+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "V",
+        "MA",
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.598655,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (V, MA, BRK-B); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144962776",
+      "title": "Berkshire Hathaway (BRK-B) Is Up 18% Since September. Can It Compound Without Buffett?",
+      "summary": "Berkshire Hathaway Inc. (NYSE:BRK-B) is number eight on our list of Billionaires Quietly Loaded Up on These 10 Stocks Before the Sell-Off. On the surface, the third quarter of 2026 painted a perfect picture of the market. The stocks saw near-record highs, and the spending on AI was still growing. Then the buzz started to […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4a74b2584c138d73134e788ef3d2d1116ea0bc85e74c7cdae08cb9fa98f64b94",
+      "published_at": "2026-12-31T03:45:26+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "BRK-B"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.794671,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:BRK-B:2026-12-31:1",
+      "text": "Warren Buffett's Successor, Greg Abel, Enters 2027 With 61% of Berkshire Hathaway's $352 Billion Portfolio in 5 Unstoppable Stocks",
+      "article_ids": [
+        "144968862"
+      ],
+      "published_at": "2026-12-31T17:26:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:BRK-B:2026-12-31:2",
+      "text": "Bank Stocks Fell Into a Bear Market. 4 Financial Stocks to Buy That Are Within 5% of Their Highs.",
+      "article_ids": [
+        "144959120"
+      ],
+      "published_at": "2026-12-31T04:35:01+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:BRK-B:2026-12-31:3",
+      "text": "Berkshire Hathaway (BRK-B) Is Up 18% Since September. Can It Compound Without Buffett?",
+      "article_ids": [
+        "144962776"
+      ],
+      "published_at": "2026-12-31T03:45:26+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "BRK-B",
+    "bundle_id": "BRK-B-2026-12-31-e66366ffe3d9",
+    "stance": "Consider buying",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was +0.27%.",
+        "evidence_ids": [
+          "px:BRK-B:2026-12-23:close",
+          "px:BRK-B:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +1.92%.",
+        "evidence_ids": [
+          "px:BRK-B:2026-12-02:close",
+          "px:BRK-B:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "Berkshire Hathaway Inc. (NYSE:BRK-B) is number eight on our list of Billionaires Quietly Loaded Up on These 10 Stocks Before the Sell-Off. On the surface, the third quarter of 2026 painted a perfect picture of the market. The stocks saw near-record highs, and the spending on AI was still growing. Then the buzz started to […]",
+        "evidence_ids": [
+          "144962776"
+        ]
+      },
+      {
+        "text": "Berkshire’s new boss has more than $215 billion of his company’s assets invested in five time-tested companies.",
+        "evidence_ids": [
+          "144968862"
+        ]
+      },
+      {
+        "text": "Bank stocks remain deeply depressed, but Berkshire Hathaway, Visa, Mastercard, and Progressive are doing just fine.",
+        "evidence_ids": [
+          "144959120"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The 5-session return was +0.27%.",
+        "evidence_ids": [
+          "px:BRK-B:2026-12-23:close",
+          "px:BRK-B:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +1.92%.",
+        "evidence_ids": [
+          "px:BRK-B:2026-12-02:close",
+          "px:BRK-B:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "Bank stocks remain deeply depressed, but Berkshire Hathaway, Visa, Mastercard, and Progressive are doing just fine.",
+        "evidence_ids": [
+          "144959120"
+        ]
+      }
+    ],
+    "limitations": [
+      "The 5-session return was +0.27%.",
+      "The 20-session return was +1.92%.",
+      "Berkshire Hathaway Inc. (NYSE:BRK-B) is number eight on our list of Billionaires Quietly Loaded Up on These 10 Stocks Before the Sell-Off. On the surface, the third quarter of 2026 painted a perfect picture of the market. The stocks saw near-record highs, and the spending on AI was still growing. Then the buzz started to […]",
+      "Berkshire’s new boss has more than $215 billion of his company’s assets invested in five time-tested companies.",
+      "Bank stocks remain deeply depressed, but Berkshire Hathaway, Visa, Mastercard, and Progressive are doing just fine."
+    ],
+    "reconsideration": "The 5-session return was +0.27%. The 20-session return was +1.92%. Berkshire Hathaway Inc. (NYSE:BRK-B) is number eight on our list of Billionaires Quietly Loaded Up on These 10 Stocks Before the Sell-Off. On the surface, the third quarter of 2026 painted a perfect picture of the market. The stocks saw near-record highs, and the spending on AI was still growing. Then the buzz started to […]. Berkshire’s new boss has more than $215 billion of his company’s assets invested in five time-tested companies. Bank stocks remain deeply depressed, but Berkshire Hathaway, Visa, Mastercard, and Progressive are doing just fine."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "bundle_id": "AMZN-2026-12-31-4b3b9f13af99",
+  "ticker": "AMZN",
+  "session_date": "2026-12-31",
+  "issued_at": "2027-01-01T06:35:17.074796+07:00",
+  "cutoff": "2027-01-01T06:35:17.074796+07:00",
+  "collection_at": "2027-01-01T06:35:17.074796+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-31",
+    "snapshot_revision": "acf1042bfb0d",
+    "input_revision_hash": "4b3b9f13af99"
+  },
+  "market": {
+    "ticker": "AMZN",
+    "session_date": "2026-12-31",
+    "as_of": "2026-12-31T18:35:17.074796-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:AMZN:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-12",
+        "close": 267.440002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-13",
+        "close": 266.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-16",
+        "close": 257.75,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-17",
+        "close": 257.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-18",
+        "close": 267.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-19",
+        "close": 257.369995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-20",
+        "close": 246.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-23",
+        "close": 255.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-24",
+        "close": 252.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-25",
+        "close": 244.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-27",
+        "close": 254.119995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-30",
+        "close": 258.73999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-01",
+        "close": 262.480011,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-02",
+        "close": 262.470001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-03",
+        "close": 258.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-04",
+        "close": 254.520004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-07",
+        "close": 255.259995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-08",
+        "close": 259.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-09",
+        "close": 257.549988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-10",
+        "close": 249.889999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-11",
+        "close": 252.389999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-14",
+        "close": 253.279999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-15",
+        "close": 250.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-16",
+        "close": 250.289993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-17",
+        "close": 259.429993,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-18",
+        "close": 264.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-21",
+        "close": 269.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-22",
+        "close": 272.829987,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-23",
+        "close": 273.23999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-24",
+        "close": 274.209991,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-28",
+        "close": 274.040009,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-29",
+        "close": 273.98999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-30",
+        "close": 271.839996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:AMZN:2026-12-31:close",
+        "observed_at": "2026-12-31T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-31",
+        "close": 270.019989,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -1.178452,
+        "start_id": "px:AMZN:2026-12-23:close",
+        "end_id": "px:AMZN:2026-12-31:close"
+      },
+      "20": {
+        "pct": 2.876515,
+        "start_id": "px:AMZN:2026-12-02:close",
+        "end_id": "px:AMZN:2026-12-31:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-31"
+  },
+  "articles": [
+    {
+      "id": "144973457",
+      "title": "Billionaire Chase Coleman’s Fund Cut Its Stake in One Amazon Rival by 43% and Increased Another by Nearly 60%",
+      "summary": "Tiger Global went opposite ways on two emerging-market e-commerce giants that collide in Brazil. One has the faster growth and cheaper valuation, the other carries thinner margins and heavier debt. Which side of the bet looks riskier heading into 2027?",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d12573f5f308d3d70eeca7c448597a3a54e8fcd12533eba24a0cdfbc8c0cbb3e",
+      "published_at": "2027-01-01T04:24:29+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Negative",
+        "score": 0.546273,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144972577",
+      "title": "Amazon’s Starlink rival is running late. Its next ride is a SpaceX rocket.",
+      "summary": "Investing.com -- Amazon is building an internet-from-space service to take on Elon Musk’s Starlink. Next week, it’s counting on Musk’s rocket company for a lift.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=2b50f0b563af1064184e71284c59b373e63b4da2f774d9f80acd312b708e7810",
+      "published_at": "2027-01-01T02:46:17+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.837062,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144973434",
+      "title": "Congresswoman Bought and Sold Millions in Stocks Since 2019 and She’s Only Just Now Sharing What She Traded",
+      "summary": "Quick Read Rep. Lucy McBath (D-Ga.) disclosed 3,013 stock trades dating back to 2019, with transactions involving companies including Nvidia, Apple, Amazon and other major technology firms. The trades in accounts belonging to McBath and her husband totaled an estimated...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=9b20b76f3f9eca2a1408fe055e8c927bdf4069118f73d27ce0b4d3ce6592c526",
+      "published_at": "2027-01-01T02:30:08+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "AAPL",
+        "NVDA",
+        "AMZN"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.904346,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (AAPL, NVDA, AMZN); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:AMZN:2026-12-31:1",
+      "text": "Billionaire Chase Coleman’s Fund Cut Its Stake in One Amazon Rival by 43% and Increased Another by Nearly 60%",
+      "article_ids": [
+        "144973457"
+      ],
+      "published_at": "2027-01-01T04:24:29+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-31:2",
+      "text": "Amazon’s Starlink rival is running late. Its next ride is a SpaceX rocket.",
+      "article_ids": [
+        "144972577"
+      ],
+      "published_at": "2027-01-01T02:46:17+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:AMZN:2026-12-31:3",
+      "text": "Congresswoman Bought and Sold Millions in Stocks Since 2019 and She’s Only Just Now Sharing What She Traded",
+      "article_ids": [
+        "144973434"
+      ],
+      "published_at": "2027-01-01T02:30:08+07:00",
+      "is_update": true
+    }
+  ],
+  "assessment": {
+    "ticker": "AMZN",
+    "bundle_id": "AMZN-2026-12-31-4b3b9f13af99",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -1.18%.",
+        "evidence_ids": [
+          "px:AMZN:2026-12-23:close",
+          "px:AMZN:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +2.88%.",
+        "evidence_ids": [
+          "px:AMZN:2026-12-02:close",
+          "px:AMZN:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "Amazon is building an internet-from-space service to take on Elon Musk’s Starlink. Next week, it’s counting on Musk’s rocket company for a lift.",
+        "evidence_ids": [
+          "144972577"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Tiger Global went opposite ways on two emerging-market e-commerce giants that collide in Brazil. One has the faster growth and cheaper valuation, the other carries thinner margins and heavier debt. Which side of the bet looks riskier heading into 2027?",
+        "evidence_ids": [
+          "144973457"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles do not contain specific financial metrics, earnings reports, or direct operational data for Amazon.",
+      "The 5-session return is negative, indicating short-term price weakness.",
+      "The 20-session return is positive, indicating medium-term price strength.",
+      "The article regarding Amazon's Starlink rival is neutral in sentiment and does not provide a clear directional signal for the stock."
+    ],
+    "reconsideration": "Reconsider the stance if Amazon's space-based internet service launch is delayed or if the company reports significant operational setbacks in its e-commerce or cloud divisions. Additionally, monitor the competitive landscape in emerging markets, as indicated by the Tiger Global article, for potential shifts in Amazon's market share or profitability."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

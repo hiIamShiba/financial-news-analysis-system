@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "bundle_id": "WMT-2026-12-31-2a125d9b8d4e",
+  "ticker": "WMT",
+  "session_date": "2026-12-31",
+  "issued_at": "2027-01-01T06:35:17.074796+07:00",
+  "cutoff": "2027-01-01T06:35:17.074796+07:00",
+  "collection_at": "2027-01-01T06:35:17.074796+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-31",
+    "snapshot_revision": "a852ebf649cb",
+    "input_revision_hash": "2a125d9b8d4e"
+  },
+  "market": {
+    "ticker": "WMT",
+    "session_date": "2026-12-31",
+    "as_of": "2026-12-31T18:35:17.074796-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:WMT:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-12",
+        "close": 126.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-13",
+        "close": 128.089996,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-16",
+        "close": 128.410004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-17",
+        "close": 127.519997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-18",
+        "close": 127.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-19",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-20",
+        "close": 127.949997,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-23",
+        "close": 129.580002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-24",
+        "close": 132.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-25",
+        "close": 131.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-27",
+        "close": 133.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-30",
+        "close": 130.029999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-01",
+        "close": 127.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-02",
+        "close": 126.639999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-03",
+        "close": 126.040001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-04",
+        "close": 126.760002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-07",
+        "close": 125.720001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-08",
+        "close": 126.309998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-09",
+        "close": 126.220001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-10",
+        "close": 124.620003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-11",
+        "close": 124.169998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-14",
+        "close": 122.599998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-15",
+        "close": 120.360001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-16",
+        "close": 119.43,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-17",
+        "close": 120.120003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-18",
+        "close": 121.779999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-21",
+        "close": 121.660004,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-22",
+        "close": 122.940002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-23",
+        "close": 123.349998,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-24",
+        "close": 124.709999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-28",
+        "close": 124.330002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-29",
+        "close": 124.610001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-30",
+        "close": 123.300003,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:WMT:2026-12-31:close",
+        "observed_at": "2026-12-31T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-31",
+        "close": 123.209999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -0.113497,
+        "start_id": "px:WMT:2026-12-23:close",
+        "end_id": "px:WMT:2026-12-31:close"
+      },
+      "20": {
+        "pct": -2.708465,
+        "start_id": "px:WMT:2026-12-02:close",
+        "end_id": "px:WMT:2026-12-31:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-31"
+  },
+  "articles": [
+    {
+      "id": "144972635",
+      "title": "What Is Walmart (WMT) Doing With AI To Predict Your Next Shopping Trip?",
+      "summary": "Walmart (NasdaqGS:WMT) outlined new AI tools that predict household shopping needs and automate repeat purchases, according to a recent company briefing. The retailer is using its internal customer purchase history data to suggest baskets of items before shoppers open the app or visit stores. Walmart said the AI system can auto-replenish routine essentials for consenting users, reducing the need for manual weekly orders. There is more to Walmart than its new AI that predicts and automates...",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=e8768ccc504796389f247feb8b2bd3c8b91cc83af09779fe7df8778c28a23c36",
+      "published_at": "2027-01-01T01:07:02+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.4745,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144969821",
+      "title": "What Could Still Send Walmart Stock Higher?",
+      "summary": "Walmart stock has returned about 10% over the past year, dividends included. You now pay about 47 times the company's earnings over that year, against about 22 times for the typical S&P 500 company. At that price, what could still push Walmart meaningfully higher? The best candidate is a group of businesses that earn money from Walmart's shoppers without putting anything on a shelf. What are they, and are they working yet.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=4f8f19a3f28e1d2f862c1f09885061cbf21ff0ca4affb1ec3fa4d4027e156411",
+      "published_at": "2026-12-31T20:00:31+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.797398,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144969817",
+      "title": "Walmart has a secret advantage in the AI race, and it's sitting in your shopping cart",
+      "summary": "Walmart is already well down the path of being a major player in AI.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=0eb0e473b6cf43641ad1afacac21f61b5a2ebbed81a51a338fa332602783be95",
+      "published_at": "2026-12-31T19:56:13+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "WMT"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.604104,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:WMT:2026-12-31:1",
+      "text": "What Is Walmart (WMT) Doing With AI To Predict Your Next Shopping Trip?",
+      "article_ids": [
+        "144972635"
+      ],
+      "published_at": "2027-01-01T01:07:02+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-31:2",
+      "text": "What Could Still Send Walmart Stock Higher?",
+      "article_ids": [
+        "144969821"
+      ],
+      "published_at": "2026-12-31T20:00:31+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:WMT:2026-12-31:3",
+      "text": "Walmart has a secret advantage in the AI race, and it's sitting in your shopping cart",
+      "article_ids": [
+        "144969817"
+      ],
+      "published_at": "2026-12-31T19:56:13+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "WMT",
+    "bundle_id": "WMT-2026-12-31-2a125d9b8d4e",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -0.11%.",
+        "evidence_ids": [
+          "px:WMT:2026-12-23:close",
+          "px:WMT:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was -2.71%.",
+        "evidence_ids": [
+          "px:WMT:2026-12-02:close",
+          "px:WMT:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "Walmart (NasdaqGS:WMT) outlined new AI tools that predict household shopping needs and automate repeat purchases, according to a recent company briefing. The retailer is using its internal customer purchase history data to suggest baskets of items before shoppers open the app or visit stores. Walmart said the AI system can auto-replenish routine essentials for consenting users, reducing the need for manual weekly orders. There is more to Walmart than its new AI that predicts and automates...",
+        "evidence_ids": [
+          "144972635"
+        ]
+      },
+      {
+        "text": "Walmart stock has returned about 10% over the past year, dividends included. You now pay about 47 times the company's earnings over that year, against about 22 times for the typical S&P 500 company. At that price, what could still push Walmart meaningfully higher? The best candidate is a group of businesses that earn money from Walmart's shoppers without putting anything on a shelf. What are they, and are they working yet.",
+        "evidence_ids": [
+          "144969821"
+        ]
+      },
+      {
+        "text": "Walmart is already well down the path of being a major player in AI.",
+        "evidence_ids": [
+          "144969817"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "The stock price declined from 126.639999 USD to 123.209999 USD over the 20-session period, indicating recent downward momentum.",
+        "evidence_ids": [
+          "px:WMT:2026-12-02:close",
+          "px:WMT:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "The valuation is high at 47 times earnings compared to the S&P 500 average of 22 times, suggesting limited margin of safety.",
+        "evidence_ids": [
+          "144969821"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles do not contain specific financial metrics like revenue growth or profit margins to fully validate the AI investment thesis.",
+      "The sentiment scores are based on whole-article analysis and may not capture nuanced company-specific implications.",
+      "The 5-session horizon is short-term and may not reflect long-term fundamental trends."
+    ],
+    "reconsideration": "Reconsider if the AI-driven automation leads to measurable increases in customer retention or average order value, or if the stock price corrects to a more reasonable valuation multiple relative to the S&P 500."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}

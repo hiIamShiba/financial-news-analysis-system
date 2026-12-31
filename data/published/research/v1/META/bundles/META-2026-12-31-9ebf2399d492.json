@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "bundle_id": "META-2026-12-31-9ebf2399d492",
+  "ticker": "META",
+  "session_date": "2026-12-31",
+  "issued_at": "2027-01-01T06:35:17.074796+07:00",
+  "cutoff": "2027-01-01T06:35:17.074796+07:00",
+  "collection_at": "2027-01-01T06:35:17.074796+07:00",
+  "availability_mode": "recorded",
+  "is_demo_sample": false,
+  "gate_status": "pending",
+  "revisions": {
+    "market_revision": "yfinance:2026-12-31",
+    "snapshot_revision": "f41e79727db7",
+    "input_revision_hash": "9ebf2399d492"
+  },
+  "market": {
+    "ticker": "META",
+    "session_date": "2026-12-31",
+    "as_of": "2026-12-31T18:35:17.074796-05:00",
+    "status": "ok",
+    "observations": [
+      {
+        "id": "px:META:2026-11-12:close",
+        "observed_at": "2026-11-12T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-12",
+        "close": 623.609985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-13:close",
+        "observed_at": "2026-11-13T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-13",
+        "close": 641.690002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-16:close",
+        "observed_at": "2026-11-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-16",
+        "close": 626.409973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-17:close",
+        "observed_at": "2026-11-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-17",
+        "close": 618.869995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-18:close",
+        "observed_at": "2026-11-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-18",
+        "close": 616.380005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-19:close",
+        "observed_at": "2026-11-19T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-19",
+        "close": 596.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-20:close",
+        "observed_at": "2026-11-20T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-20",
+        "close": 560.840027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-23:close",
+        "observed_at": "2026-11-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-23",
+        "close": 597.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-24:close",
+        "observed_at": "2026-11-24T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-24",
+        "close": 589.820007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-25:close",
+        "observed_at": "2026-11-25T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-25",
+        "close": 609.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-27:close",
+        "observed_at": "2026-11-27T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-27",
+        "close": 628.960022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-11-30:close",
+        "observed_at": "2026-11-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-11-30",
+        "close": 633.469971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-01:close",
+        "observed_at": "2026-12-01T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-01",
+        "close": 647.969971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-02:close",
+        "observed_at": "2026-12-02T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-02",
+        "close": 646.299988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-03:close",
+        "observed_at": "2026-12-03T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-03",
+        "close": 627.51001,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-04:close",
+        "observed_at": "2026-12-04T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-04",
+        "close": 625.700012,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-07:close",
+        "observed_at": "2026-12-07T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-07",
+        "close": 650.599976,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-08:close",
+        "observed_at": "2026-12-08T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-08",
+        "close": 660.619995,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-09:close",
+        "observed_at": "2026-12-09T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-09",
+        "close": 651.169983,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-10:close",
+        "observed_at": "2026-12-10T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-10",
+        "close": 649.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-11:close",
+        "observed_at": "2026-12-11T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-11",
+        "close": 687.340027,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-14:close",
+        "observed_at": "2026-12-14T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-14",
+        "close": 659.140015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-15:close",
+        "observed_at": "2026-12-15T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-15",
+        "close": 657.719971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-16:close",
+        "observed_at": "2026-12-16T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-16",
+        "close": 677.909973,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-17:close",
+        "observed_at": "2026-12-17T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-17",
+        "close": 703.799988,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-18:close",
+        "observed_at": "2026-12-18T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-18",
+        "close": 712.460022,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-21:close",
+        "observed_at": "2026-12-21T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-21",
+        "close": 722.48999,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-22:close",
+        "observed_at": "2026-12-22T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-22",
+        "close": 732.039978,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-23:close",
+        "observed_at": "2026-12-23T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-23",
+        "close": 730.219971,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-24:close",
+        "observed_at": "2026-12-24T13:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-24",
+        "close": 736.890015,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-28:close",
+        "observed_at": "2026-12-28T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-28",
+        "close": 729.109985,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-29:close",
+        "observed_at": "2026-12-29T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-29",
+        "close": 722.070007,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-30:close",
+        "observed_at": "2026-12-30T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-30",
+        "close": 705.190002,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      },
+      {
+        "id": "px:META:2026-12-31:close",
+        "observed_at": "2026-12-31T16:00:00-05:00",
+        "fetched_at": "2026-12-31T18:35:17.074796-05:00",
+        "session_date": "2026-12-31",
+        "close": 703.130005,
+        "currency": "USD",
+        "basis": "split_adjusted_close",
+        "provider": "yfinance"
+      }
+    ],
+    "returns": {
+      "5": {
+        "pct": -3.709836,
+        "start_id": "px:META:2026-12-23:close",
+        "end_id": "px:META:2026-12-31:close"
+      },
+      "20": {
+        "pct": 8.793133,
+        "start_id": "px:META:2026-12-02:close",
+        "end_id": "px:META:2026-12-31:close"
+      }
+    },
+    "gaps": [],
+    "revision": "yfinance:2026-12-31"
+  },
+  "articles": [
+    {
+      "id": "144972555",
+      "title": "Tesla’s (TSLA) Global EV and Charging Infrastructure Supports Its Competitive Position",
+      "summary": "Loomis Sayles, an investment management company, released its Q3 2026 investor letter for the “Global Growth Fund.” The letter can be downloaded here. The Fund returned 5.62% in the quarter, outperforming the Russell 1000 Growth Index, which gained 0.92%. Year-to-date, the Fund declined 0.42%, compared to a 6.30% return for the index. Microsoft, Meta Platforms, […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=95108bbd157895c2baced7a438ef53d0d48c7fb4893ebbb726a62e69f4ed7f24",
+      "published_at": "2027-01-01T01:11:04+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA",
+        "META",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.570098,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA, META, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144972556",
+      "title": "Fund Highlights Nvidia’s (NVDA) Unappreciated Free Cash Flow Growth Potential",
+      "summary": "Loomis Sayles, an investment management company, released its Q3 2026 investor letter for the “Global Growth Fund.” The letter can be downloaded here. The Fund returned 5.62% in the quarter, outperforming the Russell 1000 Growth Index, which gained 0.92%. Year-to-date, the Fund declined 0.42%, compared to a 6.30% return for the index. Microsoft, Meta Platforms, […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=605b1a0a23cf70ca6fa7d0bd6f6d945af35c0ef93161e1d4d91acf8cf489158b",
+      "published_at": "2027-01-01T01:07:16+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA",
+        "META",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.497887,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA, META, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144972557",
+      "title": "Meta Platforms’ (META) New AI Agent Muse Is Reinforcing Investor Confidence in Its AI Strategy",
+      "summary": "Loomis Sayles, an investment management company, released its Q3 2026 investor letter for the “Global Growth Fund.” The letter can be downloaded here. The Fund returned 5.62% in the quarter, outperforming the Russell 1000 Growth Index, which gained 0.92%. Year-to-date, the Fund declined 0.42%, compared to a 6.30% return for the index. Microsoft, Meta Platforms, […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=6dc1b62aa27e22a9e5e36937b91ecb3e5228e1fe1bc5de10c65df1235deb1c0c",
+      "published_at": "2027-01-01T01:02:20+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA",
+        "META",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.493758,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA, META, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144972554",
+      "title": "Microsoft Corporation (MSFT) Beats Expectations, Powered by Cloud Momentum",
+      "summary": "Loomis Sayles, an investment management company, released its Q3 2026 investor letter for the “Global Growth Fund.” The letter can be downloaded here. The Fund returned 5.62% in the quarter, outperforming the Russell 1000 Growth Index, which gained 0.92%. Year-to-date, the Fund declined 0.42%, compared to a 6.30% return for the index. Microsoft, Meta Platforms, […]",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=62389f1f683c6d6b2d7e2ead9249dbfaea4cd6e239eb99f94a2dd35b988a50d2",
+      "published_at": "2027-01-01T00:58:37+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "MSFT",
+        "NVDA",
+        "META",
+        "TSLA"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Positive",
+        "score": 0.540264,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (MSFT, NVDA, META, TSLA); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    },
+    {
+      "id": "144972598",
+      "title": "If You Bought $1,000 of Facebook Stock in 2016 and Never Sold, Here’s What You’d Have Today",
+      "summary": "Meta rewarded patient shareholders, but not without a scandal, a costly rebrand, and a brutal 2022 slump. Now a $9.89 billion settlement and soaring AI spending raise a harder question about whether the next decade can match the last.",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=c6506d1d1e14e290cf4aed2dfe22654b2bc3ddffed1783d1fc65e92a77eb19f5",
+      "published_at": "2027-01-01T00:47:53+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "headline_match",
+        "method_version": "capped_news.v1",
+        "shared_article": false
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.456253,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article"
+      }
+    },
+    {
+      "id": "144971733",
+      "title": "$1 Million In Meta Hit $264,000 Before Doubling",
+      "summary": "If you have money to invest at year-end, the usual advice is to put it all in now, because time in the market beats timing the market. Meta Platforms is close to the hardest test of that advice. Someone who put $1 million into Meta Platforms at the last close of 2021 saw it shrink to about $264,000 within a year. Someone who spread the same money over 12 monthly buys ended with about twice as much. Still, for most start dates since late 2018, buying at once won. The real cost of a lump sum in on",
+      "publisher": "Yahoo",
+      "url": "https://finnhub.io/api/news?id=d67ceed9a082f3be03f2ccf99e79c09456a3e47c09aff12688fb9c781f5abcc8",
+      "published_at": "2026-12-31T22:55:05+07:00",
+      "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
+      "availability_mode": "recorded",
+      "affected_tickers": [
+        "GOOGL",
+        "AMZN",
+        "META"
+      ],
+      "relevance": {
+        "status": "explicit",
+        "reason": "summary_match",
+        "method_version": "capped_news.v1",
+        "shared_article": true
+      },
+      "sentiment": {
+        "label": "Neutral",
+        "score": 0.733816,
+        "model": "PhongTuThe/finbert-financial-sentiment@5d87bdaec1c997dd8d8feb0750343191b06131af",
+        "scope": "whole_article",
+        "company_implication": "Shared multi-company article (GOOGL, AMZN, META); stored sentiment reflects whole-article text rather than isolated company impact."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt:META:2026-12-31:1",
+      "text": "Tesla’s (TSLA) Global EV and Charging Infrastructure Supports Its Competitive Position",
+      "article_ids": [
+        "144972555",
+        "144972556",
+        "144972557",
+        "144972554"
+      ],
+      "published_at": "2027-01-01T01:11:04+07:00",
+      "is_update": false
+    },
+    {
+      "id": "evt:META:2026-12-31:2",
+      "text": "If You Bought $1,000 of Facebook Stock in 2016 and Never Sold, Here’s What You’d Have Today",
+      "article_ids": [
+        "144972598"
+      ],
+      "published_at": "2027-01-01T00:47:53+07:00",
+      "is_update": true
+    },
+    {
+      "id": "evt:META:2026-12-31:3",
+      "text": "$1 Million In Meta Hit $264,000 Before Doubling",
+      "article_ids": [
+        "144971733"
+      ],
+      "published_at": "2026-12-31T22:55:05+07:00",
+      "is_update": false
+    }
+  ],
+  "assessment": {
+    "ticker": "META",
+    "bundle_id": "META-2026-12-31-9ebf2399d492",
+    "stance": "Wait",
+    "horizon_sessions": 5,
+    "reasons": [
+      {
+        "text": "The 5-session return was -3.71%.",
+        "evidence_ids": [
+          "px:META:2026-12-23:close",
+          "px:META:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "The 20-session return was +8.79%.",
+        "evidence_ids": [
+          "px:META:2026-12-02:close",
+          "px:META:2026-12-31:close"
+        ]
+      },
+      {
+        "text": "Loomis Sayles, an investment management company, released its Q3 2026 investor letter for the “Global Growth Fund.” The letter can be downloaded here. The Fund returned 5.62% in the quarter, outperforming the Russell 1000 Growth Index, which gained 0.92%. Year-to-date, the Fund declined 0.42%, compared to a 6.30% return for the index. Microsoft, Meta Platforms, […]",
+        "evidence_ids": [
+          "144972557"
+        ]
+      }
+    ],
+    "counterevidence": [
+      {
+        "text": "Meta rewarded patient shareholders, but not without a scandal, a costly rebrand, and a brutal 2022 slump. Now a $9.89 billion settlement and soaring AI spending raise a harder question about whether the next decade can match the last.",
+        "evidence_ids": [
+          "144972598"
+        ]
+      },
+      {
+        "text": "If you have money to invest at year-end, the usual advice is to put it all in now, because time in the market beats timing the market. Meta Platforms is close to the hardest test of that advice. Someone who put $1 million into Meta Platforms at the last close of 2021 saw it shrink to about $264,000 within a year. Someone who spread the same money over 12 monthly buys ended with about twice as much. Still, for most start dates since late 2018, buying at once won. The real cost of a lump sum in on",
+        "evidence_ids": [
+          "144971733"
+        ]
+      }
+    ],
+    "limitations": [
+      "The provided articles are shared multi-company pieces where stored sentiment reflects the whole article rather than isolated company impact.",
+      "The 5-session return is negative, indicating recent price weakness.",
+      "The 20-session return is positive, indicating medium-term strength, creating a mixed signal."
+    ],
+    "reconsideration": "Reconsider if the 5-session negative trend reverses or if specific company-specific positive catalysts emerge that are not diluted by the multi-company nature of the current evidence."
+  },
+  "assessment_status": "published",
+  "gaps": []
+}
