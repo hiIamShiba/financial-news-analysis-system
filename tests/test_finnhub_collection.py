@@ -33,6 +33,27 @@ class FinnhubCollectionTests(unittest.TestCase):
         self.assertEqual(list(stats["fetched"]), [entry["ticker"] for entry in catalog])
         self.assertEqual(stats["fetched"]["BRK-B"], 1)
         self.assertEqual(articles["12"]["affected_tickers"], ["BRK-B"])
+        self.assertEqual(articles["12"]["first_direct"]["tickers"], ["BRK-B"])
+
+    def test_first_direct_capture_is_immutable_across_overlaps_and_legacy_rows(self):
+        from hashlib import sha256
+        day = date(2026, 6, 1)
+        stamp = "2026-06-01T15:00:00+00:00"
+        row = dict(id=42, datetime=1780272000, headline="First café", summary="Original",
+                   source="Wire", url="https://example.org/42")
+        articles = {}
+        collect_day(articles, day, lambda *_: [row], ["MSFT", "AAPL"], observed_at=stamp)
+        capture = articles["42"]["first_direct"]
+        self.assertEqual(capture, {"tickers": ["AAPL", "MSFT"],
+                                  "text_sha256": sha256('["First café", "Original"]'.encode()).hexdigest()})
+        articles["43"] = dict(articles["42"], affected_tickers=["AAPL"])
+        del articles["43"]["first_direct"]
+        collect_day(articles, day, lambda *_: [dict(row, headline="Updated"), dict(row, id=43)], ["NVDA"])
+        self.assertEqual(articles["42"]["affected_tickers"], ["MSFT", "AAPL", "NVDA"])
+        self.assertEqual(articles["42"]["first_observed_at"], stamp)
+        self.assertEqual(articles["42"]["title"], "First café")
+        self.assertEqual(articles["42"]["first_direct"]["tickers"], ["AAPL", "MSFT"])
+        self.assertNotIn("first_direct", articles["43"])
 
     def test_failed_snapshot_writes_preserve_original_and_remove_temporary_files(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -109,6 +130,8 @@ class FinnhubCollectionTests(unittest.TestCase):
         self.assertEqual(len(articles), 501)
         self.assertEqual(articles["501"]["affected_tickers"], ["V", "MA"])
         self.assertEqual(articles["251"]["affected_tickers"], ["MA", "V"])
+        self.assertEqual(articles["251"]["first_direct"]["tickers"], ["MA"])
+        self.assertNotIn("first_direct", articles["501"])
         for symbol in ("V", "MA"):
             self.assertEqual(articles["501"]["ticker_evidence"][symbol]["finnhub_source_symbols"],
                              ["AXP", "COF"])

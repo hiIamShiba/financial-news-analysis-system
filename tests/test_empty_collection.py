@@ -77,6 +77,8 @@ class EmptyCollectionTests(unittest.TestCase):
                 archive = news.read_snapshot(raw)
                 self.assertEqual(list(archive), ["42"])
                 self.assertEqual(archive["42"]["affected_tickers"], ["TSLA"])
+                self.assertEqual(archive["42"]["first_direct"]["tickers"], ["TSLA"])
+                self.assertEqual(json.loads(report.read_text())["direct_capture"], {"version": 1, "articles": 1})
                 self.assertEqual(json.loads(report.read_text())["by_ticker"]["TSLA"]["new_articles"], 1)
 
     def test_recovered_probe_requires_full_sweep_and_duplicate_is_valid(self):

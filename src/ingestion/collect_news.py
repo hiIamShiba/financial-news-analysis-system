@@ -1,5 +1,6 @@
 """Collect Finnhub company news and merge it into the research snapshot."""
 import argparse
+import hashlib
 import http.client
 import json
 import os
@@ -91,12 +92,14 @@ def article(row, *, observed_at=None):
     return str(row["id"]), record
 
 
-def merge(articles, symbol, rows, recovered=None, *, observed_at=None):
+def merge(articles, symbol, rows, recovered=None, *, observed_at=None, inserted=None):
     for source in rows:
         key, record = article(source, observed_at=observed_at)
         if key not in articles and recovered is not None:
             key = recovered.match(record) or key
         target = articles.setdefault(key, record)
+        if inserted is not None and target is record:
+            inserted.add(key)
         tickers = target["affected_tickers"]
         if symbol not in tickers:
             tickers.append(symbol)
@@ -125,6 +128,7 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None, *, observ
             recovered.add(key, row)
 
     queried_symbols = set()
+    inserted = set()
     fetched = {}
     capped = []
     for symbol in tickers:
@@ -136,7 +140,17 @@ def collect_day(articles, day, fetch, tickers=TICKERS, api_stats=None, *, observ
             capped.append(symbol)
         # The API can include midnight of the next day at the upper endpoint.
         merge(articles, symbol, (r for r in rows if datetime.fromtimestamp(
-            r["datetime"], timezone.utc).date() == day), recovered, observed_at=stamp)
+            r["datetime"], timezone.utc).date() == day), recovered, observed_at=stamp, inserted=inserted)
+
+    # Only IDs first seen in this primary sweep qualify. Freeze before recover()
+    # mutates affected_tickers. Later retries and direct links cannot backfill it.
+    for key in inserted:
+        row = articles[key]
+        text = json.dumps([row["title"], row["summary"]], ensure_ascii=False)
+        row["first_direct"] = {
+            "tickers": sorted(row["affected_tickers"]),
+            "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        }
 
     recovered_stats = {}
     if capped:
@@ -272,6 +286,10 @@ def main():
                 collection_finished_at=datetime.now(LOCAL_TIME).isoformat(),
             )
             report["durations_s"]["collect_cpu"] = time.process_time() - cpu_start
+            report["direct_capture"] = {
+                "version": 1,
+                "articles": sum("first_direct" in articles[k] for k in articles.keys() - before_ids),
+            }
             write_json(args.report, report)
             report_written = True
         # The cursor is the last write. A failed report or interrupted write
