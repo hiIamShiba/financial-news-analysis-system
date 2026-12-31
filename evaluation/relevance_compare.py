@@ -114,9 +114,9 @@ def gaps(rows):
     }
 
 
-def summarize(rows):
+def summarize(rows, versions=POLICIES):
     policies = {}
-    for policy in POLICIES:
+    for policy in versions:
         policies[policy] = {
             "deferred": sum(r["decisions"][policy]["action"] == "defer" for r in rows),
             "decided_snippets": score(rows, policy, "snippet", "action"),
@@ -127,17 +127,17 @@ def summarize(rows):
     return {"articles": len({r["article_id"] for r in rows}), "gaps": gaps(rows), "policies": policies}
 
 
-def intervals(rows):
+def intervals(rows, versions=POLICIES):
     """Paired article bootstrap within each company-count stratum, for snippet diagnostics."""
     strata = defaultdict(lambda: defaultdict(list))
     for row in rows:
         strata[row["group"]][row["article_id"]].append(row)
     groups = [list(group.values()) for group in strata.values()]
     rng = random.Random(SEED)
-    values = {p: {"recall": [], "removal": []} for p in POLICIES}
+    values = {p: {"recall": [], "removal": []} for p in versions}
     for _ in range(RUNS):
         sample = [r for g in groups for cluster in rng.choices(g, k=len(g)) for r in cluster]
-        for policy in POLICIES:
+        for policy in versions:
             stats = score(sample, policy, "snippet", "final")
             for metric, draws in values[policy].items():
                 if stats[metric] is not None:
@@ -151,19 +151,25 @@ def intervals(rows):
     return result
 
 
-def benchmark():
-    rows, metadata = load_inputs()
+def comparisons(rows, versions=POLICIES):
     groups = {"overall": rows}
     for field in ("group", "origin", "ticker", "review"):
         for value in sorted({r[field] for r in rows}):
             groups[f"{field}/{value}"] = [r for r in rows if r[field] == value]
+    return {
+        "groups": {name: summarize(group, versions) for name, group in groups.items()},
+        "snippet_final_95pct": {"seed": SEED, "runs": RUNS, "intervals": intervals(rows, versions)},
+        "decisions_sha256": digest({r["pair_id"]: r["decisions"] for r in rows}),
+    }
+
+
+def benchmark():
+    rows, metadata = load_inputs()
     report = {
         **metadata, "scope": "development_only", "rollout": "not_evaluated",
         "fallback": METHOD_VERSION, "candidate": CANDIDATE,
         "aliases_sha256": digest([catalog(), INDIRECT]),
-        "groups": {name: summarize(group) for name, group in groups.items()},
-        "snippet_final_95pct": {"seed": SEED, "runs": RUNS, "intervals": intervals(rows)},
-        "decisions_sha256": digest({r["pair_id"]: r["decisions"] for r in rows}),
+        **comparisons(rows),
     }
     return rows, report
 
@@ -176,7 +182,9 @@ def markdown(report):
     groups = report["groups"]
     lines = ["# Ticker relevance · development results", "",
              "The labels include AI judgments. The article audit was targeted and cannot establish "
-             "rollout readiness or feed-wide rates. Deferred pairs fall back to the deployed matcher.", "",
+             "rollout readiness or feed-wide rates. " + (
+                 "Deferred pairs fall back to the deployed matcher." if report["fallback"] == METHOD_VERSION
+                 else "Deferred tags remain retrievable, with no independent evidence of relevance."), "",
              "## Snippet decisions before fallback", "",
              "| Policy | Deferred (all) | Decided / eligible | Precision | Recall | F1 | Insufficient keep / exclude / defer |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -204,7 +212,7 @@ def markdown(report):
         ranges = [" to ".join(map(percent, bounds)) if bounds else "n/a" for bounds in results.values()]
         lines.append(f"| {policy} | {ranges[0]} | {ranges[1]} |")
     gap = groups["overall"]["gaps"]
-    candidate = groups["overall"]["policies"][CANDIDATE]
+    candidate = groups["overall"]["policies"][report["candidate"]]
     actions = candidate["article_actions"]["relevant"]
     lines.extend(["", "## Evidence gaps", "",
                   f"Of {gap['reviewed']} targeted reviews, {gap['known']} had decisive article evidence. "
@@ -219,8 +227,7 @@ def markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def run(output):
-    rows, report = benchmark()
+def write_reports(output, rows, report, summary):
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "report.json", report, indent=2)
     with atomic_text_writer(output / "decisions.csv") as stream:
@@ -232,7 +239,12 @@ def run(output):
             for policy, choice in row["decisions"].items():
                 writer.writerow({**{k: row[k] for k in fields}, "policy": policy, **choice})
     with atomic_text_writer(output / "summary.md") as stream:
-        stream.write(markdown(report))
+        stream.write(summary)
+
+
+def run(output):
+    rows, report = benchmark()
+    write_reports(output, rows, report, markdown(report))
 
 
 if __name__ == "__main__":

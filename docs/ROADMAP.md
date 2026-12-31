@@ -62,6 +62,8 @@ Compare accepting every tag, the deployed Company Research matcher (`capped_news
 
 ### 5.3 Refine and freeze the candidate
 
+**Frozen for evaluation.** Run `python -m evaluation.relevance_refine`. The [Phase 5.3 scorecard and prospective protocol](RELEVANCE_FREEZE.md) cover the candidate, fallback comparison, review costs and independent sample design. Secondary review is disabled. The candidate has no approval for production.
+
 Use reviewed errors to refine symbol, name and alias matching. Assess secondary review for deferred pairs based on volume, evidence availability and cost. Predeclare the fallback for missing or late evidence. Benchmark any secondary stage separately using only information available by the decision time. Never use human reference labels as predictions. Freeze the policy, guide, sampling design and thresholds before examining final results.
 
 ### 5.4 Evaluate on a fresh blind sample

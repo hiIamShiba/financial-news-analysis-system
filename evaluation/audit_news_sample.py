@@ -43,7 +43,7 @@ def check_reviews(source):
         print(field, dict(Counter(row[field] or "unreviewed" for row in rows.values())))
 
 
-def verify_source(manifest, pairs):
+def original_articles(manifest):
     # The frozen 30-day window falls entirely in these two publication shards.
     articles = {}
     for month in ("2026-11", "2026-12"):
@@ -52,6 +52,11 @@ def verify_source(manifest, pairs):
         if articles.keys() & shard.keys():
             raise ValueError("Duplicate source article across months")
         articles.update(shard)
+    return articles
+
+
+def verify_source(manifest, pairs):
+    articles = original_articles(manifest)
     rows = draw(articles, date.fromisoformat(manifest["through"]), manifest["seed"])
     if fingerprint(rows) != manifest["sample_sha256"]:
         raise ValueError("Original draw differs from frozen source fields")

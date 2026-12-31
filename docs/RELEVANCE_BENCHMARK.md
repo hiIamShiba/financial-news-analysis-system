@@ -1,5 +1,7 @@
 # Phase 5.2 · Ticker relevance development benchmark
 
+The [Phase 5.3 follow-up](RELEVANCE_FREEZE.md) compares this baseline with the frozen second candidate. The command below still reproduces the original three-policy comparison.
+
 **Decision: keep the candidate offline.** It recovered six useful snippet matches on the December development set. On the targeted article checks, both the deployed policy and the candidate missed 14 of 19 relevant pairs. The article checks deliberately concentrate on hard cases. Neither result estimates performance on the full feed.
 
 ## Reproduce the scorecard
