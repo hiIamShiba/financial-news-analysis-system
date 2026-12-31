@@ -68,6 +68,8 @@ Use reviewed errors to refine symbol, name and alias matching. Assess secondary 
 
 ### 5.4 Evaluate on a fresh blind sample
 
+The [prospective workflow](PROSPECTIVE_REVIEW.md) checks the first successful direct capture and the 30-day window before preparing independent review sheets. Run `python -m evaluation.prospective_review status` on the latest collector snapshot. The development scores cannot authorize rollout.
+
 | Question | Report |
 | --- | --- |
 | How well does the matcher use snippets? | Compare with decisive snippet labels. Report precision, recall and F1 for relevant pairs, deferrals by class and handling of `insufficient` separately. Show coverage for metrics restricted to decided predictions. |

@@ -127,8 +127,8 @@ def summarize(rows, versions=POLICIES):
     return {"articles": len({r["article_id"] for r in rows}), "gaps": gaps(rows), "policies": policies}
 
 
-def intervals(rows, versions=POLICIES):
-    """Paired article bootstrap within each company-count stratum, for snippet diagnostics."""
+def intervals(rows, versions=POLICIES, target="snippet"):
+    """Paired article bootstrap within each company-count stratum."""
     strata = defaultdict(lambda: defaultdict(list))
     for row in rows:
         strata[row["group"]][row["article_id"]].append(row)
@@ -138,7 +138,7 @@ def intervals(rows, versions=POLICIES):
     for _ in range(RUNS):
         sample = [r for g in groups for cluster in rng.choices(g, k=len(g)) for r in cluster]
         for policy in versions:
-            stats = score(sample, policy, "snippet", "final")
+            stats = score(sample, policy, target, "final")
             for metric, draws in values[policy].items():
                 if stats[metric] is not None:
                     draws.append(stats[metric])
