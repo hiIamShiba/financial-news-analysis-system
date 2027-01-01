@@ -161405,7 +161405,8 @@
         "publisher": "Yahoo",
         "link": "https://finnhub.io/api/news?id=64ead04509609eb6bd62a0bcd36a104f6ba8ce99fd19f789b882693f6c7cca46",
         "affected_tickers": [
-            "TSLA"
+            "TSLA",
+            "BRK-B"
         ],
         "first_observed_at": "2027-01-01T06:31:23.640440+07:00",
         "first_direct": {
@@ -162517,6 +162518,142 @@
                 "PG"
             ],
             "text_sha256": "194c26038ee0505bbcabaa36ec135ff0356e83359e58a419ab1eb294edf9a2af"
+        }
+    },
+    "144984796": {
+        "title": "Portfolio positioning into 2027: The Investment Committee weighs in",
+        "summary": "The Investment Committee looks ahead to 2027 and highlights their big ideas for the new year.",
+        "pubDate": "2026-12-31 19:24:36",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=91ff679c322f5dc377fa5ff99eaeb19e750e49dc8af9215f98e09e50dd491046",
+        "affected_tickers": [
+            "NVDA"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "NVDA"
+            ],
+            "text_sha256": "73d055a79ecaef9ca11f289a7f4d4666a469f5ee409e28f9c35e49ae54fd34a3"
+        }
+    },
+    "144984798": {
+        "title": "Final Trades: Amazon, Lockheed Martin and Clorox",
+        "summary": "The Investment Committee gives you its top stocks to watch for the second half.",
+        "pubDate": "2026-12-31 20:29:20",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=22681d46a9c0928581358e2645097119ebdba6a07511626b64aeaf9828d18ca4",
+        "affected_tickers": [
+            "AMZN"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "AMZN"
+            ],
+            "text_sha256": "46967e4947f82fc3c267db221abb215948bfad8bc8cb25b1bd6bdceb8e692fc0"
+        }
+    },
+    "144984800": {
+        "title": "The Investment Committee's year-end report card: Cisco, Taiwan Semi and Meta",
+        "summary": "The Investment Committee reviews their 2026 portfolio report cards.",
+        "pubDate": "2026-12-31 20:02:13",
+        "publisher": "CNBC",
+        "link": "https://finnhub.io/api/news?id=42bfacc632d846739506dad905086922af303fc017fb9580c8083cba0e674ccb",
+        "affected_tickers": [
+            "META"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "META"
+            ],
+            "text_sha256": "40e5a15603e6ba1be8db3cf1848e6c34865fb99b84589a9212b1c1d08e04ac40"
+        }
+    },
+    "144975706": {
+        "title": "Warren Buffett’s successor sends a 17% message in year one",
+        "summary": "Greg Abel’s first year running Berkshire Hathaway is almost over. Here’s how he did.",
+        "pubDate": "2026-12-31 22:07:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=18a4850143c09380739ae78008b6713e52f21d7838ec4e308c5f655891324abc",
+        "affected_tickers": [
+            "BRK-B"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "BRK-B"
+            ],
+            "text_sha256": "aac9e4393304618426411f2be982f2902c8283a0957c07c746240bc5f7db7624"
+        }
+    },
+    "144972760": {
+        "title": "Warren Buffett’s will, Nvidia’s scandal, and $4 gas: The 10 biggest economic stories of 2026",
+        "summary": "The $110 billion deal that created Skydance, the $265 billion private credit rout, and a record game launch also made the list.",
+        "pubDate": "2026-12-31 21:48:53",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=9cad9167c40a1c96bf170336b2c727d527eb0ce7424268255216b60483c6ac52",
+        "affected_tickers": [
+            "BRK-B"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "BRK-B"
+            ],
+            "text_sha256": "56e2cc6fa4a48e67f035aa31c65c9a2ea546360889b442d85ccd8df6f1ae38af"
+        }
+    },
+    "144975708": {
+        "title": "‘The worst deal that I’ve made’: Warren Buffett’s $433 million shoe mistake would cost $22 billion today",
+        "summary": "Dexter Shoe, Helzberg Diamonds, and R.C. Willey all sold for shares. Buffett called the Dexter purchase, made for $433 million in 1993, his worst deal.",
+        "pubDate": "2026-12-31 21:30:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=4097533a20e9076aaf0e32048868f93ffb021a117b775f2f9805cd341d84fe57",
+        "affected_tickers": [
+            "BRK-B"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "BRK-B"
+            ],
+            "text_sha256": "f2ed498e1c6742e8cd52cf77b9fecfd17ba404344d1f5b3d5666eb2d9a606f62"
+        }
+    },
+    "144970083": {
+        "title": "Charter Communications (CHTR) Dropped, So What Is Driving Attention Now?",
+        "summary": "Charter Communications (CHTR) has been under close watch after Berkshire Hathaway exited its position, a move followed by a sharp share price drop before a partial rebound into Christmas Eve 2026. Charter Communications now trades at US$179.20, after a steep slide from April’s high and a rebound that has been helped by the Cox Communications deal and the market’s reaction to Berkshire’s exit. Momentum over the past quarter has been strong, with a 90 day share price return of 60.91%, although...",
+        "pubDate": "2026-12-31 20:08:15",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=f4ef842ef691cfef65e3c708dc699a5773d454f98709c9204fb7a01563956512",
+        "affected_tickers": [
+            "BRK-B"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "BRK-B"
+            ],
+            "text_sha256": "1ef9feb8c34c860653d9420d9ee0aec735126718e3001e56553b20e8ea52b985"
+        }
+    },
+    "144985017": {
+        "title": "3 Dividend Kings Built to Compound Wealth in 2027",
+        "summary": "Stanley Black & Decker, Sysco, and Procter & Gamble enter 2027 with dividend-growth streaks of 50-plus years and company-specific catalysts that could support both income and capital gains.",
+        "pubDate": "2026-12-31 23:15:00",
+        "publisher": "Yahoo",
+        "link": "https://finnhub.io/api/news?id=bc039371ad18d7d996486217a310d8205553ebcad8dce49705ba0870d9356124",
+        "affected_tickers": [
+            "PG"
+        ],
+        "first_observed_at": "2027-01-02T06:31:39.720730+07:00",
+        "first_direct": {
+            "tickers": [
+                "PG"
+            ],
+            "text_sha256": "95538c6929ead2c7a1add5681baa8eb9ceb0e89ac36ef1439a23d00d3c5ecc4d"
         }
     }
 }
