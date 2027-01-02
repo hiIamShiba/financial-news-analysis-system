@@ -23,7 +23,7 @@ from src.app.assessment_pipeline import (
     DEFAULT_GROQ_MODEL, PROVIDER_DIAGNOSTIC_KEYS, SCHEMA_VERSION, build_bundle, finalize_assessment, find_shadow_leakage,
     generate_shadow_assessment, missing_market_returns, validate_assessment,
 )
-from src.app.company_brief import build_company_brief
+from src.app.research_brief import build_research_brief
 from src.app.dashboard_market import get_session_market, is_us_trading_day, unavailable_market, us_session_close
 from src.app.news_store import NY_TZ, VN_TZ, load_articles, parse_snapshot_timestamp
 from src.app.securities import TICKERS_LIST
@@ -316,7 +316,7 @@ def publish_ticker_session(
         if effective_runs_path is None and collection_status is None and snapshot is None and snapshot_path is None:
             effective_runs_path = COLLECTION_RUNS_PATH
 
-        brief = build_company_brief(
+        brief = build_research_brief(
             canonical_ticker,
             session_date_str,
             cutoff_str,

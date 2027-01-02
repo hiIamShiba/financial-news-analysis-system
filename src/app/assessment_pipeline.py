@@ -26,7 +26,7 @@ DIRECTIONAL_STANCES = ("Consider buying", "Avoid buying")
 DEFAULT_GROQ_MODEL = "qwen/qwen3.8-27b"
 GROQ_CHAT_COMPLETIONS_URL = "https://api.groq.com/openai/v1/chat/completions"
 
-PROMPT_REVISION = "research-prompt-v1.2"
+PROMPT_REVISION = "research-prompt-v1.3"
 SCHEMA_REVISION = "research-schema-v1"
 POLICY_REVISION = "research-policy-v1.1"
 
@@ -545,6 +545,24 @@ def validate_assessment(bundle: dict, candidate: dict | None) -> dict:
     return {"valid": True, "errors": [], "assessment": normalized}
 
 
+def _round_prompt_float(value):
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(float(value)):
+        return round(float(value), 2)
+    return value
+
+
+def _prompt_return(ret: dict | None) -> dict | None:
+    if not isinstance(ret, dict):
+        return ret
+    return {**ret, "pct": _round_prompt_float(ret.get("pct"))}
+
+
+def _prompt_sentiment(sentiment: dict | None) -> dict | None:
+    if not isinstance(sentiment, dict):
+        return sentiment
+    return {**sentiment, "score": _round_prompt_float(sentiment.get("score"))}
+
+
 def _build_assessment_prompt(bundle: dict) -> str:
     market = bundle.get("market") or {}
     observations = market.get("observations") or []
@@ -567,7 +585,7 @@ def _build_assessment_prompt(bundle: dict) -> str:
         {
             "id": obs_by_id[oid]["id"],
             "session_date": obs_by_id[oid]["session_date"],
-            "close": obs_by_id[oid]["close"],
+            "close": _round_prompt_float(obs_by_id[oid]["close"]),
             "currency": obs_by_id[oid].get("currency", "USD"),
             "basis": obs_by_id[oid].get("basis"),
         }
@@ -581,7 +599,7 @@ def _build_assessment_prompt(bundle: dict) -> str:
             "summary": _normalize_article_percentages(art["summary"]),
             "publisher": art["publisher"],
             "published_at": art["published_at"],
-            "sentiment": art["sentiment"],
+            "sentiment": _prompt_sentiment(art.get("sentiment")),
             "investment_returns": _extract_article_investment_returns(art),
         }
         for art in articles
@@ -603,7 +621,7 @@ def _build_assessment_prompt(bundle: dict) -> str:
         "cutoff": bundle["cutoff"],
         "horizon_sessions": 5,
         "market_status": market.get("status"),
-        "returns": {"5": ret_5, "20": ret_20},
+        "returns": {"5": _prompt_return(ret_5), "20": _prompt_return(ret_20)},
         "return_claims": [
             {
                 "text": f"The {horizon}-session return was {ret['pct']:+.2f}%.",
@@ -630,6 +648,7 @@ def _build_assessment_prompt(bundle: dict) -> str:
         "When discussing a market return, copy its return_claims entry with its exact text and "
         "both evidence IDs. Give each horizon its own entry. Discuss an article in a separate "
         "entry citing its article ID. Use complete figures and preserve their meaning and units. "
+        "Format prices, percentages, and scores to at most two decimal places (for example, $457.31, -1.05%, 0.72). "
         "For a historical investment return, copy the text from investment_returns exactly in its own "
         "entry and cite that article's ID.\n"
         "For directional stances (Consider buying / Avoid buying), reasons MUST cite BOTH at least one "

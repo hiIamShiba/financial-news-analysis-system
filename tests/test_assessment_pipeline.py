@@ -671,6 +671,58 @@ class AssessmentPipelineTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(sleeps, [5])
 
+    def test_prompt_rounds_floats_without_mutating_bundle_and_validates(self):
+        market = _sample_market(ticker="MSFT", session_date="2026-12-31")
+        market["observations"][0]["close"] = 476.540009
+        market["observations"][-6]["close"] = 460.209991
+        market["observations"][-1]["close"] = 457.309998
+        market["returns"]["5"]["pct"] = -1.051234
+        market["returns"]["20"]["pct"] = -4.035341
+
+        brief = _sample_brief(ticker="MSFT", session_date="2026-12-31")
+        brief["cutoff"] = "2026-12-31T18:35:00-05:00"
+        brief["collection_at"] = "2026-12-31T18:35:00-05:00"
+        brief["articles"][0]["published_at"] = "2026-12-31T10:00:00-05:00"
+        brief["articles"][0]["first_observed_at"] = "2026-12-31T18:35:00-05:00"
+        brief["articles"][0]["sentiment"]["score"] = 0.797732
+
+        bundle = build_bundle(market, brief)
+        orig_market = copy.deepcopy(bundle["market"])
+        orig_articles = copy.deepcopy(bundle["articles"])
+
+        prompt = _build_assessment_prompt(bundle)
+        self.assertIn("at most two decimal places", prompt)
+        payload = json.loads(prompt.split("INPUT BUNDLE:\n", 1)[1])
+
+        closes_by_id = {obs["id"]: obs["close"] for obs in payload["key_observations"]}
+        self.assertEqual(closes_by_id[market["observations"][0]["id"]], 476.54)
+        self.assertEqual(closes_by_id[market["observations"][-6]["id"]], 460.21)
+        self.assertEqual(closes_by_id[market["observations"][-1]["id"]], 457.31)
+        self.assertEqual(payload["returns"]["5"]["pct"], -1.05)
+        self.assertEqual(payload["returns"]["20"]["pct"], -4.04)
+        self.assertEqual(payload["articles"][0]["sentiment"]["score"], 0.8)
+
+        # Ensure the source bundle was never mutated.
+        self.assertEqual(bundle["market"], orig_market)
+        self.assertEqual(bundle["articles"], orig_articles)
+
+        # Candidate citing the rounded 2-decimal values validates cleanly against the raw 6-decimal bundle.
+        candidate = _valid_candidate(bundle, stance="Wait")
+        obs_start = market["observations"][-6]["id"]
+        obs_end = market["observations"][-1]["id"]
+        candidate["reasons"] = [
+            {
+                "text": "The 5-session return was -1.05%.",
+                "evidence_ids": [obs_start, obs_end],
+            },
+            {
+                "text": "Shares closed at $457.31 with article sentiment score 0.80.",
+                "evidence_ids": [obs_end, "art-1"],
+            },
+        ]
+        result = validate_assessment(bundle, candidate)
+        self.assertTrue(result["valid"], result["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()
